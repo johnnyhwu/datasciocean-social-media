@@ -33,8 +33,8 @@ datasciocean-concept-wiki（Stage 1，submodule：concept-wiki/）
 4. **審查者要獨立、要嚴格。** 每輪用全新的 subagent，審查者看不到撰寫者的推理；忠實者預設不通過、必須引用卡上原文；撰寫者不能反駁審查者，只能標「爭議」交給人。**審查通過後新增文字、改數字／符號／論文資訊、圖上畫的東西變了，要重審改過的區塊**（哪些改動免審、怎麼列範圍：`review-loop.md`）。
 5. **能用程式強制的規則，就寫在程式裡，不靠 LLM。** 引用標記、數字比對、字數、座標軸從 0 起、重疊與對比度、用語、批次檢查、發布前檢查都在 `scripts/`。LLM 負責需要判斷的事。
 6. **每個數字都要有比較對象；錨點類型決定寫法。** 設計參數主詞要是方法名、官方宣稱主詞要是宣稱方；部落格判斷可直接以作者口吻寫、不必標「我的判斷」（人決定，2026-10-08），但不得寫成卡上沒有的事實或比卡更強。
-7. **限定條件綁在主張上。** 用了某條主張，它的限定條件必須一起出現。
-8. **圖片由程式產生。** LLM 只產出內容規格 JSON；外觀由模板決定；數據圖與文字圖不用 AI 生圖。同一系列用同一份視覺哲學與同一套模板。**圖要直接支撐主標**；同一批對象的兩個同單位的量用成對橫條圖，不用雙軸（`chart-thinking`）。已發布的貼文不重渲（本機的圖要和網路上一致）。
+7. **限定條件綁在主張上，但不塞成句中括號。** 用了某條主張，它的限定條件必須在貼文某處出現；**優先放在專屬視覺模組**（例如「開發插曲」「3 個冷靜濾鏡」「選型前提」卡片），不要寫成打斷閱讀的句中括號防禦句（如 `（我們的對照）`、`（AI 處理文字的單位）`）。
+8. **圖片由程式產生。** LLM 只產出內容規格 JSON 或可重現 HTML/CSS 渲染腳本；數據圖與文字圖不用 AI 生圖。同一系列用同一份視覺哲學與同一套模板。**新系列與獨立貼文優先採用 Dark Editorial × Bento 視覺系統**（高對比深炭黑網格底＋Bento 卡片＋語意色碼，見 `design-series-visuals/references/dark-editorial-bento.md`），告別低對比淡米色講義感。**圖要直接支撐主標**；同一批對象的兩個同單位的量用成對橫條圖，不用雙軸（`chart-thinking`）。已發布的貼文不重渲（本機的圖要和網路上一致）。
 9. **發布一定要經人確認；經確認後 IG 與 Threads 都用官方 API 發布。** `ig_publish.py`、`threads_publish.py` 預設是 dry-run，**只有人明確說「發」之後才加 `--confirm`**，不可在同一輪自己決定；每個 dry-run 都要看，出現 problems 或 warnings 就停下來問；已發布過的不重複發；不用真實貼文做測試。**例外：Threads 回補不用問人**（人 2026-11-22），dry-run 乾淨就直接 `--confirm`。整串授權、Threads 回補、哪些事不做：`publish-flow.md`。
 10. **貼文不提 podcast，不加 AI 揭露。** podcast 連結只放個人檔案。
 11. **寧可暫停，也不降低標準。** 存量不足時暫停發文，不為了維持每天一則而放行未通過審查的內容。
@@ -94,8 +94,8 @@ tests/                                  回歸測試 `test_*.py`（`test_*_style
 細節都在 skill 裡，這裡只列原則與去處；**同一條規則只寫在一處**（人的回饋寫進對應的 reference，不在這裡、memory、skill 各寫一次）。
 
 - **流程**：`make-social-post/SKILL.md`（規則 12：一路做到審查全過才交成品）。
-- **寫法**（讀者是沒有 AI 背景的一般人、口語白話、資訊密度夠、寧可多一點也不要讓讀者猜；整則要像一段旅程；主角先、對照後；敘事口吻不寫第三人稱「作者」；實驗頁要有所以呢；用語偏好）：`references/ig-carousel.md` §0、§0b、§4，用語在 `config/terms.yaml`。
-- **圖**（要大膽、有創意、直接支撐主標、比文字多給資訊；畫面句要有具體物件；沒有合適的就發明新圖型）：`ig-carousel.md` §0、`design-series-visuals/references/brand-and-layouts.md` §4.2、`principles.md`；帶數字的圖用 `chart-thinking`。
+- **寫法（2026-11-30 升級基準）**：預設讀者是「對科技／AI 有興趣、平常會滑 IG／Threads 的讀者與工程師」；以 **3 秒掃描節奏**、**7～9 張精簡弧線**（封面對照 → 成績單 → 關鍵機制 → 故事反轉 → 冷靜濾鏡 → 可收藏決策圖 → 3 句帶走＋收藏／追蹤 CTA）為首選；**去掉句中學術括號防禦句**；Threads 採工程師對工程師的短行微段落＋系統取捨開場＋結尾提問（見 `references/ig-carousel.md`、`references/threads-and-caption.md`，用語在 `config/terms.yaml`）。
+- **圖**：優先採用 **Dark Editorial × Bento**（`design-series-visuals/references/dark-editorial-bento.md`），封面直接視覺化核心對照（1 秒讀懂），每張圖要比文字多給資訊、逐張檢視零重疊與零孤字斷行；帶數字的圖用 `chart-thinking`。
 - **系列規劃**（Agent 決定哪些卡合併、整個系列做完才鎖定並發第 1 則、第 2 則以後有 `recap`）：`references/batch-and-publish.md` §1–2、`spec-json.md`。
 - **送審前自檢**：`references/self-check.md`（最上面四類是忠實者最常退回的）。審查：`review-loop.md`。
 - **流量追蹤與改進**（人 2026-11-21）：Agent 自己維護，不等人提醒；每次發布完跑 `insights.py pull` 判讀、更新 `growth/plan.md`，每做新的一則就從裡面挑 1～2 個 action 做實驗並記錄（`growth-loop.md`）。
