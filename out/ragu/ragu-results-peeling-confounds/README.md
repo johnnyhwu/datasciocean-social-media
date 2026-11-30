@@ -5,8 +5,8 @@
 | 系列 | GraphRAG 值不值得做 |
 | 觀念 | `ragu-results-peeling-confounds`（卡：`concept-wiki/wiki/concepts/ragu-results-peeling-confounds.md`） |
 | hook 樣態 | 反直覺斷言 |
-| IG 輪播 | 待發布（7 張） |
-| Threads 串文 | 待發布（2 則） |
+| IG 輪播 | 已發布（7 張） |
+| Threads 串文 | 已發布（2 則） |
 
 ## 要看／要發的檔案
 
@@ -23,11 +23,10 @@
 - 程式 B：7/7 張通過（模板版本 `40425633b8ed`）
 - 程式 A、批次檢查、忠實者與讀者審查的結果不存在發布包裡（審查產出放暫存，不進 repo）；最後確認時由 Claude 在報告中說明
 
-## 發布前
+## 已發布
 
-- [ ] 人最後確認圖、文字、caption
-- [ ] IG（API）：`ig_publish.py prepare` → push `ig/jpg/` → `preflight` → `publish`（dry-run）→ 人說「發」後 `--confirm`（見 references/publish-flow.md）
-- [ ] Threads（API）：`threads_publish.py publish`（dry-run）→ 人說「發」後 `--confirm`（見 references/publish-flow.md）
+- IG：https://www.instagram.com/p/DgXhnYak3PR/
+- Threads：https://www.threads.com/@datasciocean/post/DgXh6vCk0hL
 
 ## 發布後
 
