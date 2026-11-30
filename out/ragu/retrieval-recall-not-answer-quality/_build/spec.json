@@ -1,354 +1,354 @@
 {
- "series": "ragu",
- "concept": "retrieval-recall-not-answer-quality",
- "also_concepts": [],
- "lang": "zh-TW",
- "status": "draft",
- "hook": {
-  "style": "讀者心中的疑問",
-  "title": "資料撈得越多，\n[[AI 答得越好？]]",
-  "subtitle": "給 AI 的參考資料，不是越多越好：\n混進很像、答案卻不同的資料，\n它可能反而挑錯。",
-  "refs": [
-   "c1",
-   "c10"
+  "series": "ragu",
+  "concept": "retrieval-recall-not-answer-quality",
+  "also_concepts": [],
+  "lang": "zh-TW",
+  "status": "draft",
+  "hook": {
+    "style": "讀者心中的疑問",
+    "title": "資料撈得越多，\n[[AI 答得越好？]]",
+    "subtitle": "給 AI 的參考資料，不是越多越好：\n混進很像、答案卻不同的資料，\n它可能反而挑錯。",
+    "refs": [
+      "c1",
+      "c10"
+    ],
+    "candidate": "A"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "資料撈得越多，\n[[AI 答得越好？]]",
+      "body": "給 AI 的參考資料，不是越多越好：\n混進很像、答案卻不同的資料，\n它可能反而挑錯。",
+      "refs": [
+        "c1",
+        "c10"
+      ],
+      "quals": [
+        "c1#1",
+        "c10#1"
+      ]
+    },
+    {
+      "layout": "diagram",
+      "kind": "tokens",
+      "title": "B 一段沒漏，\n[[但一半是雜訊]]",
+      "body": "假設同一題共有 4 段有用的資料。兩個系統各撈一次，交給 AI 讀：",
+      "steps": [
+        {
+          "label": "系統 A",
+          "cells": [
+            {
+              "text": "相關",
+              "tone": "state"
+            },
+            {
+              "text": "相關",
+              "tone": "state"
+            },
+            {
+              "text": "相關",
+              "tone": "state"
+            }
+          ]
+        },
+        {
+          "label": "系統 B",
+          "cells": [
+            {
+              "text": "相關",
+              "tone": "state"
+            },
+            {
+              "text": "相關",
+              "tone": "state"
+            },
+            {
+              "text": "相關",
+              "tone": "state"
+            },
+            {
+              "text": "相關",
+              "tone": "state"
+            },
+            {
+              "text": "雜訊",
+              "tone": "mask"
+            },
+            {
+              "text": "雜訊",
+              "tone": "mask"
+            },
+            {
+              "text": "雜訊",
+              "tone": "mask"
+            },
+            {
+              "text": "雜訊",
+              "tone": "mask"
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "text": "A 漏了 1 段；B 4 段到齊，卻多了 4 段雜訊"
+        }
+      ],
+      "note": "部落格舉的假設例子",
+      "refs": [
+        "c8"
+      ],
+      "label_w": 70,
+      "cell_pad": 6,
+      "no_arrow": true
+    },
+    {
+      "layout": "recap",
+      "title": "[[前情提要]]與這一則重點",
+      "current": "retrieval-recall-not-answer-quality",
+      "refs": [
+        "結構"
+      ]
+    },
+    {
+      "layout": "context",
+      "title": "要說 A、B 誰好，\n[[得先有分數]]",
+      "body": "RAGU（ITMO University 團隊的 GraphRAG 系統）的論文用找全率評找資料、用答對率評最後的答案，沒有人測純度：",
+      "rows": [
+        [
+          "找全率",
+          "Evidence Recall：該找的資料，找回了幾成"
+        ],
+        [
+          "純度",
+          "precision：撈回來的資料裡，有用的佔幾成"
+        ],
+        [
+          "答對率",
+          "另一個 AI 當裁判，判斷最後的答案對不對"
+        ]
+      ],
+      "key_w": 200,
+      "refs": [
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "layout": "chart_bars",
+      "title": "找全率說 B 好，\n[[純度說 B 只有一半]]",
+      "body": "找全率只看「該找的找到沒」，不看「不該找的有沒有混進來」。只用找全率打分，系統會被推向多撈：",
+      "unit": "",
+      "axis_max": 1,
+      "legend": [
+        "找全率",
+        "純度"
+      ],
+      "bars": [
+        {
+          "name": "A",
+          "value": 0.75,
+          "value2": 1.0,
+          "subs": [
+            "撈 3 段，3 段相關"
+          ]
+        },
+        {
+          "name": "B",
+          "value": 1.0,
+          "value2": 0.5,
+          "subs": [
+            "撈 8 段，4 段相關"
+          ]
+        }
+      ],
+      "note": "部落格舉的假設例子",
+      "refs": [
+        "c4",
+        "c8",
+        "c1"
+      ],
+      "quals": [
+        "c1#1"
+      ]
+    },
+    {
+      "layout": "diagram",
+      "kind": "compare",
+      "title": "雜訊為什麼\n[[會讓 AI 答錯？]]",
+      "body": "部落格推論，多撈會害答案的原因有三個（這篇論文沒有人測純度）。前兩個：",
+      "columns": [
+        {
+          "head": "干擾",
+          "items": [
+            {
+              "text": "問題只有一個正確答案"
+            },
+            {
+              "text": "多塞幾段很像、答案卻不同的資料"
+            },
+            {
+              "text": "模型挑錯的機率上升",
+              "emph": true
+            }
+          ]
+        },
+        {
+          "head": "中間被忽略",
+          "items": [
+            {
+              "text": "資料一長，模型比較注意開頭結尾"
+            },
+            {
+              "text": "中間的段落容易被忽略"
+            },
+            {
+              "text": "答案在資料裡，不代表 模型會用到",
+              "emph": true
+            }
+          ]
+        }
+      ],
+      "refs": [
+        "c10"
+      ],
+      "quals": [
+        "c10#1"
+      ]
+    },
+    {
+      "layout": "table",
+      "title": "第三個原因：\n[[看題目要什麼]]",
+      "label": "RAGU 的例子",
+      "body": "部落格推論 RAGU 一路用同一種策略（多撈）：簡單題是負擔，綜合題才變優勢。和對手 HippoRAG 2 比（考題 GraphRAG-Bench Medical，都用 RAGU 附帶的抽取模型建圖）：",
+      "rows": [
+        [
+          "查一個事實",
+          "多的資料是干擾。答對率 RAGU 54.2%、HippoRAG 2 72.4%"
+        ],
+        [
+          "最難的綜合題",
+          "多的資料是資產。答對率 RAGU 59.0%、HippoRAG 2 56.9%；只差 2.1 個百分點，評分本身的誤差就可能這麼大"
+        ]
+      ],
+      "key_w": 230,
+      "note": "答對率是另一個 AI 只評一次，沒誤差範圍、沒人工檢查裁判",
+      "refs": [
+        "c11",
+        "c12",
+        "c9",
+        "c7"
+      ],
+      "quals": [
+        "c9#1",
+        "c7#1",
+        "c7#2",
+        "c12#1",
+        "c12#2",
+        "c12#3"
+      ]
+    },
+    {
+      "layout": "diagram",
+      "kind": "stops",
+      "title": "調系統時，\n[[別只盯著找全率]]",
+      "label": "帶走",
+      "body": "只盯找全率，系統會被一路推向多撈。查單一事實的題目上，找得全和答得對是互相拉扯的；寫綜合內容時，多的資料反而有用。",
+      "nodes": [
+        {
+          "text": "找全率（或 hit rate 這類分數）",
+          "sub": "只看該找的找到沒"
+        },
+        {
+          "text": "加看純度",
+          "sub": "混進多少雜訊"
+        },
+        {
+          "text": "最好直接看最後的答案",
+          "emph": true
+        }
+      ],
+      "note": "RAGU 論文列了 Context Relevancy，卻沒給任何一個數字",
+      "refs": [
+        "c1",
+        "c16"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2",
+        "c1#3",
+        "c1#4"
+      ]
+    },
+    {
+      "layout": "takeaway",
+      "question": "資料撈得越多，AI 答得越好？",
+      "title": "資料不是越多越好。\n雜訊可能讓 AI 挑錯；\n除了找全率，\n也要看最後的答案。",
+      "refs": [
+        "c1",
+        "c10"
+      ],
+      "quals": [
+        "c1#1",
+        "c10#1"
+      ]
+    }
   ],
-  "candidate": "A"
- },
- "slides": [
-  {
-   "layout": "cover",
-   "title": "資料撈得越多，\n[[AI 答得越好？]]",
-   "body": "給 AI 的參考資料，不是越多越好：\n混進很像、答案卻不同的資料，\n它可能反而挑錯。",
-   "refs": [
-    "c1",
-    "c10"
-   ],
-   "quals": [
-    "c1#1",
-    "c10#1"
-   ]
-  },
-  {
-   "layout": "diagram",
-   "kind": "tokens",
-   "title": "B 一段沒漏，\n[[但一半是雜訊]]",
-   "body": "假設同一題共有 4 段有用的資料。兩個系統各撈一次，交給 AI 讀：",
-   "steps": [
-    {
-     "label": "系統 A",
-     "cells": [
-      {
-       "text": "相關",
-       "tone": "state"
-      },
-      {
-       "text": "相關",
-       "tone": "state"
-      },
-      {
-       "text": "相關",
-       "tone": "state"
-      }
-     ]
+  "threads": {
+    "mode": "carousel",
+    "body": {
+      "text": "參考資料撈得越多，AI 答得越好？撈得多，不等於答得好。\n\n假設一題有 4 段有用的資料。A 撈 3 段、都有用；B 撈 8 段，一半是雜訊。論文用的 Evidence Recall（找全率）只看「該找的找到沒」：A 0.75、B 1.00，B 贏。但撈回來的資料裡有用的佔幾成（precision，純度）：A 1.00、B 0.50。\n\n部落格推論多撈會害答案的原因有三個：問題只有一個正確答案時，多塞幾段很像、答案卻不同的資料，AI 挑錯的機率上升；資料一長，中間的段落容易被忽略；第三，要看題目，查事實時多的資料是干擾，寫綜合內容時是資產。\n\n部落格推論 RAGU 一路用同一種策略（多撈），簡單題是負擔、綜合題才變優勢。和 HippoRAG 2 比（GraphRAG-Bench Medical，都用 RAGU 附帶的抽取模型建圖），查事實的答對率 54.2% 對 72.4%；最難的綜合題 59.0% 對 56.9%，只差 2.1 個百分點，評分誤差就可能這麼大。答對率是另一個 AI 只評一次，沒誤差範圍、沒人工檢查；論文沒測純度，列了 Context Relevancy 卻沒給數字。",
+      "refs": [
+        "c1",
+        "c8",
+        "c3",
+        "c4",
+        "c10",
+        "c11",
+        "c12",
+        "c9",
+        "c7"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2",
+        "c1#3",
+        "c1#4",
+        "c10#1",
+        "c12#1",
+        "c12#2",
+        "c12#3",
+        "c7#1",
+        "c7#2",
+        "c9#1"
+      ]
     },
-    {
-     "label": "系統 B",
-     "cells": [
-      {
-       "text": "相關",
-       "tone": "state"
-      },
-      {
-       "text": "相關",
-       "tone": "state"
-      },
-      {
-       "text": "相關",
-       "tone": "state"
-      },
-      {
-       "text": "相關",
-       "tone": "state"
-      },
-      {
-       "text": "雜訊",
-       "tone": "mask"
-      },
-      {
-       "text": "雜訊",
-       "tone": "mask"
-      },
-      {
-       "text": "雜訊",
-       "tone": "mask"
-      },
-      {
-       "text": "雜訊",
-       "tone": "mask"
-      }
-     ]
+    "last": {
+      "text": "調系統時別只盯找全率：至少同時看 precision，最好直接看最後的答案。\n文章：datasciocean.com/paper-intro/ragu\n同系列：換一句提示詞 +16.9%，加一整張知識圖 +1.2%\nhttps://www.threads.com/@datasciocean/post/DgXh6vCk0hL\n同系列：AI 會把同一個東西寫成兩個名字（尚未發布）\n同系列：小模型夠用，是因為題目太簡單（尚未發布）",
+      "refs": [
+        "c1"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2",
+        "c1#3",
+        "c1#4"
+      ],
+      "link": "https://datasciocean.com/paper-intro/ragu/"
     }
-   ],
-   "outcomes": [
-    {
-     "text": "A 漏了 1 段；B 4 段到齊，卻多了 4 段雜訊"
-    }
-   ],
-   "note": "部落格舉的假設例子",
-   "refs": [
-    "c8"
-   ],
-   "label_w": 70,
-   "cell_pad": 6,
-   "no_arrow": true
   },
-  {
-   "layout": "recap",
-   "title": "[[前情提要]]與這一則重點",
-   "current": "retrieval-recall-not-answer-quality",
-   "refs": [
-    "結構"
-   ]
-  },
-  {
-   "layout": "context",
-   "title": "要說 A、B 誰好，\n[[得先有分數]]",
-   "body": "RAGU（ITMO University 團隊的 GraphRAG 系統）的論文用找全率評找資料、用答對率評最後的答案，沒有人測純度：",
-   "rows": [
-    [
-     "找全率",
-     "Evidence Recall：該找的資料，找回了幾成"
+  "caption": {
+    "first": "給 AI 的參考資料，撈得越多答得越好？混進很像但答案不同的資料，它可能反而挑錯",
+    "first_refs": [
+      "c1"
     ],
-    [
-     "純度",
-     "precision：撈回來的資料裡，有用的佔幾成"
-    ],
-    [
-     "答對率",
-     "另一個 AI 當裁判，判斷最後的答案對不對"
+    "nav": "完整文章在 datasciocean.com，搜「RAGU」",
+    "hashtags": [
+      "RAGU",
+      "GraphRAG",
+      "RAG",
+      "LLM"
     ]
-   ],
-   "key_w": 200,
-   "refs": [
-    "c2",
-    "c3",
-    "c4"
-   ]
-  },
-  {
-   "layout": "chart_bars",
-   "title": "找全率說 B 好，\n[[純度說 B 只有一半]]",
-   "body": "找全率只看「該找的找到沒」，不看「不該找的有沒有混進來」。只用找全率打分，系統會被推向多撈：",
-   "unit": "",
-   "axis_max": 1,
-   "legend": [
-    "找全率",
-    "純度"
-   ],
-   "bars": [
-    {
-     "name": "A",
-     "value": 0.75,
-     "value2": 1.0,
-     "subs": [
-      "撈 3 段，3 段相關"
-     ]
-    },
-    {
-     "name": "B",
-     "value": 1.0,
-     "value2": 0.5,
-     "subs": [
-      "撈 8 段，4 段相關"
-     ]
-    }
-   ],
-   "note": "部落格舉的假設例子",
-   "refs": [
-    "c4",
-    "c8",
-    "c1"
-   ],
-   "quals": [
-    "c1#1"
-   ]
-  },
-  {
-   "layout": "diagram",
-   "kind": "compare",
-   "title": "雜訊為什麼\n[[會讓 AI 答錯？]]",
-   "body": "部落格推論，多撈會害答案的原因有三個（這篇論文沒有人測純度）。前兩個：",
-   "columns": [
-    {
-     "head": "干擾",
-     "items": [
-      {
-       "text": "問題只有一個正確答案"
-      },
-      {
-       "text": "多塞幾段很像、答案卻不同的資料"
-      },
-      {
-       "text": "模型挑錯的機率上升",
-       "emph": true
-      }
-     ]
-    },
-    {
-     "head": "中間被忽略",
-     "items": [
-      {
-       "text": "資料一長，模型比較注意開頭結尾"
-      },
-      {
-       "text": "中間的段落容易被忽略"
-      },
-      {
-       "text": "答案在資料裡，不代表 模型會用到",
-       "emph": true
-      }
-     ]
-    }
-   ],
-   "refs": [
-    "c10"
-   ],
-   "quals": [
-    "c10#1"
-   ]
-  },
-  {
-   "layout": "table",
-   "title": "第三個原因：\n[[看題目要什麼]]",
-   "label": "RAGU 的例子",
-   "body": "部落格推論 RAGU 一路用同一種策略（多撈）：簡單題是負擔，綜合題才變優勢。和對手 HippoRAG 2 比（考題 GraphRAG-Bench Medical，都用 RAGU 附帶的抽取模型建圖）：",
-   "rows": [
-    [
-     "查一個事實",
-     "多的資料是干擾。答對率 RAGU 54.2%、HippoRAG 2 72.4%"
-    ],
-    [
-     "最難的綜合題",
-     "多的資料是資產。答對率 RAGU 59.0%、HippoRAG 2 56.9%；只差 2.1 個百分點，評分本身的誤差就可能這麼大"
-    ]
-   ],
-   "key_w": 230,
-   "note": "答對率是另一個 AI 只評一次，沒誤差範圍、沒人工檢查裁判",
-   "refs": [
-    "c11",
-    "c12",
-    "c9",
-    "c7"
-   ],
-   "quals": [
-    "c9#1",
-    "c7#1",
-    "c7#2",
-    "c12#1",
-    "c12#2",
-    "c12#3"
-   ]
-  },
-  {
-   "layout": "diagram",
-   "kind": "stops",
-   "title": "調系統時，\n[[別只盯著找全率]]",
-   "label": "帶走",
-   "body": "只盯找全率，系統會被一路推向多撈。查單一事實的題目上，找得全和答得對是互相拉扯的；寫綜合內容時，多的資料反而有用。",
-   "nodes": [
-    {
-     "text": "找全率（或 hit rate 這類分數）",
-     "sub": "只看該找的找到沒"
-    },
-    {
-     "text": "加看純度",
-     "sub": "混進多少雜訊"
-    },
-    {
-     "text": "最好直接看最後的答案",
-     "emph": true
-    }
-   ],
-   "note": "RAGU 論文列了 Context Relevancy，卻沒給任何一個數字",
-   "refs": [
-    "c1",
-    "c16"
-   ],
-   "quals": [
-    "c1#1",
-    "c1#2",
-    "c1#3",
-    "c1#4"
-   ]
-  },
-  {
-   "layout": "takeaway",
-   "question": "資料撈得越多，AI 答得越好？",
-   "title": "資料不是越多越好。\n雜訊可能讓 AI 挑錯；\n除了找全率，\n也要看最後的答案。",
-   "refs": [
-    "c1",
-    "c10"
-   ],
-   "quals": [
-    "c1#1",
-    "c10#1"
-   ]
   }
- ],
- "threads": {
-  "mode": "carousel",
-  "body": {
-   "text": "參考資料撈得越多，AI 答得越好？撈得多，不等於答得好。\n\n假設一題有 4 段有用的資料。A 撈 3 段、都有用；B 撈 8 段，一半是雜訊。論文用的 Evidence Recall（找全率）只看「該找的找到沒」：A 0.75、B 1.00，B 贏。但撈回來的資料裡有用的佔幾成（precision，純度）：A 1.00、B 0.50。\n\n部落格推論多撈會害答案的原因有三個：問題只有一個正確答案時，多塞幾段很像、答案卻不同的資料，AI 挑錯的機率上升；資料一長，中間的段落容易被忽略；第三，要看題目，查事實時多的資料是干擾，寫綜合內容時是資產。\n\n部落格推論 RAGU 一路用同一種策略（多撈），簡單題是負擔、綜合題才變優勢。和 HippoRAG 2 比（GraphRAG-Bench Medical，都用 RAGU 附帶的抽取模型建圖），查事實的答對率 54.2% 對 72.4%；最難的綜合題 59.0% 對 56.9%，只差 2.1 個百分點，評分誤差就可能這麼大。答對率是另一個 AI 只評一次，沒誤差範圍、沒人工檢查；論文沒測純度，列了 Context Relevancy 卻沒給數字。",
-   "refs": [
-    "c1",
-    "c8",
-    "c3",
-    "c4",
-    "c10",
-    "c11",
-    "c12",
-    "c9",
-    "c7"
-   ],
-   "quals": [
-    "c1#1",
-    "c1#2",
-    "c1#3",
-    "c1#4",
-    "c10#1",
-    "c12#1",
-    "c12#2",
-    "c12#3",
-    "c7#1",
-    "c7#2",
-    "c9#1"
-   ]
-  },
-  "last": {
-   "text": "調系統時別只盯找全率：至少同時看 precision，最好直接看最後的答案。\n文章：datasciocean.com/paper-intro/ragu\n同系列：換一句提示詞 +16.9%，加一整張知識圖 +1.2%（尚未發布）\n同系列：AI 會把同一個東西寫成兩個名字（尚未發布）\n同系列：小模型夠用，是因為題目太簡單（尚未發布）",
-   "refs": [
-    "c1"
-   ],
-   "quals": [
-    "c1#1",
-    "c1#2",
-    "c1#3",
-    "c1#4"
-   ],
-   "link": "https://datasciocean.com/paper-intro/ragu/"
-  }
- },
- "caption": {
-  "first": "給 AI 的參考資料，撈得越多答得越好？混進很像但答案不同的資料，它可能反而挑錯",
-  "first_refs": [
-   "c1"
-  ],
-  "nav": "完整文章在 datasciocean.com，搜「RAGU」",
-  "hashtags": [
-   "RAGU",
-   "GraphRAG",
-   "RAG",
-   "LLM"
-  ]
- }
 }

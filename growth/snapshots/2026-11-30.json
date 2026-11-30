@@ -1,8 +1,8 @@
 {
- "taken_at": "2026-11-30T13:40:53+0000",
+ "taken_at": "2026-11-30T23:35:40+0000",
  "account": {
   "ig_followers": 1685,
-  "th_followers": 581
+  "th_followers": 582
  },
  "posts": [
   {
@@ -17,8 +17,8 @@
    "cover": "AI 學人類偏好的底層，是 1952 年的球隊排名模型",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 38.5,
-   "th_age_days": 38.5,
+   "ig_age_days": 38.9,
+   "th_age_days": 38.9,
    "ig": {
     "views": 125,
     "reach": 51,
@@ -51,8 +51,8 @@
    "cover": "想用便宜的 Judge 幫 GPT-6 省錢？得先闖兩關！",
    "threads_mode": null,
    "experiments": [],
-   "ig_age_days": 51.2,
-   "th_age_days": 51.2,
+   "ig_age_days": 51.6,
+   "th_age_days": 51.6,
    "ig": {
     "views": 349,
     "reach": 105,
@@ -87,8 +87,8 @@
    "experiments": [
     "A3"
    ],
-   "ig_age_days": 8.9,
-   "th_age_days": 8.9,
+   "ig_age_days": 9.3,
+   "th_age_days": 9.3,
    "ig": {
     "views": 170,
     "reach": 62,
@@ -121,11 +121,11 @@
    "cover": "AI 多想幾次再多數決，猶豫的那幾票也算數？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 11.6,
-   "th_age_days": 11.5,
+   "ig_age_days": 12.0,
+   "th_age_days": 12.0,
    "ig": {
-    "views": 141,
-    "reach": 46,
+    "views": 143,
+    "reach": 47,
     "likes": 2,
     "comments": 0,
     "saved": 0,
@@ -157,8 +157,8 @@
    "experiments": [
     "A3"
    ],
-   "ig_age_days": 8.0,
-   "th_age_days": 8.0,
+   "ig_age_days": 8.5,
+   "th_age_days": 8.5,
    "ig": {
     "views": 124,
     "reach": 43,
@@ -171,7 +171,7 @@
     "total_interactions": 2
    },
    "th": {
-    "views": 139,
+    "views": 140,
     "likes": 3,
     "replies": 1,
     "reposts": 0,
@@ -191,8 +191,8 @@
    "cover": "讓 Claude Code 自己改檔案、下指令，不會出事嗎？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 32.5,
-   "th_age_days": 32.5,
+   "ig_age_days": 33.0,
+   "th_age_days": 33.0,
    "ig": {
     "views": 394,
     "reach": 142,
@@ -210,7 +210,7 @@
     "replies": 3,
     "reposts": 2,
     "quotes": 0,
-    "shares": 0
+    "shares": 4
    }
   },
   {
@@ -225,8 +225,8 @@
    "cover": "Claude Code 靠六個機制，擴充能力又管住 context",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 30.6,
-   "th_age_days": 30.6,
+   "ig_age_days": 31.0,
+   "th_age_days": 31.0,
    "ig": {
     "views": 245,
     "reach": 97,
@@ -259,8 +259,8 @@
    "cover": "AI 學做決策，能不能先許願要幾分？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 40.6,
-   "th_age_days": 40.6,
+   "ig_age_days": 41.0,
+   "th_age_days": 41.0,
    "ig": {
     "views": 287,
     "reach": 99,
@@ -293,8 +293,8 @@
    "cover": "便宜的 Judge JEV 先判，成績居然贏過 GPT-6 單打",
    "threads_mode": null,
    "experiments": [],
-   "ig_age_days": 54.3,
-   "th_age_days": 54.1,
+   "ig_age_days": 54.7,
+   "th_age_days": 54.6,
    "ig": {
     "views": 357,
     "reach": 116,
@@ -327,8 +327,8 @@
    "cover": "便宜的 Judge JEV，判得出程式有 bug 嗎？",
    "threads_mode": null,
    "experiments": [],
-   "ig_age_days": 53.5,
-   "th_age_days": 53.5,
+   "ig_age_days": 53.9,
+   "th_age_days": 53.9,
    "ig": {
     "views": 364,
     "reach": 118,
@@ -361,8 +361,8 @@
    "cover": "同一份文件，怎麼長出四種簡報？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 46.6,
-   "th_age_days": 46.5,
+   "ig_age_days": 47.0,
+   "th_age_days": 47.0,
    "ig": {
     "views": 281,
     "reach": 100,
@@ -380,7 +380,7 @@
     "replies": 3,
     "reposts": 0,
     "quotes": 0,
-    "shares": 0
+    "shares": 3
    }
   },
   {
@@ -395,8 +395,8 @@
    "cover": "三個疑點：資料少、沒驗證、難擴展",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 45.0,
-   "th_age_days": 45.0,
+   "ig_age_days": 45.4,
+   "th_age_days": 45.4,
    "ig": {
     "views": 156,
     "reach": 50,
@@ -429,8 +429,8 @@
    "cover": "兩招不用訓練的技巧 代價各是什麼？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 44.5,
-   "th_age_days": 44.5,
+   "ig_age_days": 44.9,
+   "th_age_days": 44.9,
    "ig": {
     "views": 170,
     "reach": 57,
@@ -463,8 +463,8 @@
    "cover": "從 20 個答案挑最好的，AI 評審不必兩兩都比",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 23.5,
-   "th_age_days": 23.5,
+   "ig_age_days": 23.9,
+   "th_age_days": 23.9,
    "ig": {
     "views": 172,
     "reach": 59,
@@ -497,8 +497,8 @@
    "cover": "提示詞貼兩次，不是囉嗦，是在補 AI 的盲點",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 15.4,
-   "th_age_days": 15.4,
+   "ig_age_days": 15.8,
+   "th_age_days": 15.8,
    "ig": {
     "views": 146,
     "reach": 53,
@@ -531,8 +531,8 @@
    "cover": "提示詞貼兩次、輸入變兩倍，為什麼幾乎沒變慢？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 14.1,
-   "th_age_days": 14.1,
+   "ig_age_days": 14.5,
+   "th_age_days": 14.5,
    "ig": {
     "views": 130,
     "reach": 52,
@@ -565,8 +565,8 @@
    "cover": "找第 25 個名字，答對率 21.33% 變 97.33%",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 13.6,
-   "th_age_days": 13.6,
+   "ig_age_days": 14.0,
+   "th_age_days": 14.0,
    "ig": {
     "views": 135,
     "reach": 42,
@@ -599,8 +599,8 @@
    "cover": "Slack、Wiki、程式碼、Jira，怎麼塞進同一張表？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 29.0,
-   "th_age_days": 29.0,
+   "ig_age_days": 29.4,
+   "th_age_days": 29.4,
    "ig": {
     "views": 223,
     "reach": 70,
@@ -633,8 +633,8 @@
    "cover": "搜尋每次都把所有工具叫一遍？又慢又貴",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 26.0,
-   "th_age_days": 26.0,
+   "ig_age_days": 26.4,
+   "th_age_days": 26.4,
    "ig": {
     "views": 180,
     "reach": 70,
@@ -652,7 +652,7 @@
     "replies": 1,
     "reposts": 0,
     "quotes": 0,
-    "shares": 0
+    "shares": 1
    }
   },
   {
@@ -671,10 +671,48 @@
     "A3",
     "A4"
    ],
+   "ig_age_days": 0.4,
+   "th_age_days": 0.4,
+   "ig": {
+    "views": 73,
+    "reach": 25,
+    "likes": 0,
+    "comments": 0,
+    "saved": 2,
+    "shares": 0,
+    "follows": 0,
+    "profile_visits": 0,
+    "total_interactions": 2
+   },
+   "th": {
+    "views": 141,
+    "likes": 4,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 1
+   }
+  },
+  {
+   "concept": "retrieval-recall-not-answer-quality",
+   "series": "ragu",
+   "hook_type": "讀者心中的疑問",
+   "ig_url": "https://www.instagram.com/p/DgYl0iiAcHM/",
+   "ig_published_at": "2026-11-30T23:32:03+0000",
+   "th_url": "https://www.threads.com/@datasciocean/post/DgYmCgTgfmV",
+   "th_published_at": "2026-11-30T23:34:03+0000",
+   "slides": 9,
+   "cover": "資料撈得越多，AI 答得越好？",
+   "threads_mode": "carousel",
+   "experiments": [
+    "A1",
+    "A3",
+    "A4"
+   ],
    "ig_age_days": 0.0,
    "th_age_days": 0.0,
    "ig": {
-    "views": 2,
+    "views": 1,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -705,8 +743,8 @@
    "cover": "Multi-Hop 推理，一定要先建知識圖譜嗎？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 36.4,
-   "th_age_days": 36.4,
+   "ig_age_days": 36.8,
+   "th_age_days": 36.8,
    "ig": {
     "views": 273,
     "reach": 97,
@@ -739,8 +777,8 @@
    "cover": "SAG 贏在超邊，還是贏在 SQL？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 34.6,
-   "th_age_days": 34.6,
+   "ig_age_days": 35.0,
+   "th_age_days": 35.0,
    "ig": {
     "views": 229,
     "reach": 76,
@@ -773,8 +811,8 @@
    "cover": "SAG 不靠更強的模型，靠分工",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 35.5,
-   "th_age_days": 35.5,
+   "ig_age_days": 35.9,
+   "th_age_days": 35.9,
    "ig": {
     "views": 305,
     "reach": 100,
@@ -807,8 +845,8 @@
    "cover": "SAG 相較 GraphRAG 不先建圖，很省事沒錯，但要付三筆帳",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 33.1,
-   "th_age_days": 33.1,
+   "ig_age_days": 33.5,
+   "th_age_days": 33.5,
    "ig": {
     "views": 122,
     "reach": 46,
@@ -841,8 +879,8 @@
    "cover": "讓 AI 改 Skill 不亂改，靠這兩招！",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 48.4,
-   "th_age_days": 48.4,
+   "ig_age_days": 48.8,
+   "th_age_days": 48.8,
    "ig": {
     "views": 246,
     "reach": 100,
@@ -875,8 +913,8 @@
    "cover": "AI 改完 Skill，怎麼知道有沒有變好？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 47.4,
-   "th_age_days": 47.4,
+   "ig_age_days": 47.8,
+   "th_age_days": 47.8,
    "ig": {
     "views": 184,
     "reach": 58,
@@ -909,8 +947,8 @@
    "cover": "Skill 怎麼調才有效？讓 AI 照紀律自己調！",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 49.3,
-   "th_age_days": 49.3,
+   "ig_age_days": 49.7,
+   "th_age_days": 49.7,
    "ig": {
     "views": 164,
     "reach": 62,
@@ -943,8 +981,8 @@
    "cover": "搜尋出三種毛病，Cerebras 不是多加幾招，是一種毛病配一帖藥",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 27.5,
-   "th_age_days": 27.5,
+   "ig_age_days": 27.9,
+   "th_age_days": 27.9,
    "ig": {
     "views": 154,
     "reach": 55,
@@ -977,8 +1015,8 @@
    "cover": "AI 怎麼決定這題去哪裡查？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 19.6,
-   "th_age_days": 19.6,
+   "ig_age_days": 20.0,
+   "th_age_days": 20.0,
    "ig": {
     "views": 200,
     "reach": 78,
@@ -991,7 +1029,7 @@
     "total_interactions": 4
    },
    "th": {
-    "views": 523,
+    "views": 524,
     "likes": 5,
     "replies": 1,
     "reposts": 0,
@@ -1011,8 +1049,8 @@
    "cover": "答案明明在圖片裡，AI 搜尋卻先去翻文字",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 20.5,
-   "th_age_days": 20.5,
+   "ig_age_days": 21.0,
+   "th_age_days": 21.0,
    "ig": {
     "views": 148,
     "reach": 53,
@@ -1045,8 +1083,8 @@
    "cover": "叫 AI 打 1 到 5 分，為什麼一堆平手？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 24.6,
-   "th_age_days": 24.6,
+   "ig_age_days": 25.0,
+   "th_age_days": 25.0,
    "ig": {
     "views": 238,
     "reach": 83,
@@ -1064,7 +1102,7 @@
     "replies": 3,
     "reposts": 0,
     "quotes": 0,
-    "shares": 0
+    "shares": 2
    }
   },
   {
@@ -1079,8 +1117,8 @@
    "cover": "論文說 LLM-as-a-Verifier 表現最好，功勞真的是它的嗎？",
    "threads_mode": "carousel",
    "experiments": [],
-   "ig_age_days": 22.4,
-   "th_age_days": 22.4,
+   "ig_age_days": 22.9,
+   "th_age_days": 22.9,
    "ig": {
     "views": 262,
     "reach": 98,

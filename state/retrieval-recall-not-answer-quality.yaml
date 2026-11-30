@@ -1,9 +1,23 @@
 concept: retrieval-recall-not-answer-quality
 formats:
   ig_carousel:
-    status: ready
-    pack: out/ragu/retrieval-recall-not-answer-quality
+    status: published
   threads_thread:
-    status: ready
-    pack: out/ragu/retrieval-recall-not-answer-quality
-posts: []
+    status: published
+posts:
+- post_id: retrieval-recall-not-answer-quality:ig_carousel
+  format: ig_carousel
+  series_id: ragu
+  url: https://www.instagram.com/p/DgYl0iiAcHM/
+  published_at: 2026-11-30T23:32:03+0000
+  hook_type: 讀者心中的疑問
+  mentions: []
+  backfilled: []
+- post_id: retrieval-recall-not-answer-quality:threads_thread
+  format: threads_thread
+  series_id: ragu
+  url: https://www.threads.com/@datasciocean/post/DgYmCgTgfmV
+  published_at: 2026-11-30T23:34:03+0000
+  hook_type: 讀者心中的疑問
+  mentions: []
+  backfilled: []

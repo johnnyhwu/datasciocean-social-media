@@ -103,7 +103,8 @@ AI 答得越好？
 ### 最後一則（置頂）
 調系統時別只盯找全率：至少同時看 precision，最好直接看最後的答案。
 文章：datasciocean.com/paper-intro/ragu
-同系列：換一句提示詞 +16.9%，加一整張知識圖 +1.2%（尚未發布）
+同系列：換一句提示詞 +16.9%，加一整張知識圖 +1.2%
+https://www.threads.com/@datasciocean/post/DgXh6vCk0hL
 同系列：AI 會把同一個東西寫成兩個名字（尚未發布）
 同系列：小模型夠用，是因為題目太簡單（尚未發布）
 引用：c1
