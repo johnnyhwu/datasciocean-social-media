@@ -104,4 +104,5 @@
 | `bash-vs-typed-tools-results` | 待發布 | 待發布 | [README](standalone/bash-vs-typed-tools-results/README.md) |
 | `bradley-terry-pairwise-preference` | 已發布 | 已發布 | [README](standalone/bradley-terry-pairwise-preference/README.md) |
 | `decision-transformer-reward-conditioning` | 已發布 | 已發布 | [README](standalone/decision-transformer-reward-conditioning/README.md) |
+| `pairwise-eval-swap-order-twice` | 未做 | 未做 | [README](standalone/pairwise-eval-swap-order-twice/README.md) |
 
