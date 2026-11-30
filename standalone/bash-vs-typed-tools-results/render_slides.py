@@ -3,8 +3,8 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[3]
-OUT_DIR = Path(__file__).resolve().parent / "ig"
+ROOT = Path(__file__).resolve().parents[2]
+OUT_DIR = ROOT / "out" / "standalone" / "bash-vs-typed-tools-results" / "ig"
 FONTS_DIR = ROOT / "assets" / "fonts"
 
 FONT_REGULAR = (FONTS_DIR / "NotoSansCJKtc-Regular.otf").as_uri()

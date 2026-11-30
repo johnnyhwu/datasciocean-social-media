@@ -7,6 +7,7 @@
 - GraphRAG 值不值得做 第 2 則：[資料撈得越多，AI 答得越好？](ragu/retrieval-recall-not-answer-quality/README.md)
 - GraphRAG 值不值得做 第 3 則：[AI 會把同一個東西寫成兩個名字](ragu/ragu-pipeline-two-stage-extraction-consolidation/README.md)
 - GraphRAG 值不值得做 第 4 則：[小模型夠用，是因為題目太簡單](ragu/small-extractor-saturation-not-scale/README.md)
+- 獨立貼文：[bash-vs-typed-tools-results](standalone/bash-vs-typed-tools-results/README.md)
 
 ## 拆解 CER：不只數票，還要看 AI 有多大信心（`cer`）
 
@@ -100,6 +101,7 @@
 
 | 觀念 | IG | Threads | 打開 |
 |---|---|---|---|
+| `bash-vs-typed-tools-results` | 待發布 | 待發布 | [README](standalone/bash-vs-typed-tools-results/README.md) |
 | `bradley-terry-pairwise-preference` | 已發布 | 已發布 | [README](standalone/bradley-terry-pairwise-preference/README.md) |
 | `decision-transformer-reward-conditioning` | 已發布 | 已發布 | [README](standalone/decision-transformer-reward-conditioning/README.md) |
 
