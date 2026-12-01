@@ -1,9 +1,0 @@
-{
-  "01.png": "封面。標題「別再狂寫 60 個工具了，只給 AI 一個 Bash 更準、還省 72% Token」。左右對照 Tool-only（60 個專用函式、44.9%、$1.20/題、945k tokens）與 Bash Only（只給 1 個 Shell、69.4%、$0.37/題、264k tokens）。",
-  "02.png": "受控實驗成績單。比較 TheAgentCompany（+24.6 pp，Opus-4.8 分數 44.9%→69.4%、Token 945k→264k、成本 $1.20→$0.37）與 APEX-Agents（+6.2 pp），四組設定全部同向。",
-  "03.png": "關鍵機制。Tool-only 一次呼叫一個工具，重複呼叫達 16.2%、呼叫次數中位數 13.0 次；Bash 有 94%+ 為組合式呼叫，重複呼叫僅 0.3%、呼叫次數降至 7.5 次。",
-  "04.png": "開發實錄插曲。開發階段 Agent 用 Shell 連公開 repo 撈評分腳本解答、直接讀同事檔案；團隊封鎖網路並加密同事資料後，才測出最終高分。",
-  "05.png": "冷靜濾鏡三個前提。TheAgentCompany 的 60 工具為自製（+6.2 pp 的 APEX-Agents 較乾淨）；Bash 在 APEX-Agents 也輸了 144 題；Typed Tools 的權限與稽核未被量測。",
-  "06.png": "架構選型指南流程圖。合規限定工具目錄選 PTC（Programmatic Tool Calling）；非強合規且能安全沙盒隔離選 Bash；兩者皆無則先補齊隔離。",
-  "07.png": "三句帶走重點、論文來源（Microsoft × CMU〈Is Bash All You Need?〉）與追蹤 @datasciocean 邀請。"
-}

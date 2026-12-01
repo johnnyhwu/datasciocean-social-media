@@ -6,7 +6,14 @@
 
 - GraphRAG 值不值得做 第 3 則：[AI 會把同一個東西寫成兩個名字](ragu/ragu-pipeline-two-stage-extraction-consolidation/README.md)
 - GraphRAG 值不值得做 第 4 則：[小模型夠用，是因為題目太簡單](ragu/small-extractor-saturation-not-scale/README.md)
-- 獨立貼文：[bash-vs-typed-tools-results](standalone/bash-vs-typed-tools-results/README.md)
+
+## 給 Agent 一個 Bash 就夠了？（`bash-agent`）
+
+| 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
+|---|---|---|---|---|---|
+| 1 | `bash-vs-typed-tools-results` | 拿掉 60 個專用工具，只給 AI 一個 Bash | 未做 | 未做 | [README](bash-vs-typed-tools-results/README.md) |
+| 2 | `intermediate-results-out-of-context`＋`ptc-batching-vs-reach` | 讓 500 筆資料進上下文，之後每一輪都在付錢 | 未做 | 未做 | [README](intermediate-results-out-of-context/README.md) |
+| 3 | `bash-add-ons-no-detectable-gain`＋`baseline-who-built-it` | 在 Bash 上再加工具，看不出分數好處 | 未做 | 未做 | [README](bash-add-ons-no-detectable-gain/README.md) |
 
 ## 拆解 CER：不只數票，還要看 AI 有多大信心（`cer`）
 
@@ -89,6 +96,14 @@
 | 2 | `skillopt-batch-evidence-minibatch`＋`skillopt-bounded-edit-budget` | 該改哪裡、改多少？別被一次失敗牽著走 | 已發布 | 已發布 | [README](skillopt-batch-evidence-minibatch/README.md) |
 | 3 | `skillopt-blind-acceptance-gate`＋`skillopt-epoch-level-control` | 改完真的有變好嗎？拿沒看過的題目測試它 | 已發布 | 已發布 | [README](skillopt-blind-acceptance-gate/README.md) |
 
+## AI 的決策品味（`tasteful-agent`）
+
+| 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
+|---|---|---|---|---|---|
+| 1 | `pairwise-eval-swap-order-twice` | 永遠只選 A 的 AI，憑什麼二選一拿 50%？ | 未做 | 未做 | [README](pairwise-eval-swap-order-twice/README.md) |
+| 2 | `taste-bench-frontier-results`＋`taste-fork-outcome-labels` | 最強的 AI，選對方向只有 59.7% | 未做 | 未做 | [README](taste-bench-frontier-results/README.md) |
+| 3 | `taste-privileged-teacher-distillation`＋`taste-advice-deployment-gap`＋`forward-kl-truncation-teacher-topk` | AI 的品味能訓練嗎？先問岔路口是誰找的 | 未做 | 未做 | [README](taste-privileged-teacher-distillation/README.md) |
+
 ## 拆解 UniversalRAG：先問這題該去哪裡查（`universal-rag`）
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
@@ -100,7 +115,6 @@
 
 | 觀念 | IG | Threads | 打開 |
 |---|---|---|---|
-| `bash-vs-typed-tools-results` | 待發布 | 待發布 | [README](standalone/bash-vs-typed-tools-results/README.md) |
 | `bradley-terry-pairwise-preference` | 已發布 | 已發布 | [README](standalone/bradley-terry-pairwise-preference/README.md) |
 | `decision-transformer-reward-conditioning` | 已發布 | 已發布 | [README](standalone/decision-transformer-reward-conditioning/README.md) |
 

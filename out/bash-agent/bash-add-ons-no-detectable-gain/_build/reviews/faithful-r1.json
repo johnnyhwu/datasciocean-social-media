@@ -1,0 +1,106 @@
+{
+  "post": "bash-add-ons-no-detectable-gain（zh-TW）",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "在 Bash 上再加工具，分數看不出好處", "verdict": "完全支持", "card_quote": "在 Bash 上再加東西，沒看到分數好處。 typed tools 與自造工具都只是讓 token 變多", "note": "主標與 c1 同義"},
+      {"text": "加 typed tools 或讓 agent 自造工具，配對分數差都在 0 附近", "verdict": "部分支持", "card_quote": "四個區間都跨過 0，看不出差異", "note": "卡寫的是區間跨過 0、看不出差異；「都在 0 附近」暗示幅度很小，但加自造腳本 TheAgentCompany 為 −1.6 pp [−3.6, +0.3]，屬於措辭改寫，意思略有偏移"},
+      {"text": "token 多半變多", "verdict": "完全支持", "card_quote": "加了東西之後，每題總 token 多半變多", "note": "與 c9 一致"},
+      {"text": "但「看不出差異」不等於「沒有差異」", "verdict": "完全支持", "card_quote": "「看不出差異」不等於「沒有差異」", "note": "逐字"},
+      {"text": "加 typed tools 配對分數差：TheAgentCompany −0.6 [−3.0, +1.9]、APEX-Agents −0.2 [−2.4, +1.9]，單位 pp，0 ＝ 和純 Bash 一樣", "verdict": "完全支持", "card_quote": "加 typed tools（Bash+Tool − Bash）的配對分數差：TheAgentCompany −0.6 pp [−3.0, +1.9]，APEX-Agents −0.2 pp [−2.4, +1.9]", "note": "數字、單位、比較對象都對"},
+      {"text": "每題總 token（TheAgentCompany／Opus-4.8）：純 Bash 264k、Bash+Tool 569k", "verdict": "完全支持", "card_quote": "例如 TheAgentCompany／Opus-4.8 從 Bash 的 264k 變成 Bash+Tool 的 569k", "note": "數字與設定標示正確"}],
+     "errors": ["措辭與卡不同"]},
+    {"block": "第 2 張", "atoms": [
+      {"text": "系列地圖：三則標題與各則 summary", "verdict": "完全支持", "card_quote": "", "note": "系列地圖標題與 summary 屬結構元素，不對證卡"}],
+     "errors": []},
+    {"block": "第 3 張", "atoms": [
+      {"text": "加 typed tools、加自造腳本，四個區間都跨過 0", "verdict": "完全支持", "card_quote": "這四個區間都跨過 0，看不出差異", "note": "c8"},
+      {"text": "配對分數差：同一題、同一模型，兩種介面的分數相減再取平均", "verdict": "完全支持", "card_quote": "配對分數差是同一題、同一模型、兩種介面的分數相減，再對所有題取平均", "note": "c5"},
+      {"text": "區間用 bootstrap 從配對任務重複抽樣算出", "verdict": "完全支持", "card_quote": "信賴區間用 bootstrap 算，是從配對任務重複抽樣、重算平均差", "note": "c5"},
+      {"text": "加 typed tools：TheAgentCompany −0.6 [−3.0, +1.9]、APEX-Agents −0.2 [−2.4, +1.9]", "verdict": "完全支持", "card_quote": "TheAgentCompany −0.6 pp [−3.0, +1.9]，APEX-Agents −0.2 pp [−2.4, +1.9]", "note": "c6"},
+      {"text": "加自造腳本：TheAgentCompany −1.6 [−3.6, +0.3]、APEX-Agents −0.2 [−2.4, +2.0]", "verdict": "完全支持", "card_quote": "加自造腳本（Bash+Synthesis − Bash）的配對分數差：TheAgentCompany −1.6 pp [−3.6, +0.3]，APEX-Agents −0.2 pp [−2.4, +2.0]", "note": "c7"},
+      {"text": "軸單位 pp、0 ＝ 和純 Bash 一樣", "verdict": "完全支持", "card_quote": "單位 pp 是百分點", "note": "單位與比較對象有寫"},
+      {"text": "自造腳本是 shell 加一個持久資料夾，prompt 鼓勵 agent 把常用步驟寫成可重用腳本；這個介面額外加了專屬的 prompt 指示", "verdict": "完全支持", "card_quote": "Bash+Synthesis 是 shell 加一個持久資料夾，prompt 鼓勵 agent 把常用步驟寫成可重用腳本", "note": "c3 與其限定條件「Bash+Synthesis 額外加了介面專屬的 prompt 指示」都有交代"}],
+     "errors": []},
+    {"block": "第 4 張", "atoms": [
+      {"text": "看不出差異，不等於沒有差異", "verdict": "完全支持", "card_quote": "「看不出差異」不等於「沒有差異」", "note": "c1"},
+      {"text": "以這些區間的寬度，這個實驗只能排除大於約 2 到 3 pp 的好處；比這小的效果，它不能證明也不能否定", "verdict": "完全支持", "card_quote": "以這些區間的寬度，這個實驗只能排除大於約 2 到 3 pp 的好處", "note": "c8 加 c1「比這小的效果，這個實驗不能證明也不能否定」"},
+      {"text": "類比：只能量到正負 2 公斤的體重計，吃了一餐多 0.5 公斤，它顯示不出來，不代表沒變重，只是雜訊比變化本身大", "verdict": "完全支持", "card_quote": "類比：一個只能量到正負 2 公斤的體重計，吃了一餐、多了 0.5 公斤，它顯示不出來，但這不代表沒變重，只是儀器的雜訊比變化本身大", "note": "c13 部落格舉例；以「一個…體重計」的假設語境呈現，前提是渲染圖上看得出這是類比"},
+      {"text": "似乎每個「任務乘模型」只跑一次（blog 的推論，論文未說明）：配對數 348 ＝ 174 × 2、960 ＝ 480 × 2", "verdict": "完全支持", "card_quote": "配對任務數 348 = 174 × 2、960 = 480 × 2，似乎每個「任務乘模型」只跑一次（blog 的推論，論文未說明）", "note": "c14 與 c8#1"},
+      {"text": "單次執行的隨機性沒有被單獨量化", "verdict": "完全支持", "card_quote": "單次執行的隨機性沒有被單獨量化", "note": "c14"}],
+     "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "主標：加的東西沒幫上忙", "verdict": "不支持", "card_quote": "在 Bash 上再加東西，沒看到分數好處", "note": "卡只說「沒看到分數好處」且強調「看不出差異不等於沒有差異」、輸出整理／權限控管／稽核的好處「不能視為被否定」；「沒幫上忙」是缺席型斷言，比卡強，也和第 4 張的反轉矛盾"},
+      {"text": "主標：只讓 token 變多", "verdict": "完全支持", "card_quote": "typed tools 與自造工具都只是讓 token 變多", "note": "c1 原句；例外在卡一內文有交代"},
+      {"text": "token 多半變多；TheAgentCompany／Opus-4.8：純 Bash 264k → Bash+Tool 569k", "verdict": "完全支持", "card_quote": "例如 TheAgentCompany／Opus-4.8 從 Bash 的 264k 變成 Bash+Tool 的 569k", "note": "c9"},
+      {"text": "八格裡只有 Bash+Synthesis（249k）這一格比純 Bash 便宜，論文也列為唯一例外", "verdict": "完全支持", "card_quote": "八格裡只有 TheAgentCompany／Opus-4.8 的 Bash+Synthesis（249k）比純 Bash 便宜，論文自己也把它列為唯一例外", "note": "前句已限定 TheAgentCompany／Opus-4.8，249k 指向同一格；c1#1 有交代"},
+      {"text": "剩下的 shell 呼叫沒有更可靠；失敗率 Bash+Tool 對純 Bash：10.8% 對 7.9%（TheAgentCompany）、9.3% 對 4.4%（APEX-Agents）", "verdict": "完全支持", "card_quote": "shell 呼叫的失敗率 Bash+Tool 對純 Bash 是 10.8% 對 7.9%（TheAgentCompany）、9.3% 對 4.4%（APEX-Agents）", "note": "c10"},
+      {"text": "Opus-4.8 造了 21 個工具，12 個被再用到", "verdict": "部分支持", "card_quote": "Opus-4.8 在 TheAgentCompany 創造了 21 個工具，其中 12 個在後續任務再被用到", "note": "掉了「在 TheAgentCompany」，讀起來像 Opus-4.8 整體只造了 21 個工具，範圍不清"},
+      {"text": "有呼叫自造工具的任務，分數差 −0.6 pp 與 +0.1 pp（兩個模型合併計算）", "verdict": "部分支持", "card_quote": "有呼叫自造工具的任務，相對純 Bash 的平均分數差是 −0.6 pp（TheAgentCompany）與 +0.1 pp（APEX-Agents）", "note": "數字對，c11#1 有交代；但沒寫比較對象「相對純 Bash」，也沒標兩個數字各屬哪個 benchmark"},
+      {"text": "小標：自造工具看不到價值", "verdict": "部分支持", "card_quote": "這份資料裡看不到自造工具的價值", "note": "掉了「這份資料裡」，讀起來像一般性結論"}],
+     "errors": ["夾帶卡上沒有的判斷", "範圍被放大", "圖上缺單位或比較對象"]},
+    {"block": "第 6 張", "atoms": [
+      {"text": "主標：有 exec，typed tool 就不是權限邊界", "verdict": "部分支持", "card_quote": "只要 agent 手上有 exec，typed tool 就不能單獨當作權限邊界", "note": "卡是「不能單獨當作」，主標寫成絕對的「就不是」，掉了「單獨」；卡的條件（exec 拿得到同樣的憑證與網路路徑時）只在「所以呢」交代，主標比卡說得滿"},
+      {"text": "typed tools 加一個 exec 工具是常見架構，也就是論文的 Bash+Tool", "verdict": "完全支持", "card_quote": "給 agent 一組 typed tools 再加一個 exec（執行 shell 指令）的工具，是常見的實務架構，也就是論文的 Bash+Tool", "note": "c15"},
+      {"text": "比只有 typed tools 好很多，和純 Bash 沒有可偵測的差別", "verdict": "完全支持", "card_quote": "論文的數據說它比只有 typed tools 好很多、和純 Bash 沒有可偵測的差別", "note": "c15；c15 後半「論文測的 typed tools 不一定是精心整理過輸出的那種」由「沒測到」列部分涵蓋"},
+      {"text": "路二：exec 裡的 curl 直接打同一個 API，繞過限制", "verdict": "完全支持", "card_quote": "agent 可以直接用 curl 打同一個 API，繞過 typed tool 的限制", "note": "c17"},
+      {"text": "選 typed tools 的目的若是權限控管或稽核，就要確保 exec 拿不到同樣的憑證與網路路徑（blog 的推論）", "verdict": "完全支持", "card_quote": "選 typed tools 的目的若是權限控管或稽核，就要確保 exec 拿不到同樣的憑證與網路路徑（blog 的推論）", "note": "c17 逐字"},
+      {"text": "論文沒有測：typed tool 的輸出有沒有整理、重複執行的穩定度、權限管控與稽核", "verdict": "完全支持", "card_quote": "論文沒有測到三件事：typed tool 的輸出有沒有被整理（論文未說明）、穩定度（沒有報告重複執行同一任務的變異）、權限管控與稽核（不在分數裡）", "note": "c16；c1#2 的「不能視為被否定」在 Threads 最後一則交代"}],
+     "errors": ["範圍被放大"]},
+    {"block": "第 7 張", "atoms": [
+      {"text": "看到 A 贏 B，先問 B 是誰做的", "verdict": "完全支持", "card_quote": "看到「A 贏 B」，先檢查 B 是誰做的：基準線被做得多弱，會混進比較結果裡。", "note": "baseline-who-built-it:c15 原句，與 c1 同義"},
+      {"text": "觀察到的差距 ＝ A 本身的功勞 ＋ B 被做得多弱 ＋ 雜訊", "verdict": "完全支持", "card_quote": "拆解一個比較結果：觀察到的差距 = A 本身的功勞 + B 被做得多弱造成的落差 + 雜訊", "note": "baseline:c3"},
+      {"text": "論文只量得到等號左邊的總差距", "verdict": "完全支持", "card_quote": "論文只能量到等號左邊、表格上看到的總差距", "note": "baseline:c4"},
+      {"text": "Bash 對 Tool-only 的配對分數差：TheAgentCompany（60 個工具是論文作者自己設計的）+24.6 pp；APEX-Agents（20 個工具是 benchmark 原有的）+6.2 pp", "verdict": "完全支持", "card_quote": "Bash 對 Tool-only 在 TheAgentCompany 是 +24.6 pp，但 Tool-only 的 60 個工具是論文作者自己設計…相對乾淨的參考是 APEX-Agents，它的 20 個工具是 benchmark 原有的，差距只剩 +6.2 pp", "note": "baseline:c5，數字、單位、比較對象正確"},
+      {"text": "差了四倍，論文沒有拆解原因；blog 推論至少一部分來自自製的基準線，另一部分來自任務類型不同，各占多少回答不了", "verdict": "完全支持", "card_quote": "兩個 benchmark 的差距差了四倍（+24.6 對 +6.2），論文沒有拆解原因；blog 推論至少有一部分來自「TheAgentCompany 的基準線是自製的」，另一部分來自任務類型不同", "note": "baseline:c8；24.6/6.2≈3.97"},
+      {"text": "APEX-Agents 的工具相對乾淨，但不是完全乾淨", "verdict": "完全支持", "card_quote": "APEX-Agents 的 20 個工具相對乾淨，但不是完全乾淨（blog 的推論）", "note": "baseline:c5#2"},
+      {"text": "圖註：+24.6 pp 比逐格相減的範圍（最高 24.5）略高，兩邊算法不同", "verdict": "完全支持", "card_quote": "+24.6 pp 是配對分數差，比逐格相減的範圍（最高 24.5）略高一點，兩邊的算法不同", "note": "baseline:c5#1"}],
+     "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "問一：基準線是誰設計的？提案者自己做的基準線，要先假設它沒被調到最好", "verdict": "完全支持", "card_quote": "基準線是誰設計的？提案者自己做的基準線，要先假設它沒被調到最好", "note": "baseline:c9"},
+      {"text": "問二：有沒有被投入同等的力氣？同樣的 prompt 調校、超參數搜尋、工具覆蓋範圍", "verdict": "完全支持", "card_quote": "有沒有被投入同等的力氣？同樣的 prompt 調校、同樣的超參數搜尋、同樣的工具覆蓋範圍", "note": "baseline:c9"},
+      {"text": "問三：有沒有另一個來源的基準線可以交叉驗證？兩個來源的差距差很多，代表基準線品質在影響結果", "verdict": "完全支持", "card_quote": "有沒有另一個來源的基準線可以交叉驗證？兩個來源給出的差距差很多，就代表基準線品質在影響結果", "note": "baseline:c10"},
+      {"text": "評估任何「A 贏 B」都適用", "verdict": "完全支持", "card_quote": "任何「新做法 A 贏過舊做法 B」的結果", "note": "baseline:c1 與 c15「脫離這篇論文也成立」"},
+      {"text": "把「同一個條件下只差一個變因」的兩組數字挑出來，那組才是方法本身的功勞", "verdict": "完全支持", "card_quote": "報告結果時，把「同一個條件下只差一個變因」的兩組數字挑出來，那組才是方法本身的功勞", "note": "baseline:c12"}],
+     "errors": []},
+    {"block": "第 9 張", "atoms": [
+      {"text": "主標：看不出好處，也還沒被否定", "verdict": "完全支持", "card_quote": "比這小的效果，這個實驗不能證明也不能否定", "note": "c1；小於 2～3 pp 的好處未被否定"},
+      {"text": "帶走一：加 typed tools、自造工具，看不出分數好處；四個區間都跨過 0，token 多半變多", "verdict": "完全支持", "card_quote": "這四個區間都跨過 0，看不出差異", "note": "c8、c9"},
+      {"text": "帶走二：看不出差異，不等於沒有差異；只能排除大於約 2 到 3 pp 的好處", "verdict": "完全支持", "card_quote": "這個實驗只能排除大於約 2 到 3 pp 的好處", "note": "c8"},
+      {"text": "帶走三：自製工具 +24.6 pp，benchmark 原有工具只剩 +6.2 pp", "verdict": "部分支持", "card_quote": "Bash 對 Tool-only 在 TheAgentCompany 是 +24.6 pp，但 Tool-only 的 60 個工具是論文作者自己設計", "note": "數字對，但沒寫比較對象（是 Bash 對 Tool-only 的差距），「自製工具 +24.6 pp」字面上像是自製工具帶來 +24.6 pp；而本則「自造工具」指 Bash+Synthesis，容易混淆成加自造工具加了 24.6 pp，和本則主結論衝突"},
+      {"text": "來源：Is Bash All You Need?（Microsoft、CMU）", "verdict": "完全支持", "card_quote": "Is Bash All You Need? An Empirical Study of Tool Interfaces for Enterprise Digital Worker Agents（Microsoft、CMU）", "note": "c2"}],
+     "errors": ["圖上缺單位或比較對象"]},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "hook：在 Bash 上再加 typed tools，分數會變高嗎？", "verdict": "完全支持", "card_quote": "在 Bash 上再加東西，沒看到分數好處", "note": "問句，不比內文滿"},
+      {"text": "加 typed tools：−0.6 pp [−3.0, +1.9]、−0.2 pp [−2.4, +1.9]；加自造腳本：−1.6 pp [−3.6, +0.3]、−0.2 pp [−2.4, +2.0]", "verdict": "部分支持", "card_quote": "TheAgentCompany −0.6 pp [−3.0, +1.9]，APEX-Agents −0.2 pp [−2.4, +1.9]", "note": "數字對，但沒標每組數字屬於哪個 benchmark，也沒寫比較對象是純 Bash（只以「加」暗示）"},
+      {"text": "四個區間都跨過 0，看不出差異", "verdict": "完全支持", "card_quote": "這四個區間都跨過 0，看不出差異", "note": "c8"},
+      {"text": "token 多半變多，例如 264k 變 569k", "verdict": "部分支持", "card_quote": "例如 TheAgentCompany／Opus-4.8 從 Bash 的 264k 變成 Bash+Tool 的 569k", "note": "沒寫是哪個 benchmark／模型、從哪個介面到哪個介面"},
+      {"text": "「看不出」不等於「證明沒有」；只能排除大於約 2 到 3 pp 的好處，比這小的效果量不出來", "verdict": "完全支持", "card_quote": "但「看不出」不等於「證明沒有」：以這些區間的寬度，這個實驗只能排除大於約 2 到 3 pp 的好處，比這小的效果它量不出來", "note": "c8"},
+      {"text": "只要 agent 有 exec，typed tool 就不能單獨當權限邊界：它可以直接用 curl 打同一個 API（blog 的推論）", "verdict": "完全支持", "card_quote": "只要 agent 手上有 exec，typed tool 就不能單獨當作權限邊界：agent 可以直接用 curl 打同一個 API", "note": "c17，保留「單獨」"},
+      {"text": "Bash 對自製 60 個工具是 +24.6 pp，對 benchmark 原有 20 個工具只剩 +6.2 pp", "verdict": "完全支持", "card_quote": "Bash 對 Tool-only 在 TheAgentCompany 是 +24.6 pp，但 Tool-only 的 60 個工具是論文作者自己設計…它的 20 個工具是 benchmark 原有的，差距只剩 +6.2 pp", "note": "baseline:c5；限定條件在附圖第 7 張"}],
+     "errors": ["其他"]},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "在 Bash 上加 typed tools 或自造工具都看不出分數好處；但能排除的只是大於約 2 到 3 pp 的好處", "verdict": "完全支持", "card_quote": "加 typed tools 或自造工具在分數上「看不出差異」，能排除的只是「大於約 2 到 3 pp 的好處」", "note": "c1"},
+      {"text": "token 變多有一個例外：TheAgentCompany／Opus-4.8 的 Bash+Synthesis 比純 Bash 便宜", "verdict": "完全支持", "card_quote": "token 變多有一個例外：八格裡只有 TheAgentCompany／Opus-4.8 的 Bash+Synthesis 比純 Bash 便宜", "note": "c1#1"},
+      {"text": "似乎每個任務乘模型只跑一次（blog 的推論），單次執行的隨機性沒有被單獨量化", "verdict": "完全支持", "card_quote": "單次執行的隨機性沒有被單獨量化", "note": "c14"},
+      {"text": "typed tool 的輸出整理、穩定度、權限控管與稽核都不在分數裡，論文既沒支持也沒反駁", "verdict": "部分支持", "card_quote": "這篇沒有量測 typed tool 的輸出整理、權限控管、稽核，這些好處不在分數裡，不能視為被否定", "note": "c1#2 與 c16 合併；卡說穩定度是「沒有報告重複執行同一任務的變異」，「既沒有支持也沒有反駁」針對的是「有做輸出處理的 typed tool 帶來穩定度」這個論點，貼文合寫後語意大致等強，屬輕微改寫"}],
+     "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "在 Bash 上再加 typed tools，分數看不出好處、token 多半變多？先別急著下結論", "verdict": "完全支持", "card_quote": "加了東西之後，每題總 token 多半變多", "note": "c1、c9"},
+      {"text": "反轉：看不出差異，不等於沒有差異", "verdict": "完全支持", "card_quote": "「看不出差異」不等於「沒有差異」", "note": "c1"},
+      {"text": "代價：加的東西沒幫上忙，只讓 token 變多", "verdict": "不支持", "card_quote": "在 Bash 上再加東西，沒看到分數好處", "note": "同第 5 張主標：「沒幫上忙」比卡的「沒看到分數好處」強，是缺席型斷言"},
+      {"text": "權限邊界：有 exec，typed tool，就不是權限邊界", "verdict": "部分支持", "card_quote": "只要 agent 手上有 exec，typed tool 就不能單獨當作權限邊界", "note": "同第 6 張主標，掉了「單獨」"},
+      {"text": "基準線：看到 A 贏 B，先問 B 是誰做的；三問檢查法", "verdict": "完全支持", "card_quote": "看到「A 贏 B」，先檢查 B 是誰做的", "note": "baseline:c15、c9、c10"},
+      {"text": "圖片來源行、CTA、導流行、hashtag", "verdict": "完全支持", "card_quote": "", "note": "結構元素"}],
+     "errors": ["夾帶卡上沒有的判斷", "範圍被放大"]}
+  ],
+  "recalculations": [
+    {"block": "第 7 張", "expression": "24.6 / 6.2", "result": "3.97（約四倍，與卡一致）"},
+    {"block": "第 4 張", "expression": "174 × 2；480 × 2", "result": "348；960（與卡一致）"},
+    {"block": "第 1 張／第 5 張", "expression": "569 / 264；249 < 264", "result": "2.16 倍（貼文未寫倍數）；249k 確實低於 264k"}
+  ],
+  "gaps": [
+    {"description": "c8 的限定條件後半（信賴區間是對任務取樣，所以「看不出差異」的結論能排除的效果大小有限）沒有明確出現；貼文只寫了「只跑一次」與「隨機性沒被單獨量化」，沒把它連到結論能排除的幅度", "card_quote": "信賴區間是對任務取樣，「看不出差異」的那幾組結論能排除的效果大小因此有限"},
+    {"description": "c11 的範圍「在 TheAgentCompany」與「這份資料裡」在第 5 張被省略", "card_quote": "Opus-4.8 在 TheAgentCompany 創造了 21 個工具，其中 12 個在後續任務再被用到；…這份資料裡看不到自造工具的價值"},
+    {"description": "c17 的「單獨」在第 6 張主標與 caption 被省略", "card_quote": "只要 agent 手上有 exec，typed tool 就不能單獨當作權限邊界"}
+  ]
+}

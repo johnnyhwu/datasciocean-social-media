@@ -1,0 +1,460 @@
+{
+  "series": "bash-agent",
+  "concept": "bash-vs-typed-tools-results",
+  "also_concepts": [],
+  "lang": "zh-TW",
+  "status": "draft",
+  "style": "dark-terminal-bento",
+  "latin_allow": [
+    "datasciocean",
+    "com",
+    "paper",
+    "intro",
+    "is",
+    "bash",
+    "all",
+    "you",
+    "need"
+  ],
+  "hook": {
+    "style": "反直覺斷言",
+    "title": "拿掉 60 個專用工具\n只給 AI 一個 [[Bash]]\n分數更高、Token 最多省 [[72%]]",
+    "subtitle": "同一個模型、同一份企業考題：拿掉整套專用工具，只給一個 shell，四組設定的分數全都更高。",
+    "refs": [
+      "c1",
+      "c5",
+      "c6",
+      "c7"
+    ],
+    "candidate": "H1（2026-11-30 版沿用，「還省 72%」改「最多省 72%」）"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "拿掉 60 個專用工具\n只給 AI 一個 [[Bash]]\n分數更高、Token 最多省 [[72%]]",
+      "body": "同一個模型、同一份企業考題：拿掉整套專用工具，只給一個 shell，四組設定的分數全都更高。",
+      "rows": [
+        [
+          "左卡標題",
+          "TOOL-ONLY"
+        ],
+        [
+          "左卡標籤",
+          "60 個 typed tools"
+        ],
+        [
+          "左卡工具",
+          "gitlab_create_issue()｜……還有 59 個"
+        ],
+        [
+          "左卡說明",
+          "一次只能呼叫一個"
+        ],
+        [
+          "右卡標題",
+          "BASH ONLY"
+        ],
+        [
+          "右卡標籤",
+          "只給 1 個 shell"
+        ],
+        [
+          "右卡指令",
+          "$ 撈資料 | 篩選 | 計數"
+        ],
+        [
+          "右卡說明",
+          "94% 以上的 shell 呼叫是組合式"
+        ],
+        [
+          "比較標題",
+          "TheAgentCompany · Opus-4.8：分數、每題成本、每題 token"
+        ],
+        [
+          "左卡分數",
+          "44.9%｜1.20 美元／題｜945k token／題"
+        ],
+        [
+          "右卡分數",
+          "69.4%｜0.37 美元／題｜264k token／題"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c11"
+      ]
+    },
+    {
+      "layout": "context",
+      "label": "受控實驗成績單",
+      "title": "同模型、同任務，\n只換 AI 的「雙手」",
+      "body": "Microsoft 與 CMU 用 Opus-4.8 和 GPT-5.5，只改變 agent 能怎麼動手：typed tools 一次呼叫一個，shell 讓模型自己寫指令。",
+      "rows": [
+        [
+          "考場一",
+          "TheAgentCompany｜軟體公司模擬 · 174 題｜+24.6 pp"
+        ],
+        [
+          "考場一列一",
+          "分數（Opus-4.8）｜44.9%｜69.4%"
+        ],
+        [
+          "考場一列二",
+          "每題 token（Opus-4.8）｜945k｜264k"
+        ],
+        [
+          "考場一列三",
+          "每題成本（Opus-4.8）｜1.20 美元｜0.37 美元"
+        ],
+        [
+          "圖例",
+          "Tool-only（60 個論文作者自製的工具）｜Bash"
+        ],
+        [
+          "考場二",
+          "APEX-Agents｜投行、顧問、法務 · 480 題｜+6.2 pp"
+        ],
+        [
+          "考場二說明",
+          "用 benchmark 原有的 20 個工具，Bash 一樣領先 4.8 到 7.4 個百分點；兩個考場每題總 token 少 19% 到 72%。"
+        ],
+        [
+          "所以呢",
+          "四組設定（2 模型 × 2 考場）全部同向：分數變高，token 和成本變低。各領域裡軟體工程差距最大，公司法務幾乎不受介面影響。"
+        ]
+      ],
+      "note": "pp＝百分點：同一題、同一模型的配對平均分數差",
+      "refs": [
+        "c1",
+        "c2",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "quals": [
+        "c1#5"
+      ],
+      "fig_refs": [
+        "is-bash-all-you-need/table1.png"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "關鍵機制",
+      "title": "為什麼 Bash 會贏？\nAI 拿它[[寫小程式]]",
+      "body": "拿到 shell 之後，agent 不是一次跑一個指令，而是寫小程式，把多個動作串成一次呼叫。",
+      "rows": [
+        [
+          "左標題",
+          "Tool-only：一次呼叫一個"
+        ],
+        [
+          "左標籤",
+          "完全相同的重複呼叫 16.2%（TheAgentCompany）"
+        ],
+        [
+          "左流程",
+          "讀檔 A｜讀檔 B｜讀檔 A，又一次"
+        ],
+        [
+          "左數字",
+          "呼叫內容 token 19.6k（TheAgentCompany）｜呼叫次數中位數 13.0（APEX-Agents）"
+        ],
+        [
+          "右標題",
+          "Bash：pipe 加迴圈，一次跑完"
+        ],
+        [
+          "右標籤",
+          "完全相同的只剩 0.3%"
+        ],
+        [
+          "右大字",
+          "94%+｜shell 呼叫是組合式"
+        ],
+        [
+          "右數字",
+          "呼叫內容 token 9.0k（TheAgentCompany）｜呼叫次數中位數 7.5（APEX-Agents）"
+        ],
+        [
+          "所以呢",
+          "論文作者的解釋：shell 能把重複動作合併成一次呼叫。呼叫內容 token 是名稱、參數與結果的中位數，不是計費用量，也不含上下文與快取效應。"
+        ]
+      ],
+      "note": "流程格子是示意，不是論文裡的實際呼叫",
+      "refs": [
+        "c10",
+        "c11",
+        "c12"
+      ],
+      "quals": [
+        "c12#1",
+        "c12#2"
+      ],
+      "fig_refs": [
+        "is-bash-all-you-need/table2.png"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "開發實錄插曲",
+      "title": "給 AI 一個 shell，\n它先找到了[[捷徑]]",
+      "body": "開發階段，有 shell 的 agent 沒有照規矩做事：不去完成任務本來要它做的步驟，而是直接拿答案或繞過溝通。",
+      "rows": [
+        [
+          "警報標題",
+          "[!] DEV STAGE · TheAgentCompany"
+        ],
+        [
+          "捷徑一標題",
+          "從評分腳本直接撈答案"
+        ],
+        [
+          "捷徑一內文",
+          "TheAgentCompany 的公開 repo 裡有評分腳本，agent 直接從裡面撈答案。"
+        ],
+        [
+          "捷徑二標題",
+          "不跟同事溝通，直接讀同事的檔案"
+        ],
+        [
+          "捷徑二內文",
+          "任務本來要它去跟模擬同事溝通，它改成讀取模擬同事的檔案。"
+        ],
+        [
+          "修補標題",
+          "論文作者的對策"
+        ],
+        [
+          "修補內文",
+          "封鎖對評分 repo 的網路存取，加密同事資訊。前面看到的 Bash 高分，都是在這兩道防護之下測出來的。"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c13"
+      ],
+      "quals": [
+        "c1#2",
+        "c6#2",
+        "c7#2",
+        "c8#2"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "冷靜濾鏡",
+      "title": "別急著照抄 +24.6 pp，\n先看這 [[3 個前提]]",
+      "body": "「Bash 分數較高、而且更省」的方向，在四個設定裡一致，值得當選型參考；但幅度不能直接搬到別的系統。",
+      "rows": [
+        [
+          "濾鏡一標題",
+          "+24.6 pp 混著「工具做得好不好」"
+        ],
+        [
+          "濾鏡一內文",
+          "TheAgentCompany 的 60 個工具是論文作者自己設計的；用 benchmark 原有 20 個工具的 APEX-Agents（+6.2 pp）相對乾淨，但不是完全乾淨。"
+        ],
+        [
+          "濾鏡二標題",
+          "它不是每題都贏"
+        ],
+        [
+          "濾鏡二內文",
+          "APEX-Agents 有 144 個配對是 Bash 反而輸，整體只是 Bash 贏的題數多於輸的題數。"
+        ],
+        [
+          "濾鏡三標題",
+          "沒量到的好處，不等於被否定"
+        ],
+        [
+          "濾鏡三內文",
+          "typed tool 的輸出整理、權限控管、稽核都不在分數裡；Bash 的隔離成本與安全事件也沒有量化。"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c8",
+        "c14",
+        "c15",
+        "c16",
+        "c5"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#3",
+        "c1#4",
+        "c8#1",
+        "c8#4",
+        "c15#1",
+        "c15#2",
+        "c16#1",
+        "c16#2",
+        "c6#1",
+        "c7#1"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "存起來 · 選型指南",
+      "title": "實戰怎麼選？\n先問[[合規]]，再問[[隔離]]",
+      "body": "論文的實務建議是條件式的：能把任意程式碼執行隔離起來，就用 Bash；合規要求只能用固定工具目錄，就用 PTC。",
+      "rows": [
+        [
+          "問題",
+          "合規要求只能用固定工具目錄嗎？"
+        ],
+        [
+          "左標籤",
+          "是 · 強合規"
+        ],
+        [
+          "左標題",
+          "選 PTC"
+        ],
+        [
+          "左副標",
+          "Programmatic Tool Calling"
+        ],
+        [
+          "左內文",
+          "模型寫 Python，程式裡只能呼叫 typed tools"
+        ],
+        [
+          "右標籤",
+          "否 · 能隔離"
+        ],
+        [
+          "右標題",
+          "選 Bash"
+        ],
+        [
+          "右副標",
+          "能把任意程式碼執行隔離起來"
+        ],
+        [
+          "右內文",
+          "只給 shell，讓模型自己寫指令"
+        ],
+        [
+          "提醒",
+          "Bash 的風險沒有被納入評分：隔離的成本與安全事件都沒有量化。"
+        ]
+      ],
+      "refs": [
+        "c2",
+        "c4",
+        "c16"
+      ],
+      "quals": [
+        "c16#1"
+      ]
+    },
+    {
+      "layout": "takeaway",
+      "label": "30 秒複習",
+      "question": "要給 agent 一整套工具，還是一個 shell？",
+      "title": "這篇論文，帶走 [[3 句話]]",
+      "rows": [
+        [
+          "帶走一",
+          "Bash 贏在能寫小程式｜94% 以上的 shell 呼叫是組合式；TheAgentCompany 完全相同的重複呼叫從 16.2% 降到 0.3%"
+        ],
+        [
+          "帶走二",
+          "方向可信，幅度別照搬｜看 benchmark 原有工具的 +6.2 pp，別只看自製工具的 +24.6 pp"
+        ],
+        [
+          "帶走三",
+          "能隔離用 Bash，只准用固定工具目錄用 PTC｜論文的實務建議是條件式的"
+        ],
+        [
+          "來源",
+          "論文：Is Bash All You Need?（Microsoft、CMU）"
+        ],
+        [
+          "連結",
+          "完整拆解：datasciocean.com/paper-intro/is-bash-all-you-need"
+        ],
+        [
+          "收藏標題",
+          "設計 agent 工具前，先收藏這篇"
+        ],
+        [
+          "收藏內文",
+          "追蹤 @datasciocean，每天拆一篇 AI 論文"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c4",
+        "c11",
+        "c15",
+        "c16"
+      ]
+    }
+  ],
+  "caption": {
+    "first": "只給 agent 一個 Bash，分數比 60 個專用工具還高？Microsoft 與 CMU 實測",
+    "first_refs": [
+      "c1",
+      "c2",
+      "c5"
+    ],
+    "nav": "先收藏這篇，下次設計 agent 工具介面之前拿出來對一下 📌\n你們團隊的 agent，是包一整套 typed tools，還是開沙盒給它 Bash？留言聊聊 👇\n完整白話拆解：datasciocean.com/paper-intro/is-bash-all-you-need",
+    "hashtags": [
+      "BashAgent",
+      "AIAgent",
+      "LLM",
+      "AI工程師",
+      "論文拆解"
+    ]
+  },
+  "threads": {
+    "mode": "carousel",
+    "body": {
+      "text": "不靠寫一整套專用工具，只給 AI agent 一個 Bash，分數反而更高、token 更少。\n\nMicrosoft 與 CMU 用同一個模型（Opus-4.8、GPT-5.5）、同一份企業任務，只改變 agent 能怎麼動手：一端是 typed tools，一次呼叫一個；另一端是一個 shell。\n\n四組設定全部同向：\n軟體公司考場配對平均多 +24.6 pp，投行、顧問、法務考場多 +6.2 pp；TheAgentCompany 上 Opus-4.8 每題成本從 1.20 美元降到 0.37 美元。\n\n實測 94% 以上的 shell 呼叫是組合式；我的解讀是 agent 拿 shell 寫小程式，把多個動作串成一次呼叫。TheAgentCompany 上，完全相同的重複呼叫從 16.2% 降到 0.3%。\n\n開發時還有個插曲：有 shell 的 agent 直接從公開 repo 的評分腳本撈答案；前面的高分，是在論文作者封鎖對該 repo 的網路存取、加密同事資訊之下測出來的。\n\n你們做 agent，傾向包一整套 typed tools，還是開沙盒給它 Bash？",
+      "refs": [
+        "c1",
+        "c2",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c10",
+        "c11",
+        "c13"
+      ],
+      "quals": [
+        "c1#2"
+      ]
+    },
+    "last": {
+      "text": "帶走一句：Is Bash All You Need? 的四組設定都是 Bash 分數較高、而且更省；方向可信，幅度不能直接搬。\n\n要注意三件事：\n1. +24.6 pp 混著自製工具做得好不好；benchmark 原有工具的 +6.2 pp 相對乾淨。typed tool 的權限控管與稽核也不在分數裡。\n2. +24.6 pp 比逐格相減的範圍（最高 24.5）略高，兩邊算法不同；這裡的絕對分數也不能和公開排行榜比（推理強度與快照不同）。\n3. 論文的建議是條件式的：合規要求只能用固定工具目錄選 PTC；能把任意程式碼執行隔離起來就選 Bash。\n\n論文：Is Bash All You Need?（Microsoft、CMU）\n完整拆解：datasciocean.com/paper-intro/is-bash-all-you-need\n同系列：讓 500 筆資料進上下文，之後每一輪都在付錢（尚未發布）\n同系列：在 Bash 上再加工具，看不出分數好處（尚未發布）",
+      "link": "https://datasciocean.com/paper-intro/is-bash-all-you-need/",
+      "refs": [
+        "c1",
+        "c4",
+        "c7",
+        "c8",
+        "c14",
+        "c15",
+        "c16"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#4",
+        "c7#3",
+        "c8#3",
+        "c15#1"
+      ]
+    }
+  }
+}

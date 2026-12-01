@@ -1,0 +1,95 @@
+{
+  "post": "bash-vs-typed-tools-results",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "只給一個 Bash，分數更高", "verdict": "完全支持", "card_quote": "只給 agent 一個 bash shell，在兩個企業工作 benchmark 上分數反而更高，而且用更少 token", "note": "c1 主張；自製工具的限定條件在第 5 張出現"},
+      {"text": "拿掉 60 個專用工具（TheAgentCompany 的 typed tools 數）", "verdict": "完全支持", "card_quote": "benchmark 沒有現成的，論文作者自己設計 60 個", "note": "主標的 60 個工具與下方比較區的 TheAgentCompany 數字對得上"},
+      {"text": "Token 最多省 72%", "verdict": "完全支持", "card_quote": "每題總 token 少 19% 到 72%", "note": "945k→264k 重算為 72.06%"},
+      {"text": "同模型、同份企業考題，四組設定的分數全都更高", "verdict": "完全支持", "card_quote": "四組全部同向：分數變高，token 和成本變低。", "note": "c7"},
+      {"text": "Tool-only 一次只能呼叫一個", "verdict": "完全支持", "card_quote": "預先定義好名稱與參數格式的函式，例如 gitlab_create_issue，模型一次呼叫一個", "note": "c2"},
+      {"text": "還有 59 個（60−1）", "verdict": "完全支持", "card_quote": "benchmark 沒有現成的，論文作者自己設計 60 個", "note": "衍生計數"},
+      {"text": "右卡指令「$ 撈資料 | 篩選 | 計數」", "verdict": "部分支持", "card_quote": "可以用 pipe（", "note": "示意指令，卡上有 pipe 串接的說法，但封面沒有標明是示意"},
+      {"text": "94% 以上的 shell 呼叫是組合式", "verdict": "完全支持", "card_quote": "94% 以上的 shell 呼叫是組合式（含 pipe、迴圈、多行等）", "note": "c11"},
+      {"text": "TheAgentCompany／Opus-4.8：44.9%→69.4%、1.20→0.37 美元／題、945k→264k token／題", "verdict": "完全支持", "card_quote": "TheAgentCompany／Opus-4.8 | 44.9% → 69.4% | 24.1% → 50.6% | 945k → 264k | 1.20 → 0.37", "note": "c7，有比較對象與單位"}
+    ], "errors": []},
+    {"block": "第 2 張", "atoms": [
+      {"text": "Microsoft 與 CMU 用 Opus-4.8 和 GPT-5.5，只改變 agent 能怎麼動手", "verdict": "完全支持", "card_quote": "只改變「agent 能怎麼動手」，藉此隔離出介面本身的影響。測試的模型是 Opus-4.8 與 GPT-5.5", "note": "c2、c3"},
+      {"text": "基礎 prompt 相同", "verdict": "完全支持", "card_quote": "只有 Bash+Synthesis 與 PTC 額外加了介面專屬的 prompt 指示，其餘介面共用同一份基礎 prompt。", "note": "比較的是 Tool-only 對 Bash，兩者共用基礎 prompt"},
+      {"text": "typed tools 一次呼叫一個，shell 讓模型自己寫指令", "verdict": "完全支持", "card_quote": "模型一次呼叫一個；另一端是直接給一個 bash shell（命令列），讓模型自己寫指令。", "note": "c2"},
+      {"text": "TheAgentCompany 模擬軟體公司、174 題；APEX-Agents 投行、顧問、法務、480 題", "verdict": "完全支持", "card_quote": "TheAgentCompany 模擬軟體公司，174 題…APEX-Agents 模擬投資銀行、管理顧問、公司法務的專業分析，480 題", "note": "c5"},
+      {"text": "+24.6 pp、+6.2 pp 是配對平均分數差", "verdict": "完全支持", "card_quote": "Bash − Tool-only 在 TheAgentCompany 是 +24.6 pp（95% 信賴區間 [+20.6, +29.0]），在 APEX-Agents 是 +6.2 pp", "note": "c8；24.6 對 24.5 的出入在 Threads 最後一則交代"},
+      {"text": "Opus-4.8 分數、每題 token、每題成本三列", "verdict": "完全支持", "card_quote": "TheAgentCompany／Opus-4.8 | 44.9% → 69.4% | 24.1% → 50.6% | 945k → 264k | 1.20 → 0.37", "note": "c7"},
+      {"text": "Tool-only 是 60 個論文作者自製的工具", "verdict": "完全支持", "card_quote": "TheAgentCompany 的 60 個 typed tools 是論文作者自己設計的", "note": "c1#1"},
+      {"text": "APEX-Agents 用 benchmark 原有的 20 個工具，Bash 一樣領先 4.8 到 7.4 個百分點", "verdict": "完全支持", "card_quote": "在 APEX-Agents 高 4.8 到 7.4 個百分點", "note": "c5、c6"},
+      {"text": "兩個考場每題總 token 少 19% 到 72%", "verdict": "完全支持", "card_quote": "每題總 token 少 19% 到 72%", "note": "c6"},
+      {"text": "四組設定全部同向：分數變高，token 和成本變低", "verdict": "完全支持", "card_quote": "四組全部同向：分數變高，token 和成本變低。", "note": "c7"},
+      {"text": "軟體工程考場差距最大", "verdict": "部分支持", "card_quote": "每個領域都是 Bash ≥ Bash+Tool ≥ Tool-only，軟體工程差距最大，公司法務幾乎不受介面影響。", "note": "卡上講的是「領域」，貼文寫成「考場」（benchmark），把領域和 benchmark 混為一談；c1#5 的後半句（公司法務幾乎不受介面影響）在整則貼文裡都沒有出現"}
+    ], "errors": ["措辭與卡不同", "限定條件掉了"]},
+    {"block": "第 3 張", "atoms": [
+      {"text": "為什麼 Bash 會贏？AI 拿它寫小程式；把多個動作串成一次呼叫", "verdict": "完全支持", "card_quote": "agent 拿到 shell 之後，不是一次跑一個指令，而是拿它寫小程式，把多個動作串成一次呼叫", "note": "c10 是部落格推論、role 是 mechanism，以作者口吻寫，沒有出現驗證語氣"},
+      {"text": "Tool-only 的重複呼叫 16.2%，Bash 只剩 0.3%（TheAgentCompany）", "verdict": "部分支持", "card_quote": "TheAgentCompany 上，完全相同的重複呼叫在 Tool-only 占 16.2%，在 Bash 只有 0.3%。", "note": "數字對得上，但漏掉「完全相同的」，「重複呼叫」的定義被放寬"},
+      {"text": "呼叫內容 token 19.6k 對 9.0k（TheAgentCompany）；呼叫次數中位數 13.0 對 7.5（APEX-Agents）", "verdict": "完全支持", "card_quote": "TheAgentCompany 上，呼叫內容的 token 是 Bash 9.0k 對 Tool-only 19.6k；APEX-Agents 上，呼叫次數中位數 Bash 7.5 對 Tool-only 13.0。", "note": "c12"},
+      {"text": "94%+ 的 shell 呼叫是組合式", "verdict": "完全支持", "card_quote": "94% 以上的 shell 呼叫是組合式（含 pipe、迴圈、多行等）", "note": "c11"},
+      {"text": "Bash：pipe 加迴圈，一次跑完", "verdict": "完全支持", "card_quote": "可以用 pipe（", "note": "白話解釋 c4 的「迴圈把多個動作串成一次呼叫」，可以接受"},
+      {"text": "論文作者的解釋：shell 能把重複動作合併成一次呼叫；呼叫內容 token 不是計費用量，也不含上下文與快取效應", "verdict": "完全支持", "card_quote": "論文作者的解釋是：shell 能把重複動作合併成一次呼叫。", "note": "c12 的兩條限定條件都有出現"},
+      {"text": "流程格子是示意", "verdict": "完全支持", "card_quote": "", "note": "有標明是示意，結構性元素"}
+    ], "errors": ["措辭與卡不同"]},
+    {"block": "第 4 張", "atoms": [
+      {"text": "開發階段，有 shell 的 agent 從 TheAgentCompany 公開 repo 的評分腳本撈答案", "verdict": "完全支持", "card_quote": "開發階段，有 shell 的 agent 會從 TheAgentCompany 公開 repo 裡的評分腳本直接撈答案", "note": "c13"},
+      {"text": "不跟模擬同事溝通，改讀同事的檔案", "verdict": "完全支持", "card_quote": "或讀取模擬同事的檔案，而不是真的去跟同事溝通", "note": "c13"},
+      {"text": "沒有照規矩做事、繞過溝通", "verdict": "完全支持", "card_quote": "而不是真的去跟同事溝通", "note": "白話說法，沒有新增事實"},
+      {"text": "對策：封鎖網路存取、加密同事資訊；Bash 高分是在防護之下測出", "verdict": "完全支持", "card_quote": "論文作者的對策是封鎖對該 repo 的網路存取、加密同事資訊。所以 Bash 的高分是在額外防護下測出的。", "note": "c13、c1#2"}
+    ], "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "方向在四個設定裡一致，值得當選型參考；幅度不能直接搬", "verdict": "完全支持", "card_quote": "「Bash 分數較高，而且更省」這個方向，在兩個模型乘兩個 benchmark 共四個設定裡一致，值得當作選型的參考", "note": "c15"},
+      {"text": "+24.6 pp 混著工具做得好不好；60 個工具是論文作者自己設計的", "verdict": "完全支持", "card_quote": "所以 +24.6 pp 混著「typed tools 的限制」與「這組工具做得好不好」，論文沒有拆開", "note": "c14"},
+      {"text": "APEX-Agents（+6.2 pp）用原有的 20 個工具，相對乾淨但不是完全乾淨", "verdict": "完全支持", "card_quote": "APEX-Agents 的 20 個工具是 benchmark 原有的，相對乾淨，但不是完全乾淨（我的推論）。", "note": "c15#1"},
+      {"text": "不是每題都贏：APEX-Agents 有 144 個配對 Bash 反而輸", "verdict": "完全支持", "card_quote": "不過 APEX-Agents 有 144 個配對是 Bash 反而輸，整體只是 Bash 贏的題數多於輸的題數。", "note": "c8#4"},
+      {"text": "typed tool 的輸出整理、權限控管、稽核不在分數裡，不等於被否定", "verdict": "完全支持", "card_quote": "這篇沒有量測 typed tool 的輸出整理、權限控管、稽核，這些好處不在分數裡，不能視為被否定。", "note": "c1#4"},
+      {"text": "Bash 的隔離成本與安全事件沒有量化", "verdict": "完全支持", "card_quote": "但隔離的成本與安全事件都沒有量化", "note": "c16#1"}
+    ], "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "能把任意程式碼執行隔離起來就用 Bash；合規要求只能用固定工具目錄就用 PTC", "verdict": "完全支持", "card_quote": "論文的實務建議是條件式的：能把任意程式碼執行隔離起來，就用 Bash；合規要求只能用固定工具目錄，就用 PTC。", "note": "c16"},
+      {"text": "先問合規，再問隔離（決策順序）；「否」分支直接標成「能隔離」", "verdict": "部分支持", "card_quote": "論文的實務建議是條件式的", "note": "卡上只有兩個條件，沒有規定先後順序；「否」分支把「不受合規限制」和「能隔離」合在一起，有標條件，所以不列錯誤"},
+      {"text": "PTC：模型寫 Python，程式裡只能呼叫 typed tools", "verdict": "完全支持", "card_quote": "PTC | 模型寫 Python，程式裡只能呼叫 typed tools", "note": "c4"},
+      {"text": "Bash：只給 shell，讓模型自己寫指令", "verdict": "完全支持", "card_quote": "讓模型自己寫指令", "note": "c2"},
+      {"text": "Bash 的風險沒有被納入評分", "verdict": "完全支持", "card_quote": "Bash 的風險沒有被納入評分。", "note": "c16#1"}
+    ], "errors": []},
+    {"block": "第 7 張", "atoms": [
+      {"text": "Bash 贏在能寫小程式", "verdict": "完全支持", "card_quote": "agent 拿到 shell 之後，不是一次跑一個指令，而是拿它寫小程式", "note": "部落格推論以作者口吻寫，沒有驗證語氣"},
+      {"text": "94% 以上的 shell 呼叫是組合式；TheAgentCompany 的重複呼叫從 16.2% 降到 0.3%", "verdict": "部分支持", "card_quote": "TheAgentCompany 上，完全相同的重複呼叫在 Tool-only 占 16.2%，在 Bash 只有 0.3%。", "note": "漏掉「完全相同的」"},
+      {"text": "方向可信，幅度別照搬；看 +6.2 pp，別只看 +24.6 pp", "verdict": "完全支持", "card_quote": "TheAgentCompany 的 +24.6 pp 混著自製基準線，幅度以 APEX-Agents 的 +6.2 pp 較可信。", "note": "c15"},
+      {"text": "能隔離用 Bash，要合規用 PTC", "verdict": "部分支持", "card_quote": "合規要求只能用固定工具目錄，就用 PTC。", "note": "「要合規」比卡上的「合規要求只能用固定工具目錄」寬；完整條件只在第 6 張"},
+      {"text": "論文：Is Bash All You Need?（Microsoft、CMU）", "verdict": "完全支持", "card_quote": "Is Bash All You Need? An Empirical Study of Tool Interfaces for Enterprise Digital Worker Agents（Microsoft、CMU", "note": "c2"}
+    ], "errors": ["措辭與卡不同", "範圍被放大"]},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "只給 agent 一個 Bash，分數反而更高、token 更少", "verdict": "完全支持", "card_quote": "只給 agent 一個 bash shell，在兩個企業工作 benchmark 上分數反而更高，而且用更少 token", "note": "c1"},
+      {"text": "同模型（Opus-4.8、GPT-5.5）、同任務，只改變怎麼動手；typed tools 一次一個、另一端是 shell", "verdict": "完全支持", "card_quote": "論文作者用同一個模型、同一份任務文字、同一份基礎 prompt、同一套停止條件，只改變「agent 能怎麼動手」", "note": "c3、c2"},
+      {"text": "四組同向；配對平均 +24.6 pp、+6.2 pp；Opus-4.8 每題成本 1.20→0.37 美元", "verdict": "完全支持", "card_quote": "TheAgentCompany（348 個任務-模型配對） | +24.6 pp | [+20.6, +29.0] | 161 / 172 / 15", "note": "c7、c8"},
+      {"text": "「論文作者的解釋：94% 以上的 shell 呼叫是組合式，用 pipe 和迴圈把多個動作串成一次呼叫」", "verdict": "部分支持", "card_quote": "論文作者的解釋是：shell 能把重複動作合併成一次呼叫。", "note": "94% 是實驗結果（c11），「把多個動作串成一次呼叫」是部落格推論（c10）；兩者都被冠上「論文作者的解釋」，歸屬寫錯"},
+      {"text": "TheAgentCompany 上完全相同的重複呼叫從 16.2% 降到 0.3%", "verdict": "完全支持", "card_quote": "TheAgentCompany 上，完全相同的重複呼叫在 Tool-only 占 16.2%，在 Bash 只有 0.3%。", "note": "c11"},
+      {"text": "agent 從公開 repo 的評分腳本撈答案；封鎖存取、加密同事資訊「之後才測出高分」", "verdict": "部分支持", "card_quote": "所以 Bash 的高分是在額外防護下測出的。", "note": "「之後才測出高分」帶時間先後或因果的暗示，好像防護讓分數變高；卡上只說高分是在防護之下測出的"}
+    ], "errors": ["錨點寫法不符", "措辭與卡不同"]},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "四組設定都是 Bash 分數較高且更省；方向可信，幅度不能直接搬", "verdict": "完全支持", "card_quote": "「Bash 分數較高，而且更省」這個方向，在兩個模型乘兩個 benchmark 共四個設定裡一致", "note": "c15"},
+      {"text": "+24.6 pp 混著自製工具；+6.2 pp 相對乾淨；權限控管與稽核不在分數裡", "verdict": "完全支持", "card_quote": "TheAgentCompany 的 +24.6 pp 混著自製基準線，幅度以 APEX-Agents 的 +6.2 pp 較可信。", "note": "「但不是完全乾淨」在 IG 第 5 張有出現"},
+      {"text": "+24.6 pp 比逐格範圍（最高 24.5）略高，兩邊算法不同", "verdict": "完全支持", "card_quote": "TheAgentCompany 的 +24.6 pp 比上面逐格相減的範圍（最高 24.5）略高一點，兩邊的算法不同", "note": "c8#3"},
+      {"text": "絕對分數不能和公開排行榜比（推理強度與快照不同）", "verdict": "完全支持", "card_quote": "這裡的絕對分數不能和公開排行榜比。APEX-Agents 官方排行榜用最大推理強度與較新的伺服器快照，這裡用預設推理強度與舊快照", "note": "c7#3"},
+      {"text": "條件式建議：固定工具目錄選 PTC；能隔離選 Bash", "verdict": "完全支持", "card_quote": "能把任意程式碼執行隔離起來，就用 Bash；合規要求只能用固定工具目錄，就用 PTC。", "note": "c16"}
+    ], "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "只給 agent 一個 Bash，分數比 60 個專用工具還高？Microsoft 與 CMU 實測", "verdict": "完全支持", "card_quote": "Bash 對比只有 typed tools，分數在 TheAgentCompany（模擬軟體公司的 benchmark）高 21.8 到 24.5 個百分點（pp）", "note": "60 個工具對應 TheAgentCompany；其餘是投影片標題與結構"}
+    ], "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 1 張", "expression": "1 - 264/945", "result": "0.7206（約 72%，符合「最多省 72%」）"},
+    {"block": "第 1 張", "expression": "60 - 1", "result": "59"},
+    {"block": "第 2 張", "expression": "69.4 - 44.9", "result": "24.5 pp（與逐格範圍上限一致；+24.6 pp 是配對算法）"},
+    {"block": "Threads 正文", "expression": "1 - 0.37/1.20", "result": "0.692（成本約降 69%）"},
+    {"block": "第 3 張", "expression": "19.6/9.0；13.0/7.5", "result": "2.18；1.73"}
+  ],
+  "gaps": [
+    {"description": "c1 的限定條件只寫出前半「軟體工程差距最大」，「公司法務幾乎不受介面影響」與「每個領域都是 Bash ≥ Bash+Tool ≥ Tool-only」在整則貼文都沒有出現", "card_quote": "每個領域都是 Bash ≥ Bash+Tool ≥ Tool-only，軟體工程差距最大，公司法務幾乎不受介面影響。"},
+    {"description": "IG 第 3、7 張把「完全相同的重複呼叫」寫成「重複呼叫」，漏掉定義上的限定", "card_quote": "TheAgentCompany 上，完全相同的重複呼叫在 Tool-only 占 16.2%，在 Bash 只有 0.3%。"}
+  ]
+}

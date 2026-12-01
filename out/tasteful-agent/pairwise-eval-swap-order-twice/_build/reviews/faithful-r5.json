@@ -1,0 +1,60 @@
+{
+  "post": "pairwise-eval-swap-order-twice（zh-TW）— 第 5 輪，只審 caption、threads.last",
+  "blocks": [
+    {"block": "caption", "atoms": [
+      {"text": "永遠只選 A 的 AI，二選一也拿 50%", "verdict": "完全支持",
+       "card_quote": "如果只考一次，一個永遠回答「A」的模型，在 A、B 各半的題庫上會得到 50%，而這個 50% 完全不代表它有判斷力。",
+       "note": "封面式問句省略「只考一次、A、B 各半的題庫」，這兩個限定在內文（第 1 張左卡、第 3 張圖註、Threads 正文）都有出現，符合封面可不說完整的規則；部落格推論以作者口吻直述、無驗證語氣。"},
+      {"text": "The Tasteful Agent 用（對調順序考兩次的計分）修掉位置偏誤", "verdict": "完全支持",
+       "card_quote": "The Tasteful Agent 論文的 Taste-Bench（502 題、每題從兩個候選方向中選一個的評測集）就用這個計分",
+       "note": "c3 說論文用這個計分；c2 原文「目的是排除 position bias（位置偏誤）」，「修掉」與「排除」等強。"},
+      {"text": "對調再考一次，亂猜的基準線從 50% 掉到 25%", "verdict": "完全支持",
+       "card_quote": "所以這個指標的隨機基準線是 25%，不是 50%",
+       "note": "c5 的 comparison_target 為「只考一次時的隨機基準 50%」，比較對象一致；1/2 × 1/2 已重算。"},
+      {"text": "GPT-5.6 Sol 有 54 題答案跟著順序翻", "verdict": "完全支持",
+       "card_quote": "GPT-5.6 Sol 只對一次的 \\( 25 + 29 = 54 \\) 題（10.8%）答案會隨順序改變",
+       "note": "數字與卡一致，比較對象（502 題）在內文第 4 張出現。"},
+      {"text": "代價是推論成本加倍，分數也變低", "verdict": "完全支持",
+       "card_quote": "代價是推論成本加倍，分數會比習慣的數字低",
+       "note": "「變低」的比較對象（習慣的數字）在 threads.last 與第 5 張出現；部落格判斷，未比卡更強。"},
+      {"text": "你的 LLM 評審在比 A/B？存下這 3 個改法（可套用到 A/B 比較的 LLM 評審）", "verdict": "完全支持",
+       "card_quote": "任何兩兩比較的 LLM 評審（pairwise judge、A/B 偏好評測）都可以套用。",
+       "note": "「3 個改法」是第 6 張的結構標題，內容各自對應 c1、c5、c6。"},
+      {"text": "先收藏，下次設計 LLM 評測時拿出來對一下；你們的 pairwise judge 有做順序對調嗎？", "verdict": "完全支持",
+       "card_quote": "任何兩兩比較的 LLM 評審（pairwise judge、A/B 偏好評測）都可以套用。",
+       "note": "CTA 與提問，沒有事實主張；適用對象（pairwise judge）與 c10 一致。"}
+     ],
+     "errors": []},
+    {"block": "threads.last", "atoms": [
+      {"text": "二選一的 LLM 評測，對調順序考兩次、兩次都答對才算對", "verdict": "完全支持",
+       "card_quote": "做法是每題考兩次，第二次把兩個選項的順序完全對調，兩次都答對才算對：",
+       "note": "部落格判斷以作者口吻直述，未比卡強。"},
+      {"text": "這種計分下，亂猜的基準線是 25%，不是 50%", "verdict": "完全支持",
+       "card_quote": "所以這個指標的隨機基準線是 25%，不是 50%。",
+       "note": "條件「這種計分下」保留；「亂猜」對應卡上「每次各 1/2 的機率亂猜」。"},
+      {"text": "嚴格計分會比習慣的數字低", "verdict": "完全支持",
+       "card_quote": "分數會比習慣的數字低",
+       "note": "與 c9 等強。"},
+      {"text": "可以另報兩次各自計分的寬鬆版，兩個數字的差距就反映模型對位置有多敏感", "verdict": "完全支持",
+       "card_quote": "可以另外報告「兩次作答各自計分」的較寬鬆版本，兩個數字的差距本身就反映模型對位置的敏感度。",
+       "note": "意思一致，未加新用途。"},
+      {"text": "58.2% 是 502 題直接合併的嚴格準確率", "verdict": "完全支持",
+       "card_quote": "直接合併的嚴格準確率是 \\( 292 / 502 = 58.2\\% \\)。",
+       "note": "292/502 已重算為 58.2%。"},
+      {"text": "論文開頭的 59.7% 是 Average：工程 56.9%、研究 62.5% 取 1:1 平均，兩者不同", "verdict": "完全支持",
+       "card_quote": "58.2% 是 502 題直接合併的嚴格準確率；論文開頭的 59.7% 是 Average（工程 56.9%、研究 62.5% 取 1:1 平均），兩者不同",
+       "note": "c7 的 qualifier 完整出現；(56.9+62.5)/2 = 59.7 已重算。"},
+      {"text": "論文：The Tasteful Agent（Wenbo Pan 等，2026）", "verdict": "找不到",
+       "card_quote": "",
+       "note": "論文名稱卡上有（「The Tasteful Agent 這篇論文」），作者與年份卡上沒有；屬書目資訊，依規則可外部查證、非內容主張，本審查者不能查證，不列錯誤。"}
+     ],
+     "errors": []}
+  ],
+  "recalculations": [
+    {"block": "threads.last", "expression": "292 / 502", "result": "0.5817 → 58.2%"},
+    {"block": "threads.last", "expression": "(56.9 + 62.5) / 2", "result": "59.7"},
+    {"block": "caption", "expression": "1/2 × 1/2", "result": "0.25 → 25%"},
+    {"block": "caption", "expression": "(25 + 29) / 502", "result": "54 題，0.1076 → 10.8%"}
+  ],
+  "gaps": []
+}

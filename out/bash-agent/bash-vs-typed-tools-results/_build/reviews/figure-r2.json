@@ -1,0 +1,39 @@
+{
+  "slides": [
+    {"slide": 2,
+     "items": [
+       {"what": "TheAgentCompany 分數（Opus-4.8）Tool-only", "reproduced": "44.9%", "original_position": "表 1 TheAgentCompany 區 TOOL-ONLY／Opus-4.8 列，Score 欄", "original": "44.9% [38.7%, 51.0%]", "in_claim": "TheAgentCompany／Opus-4.8 的分數 44.9% → 69.4%", "verdict": "一致"},
+       {"what": "TheAgentCompany 分數（Opus-4.8）Bash", "reproduced": "69.4%", "original_position": "表 1 TheAgentCompany 區 BASH／Opus-4.8 列，Score 欄", "original": "69.4% [63.7%, 74.9%]", "in_claim": "TheAgentCompany／Opus-4.8 的分數 44.9% → 69.4%", "verdict": "一致"},
+       {"what": "每題 token（Opus-4.8）Tool-only → Bash", "reproduced": "945k → 264k", "original_position": "表 1 TheAgentCompany 區 TOOL-ONLY／Opus-4.8 與 BASH／Opus-4.8 列，Total 欄", "original": "945k；264k", "in_claim": "每題總 token 945k → 264k", "verdict": "一致"},
+       {"what": "每題成本（Opus-4.8）Tool-only → Bash", "reproduced": "1.20 美元 → 0.37 美元", "original_position": "表 1 TheAgentCompany 區 TOOL-ONLY／Opus-4.8 與 BASH／Opus-4.8 列，$/task 欄", "original": "$1.20；$0.37", "in_claim": "每題成本 1.20 → 0.37 美元", "verdict": "一致"},
+       {"what": "列標籤標明模型（Opus-4.8），只取 Opus-4.8 列", "reproduced": "分數／每題 token／每題成本（Opus-4.8）", "original_position": "表 1 Model 欄", "original": "Opus-4.8（另有 GPT-5.5 列）", "in_claim": "例如 TheAgentCompany／Opus-4.8 的分數", "verdict": "一致"},
+       {"what": "圖例：Tool-only 與 Bash 兩種介面", "reproduced": "Tool-only（60 個論文作者自製的工具）｜Bash", "original_position": "表 1 Interface 欄", "original": "TOOL-ONLY、BASH（另有 BASH+TOOL、BASH+SYNTHESIS、PTC）；表上沒有 60 個工具", "in_claim": "c5：benchmark 沒有現成的 typed tools，論文作者自己設計 60 個", "verdict": "一致"},
+       {"what": "「60 個論文作者自製的工具」", "reproduced": "60 個論文作者自製的工具", "original_position": "", "original": "沒有", "in_claim": "c5：論文作者自己設計 60 個", "verdict": "僅來自主張"},
+       {"what": "考場說明與題數", "reproduced": "TheAgentCompany 軟體公司模擬 · 174 題；APEX-Agents 投行、顧問、法務 · 480 題", "original_position": "", "original": "沒有（表 1 只有 benchmark 名稱）", "in_claim": "c5：TheAgentCompany 模擬軟體公司，174 題；APEX-Agents 模擬投資銀行、管理顧問、公司法務的專業分析，480 題", "verdict": "僅來自主張"},
+       {"what": "+24.6 pp（TheAgentCompany）", "reproduced": "+24.6 pp", "original_position": "", "original": "沒有（表 1 無配對差）", "in_claim": "c8：Bash − Tool-only 在 TheAgentCompany 是 +24.6 pp", "verdict": "僅來自主張"},
+       {"what": "+6.2 pp（APEX-Agents）", "reproduced": "+6.2 pp", "original_position": "", "original": "沒有", "in_claim": "c8：在 APEX-Agents 是 +6.2 pp", "verdict": "僅來自主張"},
+       {"what": "圖註 pp 定義", "reproduced": "pp＝百分點：同一題、同一模型的配對平均分數差", "original_position": "", "original": "沒有", "in_claim": "c8：以配對任務算的平均分數差（同一題、同一模型、兩種介面的分數相減，再對所有題取平均）", "verdict": "僅來自主張"},
+       {"what": "APEX-Agents 用 benchmark 原有的 20 個工具", "reproduced": "用 benchmark 原有的 20 個工具", "original_position": "", "original": "沒有", "in_claim": "c5：用 benchmark 原有的 20 個 typed tools", "verdict": "僅來自主張"},
+       {"what": "APEX-Agents Bash 領先 4.8 到 7.4 個百分點", "reproduced": "Bash 一樣領先 4.8 到 7.4 個百分點", "original_position": "表 1 APEX-Agents 區 TOOL-ONLY 與 BASH 列，Score 欄", "original": "Opus-4.8：41.1% vs 48.5%（差 7.4）；GPT-5.5：39.8% vs 44.6%（差 4.8）", "in_claim": "c6：在 APEX-Agents 高 4.8 到 7.4 個百分點", "verdict": "一致"},
+       {"what": "兩個考場每題總 token 少 19% 到 72%", "reproduced": "兩個考場每題總 token 少 19% 到 72%", "original_position": "表 1 兩區 TOOL-ONLY 與 BASH 列，Total 欄", "original": "TAC Opus 945k→264k、TAC GPT 465k→377k、APEX Opus 397k→215k、APEX GPT 328k→176k（四格皆下降）", "in_claim": "c6：每題總 token 少 19% 到 72%", "verdict": "一致"},
+       {"what": "四組設定全部同向：分數變高，token 和成本變低", "reproduced": "四組設定（2 模型 × 2 考場）全部同向：分數變高，token 和成本變低", "original_position": "表 1 兩區 TOOL-ONLY 與 BASH 列，Score、Total、$/task 欄", "original": "四組 Score 皆上升（44.9→69.4、45.3→67.1、41.1→48.5、39.8→44.6）；Total 皆下降；$/task 皆下降（1.20→0.37、0.66→0.56、0.73→0.48、0.52→0.40）", "in_claim": "c7：Tool-only 換成 Bash 的四組結果（兩個 benchmark 乘兩個模型）全部同向：分數變高，token 和成本變低", "verdict": "一致"},
+       {"what": "軟體工程考場差距最大", "reproduced": "軟體工程考場差距最大", "original_position": "表 1 Score 欄兩區差值", "original": "TheAgentCompany 差 21.8–24.5，APEX-Agents 差 4.8–7.4", "in_claim": "c1#5：軟體工程差距最大；c6：TheAgentCompany 高 21.8 到 24.5 個百分點，在 APEX-Agents 高 4.8 到 7.4 個百分點", "verdict": "一致"},
+       {"what": "補充：Microsoft 與 CMU、Opus-4.8 和 GPT-5.5、只改變 agent 能怎麼動手、基礎 prompt 相同、typed tools 一次呼叫一個、shell 讓模型自己寫指令", "reproduced": "見補充原文", "original_position": "", "original": "沒有（表 1 只有 Model 欄列出 Opus-4.8、GPT-5.5）", "in_claim": "c2、c3：同一份基礎 prompt…只改變「agent 能怎麼動手」；測試的模型是 Opus-4.8 與 GPT-5.5", "verdict": "僅來自主張"}
+     ],
+     "errors": []},
+    {"slide": 3,
+     "items": [
+       {"what": "重複呼叫 Tool-only（TheAgentCompany）", "reproduced": "重複呼叫 16.2%（TheAgentCompany）", "original_position": "表 2 TheAgentCompany 區 TOOL-ONLY 列，Repeated 欄", "original": "16.2%", "in_claim": "c11：TheAgentCompany 上，完全相同的重複呼叫在 Tool-only 占 16.2%", "verdict": "一致"},
+       {"what": "重複呼叫 Bash", "reproduced": "重複呼叫只剩 0.3%（徽章本身未標 TheAgentCompany，靠與上方 Tool-only 徽章對照與「只剩」字樣承接）", "original_position": "表 2 TheAgentCompany 區 BASH 列，Repeated 欄", "original": "0.3%（APEX-Agents 區 BASH 為 0.0%）", "in_claim": "c11：在 Bash 只有 0.3%", "verdict": "一致"},
+       {"what": "呼叫內容 token Tool-only vs Bash（TheAgentCompany）", "reproduced": "19.6k（Tool-only）；9.0k（Bash）", "original_position": "表 2 TheAgentCompany 區 TOOL-ONLY 與 BASH 列，Tool tokens/task 欄", "original": "19.6k；9.0k", "in_claim": "c12：TheAgentCompany 上，呼叫內容的 token 是 Bash 9.0k 對 Tool-only 19.6k", "verdict": "一致"},
+       {"what": "呼叫次數中位數 Tool-only vs Bash（APEX-Agents）", "reproduced": "13.0（Tool-only）；7.5（Bash）", "original_position": "表 2 APEX-Agents 區 TOOL-ONLY 與 BASH 列，# Tool calls/task 欄", "original": "13.0；7.5（欄名未印「中位數」，「中位數」字樣來自主張）", "in_claim": "c12：APEX-Agents 上，呼叫次數中位數 Bash 7.5 對 Tool-only 13.0", "verdict": "一致"},
+       {"what": "94%+ shell 呼叫是組合式", "reproduced": "94%+ shell 呼叫是組合式", "original_position": "", "original": "沒有", "in_claim": "c11：94% 以上的 shell 呼叫是組合式（含 pipe、迴圈、多行等）", "verdict": "僅來自主張"},
+       {"what": "Bash 標題「pipe 加迴圈，一次跑完」", "reproduced": "Bash：pipe 加迴圈，一次跑完", "original_position": "", "original": "沒有", "in_claim": "c11：組合式（含 pipe、迴圈、多行等）；c10：把多個動作串成一次呼叫", "verdict": "僅來自主張"},
+       {"what": "Tool-only 標題「一次呼叫一個」", "reproduced": "Tool-only：一次呼叫一個", "original_position": "", "original": "沒有", "in_claim": "c10：不是一次跑一個指令，而是拿它寫小程式，把多個動作串成一次呼叫（對照面）", "verdict": "僅來自主張"},
+       {"what": "流程格子 讀檔 A → 讀檔 B → 讀檔 A，又一次", "reproduced": "讀檔 A｜讀檔 B｜讀檔 A，又一次", "original_position": "", "original": "沒有", "in_claim": "c11：完全相同的重複呼叫", "verdict": "僅來自主張"},
+       {"what": "補充：拿到 shell 之後…寫小程式，把多個動作串成一次呼叫", "reproduced": "見補充原文", "original_position": "", "original": "沒有", "in_claim": "c10：agent 拿到 shell 之後，不是一次跑一個指令，而是拿它寫小程式，把多個動作串成一次呼叫", "verdict": "僅來自主張"},
+       {"what": "所以呢：作者解釋與 token 定義", "reproduced": "論文作者的解釋：shell 能把重複動作合併成一次呼叫。呼叫內容 token 是名稱、參數與結果的中位數，不是計費用量，也不含上下文與快取效應。", "original_position": "", "original": "沒有", "in_claim": "c12#1：論文作者對這組數字的解釋是 shell 能把重複動作合併成一次呼叫；c12#2：呼叫內容 token 是呼叫名稱、參數與結果的 token 中位數，不是計費用量，也不含上下文與快取效應", "verdict": "僅來自主張"}
+     ],
+     "errors": ["其他"]}
+  ]
+}

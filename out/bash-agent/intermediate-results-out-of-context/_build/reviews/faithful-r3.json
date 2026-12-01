@@ -1,0 +1,70 @@
+{
+  "post": "intermediate-results-out-of-context（zh-TW），第 3 輪，只審 slide01、slide06、slide07、slide08、threads.body",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "主標：讓 500 筆資料進上下文，之後每一輪都在付錢", "verdict": "完全支持", "card_quote": "進了上下文的每個 token，之後每一輪都要再付一次錢", "note": "c1 部落格判斷，作者口吻可；500 筆來自 c4 自編例子，註明試算數字是假設；快取與一般知識限定條件在第 3 張與 Threads 最後一則出現，封面省略可接受"},
+      {"text": "500 筆指 Tool-only 下完整內容回到上下文", "verdict": "完全支持", "card_quote": "500 筆 issue 的完整內容全部回到模型的上下文", "note": "c4"},
+      {"text": "補充：模型每一輪都把前面的全部內容重讀一遍", "verdict": "完全支持", "card_quote": "模型每一輪都要把前面的全部內容重新讀一遍", "note": "c1"},
+      {"text": "補充：讓大量中間資料留在模型之外，之後每一輪就少讀很多", "verdict": "完全支持", "card_quote": "讓大量的中間資料留在模型之外，是最直接的省法", "note": "c1 加 c5 機制的白話，未加新事實"},
+      {"text": "例子：找出標題含「bug」的 open issue，500 個裡有 20 個符合", "verdict": "完全支持", "card_quote": "任務：找出某個 GitLab 專案裡，標題含「bug」的 open issue 標題。假設專案有 500 個 open issue，其中 20 個符合。", "note": "c4"},
+      {"text": "Tool-only 每次呼叫一個工具", "verdict": "完全支持", "card_quote": "Tool-only | 只有 typed tools | 每個動作一次獨立呼叫，是基準線", "note": "c3"},
+      {"text": "Tool-only 之後 9 輪約 945,000 token", "verdict": "完全支持", "card_quote": "Tool-only（500 筆完整結果進上下文） | 500 × 200 = 100,000 token | 約 105,000 | 約 945,000", "note": "c6，比較對象為右欄 Bash 或 PTC"},
+      {"text": "Bash 或 PTC 寫程式先篩選，只有 20 個標題回到上下文", "verdict": "完全支持", "card_quote": "讓 agent 寫程式處理 | Bash 的 pipe 或 PTC 的 Python，中間結果留在程式裡", "note": "c10 加 c4「只有 20 行標題回到上下文」"},
+      {"text": "Bash 或 PTC 之後 9 輪約 48,600 token", "verdict": "完全支持", "card_quote": "Bash 或 PTC（只有 20 個標題進上下文） | 20 × 20 = 400 token | 約 5,400 | 約 48,600", "note": "c6"},
+      {"text": "PTC 是讓模型寫一小段 Python 呼叫工具", "verdict": "完全支持", "card_quote": "PTC | 模型寫 Python，程式裡只能呼叫 typed tools", "note": "ptc-batching-vs-reach:c3 名詞白話定義"},
+      {"text": "試算數字都是假設", "verdict": "完全支持", "card_quote": "差約 19 倍（這裡的數字都是假設，不是論文的實驗結果）。", "note": "部落格舉例有標明假設"}
+    ], "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "主標：Bash 與 PTC 都能批次，差在能碰到什麼", "verdict": "完全支持", "card_quote": "Bash 與 PTC 都能把多個動作合成一次模型呼叫，它們的真正差別是能碰到什麼環境。", "note": "ptc c1 部落格判斷，作者口吻可"},
+      {"text": "PTC 是模型寫一小段 Python，程式裡只能呼叫預先定義的 typed tools", "verdict": "完全支持", "card_quote": "PTC | 模型寫 Python，程式裡只能呼叫 typed tools", "note": "ptc c3"},
+      {"text": "Bash 能碰到檔案系統、任意指令、網路／shell 能碰到的一切", "verdict": "完全支持", "card_quote": "能碰到什麼 | 只有固定工具目錄裡的函式 | 檔案系統、任意指令、網路，任何 shell 能碰到的東西", "note": "ptc c14"},
+      {"text": "PTC 只能碰固定工具目錄裡的函式，安全控管靠固定的工具目錄", "verdict": "完全支持", "card_quote": "安全控管靠什麼 | 固定的工具目錄（沒有 shell） | 隔離環境、檔案系統限制、執行上限", "note": "ptc c14"},
+      {"text": "Bash 安全控管靠隔離環境、檔案系統限制、執行上限", "verdict": "完全支持", "card_quote": "安全控管靠什麼 | 固定的工具目錄（沒有 shell） | 隔離環境、檔案系統限制、執行上限", "note": "ptc c14"},
+      {"text": "Bash − PTC 分數差 +21.2 個百分點（TheAgentCompany）、+7.7 個百分點（APEX-Agents），區間都不含 0", "verdict": "完全支持", "card_quote": "Bash − PTC：+21.2 pp [+17.0, +25.5] 與 +7.7 pp [+5.2, +10.2]，區間都不含 0，Bash 明顯較好。", "note": "ptc c8，比較對象與單位寫明"},
+      {"text": "PTC − Tool-only：TheAgentCompany +3.5 個百分點 [+0.8, +6.2]，是持平的例外；APEX-Agents −1.5 個百分點 [−3.9, +0.9]", "verdict": "完全支持", "card_quote": "「分數持平」有例外：PTC − Tool-only 的配對分數差在 TheAgentCompany 是 +3.5 pp [+0.8, +6.2]", "note": "ptc c1#1 與 c7 數字一致"},
+      {"text": "PTC 輸給 Bash，可能有一部分只是目錄覆蓋不夠", "verdict": "完全支持", "card_quote": "PTC 輸給 Bash 的那 +21.2 pp 與 +7.7 pp，有一部分可能只是目錄覆蓋不夠", "note": "ptc c13 部落格推論，保留「可能」"},
+      {"text": "TheAgentCompany 的目錄是自製的，論文沒拆開", "verdict": "完全支持", "card_quote": "而 TheAgentCompany 的自製目錄只涵蓋任務相關 API（Appendix B.1）。所以 Bash − PTC 的差距，混著「PTC 的做法」與「目錄能碰到的範圍」，論文沒有拆開。", "note": "ptc c13、c1#2、c1#3；點名 TheAgentCompany 對應「混淆主要在目錄自製的 TheAgentCompany」"},
+      {"text": "PTC 的受限 Python 環境是作者自己實作", "verdict": "完全支持", "card_quote": "PTC 的受限 Python 執行環境也是論文作者自己實作", "note": "ptc c7#1、c8#1、c13#1"},
+      {"text": "PTC 也額外加了專屬的 prompt 指示", "verdict": "完全支持", "card_quote": "只有 Bash+Synthesis 與 PTC 額外加了介面專屬的 prompt 指示，其餘介面共用同一份基礎 prompt。", "note": "ptc c3#1"},
+      {"text": "圖註：跟 Bash 比，PTC 只在 TheAgentCompany／GPT-5.5 這一格比較省 token", "verdict": "完全支持", "card_quote": "跟 Bash 比，PTC 只在 TheAgentCompany／GPT-5.5 這一格比 Bash 省 token", "note": "ptc c1#4、c9"}
+    ], "errors": []},
+    {"block": "第 7 張", "atoms": [
+      {"text": "主標：資料該不該進上下文？先問 2 個問題；問題是這筆結果大不大、之後會不會再用到原文", "verdict": "完全支持", "card_quote": "判斷規則：先問「這筆結果大不大、之後會不會再用到原文」。", "note": "c12"},
+      {"text": "大，而且之後只需要其中一小部分 → 別讓它整份進上下文，三選一", "verdict": "完全支持", "card_quote": "大，而且之後只需要其中一小部分，就別讓它整份進上下文，用上表的前三種擇一", "note": "c12"},
+      {"text": "做法一：工具端先整理輸出，篩選、挑欄位、截斷、分頁再回傳；代價是每個工具都要設計，整理不當會丟掉需要的資訊", "verdict": "完全支持", "card_quote": "工具端先整理輸出 | 在 typed tool 內做篩選、挑欄位、截斷、分頁再回傳 | 你能控制工具的實作 | 每個工具都要設計，整理不當會丟掉需要的資訊", "note": "c10 背景說明"},
+      {"text": "做法二：讓 agent 寫程式處理，Bash 的 pipe 或 PTC 的 Python；代價是需要執行環境與安全控管", "verdict": "完全支持", "card_quote": "讓 agent 寫程式處理 | Bash 的 pipe 或 PTC 的 Python，中間結果留在程式裡 | 資料量大、處理步驟固定 | 需要執行環境與安全控管", "note": "c10"},
+      {"text": "做法三：上下文壓縮，用摘要取代舊內容；摘要可能遺失細節", "verdict": "完全支持", "card_quote": "上下文壓縮 | 對話太長時，用摘要取代舊內容 | 長時間任務 | 摘要可能遺失細節", "note": "c11"},
+      {"text": "結果小，或之後每輪都要參考原文 → 直接放進上下文", "verdict": "完全支持", "card_quote": "結果小或之後每輪都要參考原文，就直接放進上下文。", "note": "c12、c1#3"},
+      {"text": "論文作者的建議：合規要求只能用固定工具目錄 → PTC；能把任意程式碼執行隔離起來 → Bash", "verdict": "完全支持", "card_quote": "論文的實務建議是條件式的：能把任意程式碼執行隔離起來，就用 Bash；合規要求只能用固定工具目錄，就用 PTC。", "note": "ptc c17 原作者解讀，主詞為論文作者；未寫入卡上沒有的「不能隔離時」分支"}
+    ], "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "主標：大量的中間資料，留在模型外", "verdict": "完全支持", "card_quote": "讓大量的中間資料留在模型之外，是最直接的省法", "note": "c1"},
+      {"text": "進了上下文，每一輪都要再付一次", "verdict": "完全支持", "card_quote": "進了上下文的每個 token，之後每一輪都要再付一次錢", "note": "c1"},
+      {"text": "一筆結果的成本＝大小 × 剩餘輪數", "verdict": "完全支持", "card_quote": "所以它的成本是「大小乘以剩餘輪數」。", "note": "c5 數學推導"},
+      {"text": "PTC 省的主要不是呼叫次數", "verdict": "完全支持", "card_quote": "而平均每次執行只包 2.0 個呼叫，所以省下的主要不是「呼叫次數」", "note": "c7 部落格考證（引用欄未列 c7，但內容在卡上）"},
+      {"text": "TheAgentCompany 上每次執行只包 2.0 個呼叫，未快取輸入比 Tool-only 少 97.6k", "verdict": "完全支持", "card_quote": "TheAgentCompany | 2.0 | −4.0 | −97.6k | −86.8k | +0.2k", "note": "c8，比較對象 Tool-only 寫明"},
+      {"text": "Bash 和 PTC 差在能碰到什麼", "verdict": "完全支持", "card_quote": "Bash 與 PTC 都能把多個動作合成一次模型呼叫，它們的真正差別是能碰到什麼環境。", "note": "ptc c1"},
+      {"text": "分數差 Bash − PTC：TheAgentCompany +21.2、APEX-Agents +7.7 個百分點", "verdict": "完全支持", "card_quote": "Bash − PTC 的配對分數差是 +21.2 pp [+17.0, +25.5]（TheAgentCompany）與 +7.7 pp [+5.2, +10.2]（APEX-Agents）", "note": "ptc c8；目錄覆蓋與自行實作的限定條件在第 6 張"},
+      {"text": "來源：論文 Is Bash All You Need?（Microsoft、CMU）", "verdict": "完全支持", "card_quote": "Is Bash All You Need? An Empirical Study of Tool Interfaces for Enterprise Digital Worker Agents（Microsoft、CMU", "note": "c3"}
+    ], "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "agent 每呼叫一次模型，系統都要把整份上下文重新送進去", "verdict": "完全支持", "card_quote": "每一輪，系統都要把整份上下文重新送給模型，模型才「記得」之前發生了什麼。", "note": "c2 背景說明；一般知識與快取限定條件在 Threads 最後一則第 1 點"},
+      {"text": "模型沒有跨呼叫的記憶", "verdict": "完全支持", "card_quote": "無狀態：模型本身沒有跨呼叫的記憶。", "note": "c2"},
+      {"text": "一筆工具結果在第 s 輪進來，之後每一輪都要再讀一次：成本是大小乘以剩餘輪數", "verdict": "完全支持", "card_quote": "一筆工具結果在第 s 輪進來，之後到最後一輪都要再讀一次，所以它的成本是「大小乘以剩餘輪數」", "note": "c5"},
+      {"text": "自編試算：找出標題含 bug 的 open issue，500 個裡有 20 個符合", "verdict": "完全支持", "card_quote": "假設專案有 500 個 open issue，其中 20 個符合。", "note": "c4，標明自編"},
+      {"text": "Tool-only 讓 500 筆完整內容進上下文，之後 9 輪合計約 945,000 token", "verdict": "完全支持", "card_quote": "Tool-only 首輪後進入上下文的結果是 100,000 token，之後 9 輪合計約 945,000", "note": "c6"},
+      {"text": "Bash 或 PTC 只讓 20 個標題進來，約 48,600，差約 19 倍（數字都是假設）", "verdict": "完全支持", "card_quote": "差約 19 倍（這裡的數字都是假設，不是論文的實驗結果）。", "note": "c6；c6 的兩條限定條件在第 4 張"},
+      {"text": "論文的旁證：PTC 平均每次執行只包 2.0 個呼叫", "verdict": "完全支持", "card_quote": "論文的旁證是 PTC 的 token 拆解：相對 Tool-only，未快取輸入與快取讀取都大幅減少，輸出幾乎不變，而平均每次執行只包 2.0 個呼叫", "note": "c7"},
+      {"text": "TheAgentCompany 上未快取輸入比 Tool-only 少了 97.6k，輸出幾乎不變", "verdict": "完全支持", "card_quote": "TheAgentCompany 上相對 Tool-only，每次執行包 2.0 個呼叫，未快取輸入少 97.6k、快取讀取少 86.8k、輸出 +0.2k", "note": "c8；「輸出幾乎不變」對應 c7"},
+      {"text": "PTC 整體還是輸給 Bash（TheAgentCompany +21.2、APEX-Agents +7.7 個百分點）", "verdict": "完全支持", "card_quote": "Bash − PTC：+21.2 pp [+17.0, +25.5] 與 +7.7 pp [+5.2, +10.2]，區間都不含 0，Bash 明顯較好。", "note": "ptc c1「整體輸給 Bash」與 c8；此處沒寫出「分數差」三字，但「輸給」加百分點可讀出是分數，第 6、8 張也寫明分數差"},
+      {"text": "PTC 的受限 Python 環境是作者自己實作", "verdict": "完全支持", "card_quote": "PTC 的受限 Python 執行環境也是論文作者自己實作", "note": "ptc c8#1；目錄覆蓋限定條件在最後一則第 3 點與第 6 張"},
+      {"text": "兩者都能批次，差在能碰到什麼：PTC 只能呼叫固定工具目錄，Bash 能碰到 shell 碰得到的一切", "verdict": "完全支持", "card_quote": "能碰到什麼 | 只有固定工具目錄裡的函式 | 檔案系統、任意指令、網路，任何 shell 能碰到的東西", "note": "ptc c1、c14"},
+      {"text": "結尾提問", "verdict": "完全支持", "card_quote": "", "note": "提問是結構，不是內容主張"}
+    ], "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 1 張／Threads 正文", "expression": "945000 / 48600", "result": "19.44，與「差約 19 倍」一致"},
+    {"block": "第 1 張／Threads 正文", "expression": "(5000 + 500*200) * 9 ; (5000 + 20*20) * 9", "result": "945000 ; 48600，與卡上數字一致"}
+  ],
+  "gaps": []
+}

@@ -1,0 +1,414 @@
+{
+  "series": "bash-agent",
+  "concept": "intermediate-results-out-of-context",
+  "also_concepts": [
+    "ptc-batching-vs-reach"
+  ],
+  "lang": "zh-TW",
+  "status": "draft",
+  "style": "dark-terminal-bento",
+  "latin_allow": [
+    "datasciocean",
+    "com",
+    "paper",
+    "intro",
+    "is",
+    "bash",
+    "all",
+    "you",
+    "need"
+  ],
+  "hook": {
+    "style": "代價與取捨",
+    "title": "讓 500 筆資料進上下文，\n之後每一輪都在[[付錢]]",
+    "subtitle": "模型每一輪都把前面的全部內容重讀一遍。讓大量中間資料留在模型之外，之後每一輪就少讀很多。",
+    "refs": [
+      "c1",
+      "c4",
+      "c3"
+    ],
+    "candidate": "B2-H1"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "讓 500 筆資料進上下文，\n之後每一輪都在[[付錢]]",
+      "body": "模型每一輪都把前面的全部內容重讀一遍。讓大量中間資料留在模型之外，之後每一輪就少讀很多。",
+      "rows": [
+        [
+          "例子",
+          "找出標題含「bug」的 open issue：500 個裡有 20 個符合"
+        ],
+        [
+          "左標題",
+          "Tool-only"
+        ],
+        [
+          "左內文",
+          "每次呼叫一個工具，500 筆完整內容回到上下文"
+        ],
+        [
+          "左數字",
+          "之後 9 輪約 945,000 token"
+        ],
+        [
+          "右標題",
+          "Bash 或 PTC"
+        ],
+        [
+          "右內文",
+          "寫程式先篩選，只有 20 個標題回到上下文"
+        ],
+        [
+          "右數字",
+          "之後 9 輪約 48,600 token"
+        ],
+        [
+          "註",
+          "PTC 是讓模型寫一小段 Python 呼叫工具；試算數字都是假設"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c3",
+        "c4",
+        "c6",
+        "ptc-batching-vs-reach:c3"
+      ]
+    },
+    {
+      "layout": "recap",
+      "current": "intermediate-results-out-of-context",
+      "title": "[[前情提要]]與這一則重點",
+      "refs": [
+        "結構"
+      ]
+    },
+    {
+      "layout": "context",
+      "label": "機制",
+      "title": "模型沒有跨呼叫的記憶，\n每一輪都重讀整份上下文",
+      "body": "上下文是模型每次被呼叫時讀入的全部文字：system prompt、任務描述、過去每一輪的動作，以及每個工具回傳的結果。",
+      "rows": [
+        [
+          "圖標題",
+          "同一筆工具結果，之後每一輪都被重讀"
+        ],
+        [
+          "圖例一",
+          "起始上下文"
+        ],
+        [
+          "圖例二",
+          "這筆工具結果"
+        ],
+        [
+          "圖例三",
+          "之後每輪新增的內容"
+        ],
+        [
+          "公式",
+          "成本 ＝ 大小 × 剩餘輪數"
+        ],
+        [
+          "所以呢",
+          "有快取時，相同前綴以較低單價重讀，但 token 數沒有減少；這個省法仍成立，只是金額差距變小。"
+        ]
+      ],
+      "note": "這個機制屬一般知識，不是論文內容；論文只提供 PTC 的 token 拆解表作為旁證",
+      "refs": [
+        "c1",
+        "c2",
+        "c5"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "試算",
+      "title": "同一個任務試算，\n差了約 [[19 倍]]",
+      "body": "假設每筆完整 issue 約 200 token、每個標題約 20 token、起始上下文 5,000 token，取得結果之後還要 9 輪。",
+      "rows": [
+        [
+          "圖例",
+          "之後 9 輪合計讀入的 token"
+        ],
+        [
+          "橫條一",
+          "Tool-only：首輪後 100,000 token 進上下文｜945,000"
+        ],
+        [
+          "橫條二",
+          "Bash 或 PTC：只有 400 token 進上下文｜48,600"
+        ],
+        [
+          "所以呢",
+          "試算假設兩種做法模型自己的輸出相同；首輪的 5,000 兩邊一樣，比較的是之後 9 輪。"
+        ]
+      ],
+      "note": "自編例子，數字都是假設，不是論文的實驗結果",
+      "refs": [
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "quals": [
+        "c6#1",
+        "c6#2"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "論文旁證",
+      "title": "PTC 省下的，\n主要不是「呼叫次數」",
+      "body": "PTC 是讓模型寫一小段 Python 來呼叫工具。相對 Tool-only，它平均每次執行只包 2.0 個工具呼叫；未快取輸入與快取讀取卻大幅減少，輸出幾乎不變。",
+      "rows": [
+        [
+          "欄一",
+          "未快取輸入"
+        ],
+        [
+          "欄二",
+          "快取讀取"
+        ],
+        [
+          "欄三",
+          "輸出"
+        ],
+        [
+          "列一",
+          "TheAgentCompany｜−97.6k｜−86.8k｜+0.2k"
+        ],
+        [
+          "列二",
+          "APEX-Agents｜−45.4k｜−44.0k｜−0.4k"
+        ],
+        [
+          "表標題",
+          "PTC 相對 Tool-only 的 token 差，依任務與模型配對"
+        ],
+        [
+          "所以呢",
+          "論文作者的解釋：中間結果在程式裡處理、只回傳選出的輸出，後續各輪的上下文就變短。原文措辭是「可能」，沒有直接驗證。"
+        ]
+      ],
+      "refs": [
+        "c7",
+        "c8",
+        "c9"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "PTC 對 Bash",
+      "title": "都能批次，\n差在[[能碰到什麼]]",
+      "body": "PTC 是模型寫一小段 Python，程式裡只能呼叫預先定義的 typed tools；Bash 能碰到檔案系統、任意指令、網路。",
+      "rows": [
+        [
+          "左標題",
+          "PTC"
+        ],
+        [
+          "左碰得到",
+          "只有固定工具目錄裡的函式"
+        ],
+        [
+          "左安全",
+          "安全控管靠固定的工具目錄"
+        ],
+        [
+          "右標題",
+          "Bash"
+        ],
+        [
+          "右碰得到",
+          "shell 能碰到的一切"
+        ],
+        [
+          "右安全",
+          "安全控管靠隔離環境、檔案系統限制、執行上限"
+        ],
+        [
+          "分數一",
+          "Bash − PTC｜分數差 +21.2 個百分點（TheAgentCompany）、+7.7 個百分點（APEX-Agents），區間都不含 0"
+        ],
+        [
+          "分數二",
+          "PTC − Tool-only｜TheAgentCompany +3.5 個百分點 [+0.8, +6.2]，是持平的例外；APEX-Agents −1.5 個百分點 [−3.9, +0.9]"
+        ],
+        [
+          "所以呢",
+          "PTC 輸給 Bash，可能有一部分只是目錄覆蓋不夠：TheAgentCompany 的目錄是自製的，論文沒拆開。PTC 的受限 Python 環境是作者自己實作，也額外加了專屬的 prompt 指示。"
+        ]
+      ],
+      "note": "跟 Bash 比，PTC 只在 TheAgentCompany／GPT-5.5 這一格比較省 token",
+      "refs": [
+        "ptc-batching-vs-reach:c1",
+        "ptc-batching-vs-reach:c3",
+        "ptc-batching-vs-reach:c7",
+        "ptc-batching-vs-reach:c8",
+        "ptc-batching-vs-reach:c13",
+        "ptc-batching-vs-reach:c14",
+        "ptc-batching-vs-reach:c9"
+      ],
+      "quals": [
+        "ptc-batching-vs-reach:c1#1",
+        "ptc-batching-vs-reach:c1#2",
+        "ptc-batching-vs-reach:c1#3",
+        "ptc-batching-vs-reach:c1#4",
+        "ptc-batching-vs-reach:c3#1",
+        "ptc-batching-vs-reach:c7#1",
+        "ptc-batching-vs-reach:c8#1",
+        "ptc-batching-vs-reach:c8#2",
+        "ptc-batching-vs-reach:c13#1"
+      ],
+      "fig_refs": [
+        "is-bash-all-you-need/table9.png"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "存起來 · 判斷規則",
+      "title": "資料該不該進上下文？\n先問 [[2 個問題]]",
+      "body": "",
+      "rows": [
+        [
+          "問題",
+          "這筆結果大不大？之後會不會再用到原文？"
+        ],
+        [
+          "分支一",
+          "大，而且之後只需要其中一小部分｜別讓它整份進上下文，三選一："
+        ],
+        [
+          "做法一",
+          "工具端先整理輸出｜篩選、挑欄位、截斷、分頁再回傳；代價是每個工具都要設計，整理不當會丟掉需要的資訊"
+        ],
+        [
+          "做法二",
+          "讓 agent 寫程式處理｜Bash 的 pipe 或 PTC 的 Python；代價是需要執行環境與安全控管"
+        ],
+        [
+          "做法三",
+          "上下文壓縮｜用摘要取代舊內容；摘要可能遺失細節"
+        ],
+        [
+          "分支二",
+          "結果小，或之後每輪都要參考原文｜直接放進上下文"
+        ],
+        [
+          "選介面",
+          "論文作者的建議：合規要求只能用固定工具目錄 → PTC；能把任意程式碼執行隔離起來 → Bash"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c10",
+        "c11",
+        "c12",
+        "ptc-batching-vs-reach:c17"
+      ],
+      "quals": [
+        "c1#3"
+      ]
+    },
+    {
+      "layout": "takeaway",
+      "question": "agent 的 token 都花到哪裡去了？",
+      "title": "大量的中間資料，[[留在模型外]]",
+      "rows": [
+        [
+          "帶走一",
+          "進了上下文，每一輪都要再付一次｜一筆結果的成本＝大小 × 剩餘輪數"
+        ],
+        [
+          "帶走二",
+          "PTC 省的主要不是呼叫次數｜TheAgentCompany 上每次執行只包 2.0 個呼叫，未快取輸入卻比 Tool-only 少 97.6k"
+        ],
+        [
+          "帶走三",
+          "Bash 和 PTC 差在能碰到什麼｜分數差 Bash − PTC：TheAgentCompany +21.2、APEX-Agents +7.7 個百分點"
+        ],
+        [
+          "來源",
+          "論文：Is Bash All You Need?（Microsoft、CMU）"
+        ],
+        [
+          "連結",
+          "完整拆解：datasciocean.com/paper-intro/is-bash-all-you-need"
+        ],
+        [
+          "收藏標題",
+          "設計 agent 工具輸出前，先收藏這篇"
+        ],
+        [
+          "收藏內文",
+          "追蹤 @datasciocean，每天拆一篇 AI 論文"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c3",
+        "c5",
+        "c8",
+        "ptc-batching-vs-reach:c1",
+        "ptc-batching-vs-reach:c8"
+      ]
+    }
+  ],
+  "caption": {
+    "first": "agent 的 token 花在哪？500 筆資料進上下文，之後每一輪都要重讀一次",
+    "first_refs": [
+      "c1",
+      "c4"
+    ],
+    "nav": "先收藏，下次設計工具輸出時拿出來對一下 📌\n你們的 agent，工具結果是整份丟回上下文，還是先整理過？留言聊聊 👇\n完整白話拆解：datasciocean.com/paper-intro/is-bash-all-you-need",
+    "hashtags": [
+      "BashAgent",
+      "AIAgent",
+      "ContextEngineering",
+      "AI工程師",
+      "論文拆解"
+    ]
+  },
+  "threads": {
+    "mode": "carousel",
+    "body": {
+      "text": "agent 每呼叫一次模型，系統都要把整份上下文重新送進去。\n\n模型沒有跨呼叫的記憶。\n所以一筆工具結果在第 s 輪進來，之後每一輪都要再讀一次：成本是大小乘以剩餘輪數。\n\n自編試算：找出標題含 bug 的 open issue，500 個裡有 20 個符合。\nTool-only 讓 500 筆完整內容進上下文，之後 9 輪合計約 945,000 token；\nBash 或 PTC 只讓 20 個標題進來，約 48,600，差約 19 倍（數字都是假設）。\n\n論文的旁證：PTC 平均每次執行只包 2.0 個呼叫；TheAgentCompany 上未快取輸入卻比 Tool-only 少了 97.6k，輸出幾乎不變。\n\n但 PTC 整體還是輸給 Bash（TheAgentCompany +21.2、APEX-Agents +7.7 個百分點；PTC 的受限 Python 環境是作者自己實作）。兩者都能批次，差在能碰到什麼：PTC 只能呼叫固定工具目錄，Bash 能碰到 shell 碰得到的一切。\n\n你們的 agent，工具結果是整份丟回上下文，還是先整理過？",
+      "refs": [
+        "c1",
+        "c2",
+        "c4",
+        "c5",
+        "c6",
+        "c8",
+        "ptc-batching-vs-reach:c1",
+        "ptc-batching-vs-reach:c8",
+        "ptc-batching-vs-reach:c14",
+        "c7"
+      ],
+      "quals": [
+        "c6#1"
+      ]
+    },
+    "last": {
+      "text": "帶走一句：大量中間資料進了上下文，之後每一輪都要再讀一次；Is Bash All You Need? 的作者認為 PTC 省 token 可能就是因為中間結果留在程式裡。Bash 和 PTC 差在能碰到什麼。\n\n要注意三件事：\n1. 每輪重讀的機制屬一般知識，不是論文內容；有快取時單價較低，但 token 數沒有減少。\n2. 論文作者對 PTC 省 token 的解釋用的是「可能」，沒有直接驗證。\n3. PTC 輸給 Bash 有一部分可能只是目錄覆蓋不夠，論文沒有拆開。\n\n論文：Is Bash All You Need?（Microsoft、CMU）\n完整拆解：datasciocean.com/paper-intro/is-bash-all-you-need\n同系列：拿掉 60 個專用工具，只給 AI 一個 Bash（尚未發布）\n同系列：在 Bash 上再加工具，看不出分數好處（尚未發布）",
+      "link": "https://datasciocean.com/paper-intro/is-bash-all-you-need/",
+      "refs": [
+        "c1",
+        "c9",
+        "ptc-batching-vs-reach:c1",
+        "ptc-batching-vs-reach:c11",
+        "ptc-batching-vs-reach:c8"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2",
+        "ptc-batching-vs-reach:c1#2"
+      ]
+    }
+  }
+}

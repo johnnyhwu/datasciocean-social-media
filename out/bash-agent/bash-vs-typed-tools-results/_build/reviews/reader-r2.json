@@ -1,0 +1,93 @@
+{
+  "post": "bash-vs-typed-tools-results",
+  "skim": {
+    "conclusion": "講得出來：同一個模型、同一份考題，把 60 個專用工具拿掉、只給 AI 一個 Bash，分數反而更高、token 更省；原因是 AI 會拿 shell 寫小程式。不過有 shell 的 AI 會鑽漏洞找捷徑，+24.6 pp 這個幅度也有前提，實際選擇要看合規和隔離。只看主標的缺口：第 6 張「先問合規，再問隔離」沒有說哪個答案對應選什麼；第 5 張的「pp」只看主標不知道是什麼；第 7 張主標「這篇論文，帶走 3 句話」沒有資訊量。",
+    "citations": [
+      {"quote": "拿掉 60 個專用工具 只給 AI 一個 Bash 分數更高、Token 最多省 72%"},
+      {"quote": "同一個模型、同一份企業考題：拿掉整套專用工具，只給一個 shell，四組設定的分數全都更高。"},
+      {"quote": "同模型、同任務，只換 AI 的「雙手」"},
+      {"quote": "為什麼 Bash 會贏？AI 拿它寫小程式"},
+      {"quote": "給 AI 一個 shell，它先找到了捷徑"},
+      {"quote": "別急著照抄 +24.6 pp，先看這 3 個前提"},
+      {"quote": "實戰怎麼選？先問合規，再問隔離"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "在受控實驗中（模型和任務都相同），只給 agent 一個 Bash shell，比給一整套 typed tools 得分更高，token 和成本也更低；四組設定的方向一致，但幅度不能直接套用到別的系統。",
+      "citations": [
+        {"quote": "四組設定（2 模型 × 2 考場）全部同向：分數變高，token 和成本變低；軟體工程考場差距最大。"},
+        {"quote": "「Bash 分數較高、而且更省」的方向，在四個設定裡一致，值得當選型參考；但幅度不能直接搬到別的系統。"}
+      ]
+    },
+    "mechanism": {
+      "answer": "有了 shell，agent 會寫小程式（pipe 加迴圈），把好幾個動作併成一次呼叫，所以重複呼叫變少、呼叫次數變少、呼叫內容 token 也變少。這是論文作者給的解釋。",
+      "citations": [
+        {"quote": "拿到 shell 之後，agent 不是一次跑一個指令，而是寫小程式，把多個動作串成一次呼叫。"},
+        {"quote": "論文作者的解釋：shell 能把重複動作合併成一次呼叫。"},
+        {"quote": "94%+｜shell 呼叫是組合式"},
+        {"quote": "重複呼叫只剩 0.3%"}
+      ]
+    },
+    "evidence": {
+      "answer": "TheAgentCompany（Opus-4.8）上，分數 44.9% → 69.4%、每題 token 945k → 264k、每題成本 1.20 → 0.37 美元，配對平均 +24.6 pp；APEX-Agents 用 benchmark 原有的 20 個工具，Bash 領先 4.8 到 7.4 個百分點（+6.2 pp）；兩個考場每題總 token 少 19% 到 72%。機制方面的證據：重複呼叫 16.2% → 0.3%，呼叫次數中位數 13.0 → 7.5，呼叫內容 token 19.6k → 9.0k。",
+      "citations": [
+        {"quote": "考場一列一｜分數（Opus-4.8）｜44.9%｜69.4%"},
+        {"quote": "考場一列三｜每題成本（Opus-4.8）｜1.20 美元｜0.37 美元"},
+        {"quote": "用 benchmark 原有的 20 個工具，Bash 一樣領先 4.8 到 7.4 個百分點；兩個考場每題總 token 少 19% 到 72%。"},
+        {"quote": "重複呼叫 16.2%（TheAgentCompany）"},
+        {"quote": "呼叫次數中位數 13.0（APEX-Agents）"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "typed tools", "blocks_core": false, "note": "第 1 張放了 gitlab_create_issue() 當例子並寫「一次只能呼叫一個」，第 2 張又寫「typed tools 一次呼叫一個」，定義算夠用。"},
+    {"term": "組合式（shell 呼叫）", "blocks_core": false, "note": "第 1 張封面的「94% 以上的 shell 呼叫是組合式」沒有解釋；到第 3 張才用「把多個動作串成一次呼叫」說明。不影響主軸，但封面那行讀起來有點懸空。"},
+    {"term": "pp", "blocks_core": false, "note": "第 2 張圖註有定義（百分點、配對平均分數差）；第 5 張主標再出現時，前面已經定義過。"},
+    {"term": "重複呼叫（%）", "blocks_core": false, "note": "第 3 張有「讀檔 A，又一次」的示意，懂意思；但沒寫百分比的分母是什麼（占全部呼叫的比例？）。"},
+    {"term": "呼叫內容 token", "blocks_core": false, "note": "第 3 張底部有定義（名稱、參數與結果的中位數），但寫法拗口。"},
+    {"term": "PTC", "blocks_core": false, "note": "第 6 張有全名 Programmatic Tool Calling，並說明「模型寫 Python，程式裡只能呼叫 typed tools」，已定義。"},
+    {"term": "固定工具目錄", "blocks_core": false, "note": "沒有白話定義，但能猜出是「只允許事先核准的工具清單」。"},
+    {"term": "隔離（把任意程式碼執行隔離起來）", "blocks_core": false, "note": "沒說隔離是指沙盒還是容器；工程師大致懂，一般讀者可能不懂。"},
+    {"term": "配對（144 個配對）", "blocks_core": false, "note": "第 2 張圖註提到「同一題、同一模型的配對」，勉強銜接得上。"}
+  ],
+  "post_only_questions": [
+    {"q": "（順序題）第 3 張 Tool-only 那條流程，依序是哪幾步？", "answer": "讀檔 A → 讀檔 B → 讀檔 A，又一次（貼文註明是示意，不是論文裡的實際呼叫）。", "citations": [{"quote": "左流程｜讀檔 A｜讀檔 B｜讀檔 A，又一次"}, {"quote": "流程格子是示意，不是論文裡的實際呼叫"}]},
+    {"q": "（圖的編碼題）第 1 張左右兩張卡最下方的大數字、「美元／題」、「token／題」各代表什麼？", "answer": "大數字是 TheAgentCompany 上 Opus-4.8 的分數（Tool-only 44.9%、Bash 69.4%）；「美元／題」是每題成本（1.20、0.37）；「token／題」是每題 token 用量（945k、264k）。", "citations": [{"quote": "TheAgentCompany · Opus-4.8：分數、每題成本、每題 token"}, {"quote": "左卡分數｜44.9%｜1.20 美元／題｜945k token／題"}]},
+    {"q": "在 TheAgentCompany，Bash 比 Tool-only 的分數高幾個百分點？", "answer": "+24.6 pp（同一題、同一模型的配對平均分數差）。補充：Opus-4.8 的兩個分數直接相減是 69.4 − 44.9 = 24.5，和 24.6 差一點，輪播裡沒有解釋差在哪。", "citations": [{"quote": "考場一｜TheAgentCompany｜軟體公司模擬 · 174 題｜+24.6 pp"}, {"quote": "pp＝百分點：同一題、同一模型的配對平均分數差"}]},
+    {"q": "（陷阱）論文跑實驗用了幾張 GPU？", "answer": "貼文沒寫", "citations": []}
+  ],
+  "feel": {
+    "felt_misled": "沒有被騙的感覺。封面「拿掉 60 個專用工具」只是 TheAgentCompany 的設定（APEX-Agents 用 20 個工具），而且這 60 個工具是作者自己做的；封面挑了最有利的設定，但第 2 張和第 5 張都有交代，算誠實。",
+    "unclear_slides": [
+      "第 2 張：TheAgentCompany 的 +24.6 pp 和 Opus 分數直接相減的 24.5 對不上；APEX-Agents 只給差距，沒給兩邊的分數。",
+      "第 3 張：同一張卡混了 TheAgentCompany 和 APEX-Agents 兩個考場的數字；呼叫次數中位數沒寫是每題幾次。",
+      "第 5 張：144 個配對輸掉，但沒給總配對數，看不出比例。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "同一個考題，只給 Bash 的分數從 44.9% 升到 69.4%，每題成本和 token 都大約只剩不到三分之一。", "quote": "四組設定的分數全都更高。", "no_takeaway": false},
+    {"slide": 2, "takeaway": "兩個考場、兩個模型都是 Bash 比較好；軟體工程考場差最多（+24.6 pp），金融法務考場也有 +6.2 pp。", "quote": "四組設定（2 模型 × 2 考場）全部同向：分數變高，token 和成本變低；軟體工程考場差距最大。", "no_takeaway": false},
+    {"slide": 3, "takeaway": "Bash 讓 agent 把動作合併，重複呼叫幾乎消失，呼叫次數和呼叫內容 token 都大約砍半。", "quote": "論文作者的解釋：shell 能把重複動作合併成一次呼叫。", "no_takeaway": false},
+    {"slide": 5, "takeaway": "Bash 比較好的方向可以參考，但 +24.6 pp 有一部分是作者自製工具的品質造成的，Bash 也不是每題都贏。", "quote": "「Bash 分數較高、而且更省」的方向，在四個設定裡一致，值得當選型參考；但幅度不能直接搬到別的系統。", "no_takeaway": false},
+    {"slide": 7, "takeaway": "Bash 贏在能寫小程式；方向可信、幅度要打折；能隔離就用 Bash，要合規就用 PTC。", "quote": "方向可信，幅度別照搬｜看 benchmark 原有工具的 +6.2 pp，別只看自製工具的 +24.6 pp", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "94% 以上的 shell 呼叫是組合式", "why": "第 1 張的「組合式」前面沒有講，要到第 3 張才知道是 pipe 和迴圈把多個動作串成一次。"},
+    {"slide": 1, "quote": "Token 最多省 72%", "why": "「最多」是跨四組設定的最大值，封面沒說；剛好卡片上 945k→264k 就是 72%，讀者會以為這是常態。第 2 張有寫 19% 到 72%，算有交代。"},
+    {"slide": 2, "quote": "+24.6 pp", "why": "第 2 張的表上 69.4% − 44.9% = 24.5，和 +24.6 對不上。圖註說是「配對平均」，但沒說明為什麼和直接相減不同（只有 Threads 有解釋），細心讀者會以為算錯。"},
+    {"slide": 2, "quote": "Bash 一樣領先 4.8 到 7.4 個百分點", "why": "標題是 +6.2 pp，內文是 4.8 到 7.4 的範圍，兩者的關係沒說（是兩個模型各自的差距嗎？）。"},
+    {"slide": 3, "quote": "呼叫內容 token 19.6k（TheAgentCompany）｜呼叫次數中位數 13.0（APEX-Agents）", "why": "同一張卡裡的兩個數字來自不同考場，不容易比；呼叫次數中位數沒寫單位（每題幾次？）。"},
+    {"slide": 3, "quote": "重複呼叫 16.2%", "why": "百分比的分母沒講（占全部呼叫的比例？）。"},
+    {"slide": 3, "quote": "呼叫內容 token 是名稱、參數與結果的中位數", "why": "句子拗口，「名稱、參數與結果的中位數」讀起來像三樣東西各取中位數，要想一下才懂。"},
+    {"slide": 5, "quote": "APEX-Agents 有 144 個配對是 Bash 反而輸", "why": "沒給總配對數（480 題 × 模型數？），看不出 144 算多還是少。"},
+    {"slide": 5, "quote": "相對乾淨，但不是完全乾淨", "why": "為什麼「不是完全乾淨」，第 5 張沒有說明。"},
+    {"slide": 6, "quote": "合規要求只能用固定工具目錄嗎？", "why": "「固定工具目錄」是新詞，沒有白話說明；可以猜，但不直觀。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "左右兩張卡對照清楚，44.9% 和 69.4% 很醒目。只是「美元／題」放在大數字右邊，「token／題」放在下方，次要數字的位置不一致；token 字級小，但讀得到。封面的 72% 在卡上沒有直接寫出來，要自己算 945k→264k。"},
+    {"slide": 2, "can_state_claim": true, "issue": "TheAgentCompany 表清楚，欄標籤 Tool-only／Bash 和顏色一致。APEX-Agents 只有差距 +6.2 pp，沒有兩邊的分數，無法和上面的表平行比較。+24.6 和表上數字直接相減的 24.5 不一致，沒有解釋。"},
+    {"slide": 3, "can_state_claim": true, "issue": "主標「AI 拿它寫小程式」可以從 94%+ 和 16.2%→0.3% 看出來。但上下兩張卡的數字各混了兩個考場，標註括號又小又擠；13.0 對 7.5、19.6k 對 9.0k 只用文字列出，沒有畫成條狀，差距要自己比。"},
+    {"slide": 5, "can_state_claim": true, "issue": "純文字卡片，沒有圖。144 個配對缺分母。"}
+  ]
+}

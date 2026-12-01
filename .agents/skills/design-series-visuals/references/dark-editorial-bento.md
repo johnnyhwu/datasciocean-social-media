@@ -1,6 +1,6 @@
 # Dark Editorial × Bento 視覺系統（2026-11-30 起新系列與獨立貼文首選）
 
-> 源自實測標竿：`out/standalone/bash-vs-typed-tools-results/`（視覺與敘事標竿）與 `standalone/pairwise-eval-swap-order-twice/render_slides.py`（spec 驅動＋內建程式 B 工程標竿）。
+> 源自實測標竿：`out/bash-agent/bash-vs-typed-tools-results/`（視覺與敘事標竿）與 `.agents/skills/make-social-post/scripts/bento.py`（共用 spec 驅動渲染核心＋內建程式 B，2026-12-01 從 pairwise 貼文抽出；各系列只寫自己的 `series/<id>/render_slides.py`，例：`series/bash-agent/`、`series/tasteful-agent/`）。
 > 目標：徹底解決過去淡米色講義感在 IG / Threads 動態牆上缺乏停滑力、字太密、收藏率低的問題，同時確保完全自動化檢查與審查 100% 覆蓋。
 
 ## 1. 核心視覺哲學
@@ -51,7 +51,7 @@
 
 ## 5. 自訂 `render_slides.py` 工程鐵則（必做，不可省略）
 
-獨立貼文或新系列若自寫 `render_slides.py` 實作 Dark Editorial × Bento，**必須**符合以下四項工程規格（參考 `pairwise-eval-swap-order-twice/render_slides.py`）：
+獨立貼文或新系列若自寫 `render_slides.py` 實作 Dark Editorial × Bento，**必須**符合以下四項工程規格（**直接 import 共用核心 `.agents/skills/make-social-post/scripts/bento.py`**，它已實作這四項；回歸測試 `tests/test_bento.py`）：
 
 1. **單一真相來源（100% 從 `spec.json` 讀字）**：圖上每一段文字（主標、副標、卡片標題與內容、圖註、結論條、CTA）都從 `_build/spec.json` 的 `title`／`body`／`question`／`note`／`rows` 讀取，腳本內只保留版型與極簡結構文字（頁碼、翻頁提示）。`spec.json` 裡若有未用到的 `rows` key，腳本必須直接報錯，確保程式 A 與審查者看到的文字 100% 覆蓋圖上所有字。
 2. **Playwright 以 `file://` 載入內嵌字型**：一律先把每張 HTML 寫到 `_build/html/NN.html`，再呼叫 `page.goto(hp.as_uri(), wait_until="load")` 與 `page.evaluate("() => document.fonts.ready")`，並以 `document.fonts.check("700 40px NotoTC") && document.fonts.check("400 40px NotoTC")` 驗證。**禁止使用 `page.set_content(...)`**（`about:blank` 下載入 `file://` `@font-face` 會靜默退回系統字型）。

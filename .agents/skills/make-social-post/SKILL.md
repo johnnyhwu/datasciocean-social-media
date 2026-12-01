@@ -84,5 +84,5 @@ description: 把 concept-wiki 的觀念卡做成 IG 輪播與 Threads 串文的�
 
 ## 範例
 
-- **2026-11-30 新標竿（首選參考）**：`out/standalone/bash-vs-typed-tools-results/`（Dark Editorial × Bento 視覺、7 張高完讀弧線、封面對照、作弊插曲、冷靜濾鏡、可收藏選型決策圖、Threads 工程師原生節奏）。
+- **2026-11-30 新標竿（首選參考）**：`out/bash-agent/bash-vs-typed-tools-results/`（Dark Editorial × Bento 視覺、7 張高完讀弧線、封面對照、作弊插曲、冷靜濾鏡、可收藏選型決策圖、Threads 工程師原生節奏）。
 - **既有米色系列參考**：skillopt 第 2、3 則（雙卡）、SAG 第 1～3 則（`recap`、`scoreboard`、`rails`、`gate`）、Cerebras 三則（敘事順序）、Bradley-Terry（LaTeX）。jev-cascade 寫法過時，不當範例；`tests/fixtures/` 只給測試用。

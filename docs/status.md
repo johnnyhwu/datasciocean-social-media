@@ -103,3 +103,11 @@ CLAUDE.md 只留「進行中的系列」；已發布完的系列與歷史細節�
 - 封面主標可放寬成 3 行（人，2026-10-28，`cover_title_max_lines: 3`；探照燈封面超過 2.5 行自動縮成 56px，其他風格要自己確認）。
 - 貼文不特別寫「blog 認為」「官方文件說」（人，2026-10-29）。
 - **待人決定**：`config/params.yaml` 的 `structure_text_max_chars` 與 `ai_tone_blacklist` 仍是初稿；Threads token 是否補 `threads_delete` 權限（沒有則刪除只能手動）；系列名與標題的取名偏好（memory `feedback_series_naming`）。
+
+## bash-agent「給 Agent 一個 Bash 就夠了？」（審查全過，待人 review）
+
+2026-12-01，3 則（`is-bash-all-you-need` 5 張卡合併成 3 則）：① `bash-vs-typed-tools-results`（7 張；原 2026-11-30 獨立貼文標竿，舊 spec 程式 A 29 個 ERROR、`set_content` 字型沒載入，改為 spec 驅動重做，state 重置待人 review）② `intermediate-results-out-of-context`＋`ptc-batching-vs-reach`（8 張）③ `bash-add-ons-no-detectable-gain`＋`baseline-who-built-it`（8 張；系列讀者測試封面 2 分後重做封面、刪掉與第 1 則重複的基準線頁）。四類審查全過、系列讀者測試存 `out/bash-agent/_series-reader-test.json`，等人 review 後才 `state.py ready`／`members_locked`。版型 `series/bash-agent/render_slides.py`（共用 `bento.py`）。合併理由：`series/bash-agent/series.md`。
+
+## tasteful-agent「AI 的決策品味」（審查全過，待人 review）
+
+2026-12-01，3 則（The Tasteful Agent 6 張卡合併成 3 則）：① `pairwise-eval-swap-order-twice`（7 張，PR #5 的獨立貼文併入）② `taste-bench-frontier-results`＋`taste-fork-outcome-labels`（9 張）③ `taste-privileged-teacher-distillation`＋`taste-advice-deployment-gap`＋`forward-kl-truncation-teacher-topk`（9 張）。版型 `series/tasteful-agent/render_slides.py`。四類審查全過、系列讀者測試（封面 4／3／4）存 `out/tasteful-agent/_series-reader-test.json`，等人 review 後才 `state.py ready`／`members_locked`。合併理由：`series/tasteful-agent/series.md`。

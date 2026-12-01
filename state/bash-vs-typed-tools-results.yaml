@@ -1,9 +1,0 @@
-concept: bash-vs-typed-tools-results
-formats:
-  ig_carousel:
-    status: ready
-    pack: out/standalone/bash-vs-typed-tools-results
-  threads_thread:
-    status: ready
-    pack: out/standalone/bash-vs-typed-tools-results
-posts: []

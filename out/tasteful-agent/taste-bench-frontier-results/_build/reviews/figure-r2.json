@@ -1,0 +1,63 @@
+{
+  "slides": [
+    {"slide": 4,
+     "items": [
+       {"what": "主標「14 個前沿模型，最高 59.7%」", "reproduced": "14 個前沿模型，最高 59.7%，沒有模型接近解完", "original_position": "表 Table 4 共 14 列模型；Average 欄第一列（GPT-5.6 Sol）", "original": "14 列模型；GPT-5.6 Sol Average 59.7，為該欄最高", "in_claim": "14 個前沿模型在 Taste-Bench 上最高只有 59.7%（隨機基準 25%），沒有模型接近解完", "verdict": "一致"},
+       {"what": "圖例「Taste-Bench 準確率（Average）」", "reproduced": "Taste-Bench 準確率（Average）", "original_position": "表頭第二欄", "original": "Average", "in_claim": "14 個模型的準確率（Average）", "verdict": "一致"},
+       {"what": "橫條一 GPT-5.6 Sol 59.7%", "reproduced": "GPT-5.6 Sol｜59.7%", "original_position": "第一列 Model 欄／Average 欄", "original": "GPT-5.6 Sol｜59.7", "in_claim": "最好的 GPT-5.6 Sol 59.7%", "verdict": "一致"},
+       {"what": "橫條二 GPT-5.5 59.5%", "reproduced": "GPT-5.5｜59.5%", "original_position": "第二列 Model 欄／Average 欄", "original": "GPT-5.5｜59.5", "in_claim": "其次 GPT-5.5 59.5%", "verdict": "一致"},
+       {"what": "橫條三 Claude Opus 5 55.5%", "reproduced": "Claude Opus 5｜55.5%", "original_position": "第三列 Model 欄／Average 欄", "original": "Claude Opus 5｜55.5", "in_claim": "Claude Opus 5 55.5%", "verdict": "一致"},
+       {"what": "排序關係（59.7 > 59.5 > 55.5）與長條長度比例", "reproduced": "三條由長到短，對 0–100% 軸成正比（59.7、59.5、55.5、25 各與刻度相符）", "original_position": "Average 欄第 1–3 列", "original": "59.7、59.5、55.5 依序遞減", "in_claim": "最好的 GPT-5.6 Sol 59.7%，其次 GPT-5.5 59.5%、Claude Opus 5 55.5%", "verdict": "一致"},
+       {"what": "基準條「亂猜的基準線 25%」", "reproduced": "亂猜的基準線｜25%", "original_position": "原表無此列", "original": "沒有", "in_claim": "隨機基準 25%", "verdict": "僅來自主張"},
+       {"what": "補充：計分方式（對調順序考兩次、兩次都答對才算對、亂猜 25%）", "reproduced": "計分照第 1 則：對調順序考兩次、兩次都答對才算對，亂猜的基準線是 25%。", "original_position": "原表無", "original": "沒有", "in_claim": "每一題都考兩次、把 A、B 的順序對調，兩次都答對才算對……每次各 1/2 機率亂猜的隨機基準線是 25%", "verdict": "僅來自主張"},
+       {"what": "所以呢：工程 56.9%", "reproduced": "工程 56.9%", "original_position": "第一列（GPT-5.6 Sol）Eng. 欄", "original": "56.9", "in_claim": "工程 56.9%、研究 62.5% 取 1:1 平均", "verdict": "一致"},
+       {"what": "所以呢：研究 62.5%", "reproduced": "研究 62.5%", "original_position": "第一列（GPT-5.6 Sol）Res. 欄", "original": "62.5", "in_claim": "工程 56.9%、研究 62.5% 取 1:1 平均", "verdict": "一致"},
+       {"what": "所以呢：Average 是兩類各算再 1:1 平均", "reproduced": "Average 是工程、研究兩類各算再 1:1 平均", "original_position": "第一列 Average／Eng.／Res. 欄", "original": "59.7、56.9、62.5（(56.9+62.5)/2=59.7，與印出數字相符；原表未文字說明平均方式）", "in_claim": "研究類與工程類各自算嚴格準確率後取 1:1 平均", "verdict": "僅來自主張"},
+       {"what": "所以呢：502 題直接合併 GPT-5.6 Sol 58.2%", "reproduced": "502 題直接合併算，GPT-5.6 Sol 是 58.2%", "original_position": "第一列 CC 欄", "original": "原表未印 58.2；CC 欄印 292（292/502=58.2%）", "in_claim": "502 題直接合併的嚴格準確率是 292/502 = 58.2%", "verdict": "僅來自主張"},
+       {"what": "只畫前三名、省略其餘 11 個模型與 Unparsed 等欄", "reproduced": "只列 3 個模型＋基準線；主標寫 14 個模型、最高 59.7%，無「只有」等排他說法", "original_position": "全表", "original": "14 個模型、15 欄", "in_claim": "", "verdict": "一致"}
+     ],
+     "errors": []},
+    {"slide": 5,
+     "items": [
+       {"what": "圖例「14 個模型的平均準確率」", "reproduced": "14 個模型的平均準確率", "original_position": "表最下方一列標籤", "original": "Mean over models（表內 14 列模型）", "in_claim": "14 個模型的平均準確率", "verdict": "一致"},
+       {"what": "橫條一：前綴裡已經有決定性的事實 62.3%", "reproduced": "前綴裡已經有決定性的事實｜62.3%", "original_position": "In prefix 欄、Mean over models 列", "original": "In prefix (n=158)｜62.3", "in_claim": "證據已經在前綴裡的題平均答對 62.3%", "verdict": "一致"},
+       {"what": "橫條二：前綴裡的線索合起來就夠 42.9%", "reproduced": "前綴裡的線索合起來就夠｜42.9%", "original_position": "Inferable 欄、Mean over models 列", "original": "Inferable (n=219)｜42.9", "in_claim": "隨時間跨度等級升高依序是 62.3%、42.9%、31.5%、21.0%", "verdict": "一致"},
+       {"what": "橫條三：岔路口後第一個觀察就確定 31.5%", "reproduced": "岔路口後第一個觀察就確定｜31.5%", "original_position": "Next step 欄、Mean over models 列", "original": "Next step (n=56)｜31.5", "in_claim": "隨時間跨度等級升高依序是 62.3%、42.9%、31.5%、21.0%", "verdict": "一致"},
+       {"what": "橫條四：要做更多工作才確定 21.0%", "reproduced": "要做更多工作才確定｜21.0%", "original_position": "More work 欄、Mean over models 列", "original": "More work (n=69)｜21.0", "in_claim": "要做更多工作才看得出答案的題只剩 21.0%", "verdict": "一致"},
+       {"what": "四級順序與遞減關係、長條比例", "reproduced": "由上到下 62.3 > 42.9 > 31.5 > 21.0，長條對 0–100% 軸成正比", "original_position": "表頭欄序 In prefix → Inferable → Next step → More work；Mean over models 列", "original": "62.3、42.9、31.5、21.0 依欄序遞減", "in_claim": "越晚才看得出答案的題越難", "verdict": "一致"},
+       {"what": "主標「決定性的證據出現得越晚，模型越答不準」", "reproduced": "決定性的證據出現得越晚，模型越答不準", "original_position": "Mean over models 列", "original": "平均值隨欄序遞減", "in_claim": "決定性證據出現得越晚，模型越答不準", "verdict": "一致"},
+       {"what": "補充：每題依要看多遠的未來分四級", "reproduced": "每一題依「要看到多遠的未來，才能確定答案」分成四級。", "original_position": "表頭四欄", "original": "四欄 In prefix／Inferable／Next step／More work（無文字定義）", "in_claim": "論文替每一題標註時間跨度（要看到多遠的未來，才能確定正確答案），分成四級", "verdict": "僅來自主張"},
+       {"what": "圖註：最後一級是原本最高的兩級合併；時間跨度由 GPT-5.5 標註", "reproduced": "最後一級是原本最高的兩級合併；時間跨度由 GPT-5.5 標註", "original_position": "原表無", "original": "沒有", "in_claim": "more work 是原本最高的兩級合併而成；……時間跨度的標註者是 GPT-5.5", "verdict": "僅來自主張"},
+       {"what": "省略各模型列與各欄題數 n", "reproduced": "只畫 Mean over models 一列，未標 n", "original_position": "表頭 n 值與 14 列模型", "original": "n=158/219/56/69；各模型數值", "in_claim": "", "verdict": "一致"}
+     ],
+     "errors": []},
+    {"slide": 6,
+     "items": [
+       {"what": "格子標題「14 個模型的平均準確率」", "reproduced": "14 個模型的平均準確率", "original_position": "原表 Table 4 有 14 列模型，但沒有平均列", "original": "沒有平均列", "in_claim": "14 個模型平均", "verdict": "僅來自主張"},
+       {"what": "欄／列標籤：工程、研究；平行、繞路", "reproduced": "欄：工程、研究；列：平行、繞路", "original_position": "表頭 P-Eng、P-Res、D-Eng、D-Res 欄", "original": "P-Eng、P-Res、D-Eng、D-Res（圖說：P、D 為平行、繞路，Eng、Res 為工程、研究）", "in_claim": "平行工程 58.1%、平行研究 50.9%、繞路研究 50.8%、繞路工程 35.9%", "verdict": "一致"},
+       {"what": "平行工程 58.1%", "reproduced": "58.1%", "original_position": "P-Eng 欄（14 列各模型值，無平均列）", "original": "未印平均值；14 個印出值平均約為 58.06，與 58.1 相符", "in_claim": "平行工程 58.1%", "verdict": "僅來自主張"},
+       {"what": "平行研究 50.9%", "reproduced": "50.9%", "original_position": "P-Res 欄（無平均列）", "original": "未印平均值", "in_claim": "平行研究 50.9%", "verdict": "僅來自主張"},
+       {"what": "繞路工程 35.9%", "reproduced": "35.9%（紅色強調）", "original_position": "D-Eng 欄（無平均列）", "original": "未印平均值；14 個印出值平均約為 35.92，與 35.9 相符", "in_claim": "繞路工程 35.9%", "verdict": "僅來自主張"},
+       {"what": "繞路研究 50.8%", "reproduced": "50.8%", "original_position": "D-Res 欄（無平均列）", "original": "未印平均值", "in_claim": "繞路研究 50.8%", "verdict": "僅來自主張"},
+       {"what": "四格題數 124／48／266／64", "reproduced": "平行工程 124 題、平行研究 48 題、繞路工程 266 題、繞路研究 64 題", "original_position": "原表無題數", "original": "沒有", "in_claim": "502 題分成四格：平行工程 124、繞路工程 266、平行研究 48、繞路研究 64", "verdict": "僅來自主張"},
+       {"what": "主標：工程題裡最難的是繞路，要比當時的 agent 更早看出會失敗", "reproduced": "工程題裡最難的是「繞路」：要比當時的 agent 更早看出會失敗", "original_position": "原表無文字；數值關係見上", "original": "沒有", "in_claim": "繞路工程題最難；detour 測的是「能不能比當時行動的 agent 更早看出這個方向會失敗」", "verdict": "僅來自主張"},
+       {"what": "補充：平行與繞路的定義", "reproduced": "兩次獨立嘗試走向不同方向是「平行」；同一次嘗試走錯後自己改正是「繞路」", "original_position": "原表無", "original": "沒有", "in_claim": "parallel（平行軌跡）是兩次獨立嘗試走向不同方向；detour（繞路軌跡）是同一次嘗試裡 agent 走錯後自己改正", "verdict": "僅來自主張"},
+       {"what": "所以呢：繞路工程 35.9%，其他三格都在 50% 以上；研究類平行 50.9%、繞路 50.8%", "reproduced": "落差集中在工程類：繞路工程 35.9%，其他三格都在 50% 以上；研究類的平行 50.9%、繞路 50.8%。", "original_position": "原表無平均值", "original": "沒有", "in_claim": "平行工程 58.1%、平行研究 50.9%、繞路研究 50.8%、繞路工程 35.9%；……繞路工程題最難", "verdict": "僅來自主張"}
+     ],
+     "errors": []},
+    {"slide": 7,
+     "items": [
+       {"what": "漏斗一：候選岔路口 4,657", "reproduced": "候選岔路口｜4,657", "original_position": "圖底部文字", "original": "502 QUESTIONS · 10.8% OF 4,657", "in_claim": "generator 提出的 4,657 個候選岔路口", "verdict": "一致"},
+       {"what": "漏斗二：通過出題模型自己的檢查 1,809", "reproduced": "通過出題模型自己的檢查｜1,809", "original_position": "GENERATOR RUBRIC 帶下方四格數字", "original": "658、403、562、186（合計 1,809）", "in_claim": "1,809 個通過 generator 自己依 rubric（評分準則）的檢查", "verdict": "一致"},
+       {"what": "漏斗三：通過「太簡單」過濾 729", "reproduced": "通過「太簡單」過濾｜729", "original_position": "TRIVIAL FILTER 帶下方四格數字", "original": "320、124、219、66（合計 729）", "in_claim": "729 個通過 trivial 過濾", "verdict": "一致"},
+       {"what": "漏斗四：通過「無法判定」過濾 502", "reproduced": "通過「無法判定」過濾｜502", "original_position": "底部四個方框與底部文字", "original": "266、64、124、48；502 QUESTIONS", "in_claim": "最後通過 undecidable 過濾的剩 502 題", "verdict": "一致"},
+       {"what": "階段順序與長條比例", "reproduced": "4,657 → 1,809 → 729 → 502，長條長度與數值成正比", "original_position": "由上到下 GENERATOR RUBRIC → TRIVIAL FILTER → UNDECIDABLE FILTER", "original": "同順序遞減", "in_claim": "4,657 個候選岔路口中，1,809 個……729 個……剩 502 題", "verdict": "一致"},
+       {"what": "漏斗結語：只留下 10.8%", "reproduced": "只留下 10.8%", "original_position": "圖底部文字", "original": "10.8% OF 4,657", "in_claim": "只有 10.8%", "verdict": "一致"},
+       {"what": "省略 detour／parallel 與 ENG／RES 四格分流", "reproduced": "四格合併成單一漏斗，無「只有」等排他說法", "original_position": "頂部 DETOUR MINING／PARALLEL MINING 與 ENG／RES 標籤", "original": "四格分流", "in_claim": "", "verdict": "一致"},
+       {"what": "原料一～三", "reproduced": "同一個任務的多次執行紀錄；每次執行一個可信的結果訊號；一個能讀完整軌跡、負責出題的模型", "original_position": "原圖無", "original": "沒有", "in_claim": "同一個任務的多次執行紀錄、每次執行一個可信的結果訊號（測試通過與否、評分）、一個能讀完整軌跡的 generator 模型", "verdict": "僅來自主張"},
+       {"what": "提醒：十倍候選量；裁判不能包含出題模型", "reproduced": "準備大約十倍的候選量；評分的裁判模型不能包含出題模型本身", "original_position": "原圖無", "original": "沒有", "in_claim": "所以要準備大約十倍的候選量；裁判不能包含 generator 本身", "verdict": "僅來自主張"},
+       {"what": "原料來源說明", "reproduced": "工程題是 GPT-5.4 與 GPT-5.5 的 agent 在 517 個 SWE-bench Pro 任務跑出的 2,677 條軌跡；研究題是 METR 公開的 MALT 資料集裡 47 個任務的 1,132 次執行", "original_position": "原圖無", "original": "沒有", "in_claim": "工程類原料是論文作者自己讓 GPT-5.4 與 GPT-5.5 的 agent 在 517 個 SWE-bench Pro 任務上跑出的 2,677 條有評分的軌跡；研究類原料是 47 個 AI R&D 任務的 1,132 次 agent 執行，軌跡取自 METR 公開釋出的 MALT 資料集", "verdict": "僅來自主張"}
+     ],
+     "errors": []}
+  ]
+}
