@@ -1,0 +1,130 @@
+{
+  "slides": [
+    {
+      "slide": 4,
+      "items": [
+        {
+          "what": "模型名稱（主標與格子標題）",
+          "reproduced": "GPT-5.6 Sol",
+          "original_position": "Model 欄第 1 列",
+          "original": "GPT-5.6 Sol",
+          "in_claim": "GPT-5.6 Sol 兩次都對 292 題",
+          "verdict": "一致"
+        },
+        {
+          "what": "資料集名稱與題數（格子標題「GPT-5.6 Sol 在 Taste-Bench 的 502 題」、補充「Taste-Bench 有 502 題」）",
+          "reproduced": "Taste-Bench、502 題",
+          "original_position": "原圖沒有印資料集名稱與總題數；GPT-5.6 Sol 列 CC/CW/WC/WW 四欄 292+25+29+156 加總為 502",
+          "original": "沒有直接印出（四格加總 502，與重製圖相符）",
+          "in_claim": "The Tasteful Agent 論文的 Taste-Bench（502 題、每題從兩個候選方向中選一個的評測集）",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "兩次都對（第一次對 × 第二次對）的題數",
+          "reproduced": "292 題（列：第一次對；欄：第二次對）",
+          "original_position": "GPT-5.6 Sol 列、CC 欄",
+          "original": "292",
+          "in_claim": "GPT-5.6 Sol 兩次都對 292 題",
+          "verdict": "一致"
+        },
+        {
+          "what": "只有第一次對（第一次對 × 第二次錯）的題數",
+          "reproduced": "25 題（列：第一次對；欄：第二次錯）",
+          "original_position": "GPT-5.6 Sol 列、CW 欄",
+          "original": "25（原圖欄名 CW 未說明哪一次對；對應關係由主張給出）",
+          "in_claim": "只有第一次對 25 題",
+          "verdict": "一致"
+        },
+        {
+          "what": "只有第二次對（第一次錯 × 第二次對）的題數",
+          "reproduced": "29 題（列：第一次錯；欄：第二次對）",
+          "original_position": "GPT-5.6 Sol 列、WC 欄",
+          "original": "29（原圖欄名 WC 未說明哪一次對；對應關係由主張給出）",
+          "in_claim": "只有第二次對 29 題",
+          "verdict": "一致"
+        },
+        {
+          "what": "兩次都錯（第一次錯 × 第二次錯）的題數",
+          "reproduced": "156 題（列：第一次錯；欄：第二次錯）",
+          "original_position": "GPT-5.6 Sol 列、WW 欄",
+          "original": "156",
+          "in_claim": "兩次都錯 156 題",
+          "verdict": "一致"
+        },
+        {
+          "what": "格子內的標籤「算對」「算錯」「答案跟著順序翻」",
+          "reproduced": "292 格：算對；25、29 格：答案跟著順序翻；156 格：算錯",
+          "original_position": "",
+          "original": "沒有",
+          "in_claim": "兩次都答對這題才算對；只對一次的 25 + 29 = 54 題（10.8%）答案會隨順序改變",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "嚴格準確率",
+          "reproduced": "292 / 502 = 58.2%",
+          "original_position": "原圖沒有印 58.2；GPT-5.6 Sol 列印的是 Average 59.7、Mean acc. 65.2，重製圖未使用這兩個數字",
+          "original": "沒有（58.2 未印在原圖）",
+          "in_claim": "502 題直接合併的嚴格準確率是 292/502 = 58.2%",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "亂猜基準線",
+          "reproduced": "亂猜基準線 25%",
+          "original_position": "",
+          "original": "沒有",
+          "in_claim": "所以這個指標的隨機基準線是 25%，不是 50%",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "主標與底部說明的 54 題與 10.8%",
+          "reproduced": "54 題答案跟著順序翻；25 + 29 = 54 題（10.8%）",
+          "original_position": "GPT-5.6 Sol 列 CW 25、WC 29（原圖未印 54 與 10.8%）",
+          "original": "25、29",
+          "in_claim": "只對一次的 25 + 29 = 54 題（10.8%）答案會隨順序改變",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "底部說明「只考一次的話會有一半被算成答對；嚴格計分把它們全部排除」",
+          "reproduced": "只考一次的話，這 25 + 29 = 54 題（10.8%）會有一半被算成答對；嚴格計分把它們全部排除。",
+          "original_position": "",
+          "original": "沒有",
+          "in_claim": "單考一次這些題會有一半被算成答對，嚴格計分把它們全部排除",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "底部說明「58.2% 高於亂猜的 25%」",
+          "reproduced": "58.2% 高於亂猜的 25%",
+          "original_position": "",
+          "original": "沒有",
+          "in_claim": "502 題直接合併的嚴格準確率是 292/502 = 58.2%；所以這個指標的隨機基準線是 25%，不是 50%（兩個主張數字的直接比較，未新增判斷）",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "補充的計分設定（順序每題固定、所有模型一樣、第二次反過來、沒答出 A 或 B 算錯）",
+          "reproduced": "第一次的 A、B 順序每題固定、所有模型都一樣，第二次整個反過來；沒答出 A 或 B 的算錯。",
+          "original_position": "原圖僅有 Unparsed 欄（GPT-5.6 Sol 為 0），未說明計分設定",
+          "original": "沒有",
+          "in_claim": "第一次用每題固定的種子順序呈現 A、B（所有模型共用同一個順序），第二次完全反過來，兩次都答對這題才算對，無法解析出答案的回應算錯",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "範圍：模型與資料集是否被省略或放大",
+          "reproduced": "格子標題明列 GPT-5.6 Sol 與 Taste-Bench；只畫這一個模型的一列",
+          "original_position": "整張表 14 個模型；GPT-5.6 Sol 列",
+          "original": "GPT-5.6 Sol 一列的 CC/CW/WC/WW；重製圖沒有把單一模型的數字寫成所有模型",
+          "in_claim": "用論文的數字看效果：GPT-5.6 Sol 兩次都對 292 題",
+          "verdict": "一致"
+        },
+        {
+          "what": "搬圖說原文：比對重製圖文字與 blog 圖說原文，確認沒有整段搬入",
+          "reproduced": "重製圖與補充未出現「14 個模型」「P 與 D」「Eng 與 Res」「1,004 次作答」等 blog 圖說文字",
+          "original_position": "blog 圖說原文（figure-review.md「原圖 tasteful-agent/table4.png」段落）",
+          "original": "表 3 — 14 個模型的完整結果。P 與 D 代表平行與繞路，Eng 與 Res 代表工程與研究；Unparsed 是 1,004 次作答中無法解析出答案的次數。（來源：原始論文 Table 4。）——重製圖與補充都沒有出現這段文字或其中的句子",
+          "in_claim": "",
+          "verdict": "一致"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

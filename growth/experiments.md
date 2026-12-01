@@ -12,6 +12,7 @@
 | `retrieval-recall-not-answer-quality` | 2026-12-01 | A1, A3, A4 | 調 RAG 時該看哪個分數；帶走張頁腳加追蹤邀請；9 張 |
 | `ragu-pipeline-two-stage-extraction-consolidation` | （未發布） | A1, A3, A4 | 建圖的兩趟抽取（能帶走的做法）；帶走張頁腳加追蹤邀請；8 張 |
 | `small-extractor-saturation-not-scale` | （未發布） | A3, A4 | 帶走張頁腳加追蹤邀請；8 張 |
+| `pairwise-eval-swap-order-twice` | （未發布） | A5, A6（另沿用 A3、A4） | 獨立貼文；第 2 張就放可帶走的做法（對調順序考兩次）；Threads 結尾問「你們的 pairwise judge 有做順序對調嗎？」；帶走張收藏＋追蹤 CTA；7 張 |
 
 ## 判讀紀錄
 
