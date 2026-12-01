@@ -16,3 +16,6 @@ out/**/_build/threads-progress.json
 
 # 渲染的中間 HTML（重新渲染就會產生，不追蹤）
 out/**/_build/html/
+
+# Per-repo git worktrees
+.worktrees/
