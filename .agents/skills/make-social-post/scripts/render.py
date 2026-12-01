@@ -93,7 +93,8 @@ def bind_nums(s: str) -> str:
         return "".join(p if i % 2 else bind_nums(p) for i, p in enumerate(re.split(r"(\$[^$]+\$)", s)))
     s = re.sub(r"(?<=[A-Za-z0-9])-(?=[A-Za-z0-9])", "-⁠", s)     # GPT-6、GPT-5.6：連字號後不斷行（不然會拆成「GPT-／6」）
     s = re.sub(r"(?<=[0-9%]) +(?=[\u4e00-\u9fff])", "\u00a0", s)      # 27% 的、GPT-6 單獨、1.87 秒
-    return re.sub(r"(?<=[\u4e00-\u9fff]) +(?=[0-9])", "\u00a0", s)    # 只轉 25%、費用 27%
+    s = re.sub(r"(?<=[\u4e00-\u9fff]) +(?=[0-9])", "\u00a0", s)       # 只轉 25%、費用 27%
+    return re.sub(r"(?<=[0-9%]) +(?=[×=+/])|(?<=[×=+/]) +(?=[0-9])", "\u00a0", s)  # 算式（1/2 × 1/2 = 25%）不拆行
 
 
 def title_html(s: str) -> str:
@@ -1647,7 +1648,7 @@ MEASURE_JS = r"""
     const lastLine=Math.max(...L.filter(x=>x!==null)); const lastChars=L.filter(x=>x===lastLine).length;
     const cjk=c=>/[\u4e00-\u9fff]/.test(c||''), num=c=>/[0-9.%]/.test(c||''), sp=c=>/[\s\u00a0]/.test(c||'');
     const badNum=starts.filter(i=>{let j=i-1; while(j>=0&&sp(text[j])) j--;
-      return (num(text[j])&&cjk(text[i]))||(cjk(text[j])&&/[0-9]/.test(text[i]))||(text[j]==='-'&&/[0-9A-Za-z]/.test(text[i]));}).map(i=>text.slice(Math.max(0,i-3),i+3));
+      return (num(text[j])&&cjk(text[i]))||(cjk(text[j])&&/[0-9]/.test(text[i]))||(text[j]==='-'&&/[0-9A-Za-z]/.test(text[i]))||/[×=+]/.test(text[j]||'')||/[×=]/.test(text[i]||'')||(num(text[j])&&/[+/]/.test(text[i]||''));}).map(i=>text.slice(Math.max(0,i-3),i+3));
     return {lines:cl.length,lastChars,bad,badNum,text};
   }
   const chk={}; document.querySelectorAll('.chk').forEach(e=>chk[e.id]=lines(e));

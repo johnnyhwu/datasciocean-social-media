@@ -12,7 +12,7 @@ description: 把 concept-wiki 的觀念卡做成 IG 輪播與 Threads 串文的�
 1. `git submodule update --remote`（卡要是最新的）。第一次 clone 用 `git submodule update --init --remote`。
 2. `uv sync`；Chromium 在 repo 內，沒有就 `PLAYWRIGHT_BROWSERS_PATH=$PWD/.playwright-browsers uv run playwright install chromium`（細節見 `references/setup.md`）。腳本一律 `uv run python .agents/skills/make-social-post/scripts/<name>.py`。
 3. **看現況**：`state.py status`（每個觀念各格式是 `not_tried`／`ready`／`published`、存量），再看 `out/README.md`（待發布與各系列狀態）。
-4. **（新系列／規劃時）** 跑 `series_deps.py <系列 id>`，**由 Claude 決定哪些卡合併、系列名與各則標題**（`references/batch-and-publish.md` §1），理由寫進 `series.md` 的規劃備忘；整個系列做完、人 review 成品接受後才加 `members_locked: true` 並發第 1 則。
+4. **（新系列／規劃時）** 跑 `series_deps.py <系列 id>`，**由 Claude 依資訊密度做多卡彈性合併規劃**（貼文不需跟 wiki 卡 1 對 1，面對同主題 N 張卡應彈性整併成 1～3 篇高濃度貼文，涵蓋全組重要觀念、不浪費已產出的卡，詳見 `references/batch-and-publish.md` §1），決定合併方案、系列名與各則標題，理由寫進 `series.md` 的規劃備忘；整個系列做完、人 review 成品接受後才加 `members_locked: true` 並發第 1 則。
 4b. **決定這次做哪一則**：照系列檔 `series/<id>/series.md` 的 `members` 順序，找第一個還是 `not_tried` 的觀念。
 5. 要做的觀念，**只讀它的卡**（`concept-wiki/wiki/concepts/<id>.md`），不讀 blog。同時讀 `concept-wiki/docs/card-format.md`（卡格式與 status 語意）。**卡上主張若附 `figures`，用 Read 實際打開圖檔看**（路徑 `concept-wiki/wiki/<file>`），不要只看路徑或圖說；圖只是參考，貼文要用就重製（`references/anchor-writing-rules.md`「參考圖」）。
 6. 如果這次要**發布**，先看 `references/publish-flow.md` 的「發文前的前提」。
@@ -34,7 +34,7 @@ description: 把 concept-wiki 的觀念卡做成 IG 輪播與 Threads 串文的�
 | 2 | 5～6 個大膽的 hook 候選（至少 3 種樣態），最多一次 haiku 讀者參考，**Claude 選一個放封面，候選存 `_build/hook-candidates.md`，交成品時列出** | `references/hooks.md` |
 | 3 | **先做版型規劃**（每張選好版型、圖上術語在哪張定義，`references/ig-carousel.md` §0；**卡上附了圖的主張，先看圖再決定要不要重製：圖能讓觀念更好懂就用程式重畫一張（`fig_refs`，內容以主張為準），不需要就不用**；**機制類的圖：每張先寫一句「畫面」（誰在哪、什麼被擋、什麼被補上），寫不出就換；看 `design-series-visuals/references/brand-and-layouts.md` §4.2「機制 → 圖型」，沒有合適的就發明新圖型；圖要大膽、有創意、有變化（`AGENTS.md` 圖像那條），連續兩張不同圖型；Threads 預設輪播**；**每張帶數字的圖先用 `chart-thinking` skill 想過：要比什麼、圖有沒有直接支撐主標；每張圖寫一句「比文字多給什麼」，定義與機制類預設用具體的假設例子**；獨立貼文的轉折張、延伸閱讀、導流連結、Threads 回覆打包成一個問題先問人；機制／數學類先做概念依賴表），再寫 `out/<series>/<concept>/_build/spec.json`：投影片、Threads、caption、每個區塊標引用的 claim id | `references/spec-json.md`、`references/ig-carousel.md`、`references/threads-and-caption.md`、`references/anchor-writing-rules.md` |
 | 4 | `check_a.py <spec.json>`，ERROR 清零 | `references/program-a.md` |
-| 5 | `render.py <spec.json>`，程式 B 全過；`contact_sheet.py <發布包資料夾>` 拼縮圖；**自己看一次渲染後的 PNG** | `references/program-b.md` |
+| 5 | `render.py <spec.json>`（或自訂 Dark Editorial × Bento 的 `render_slides.py`：須 100% 由 `spec.json` 讀字、用 `file://` 載入內嵌字型、內建程式 B 檢查並寫相容的 `checks-b.json` 與含 `.png` key 的 `alt-text.json`），程式 B 全過；`contact_sheet.py <發布包資料夾>` 拼縮圖；**自己逐張用 Read 看渲染後的 PNG** | `references/program-b.md`、`design-series-visuals/references/dark-editorial-bento.md` |
 | 6 | （在 `contact_sheet.py` 之後）`build_package.py <spec.json>`：產生人看的 `README.md`、`ig/post.md`、`threads/post.md`、審查用的 `_build/post-with-refs.md`／`post-reader.md`，並更新 `out/README.md` 索引 | `references/threads-and-caption.md` |
 | 7 | **先照 `references/self-check.md` 自檢**，再派忠實者、讀者（一般讀者，附圖）、編輯（附圖）；**有 `fig_refs` 再派重製圖審查者**（`references/figure-prompt.md`，看原圖＋主張＋重製圖）；`verify_faithful.py`、`verify_reader.py`、`verify_figure.py`。**審查全過就 `spec_diff.py --mark`**；之後再新增文字或改數字，用 `spec_diff.py` 列出範圍重審 | `references/review-loop.md`、`references/self-check.md` |
 | 8 | `batch_check.py <spec>...`（參數順序 = 預計發文順序） | `references/batch-and-publish.md` §4 |
