@@ -10,8 +10,8 @@
 | `cer-results-how-to-read` | 2026-11-22 | A3 | 同上 |
 | `ragu-results-peeling-confounds` | 2026-11-30 | A1, A3, A4 | 2026-11-23 重做：GraphRAG 值不值得做（系統取捨）；帶走張頁腳加追蹤邀請；7 張 |
 | `retrieval-recall-not-answer-quality` | 2026-12-01 | A1, A3, A4 | 調 RAG 時該看哪個分數；帶走張頁腳加追蹤邀請；9 張 |
-| `ragu-pipeline-two-stage-extraction-consolidation` | （未發布） | A1, A3, A4 | 建圖的兩趟抽取（能帶走的做法）；帶走張頁腳加追蹤邀請；8 張 |
-| `small-extractor-saturation-not-scale` | （未發布） | A3, A4 | 帶走張頁腳加追蹤邀請；8 張 |
+| `ragu-pipeline-two-stage-extraction-consolidation` | 2026-12-01 | A1, A3, A4 | 建圖的兩趟抽取（能帶走的做法）；帶走張頁腳加追蹤邀請；8 張 |
+| `small-extractor-saturation-not-scale` | 2026-12-01 | A3, A4 | 帶走張頁腳加追蹤邀請；8 張 |
 | `pairwise-eval-swap-order-twice` | （未發布） | A5, A6（另沿用 A3、A4） | 2026-12-01 併入系列 tasteful-agent 第 1 則；原為獨立貼文；第 2 張就放可帶走的做法（對調順序考兩次）；Threads 結尾問「你們的 pairwise judge 有做順序對調嗎？」；帶走張收藏＋追蹤 CTA；7 張 |
 | `bash-vs-typed-tools-results` | （未發布） | A1, A3, A4, A6 | 系列 bash-agent 第 1 則：真實系統怎麼搭（工具介面選型）；帶走張收藏＋追蹤 CTA；7 張；Threads 結尾問「typed tools 還是 Bash」 |
 | `intermediate-results-out-of-context` | （未發布） | A1, A3, A4, A5, A6 | 系列 bash-agent 第 2 則：工具結果該不該進上下文；第 7 張可收藏判斷規則；8 張 |
@@ -25,6 +25,7 @@
 
 | 日期 | 快照 | action | 則數 | 結果 | 狀態變化 |
 |---|---|---|---|---|---|
+| 2026-12-01 | 2026-12-01 | A1, A3, A4 | A1：3（RAGU 1～3）；A4：4（RAGU 1～4）；A3：6（CER 2、3、RAGU 1～4）；RAGU 3、4 剛發 | 追蹤數 IG 1,685（持平）、Threads 582→583。RAGU 1（1.0 天）IG 看 108、收藏 2、追蹤 0；Threads 152 看、1 分享。RAGU 2（0.6 天）IG 看 64、點進個人檔案 1（A3 以來第一次 > 0）；Threads 223 看、4 分享（CER 三則 9～12 天 126～190 看、0～2 分享）。方向：Threads 看與分享起步明顯比 CER 好（A1 方向正面）；IG 追蹤仍 0。RAGU 系列完結，3～7 天後的快照再正式判讀 A1、A3、A4，並依 plan.md 再提 A7 | — |
 | 2026-12-01 | 2026-11-30（UTC 23:35，覆寫同日稍早那份；稍早版本在 git 1a8e324） | A1, A3, A4 | A1、A4：2（RAGU 1 0.4 天、RAGU 2 剛發）；A3：4 | 追蹤數 IG 1,685、Threads 581→582。RAGU 1 0.4 天：IG 看 73、觸及 25、收藏 2、因這則追蹤 0、點進個人檔案 0；Threads 141 看、4 讚、1 分享（CER 三則 8～12 天才 125～189）。方向：Threads 起步比 CER 快，IG 追蹤仍 0；樣本太小，RAGU 前 3 則發完再判讀 A1、A4 | — |
 | 2026-11-30 | 2026-11-30 | A1, A3, A4 | A3：3（CER 2、CER 3 各 8～9 天，RAGU 1 剛發）；A1、A4：1（剛發） | 追蹤數 IG 1,687→1,685、Threads 583→581（11-22 起 8 天，各 −2）。A3 兩則 CER 8～9 天：IG 因這則追蹤 0／0、點進個人檔案 0／0，Threads 189／139 看。方向：A3 在 IG 仍看不到效果；RAGU 1 剛發（IG 看 2），下次快照才有數字，A3 滿 3 則後下一份快照判讀 | — |
 | 2026-11-22 | 2026-11-22 | A3 | 2（1 則 0.8 天、1 則剛發） | 追蹤數 IG 1,687、Threads 583，和前一份相同。A3 第 1 則（CER 2）0.8 天：IG 看 104、觸及 36、因這則追蹤 0、點進個人檔案 0；Threads 187（第 1 則 3.5 天才 123）。方向：IG 還沒有效果，Threads 略高；未滿 3 則、樣本太小，不判讀 | — |

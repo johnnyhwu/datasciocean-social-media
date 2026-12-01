@@ -20,4 +20,6 @@ posts:
   published_at: 2026-11-30T23:34:03+0000
   hook_type: 讀者心中的疑問
   mentions: []
-  backfilled: []
+  backfilled:
+  - ragu-pipeline-two-stage-extraction-consolidation
+  - small-extractor-saturation-not-scale

@@ -19,7 +19,7 @@ members:
     summary: 簡單的事小模型夠用，要推理才看模型大小
 hashtag: RAGU
 members_locked: true   # 2026-11-27 鎖定：人說 RAGU 四則都可以定案（依序 7／9／8／8 張，hook 與系列名接受）；第 1 則發布後，成員與 planned_title 都不能再動
-status: planning
+status: done   # 2026-12-01 四則全部發布（IG＋Threads），Threads 同系列回補完成
 ---
 
 # RAGU

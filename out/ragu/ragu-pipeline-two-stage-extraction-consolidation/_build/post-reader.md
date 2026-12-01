@@ -81,8 +81,10 @@ RAGU（ITMO University 團隊的開源 GraphRAG 系統）把抽取拆成兩趟�
 ### 最後一則（置頂）
 任何要 AI 指向既有東西的時候：先把允許的選項定死，再讓它選；也要確認名單涵蓋真正需要的選項。
 文章：datasciocean.com/paper-intro/ragu
-同系列：換一句提示詞 +16.9%，加一整張知識圖 +1.2%（尚未發布）
-同系列：資料撈得越多，AI 答得越好？（尚未發布）
+同系列：換一句提示詞 +16.9%，加一整張知識圖 +1.2%
+https://www.threads.com/@datasciocean/post/DgXh6vCk0hL
+同系列：資料撈得越多，AI 答得越好？
+https://www.threads.com/@datasciocean/post/DgYmCgTgfmV
 同系列：小模型夠用，是因為題目太簡單（尚未發布）
 
 ## IG caption

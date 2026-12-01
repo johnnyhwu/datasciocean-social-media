@@ -31,7 +31,10 @@ GraphRAG 要先請 AI 從文件抽出人、組織和關係；RAGU（ITMO Univers
 ```text
 讀懂並搬運資訊的元件，小模型通常夠用；但理由是題目簡單，別把它套到需要推理的環節上。
 文章：datasciocean.com/paper-intro/ragu
-同系列：換一句提示詞 +16.9%，加一整張知識圖 +1.2%（尚未發布）
-同系列：資料撈得越多，AI 答得越好？（尚未發布）
-同系列：AI 會把同一個東西寫成兩個名字（尚未發布）
+同系列：換一句提示詞 +16.9%，加一整張知識圖 +1.2%
+https://www.threads.com/@datasciocean/post/DgXh6vCk0hL
+同系列：資料撈得越多，AI 答得越好？
+https://www.threads.com/@datasciocean/post/DgYmCgTgfmV
+同系列：AI 會把同一個東西寫成兩個名字
+https://www.threads.com/@datasciocean/post/DgaEGH7AR6Z
 ```

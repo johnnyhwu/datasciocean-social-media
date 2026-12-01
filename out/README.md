@@ -4,8 +4,7 @@
 
 ## 待發布
 
-- GraphRAG 值不值得做 第 3 則：[AI 會把同一個東西寫成兩個名字](ragu/ragu-pipeline-two-stage-extraction-consolidation/README.md)
-- GraphRAG 值不值得做 第 4 則：[小模型夠用，是因為題目太簡單](ragu/small-extractor-saturation-not-scale/README.md)
+（目前沒有）
 
 ## 給 Agent 一個 Bash 就夠了？（`bash-agent`）
 
@@ -76,8 +75,8 @@
 |---|---|---|---|---|---|
 | 1 | `ragu-results-peeling-confounds` | 換一句提示詞 +16.9%，加一整張知識圖 +1.2% | 已發布 | 已發布 | [README](ragu-results-peeling-confounds/README.md) |
 | 2 | `retrieval-recall-not-answer-quality` | 資料撈得越多，AI 答得越好？ | 已發布 | 已發布 | [README](retrieval-recall-not-answer-quality/README.md) |
-| 3 | `ragu-pipeline-two-stage-extraction-consolidation` | AI 會把同一個東西寫成兩個名字 | 待發布 | 待發布 | [README](ragu-pipeline-two-stage-extraction-consolidation/README.md) |
-| 4 | `small-extractor-saturation-not-scale` | 小模型夠用，是因為題目太簡單 | 待發布 | 待發布 | [README](small-extractor-saturation-not-scale/README.md) |
+| 3 | `ragu-pipeline-two-stage-extraction-consolidation` | AI 會把同一個東西寫成兩個名字 | 已發布 | 已發布 | [README](ragu-pipeline-two-stage-extraction-consolidation/README.md) |
+| 4 | `small-extractor-saturation-not-scale` | 小模型夠用，是因為題目太簡單 | 已發布 | 已發布 | [README](small-extractor-saturation-not-scale/README.md) |
 
 ## SAG：不先建圖，查詢時才連（`sag`）
 

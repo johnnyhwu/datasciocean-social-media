@@ -21,4 +21,6 @@ posts:
   hook_type: 反直覺斷言
   mentions: []
   backfilled:
+  - ragu-pipeline-two-stage-extraction-consolidation
   - retrieval-recall-not-answer-quality
+  - small-extractor-saturation-not-scale

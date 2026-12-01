@@ -85,8 +85,7 @@ tests/                                  回歸測試 `test_*.py`（`test_bento.p
 
 ## 目前狀態（各系列進度、網址、待決事項：`docs/status.md`）
 
-- 已發布：系列 `skillopt`、`persona-aware-d2s`、`jev-cascade`、`sag`、`claude-code`、`cerebras-rag`、`llm-as-a-verifier`、`universal-rag`、`prompt-repetition`、`cer`，獨立貼文 `decision-transformer-reward-conditioning`、`bradley-terry-pairwise-preference`。模板 hash 與已發布貼文不一致是預期的（已發布的不重渲）。
-- 已定案、待發布：系列 `ragu`「GraphRAG 值不值得做」（2026-11-23 人 review 後整個重做；2026-11-27 人說四則定案：兩格式 `ready`、`members_locked`；第 1、2 則已發布（11-30、12-01）；見 `series/ragu/series.md`、`docs/status.md`）。
+- 已發布：系列 `skillopt`、`persona-aware-d2s`、`jev-cascade`、`sag`、`claude-code`、`cerebras-rag`、`llm-as-a-verifier`、`universal-rag`、`prompt-repetition`、`cer`、`ragu`（2026-12-01 完結），獨立貼文 `decision-transformer-reward-conditioning`、`bradley-terry-pairwise-preference`。模板 hash 與已發布貼文不一致是預期的（已發布的不重渲）。
 - 審查全過、待人 review（2026-12-01，Dark Editorial × Bento，共用渲染核心 `bento.py`）：系列 `bash-agent`「給 Agent 一個 Bash 就夠了？」3 則（原獨立貼文 `bash-vs-typed-tools-results` 併入為第 1 則並以 spec 驅動重做，state 已重置）、系列 `tasteful-agent`「AI 的決策品味」3 則（原獨立貼文 `pairwise-eval-swap-order-twice` 併入為第 1 則）；見各 `series/<id>/series.md`、`docs/status.md`。
 - 獨立貼文（沒有系列）：spec 寫 `series: null`，視覺在 `standalone/<觀念 id>/`，發布包在 `out/standalone/`。
 

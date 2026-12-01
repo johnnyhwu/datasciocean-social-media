@@ -1,9 +1,23 @@
 concept: small-extractor-saturation-not-scale
 formats:
   ig_carousel:
-    status: ready
-    pack: out/ragu/small-extractor-saturation-not-scale
+    status: published
   threads_thread:
-    status: ready
-    pack: out/ragu/small-extractor-saturation-not-scale
-posts: []
+    status: published
+posts:
+- post_id: small-extractor-saturation-not-scale:ig_carousel
+  format: ig_carousel
+  series_id: ragu
+  url: https://www.instagram.com/p/DgaEjL8AfYr/
+  published_at: 2026-12-01T13:20:36+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []
+- post_id: small-extractor-saturation-not-scale:threads_thread
+  format: threads_thread
+  series_id: ragu
+  url: https://www.threads.com/@datasciocean/post/DgaE0pSgdgf
+  published_at: 2026-12-01T13:22:17+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []

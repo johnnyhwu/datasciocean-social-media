@@ -96,7 +96,10 @@ CLAUDE.md 只留「進行中的系列」；已發布完的系列與歷史細節�
 - 2026-11-23 人 review 第一版（4 則）：封面上下顛倒、看不懂、不想看 → 整個重做。系列名改「GraphRAG 值不值得做」，每則只講一件事、8～9 張；封面改成字在上、圖在下；新增圖型 `dangle`（線接到不存在的點），`tokens` 加 `label_w`／`cell_pad`／`no_arrow`。規劃與理由：`series/ragu/series.md`。
 - 順序：提示詞 vs 知識圖 → 撈得多不等於答得好 → 先給名單再讓 AI 挑 → 小模型夠用是因為題目簡單。
 - 2026-11-25 四則審查全過（7／9／8／8 張）。**2026-11-27 定案**：人說四則都可以定案，兩格式標 `ready`（hook accepted）、`series.md` 加 `members_locked: true`；尚未發布，等人說「發」。
-- 第 1 則 `ragu-results-peeling-confounds` 2026-11-30 發布：IG https://www.instagram.com/p/DgXhnYak3PR/ 、Threads https://www.threads.com/@datasciocean/post/DgXh6vCk0hL 。第 2 則 `retrieval-recall-not-answer-quality` 2026-12-01 發布（UTC 11-30 23:32）：IG https://www.instagram.com/p/DgYl0iiAcHM/ 、Threads https://www.threads.com/@datasciocean/post/DgYmCgTgfmV ；已回補第 1 則 Threads。第 3～4 則 ready。
+- 第 1 則 `ragu-results-peeling-confounds` 2026-11-30 發布：IG https://www.instagram.com/p/DgXhnYak3PR/ 、Threads https://www.threads.com/@datasciocean/post/DgXh6vCk0hL 。第 2 則 `retrieval-recall-not-answer-quality` 2026-12-01 發布（UTC 11-30 23:32）：IG https://www.instagram.com/p/DgYl0iiAcHM/ 、Threads https://www.threads.com/@datasciocean/post/DgYmCgTgfmV ；已回補第 1 則 Threads。
+- 第 3 則 `ragu-pipeline-two-stage-extraction-consolidation` 2026-12-01 發布：IG https://www.instagram.com/p/DgaDz-AAUq_/ 、Threads https://www.threads.com/@datasciocean/post/DgaEGH7AR6Z 。
+- 第 4 則 `small-extractor-saturation-not-scale` 2026-12-01 發布：IG https://www.instagram.com/p/DgaEjL8AfYr/ 、Threads https://www.threads.com/@datasciocean/post/DgaE0pSgdgf 。
+- **系列完結**（2026-12-01）：四則都發布，Threads「同系列」回補完成（第 1 則補到 2、3、4 則，第 2 則補到 3、4 則，第 3 則補到第 4 則）；`series.md` `status: done`。
 
 ## 跨系列的人的決定與待決事項
 
