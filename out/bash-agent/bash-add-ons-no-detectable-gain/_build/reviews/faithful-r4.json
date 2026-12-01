@@ -1,0 +1,45 @@
+{
+  "post": "bash-add-ons-no-detectable-gain（zh-TW），第 4 輪，只審 slide01、slide07、slide08、threads.body",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "主標：在 Bash 上再加工具，分數看不出好處", "verdict": "完全支持", "card_quote": "在 Bash 上再加東西，沒看到分數好處。 typed tools 與自造工具都只是讓 token 變多", "note": "c1 主張，部落格判斷可用作者口吻；「工具」涵蓋 typed tools 與自造工具，與卡同範圍"},
+      {"text": "typed tools 是預先定義好的專用函式", "verdict": "完全支持", "card_quote": "一端是 typed tool：預先定義好名稱與參數格式的函式", "note": "名詞白話定義，與 c2 一致（撰寫者未列 c2 引用，但內容在卡上）"},
+      {"text": "或讓 agent 自造工具", "verdict": "完全支持", "card_quote": "Bash+Synthesis 是 shell 加一個持久資料夾，prompt 鼓勵 agent 把常用步驟寫成可重用腳本", "note": "c3 Bash+Synthesis 的白話說法"},
+      {"text": "token 多半變多", "verdict": "完全支持", "card_quote": "加了東西之後，每題總 token 多半變多", "note": "c9，用「多半」保留了例外；例外在第 5 張與 Threads 最後一則交代"},
+      {"text": "看不出差異，不等於沒有差異", "verdict": "完全支持", "card_quote": "「看不出差異」不等於「沒有差異」", "note": "c1 原句"},
+      {"text": "在 Bash 上再加 typed tools，分數相對純 Bash：TheAgentCompany −0.6、APEX-Agents −0.2，單位百分點", "verdict": "完全支持", "card_quote": "加 typed tools（Bash+Tool − Bash）的配對分數差：TheAgentCompany −0.6 pp [−3.0, +1.9]，APEX-Agents −0.2 pp [−2.4, +1.9]", "note": "數字、單位、比較對象（純 Bash）皆寫明"},
+      {"text": "兩個都落在誤差範圍內，看不出差別", "verdict": "完全支持", "card_quote": "這四個區間都跨過 0，看不出差異", "note": "「誤差範圍」為信賴區間的白話說法，區間細節在第 3 張"},
+      {"text": "每題總 token（TheAgentCompany／Opus-4.8）：純 Bash 264k、Bash+Tool 569k", "verdict": "完全支持", "card_quote": "例如 TheAgentCompany／Opus-4.8 從 Bash 的 264k 變成 Bash+Tool 的 569k", "note": "數字、設定、比較對象一致"}
+    ], "errors": []},
+    {"block": "第 7 張", "atoms": [
+      {"text": "小標籤：三問檢查法", "verdict": "完全支持", "card_quote": "三問檢查法。", "note": "baseline-who-built-it:c10 的 source_quote"},
+      {"text": "主標：評估任何「A 贏 B」，存下這 3 個問題", "verdict": "完全支持", "card_quote": "任何「新做法 A 贏過舊做法 B」的結果，都等於方法本身的功勞，加上 B 被做得多弱", "note": "卡 c1 與 c15（「下面這些判斷方法脫離這篇論文也成立」）支持把三問用在任何 A 贏 B；部落格判斷，作者口吻可"},
+      {"text": "問一：基準線是誰設計的？提案者自己做的基準線，要先假設它沒被調到最好", "verdict": "完全支持", "card_quote": "基準線是誰設計的？ 提案者自己做的基準線，要先假設它沒被調到最好。", "note": "逐字一致"},
+      {"text": "問二：有沒有被投入同等的力氣？同樣的 prompt 調校、超參數搜尋、工具覆蓋範圍", "verdict": "完全支持", "card_quote": "有沒有被投入同等的力氣？ 同樣的 prompt 調校、同樣的超參數搜尋、同樣的工具覆蓋範圍。", "note": "只省略重複的「同樣的」"},
+      {"text": "問三：有沒有另一個來源的基準線可以交叉驗證？兩個來源的差距差很多，代表基準線品質在影響結果", "verdict": "完全支持", "card_quote": "有沒有另一個來源的基準線可以交叉驗證？ 兩個來源給出的差距差很多，就代表基準線品質在影響結果。", "note": "等強轉述"},
+      {"text": "所以呢：報告結果時，把「同一個條件下只差一個變因」的兩組數字挑出來，那組才是方法本身的功勞", "verdict": "完全支持", "card_quote": "報告結果時，把「同一個條件下只差一個變因」的兩組數字挑出來，那組才是方法本身的功勞。", "note": "baseline-who-built-it:c12 逐字"}
+    ], "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "主標：（在 Bash 上再加東西）看不出好處，也還沒被否定", "verdict": "完全支持", "card_quote": "比這小的效果，這個實驗不能證明也不能否定", "note": "c1；另 c1 限定條件「這些好處不在分數裡，不能視為被否定」也支持「還沒被否定」"},
+      {"text": "帶走一：加 typed tools、自造工具，分數看不出好處；四個區間都跨過 0，token 多半變多", "verdict": "完全支持", "card_quote": "這四個區間都跨過 0，看不出差異", "note": "c1、c8、c9（「每題總 token 多半變多」）"},
+      {"text": "帶走二：看不出差異，不等於沒有差異；只能排除大於約 2 到 3 個百分點的好處", "verdict": "完全支持", "card_quote": "以這些區間的寬度，這個實驗只能排除大於約 2 到 3 pp 的好處", "note": "c8；pp 寫成百分點是用語"},
+      {"text": "帶走三：評估「A 贏 B」，先問基準線誰設計的、有沒有同等力氣、有沒有另一個來源可交叉驗證", "verdict": "完全支持", "card_quote": "有沒有另一個來源的基準線可以交叉驗證？", "note": "baseline-who-built-it:c9、c10 三問的縮寫，意思未變"},
+      {"text": "來源：論文 Is Bash All You Need?（Microsoft、CMU）", "verdict": "完全支持", "card_quote": "Is Bash All You Need? An Empirical Study of Tool Interfaces for Enterprise Digital Worker Agents（Microsoft、CMU", "note": "c2 書目資訊；連結、收藏、追蹤 CTA 屬結構"}
+    ], "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "開場提問：在 Bash 上再加 typed tools，分數會變高嗎？", "verdict": "完全支持", "card_quote": "在 Bash 上再加東西，沒看到分數好處。", "note": "問句 hook，答案在後文由 c1、c6 支持"},
+      {"text": "加 typed tools：TheAgentCompany −0.6 [−3.0, +1.9]、APEX-Agents −0.2 [−2.4, +1.9]（相對純 Bash 的配對分數差，百分點）", "verdict": "完全支持", "card_quote": "Bash+Tool − Bash（加 typed tools） | −0.6 pp [−3.0, +1.9] | −0.2 pp [−2.4, +1.9]", "note": "數字、區間、比較對象、單位一致"},
+      {"text": "加自造腳本：TheAgentCompany −1.6 [−3.6, +0.3]、APEX-Agents −0.2 [−2.4, +2.0]", "verdict": "完全支持", "card_quote": "Bash+Synthesis − Bash（加自造腳本） | −1.6 pp [−3.6, +0.3] | −0.2 pp [−2.4, +2.0]", "note": "一致"},
+      {"text": "四個區間都跨過 0，看不出差異", "verdict": "完全支持", "card_quote": "四個區間都跨過 0，看不出差異。", "note": "c8；python 重算四區間皆跨 0"},
+      {"text": "token 多半變多，例如 264k 變 569k（TheAgentCompany／Opus-4.8，純 Bash 對 Bash+Tool）", "verdict": "完全支持", "card_quote": "例如 TheAgentCompany／Opus-4.8 從 Bash 的 264k 變成 Bash+Tool 的 569k", "note": "c9；例外在最後一則回覆第 1 點交代"},
+      {"text": "看不出不等於沒有：以區間寬度，只能排除大於約 2 到 3 個百分點的好處", "verdict": "完全支持", "card_quote": "但「看不出」不等於「證明沒有」：以這些區間的寬度，這個實驗只能排除大於約 2 到 3 pp 的好處", "note": "c8"},
+      {"text": "評估任何「A 贏 B」先問三件事：基準線是誰設計的、有沒有被投入同等的力氣、有沒有另一個來源的基準線可以交叉驗證", "verdict": "完全支持", "card_quote": "基準線是誰設計的？ 提案者自己做的基準線，要先假設它沒被調到最好。", "note": "baseline-who-built-it:c9、c10；c15 支持套用到一般情形"},
+      {"text": "結尾提問：你們的 agent 有 exec 嗎？typed tools 還當權限邊界用嗎？", "verdict": "完全支持", "card_quote": "只要 agent 手上有 exec，typed tool 就不能單獨當作權限邊界", "note": "問句不構成事實主張，呼應 c17（第 6 張已交代且標 blog 推論）"}
+    ], "errors": []}
+  ],
+  "recalculations": [
+    {"block": "Threads 正文", "expression": "四個區間 lo<0<hi：[−3.0,+1.9]、[−2.4,+1.9]、[−3.6,+0.3]、[−2.4,+2.0]", "result": "四個皆跨過 0，與「四個區間都跨過 0」一致"},
+    {"block": "第 8 張", "expression": "區間半寬 (hi−lo)/2", "result": "2.45、2.15、1.95、2.2；「約 2 到 3 pp」是卡上 c8 的部落格考證原句，貼文照抄，未自行推導"}
+  ],
+  "gaps": []
+}

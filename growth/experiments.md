@@ -12,7 +12,12 @@
 | `retrieval-recall-not-answer-quality` | 2026-12-01 | A1, A3, A4 | 調 RAG 時該看哪個分數；帶走張頁腳加追蹤邀請；9 張 |
 | `ragu-pipeline-two-stage-extraction-consolidation` | （未發布） | A1, A3, A4 | 建圖的兩趟抽取（能帶走的做法）；帶走張頁腳加追蹤邀請；8 張 |
 | `small-extractor-saturation-not-scale` | （未發布） | A3, A4 | 帶走張頁腳加追蹤邀請；8 張 |
-| `pairwise-eval-swap-order-twice` | （未發布） | A5, A6（另沿用 A3、A4） | 獨立貼文；第 2 張就放可帶走的做法（對調順序考兩次）；Threads 結尾問「你們的 pairwise judge 有做順序對調嗎？」；帶走張收藏＋追蹤 CTA；7 張 |
+| `pairwise-eval-swap-order-twice` | （未發布） | A5, A6（另沿用 A3、A4） | 2026-12-01 併入系列 tasteful-agent 第 1 則；原為獨立貼文；第 2 張就放可帶走的做法（對調順序考兩次）；Threads 結尾問「你們的 pairwise judge 有做順序對調嗎？」；帶走張收藏＋追蹤 CTA；7 張 |
+| `bash-vs-typed-tools-results` | （未發布） | A1, A3, A4, A6 | 系列 bash-agent 第 1 則：真實系統怎麼搭（工具介面選型）；帶走張收藏＋追蹤 CTA；7 張；Threads 結尾問「typed tools 還是 Bash」 |
+| `intermediate-results-out-of-context` | （未發布） | A1, A3, A4, A5, A6 | 系列 bash-agent 第 2 則：工具結果該不該進上下文；第 7 張可收藏判斷規則；8 張 |
+| `bash-add-ons-no-detectable-gain` | （未發布） | A3, A4, A5, A6 | 系列 bash-agent 第 3 則：三問檢查法（可帶走）；9 張 |
+| `taste-bench-frontier-results` | （未發布） | A3, A4, A5, A6 | 系列 tasteful-agent 第 2 則：第 7 張「從自家 agent 紀錄挖評測題」配方；9 張 |
+| `taste-privileged-teacher-distillation` | （未發布） | A3, A4, A6 | 系列 tasteful-agent 第 3 則；9 張；Threads 結尾問截斷詞表留誰的前 K 名 |
 
 ## 判讀紀錄
 

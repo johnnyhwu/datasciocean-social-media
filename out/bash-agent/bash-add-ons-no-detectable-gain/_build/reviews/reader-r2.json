@@ -1,0 +1,128 @@
+{
+  "post": "bash-add-ons-no-detectable-gain（zh-TW，IG 輪播 9 張）",
+  "skim": {
+    "conclusion": "在 Bash 之外再加 typed tools 或自造腳本，四組比較的區間都跨過 0，分數看不出好處，token 卻多半變多；但『看不出』不等於『沒有』，只是還沒被否定。另外：agent 有 exec 時 typed tool 不能單獨當權限邊界；看到 A 贏 B 要先問基準線 B 是誰做的。講得出來。",
+    "citations": [
+      {"quote": "在 Bash 上再加工具，分數看不出好處"},
+      {"quote": "在 Bash 之外再給 typed tools（預先定義好的專用函式），或讓 agent 自造工具：配對分數差的區間都跨過 0，token 多半變多。但看不出差異，不等於沒有差異。"},
+      {"quote": "加 typed tools、加自造腳本，四個區間都跨過 0"},
+      {"quote": "看不出差異，不等於沒有差異"},
+      {"quote": "分數沒看到好處，token 卻多半變多"},
+      {"quote": "agent 有 exec 時，typed tool 不能單獨當權限邊界"},
+      {"quote": "看到 A 贏 B，先問 B 是誰做的"},
+      {"quote": "看不出好處，也還沒被否定"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "在 Bash 上再加 typed tools 或讓 agent 自造腳本，分數看不出好處、token 多半變多；但這個實驗的精度只能排除較大的好處，小的好處還沒被否定。",
+      "citations": [
+        {"quote": "在 Bash 上再加工具，分數看不出好處"},
+        {"quote": "看不出好處，也還沒被否定"}
+      ]
+    },
+    "mechanism": {
+      "answer": "貼文給的是統計上的理由：配對分數差的 95% 信賴區間跨過 0，就分不出好壞；區間的寬度決定只能排除大於約 2～3 個百分點的好處。至於『為什麼加了工具分數沒變好』的機制（例如工具為何沒幫上忙），貼文沒有；只提到加了 typed tools 後剩下的 shell 呼叫失敗率反而更高。",
+      "citations": [
+        {"quote": "橫線是 95% bootstrap 信賴區間，跨過 0 就分不出好壞。"},
+        {"quote": "以這些區間的寬度，這個實驗只能排除大於約 2 到 3 個百分點的好處；信賴區間是對任務取樣，比這小的效果，它不能證明也不能否定。"},
+        {"quote": "shell 呼叫失敗率，Bash+Tool 對純 Bash：10.8% 對 7.9%（TheAgentCompany）、9.3% 對 4.4%（APEX-Agents）。"}
+      ]
+    },
+    "evidence": {
+      "answer": "兩個測試集上四組配對分數差與區間：加 typed tools −0.6 [−3.0, +1.9]、−0.2 [−2.4, +1.9]；加自造腳本 −1.6 [−3.6, +0.3]、−0.2 [−2.4, +2.0]。token：TheAgentCompany／Opus-4.8 純 Bash 264k → Bash+Tool 569k，八格中只有一格例外。自造工具：21 個造出、12 個被再用，呼叫自造工具的任務分數差 −0.6 與 +0.1。基準線：Bash 對 Tool-only 在自製工具上 +24.6 pp、benchmark 原有工具上 +6.2 pp。",
+      "citations": [
+        {"quote": "加 typed tools · TheAgentCompany｜−0.6｜−3.0｜+1.9"},
+        {"quote": "加自造腳本 · TheAgentCompany｜−1.6｜−3.6｜+0.3"},
+        {"quote": "TheAgentCompany／Opus-4.8：純 Bash 264k → Bash+Tool 569k。八格裡只有 Bash+Synthesis（249k）這一格比純 Bash 便宜，論文也列為唯一例外。"},
+        {"quote": "TheAgentCompany 上 Opus-4.8 造了 21 個工具，12 個被再用到"},
+        {"quote": "TheAgentCompany：60 個工具是論文作者自己設計的｜+24.6 pp"},
+        {"quote": "APEX-Agents：20 個工具是 benchmark 原有的｜+6.2 pp"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "Bash+Tool", "blocks_core": false, "note": "第 1 張封面 token 圖、第 5 張就出現在數字旁，直到第 6 張才定義（『typed tools 加 exec ... 也就是論文的 Bash+Tool』）。輪播內有定義所以標 false，但封面與第 5 張讀者要猜它是『加 typed tools』那組；建議第一次出現就附一句白話。"},
+    {"term": "Bash+Synthesis", "blocks_core": true, "note": "第 5 張數字 249k 旁出現，輪播內從未定義。讀者只能猜它就是第 3 張的『自造腳本』介面，無法確認；而這是 token『唯一例外』的關鍵格。"},
+    {"term": "Tool-only", "blocks_core": true, "note": "第 7 張圖標題『Bash 對 Tool-only 的配對分數差』，+24.6／+6.2 這兩個主要數字的比較對象，輪播內沒有白話定義（第 6 張『只有 typed tools』可能就是它，但沒明講）。"},
+    {"term": "配對分數差", "blocks_core": false, "note": "封面副標與圖標題就出現，第 3 張才定義；輪播內有定義。"},
+    {"term": "95% bootstrap 信賴區間／區間", "blocks_core": false, "note": "封面『區間都跨過 0』未解釋；第 3 張給了功能性解釋『跨過 0 就分不出好壞』，夠用；bootstrap 本身沒解釋但不影響主軸。"},
+    {"term": "TheAgentCompany、APEX-Agents", "blocks_core": false, "note": "沒說它們是兩套測試集（benchmark），只在第 7 張用『benchmark 原有的』間接暗示；能從上下文猜到。"},
+    {"term": "自造工具 vs 自造腳本", "blocks_core": false, "note": "第 3 張定義了『自造腳本』，但封面、第 5、9 張改用『自造工具』，讀者會懷疑是不是兩件事。"},
+    {"term": "exec", "blocks_core": false, "note": "第 6 張主標出現，副標第一句就定義，OK。"},
+    {"term": "pp", "blocks_core": false, "note": "第 7 張『+24.6 pp』未說 pp＝百分點，但前面一直用百分點，可推得。"},
+    {"term": "八格", "blocks_core": false, "note": "第 5 張『八格裡只有…』，沒說八格是哪八格（幾種介面 × 幾個模型？）。"},
+    {"term": "任務乘模型、配對數 348 ＝ 174 × 2", "blocks_core": false, "note": "第 4 張，沒解釋 ×2 是什麼（兩個模型？），也沒解釋為什麼這代表只跑一次。"},
+    {"term": "PTC", "blocks_core": false, "note": "第 2 張前情提要，未定義，屬於前一則內容，不影響本則。"},
+    {"term": "逐格相減的範圍", "blocks_core": false, "note": "第 7 張圖註，未解釋是什麼範圍，一般讀者看不懂但不影響主軸。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "（順序題）第 6 張「exec 裡的 curl」那條路，從哪裡出發、經過什麼、最後到哪裡？",
+      "answer": "從 agent 出發，經過 exec 裡的 curl（直接打 API、繞過 typed tool 的限制），最後到達同一個 API（和 typed tool 打的是同一個）。",
+      "citations": [
+        {"quote": "起點｜agent"},
+        {"quote": "路二｜exec 裡的 curl｜直接打同一個 API，繞過限制"},
+        {"quote": "終點｜同一個 API"}
+      ]
+    },
+    {
+      "q": "（圖的編碼題）第 3 張圖上的黃色橫線、黃色圓點、綠色虛線各代表什麼？",
+      "answer": "黃色橫線＝95% bootstrap 信賴區間（貼文明講）。綠色虛線＝0 線，也就是『和純 Bash 一樣』（圖頂寫『0 ＝ 和純 Bash 一樣』，虛線正好落在 0 刻度，可推得但沒直接標『虛線』）。黃色圓點＝配對分數差的平均值（點估計）——貼文沒有明說，只能從圓點位置對上右邊第一個數字（如 −0.6）與副標『相減再取平均』推出。",
+      "citations": [
+        {"quote": "橫線是 95% bootstrap 信賴區間，跨過 0 就分不出好壞。"},
+        {"quote": "配對分數差（百分點）：0 ＝ 和純 Bash 一樣"},
+        {"quote": "配對分數差：同一題、同一模型，兩種介面的分數相減再取平均，單位是百分點。"}
+      ]
+    },
+    {
+      "q": "為什麼「區間跨過 0」不等於「沒有好處」？這個實驗最多能排除多大的好處？",
+      "answer": "因為區間有寬度：比區間寬度小的效果，這個實驗量不出來，既不能證明也不能否定（像只能量到正負 2 公斤的體重計看不出多 0.5 公斤）。它只能排除大於約 2 到 3 個百分點的好處。",
+      "citations": [
+        {"quote": "以這些區間的寬度，這個實驗只能排除大於約 2 到 3 個百分點的好處；信賴區間是對任務取樣，比這小的效果，它不能證明也不能否定。"},
+        {"quote": "不代表沒變重，只是雜訊比變化本身大"}
+      ]
+    },
+    {
+      "q": "（陷阱）agent 自造的工具裡，被再用最多次的是哪一個工具？",
+      "answer": "貼文沒寫。只寫了造了 21 個、12 個被再用到，沒有列出哪一個工具被再用最多次。",
+      "citations": [
+        {"quote": "TheAgentCompany 上 Opus-4.8 造了 21 個工具，12 個被再用到"}
+      ]
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有被封面騙的感覺。封面主標說『看不出好處』，副標就先講『看不出差異，不等於沒有差異』，內文第 3、4、9 張都兌現。唯一落差是第 6～8 張轉去講權限邊界與『A 贏 B 先問 B 是誰做的』，封面沒預告，讀起來像話題岔出去（不算欺騙，但第 7 張的 +24.6／+6.2 是 Bash 對 Tool-only，跟封面『在 Bash 上再加工具』是不同比較，容易混）。",
+    "unclear_slides": [
+      "第 4 張下方框（348 ＝ 174 × 2 那段）",
+      "第 5 張卡一（Bash+Synthesis、八格）、卡二標題『剩下的 shell 呼叫』",
+      "第 7 張（Tool-only 未定義、圖註『逐格相減』）"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "加 typed tools 在兩個測試集上分數都和純 Bash 分不出差別，token 卻翻倍以上。", "quote": "−0.6 [−3.0, +1.9]／−0.2 [−2.4, +1.9]；純 Bash 264k、Bash+Tool 569k", "no_takeaway": false},
+    {"slide": 3, "takeaway": "四組比較的區間全都包含 0，加 typed tools 或自造腳本都沒有可偵測的分數提升（點估計甚至都略負）。", "quote": "加 typed tools、加自造腳本，四個區間都跨過 0", "no_takeaway": false},
+    {"slide": 4, "takeaway": "這個實驗的精度只能排除大於約 2～3 個百分點的好處，小一點的好處它看不到。", "quote": "這個實驗只能排除大於約 2 到 3 個百分點的好處", "no_takeaway": false},
+    {"slide": 5, "takeaway": "加東西的代價是 token 變多、shell 失敗率變高，自造工具也沒換到分數。", "quote": "分數沒看到好處，token 卻多半變多", "no_takeaway": false},
+    {"slide": 7, "takeaway": "Bash 贏 Tool-only 的幅度，在作者自製工具上是 +24.6、在 benchmark 原有工具上只有 +6.2，差四倍，所以基準線是誰做的會大幅影響結論。", "quote": "差了四倍，論文沒有拆解原因；blog 推論至少一部分來自自製的基準線", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "Bash+Tool｜569k", "why": "第 1 張的 Bash+Tool 前面沒有講是什麼（第 6 張才定義），讀者得猜它就是『加 typed tools』。"},
+    {"slide": 1, "quote": "配對分數差的區間都跨過 0", "why": "第 1 張的『配對分數差』『區間』前面沒有講（第 3 張才解釋）；封面讀者可能不懂為何跨過 0 就是看不出好處。"},
+    {"slide": 3, "quote": "（圖上黃色圓點）", "why": "第 3 張圓點代表什麼前面沒有講，只說了橫線是信賴區間。"},
+    {"slide": 4, "quote": "似乎每個「任務乘模型」只跑一次（blog 的推論，論文未說明）：配對數 348 ＝ 174 × 2、960 ＝ 480 × 2，單次執行的隨機性沒有被單獨量化。", "why": "第 4 張的『×2』前面沒有講代表什麼（兩個模型？），推導『所以只跑一次』那一步也沒鋪墊；『單次執行的隨機性沒有被單獨量化』對一般讀者太抽象，也不清楚它跟『看不出差異』的關係。"},
+    {"slide": 4, "quote": "信賴區間是對任務取樣", "why": "一般讀者不懂『對任務取樣』是什麼意思、為什麼重要。"},
+    {"slide": 5, "quote": "八格裡只有 Bash+Synthesis（249k）這一格比純 Bash 便宜", "why": "第 5 張的『八格』與『Bash+Synthesis』前面都沒有講；讀者不知道是哪八格，也無法確認 Bash+Synthesis 是否就是自造腳本。"},
+    {"slide": 5, "quote": "剩下的 shell 呼叫沒有更可靠", "why": "『剩下的』指什麼前面沒有講（是指加了 typed tools 後，仍走 shell 的那些呼叫？）。"},
+    {"slide": 7, "quote": "Bash 對 Tool-only 的配對分數差", "why": "第 7 張的 Tool-only 前面沒有講是什麼；而且這是和封面主題（在 Bash 上再加工具）不同的比較，沒提醒讀者這是換了一組對照（第 2 張前情提要的第 1 則才是這組）。"},
+    {"slide": 7, "quote": "+24.6 pp 比逐格相減的範圍（最高 24.5）略高，兩邊算法不同", "why": "『逐格相減的範圍』前面沒有講，一般讀者看不懂這句圖註。"},
+    {"slide": 6, "quote": "比只有 typed tools 好很多，和純 Bash 沒有可偵測的差別。", "why": "『好很多』沒有數字或出處，在這頁是一句沒證據的斷言（可能指第 7 張的 Tool-only 數字，但前面沒有連起來）。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "區間圖清楚看得到兩條線都跨過 0；但圓點意義沒標，0 線的綠色虛線很細不太顯眼。token 長條清楚（264k vs 569k），但 Bash+Tool 在此頁未定義，且只是 TheAgentCompany／Opus-4.8 一格，標題有標明。"},
+    {"slide": 3, "can_state_claim": true, "issue": "四條區間都跨過 0 一眼可見，標籤、單位、0 的意義都有。圓點代表平均（點估計）沒有圖例；綠色 0 虛線很細，第三條（自造腳本 · TheAgentCompany，上界 +0.3）跨 0 的幅度很小，靠近看才確認。右側數字 [ , ] 格式沒說明第一個是平均、括號是區間下上界，但可推。"},
+    {"slide": 4, "can_state_claim": true, "issue": "不是數據圖，是類比卡；體重計圖示只是裝飾，類比本身好懂。"},
+    {"slide": 5, "can_state_claim": true, "issue": "純文字卡片沒有圖，數字都在句子裡，讀得懂但不如圖直觀；八格與 Bash+Synthesis 未定義。"},
+    {"slide": 7, "can_state_claim": true, "issue": "成對長條 +24.6 vs +6.2、軸從 0 起，差距一眼看得出，支撐『B 是誰做的影響很大』。上方 A＋B＋雜訊 三個膠囊是概念示意不是數據；比較對象 Tool-only 未定義是主要問題。"}
+  ]
+}

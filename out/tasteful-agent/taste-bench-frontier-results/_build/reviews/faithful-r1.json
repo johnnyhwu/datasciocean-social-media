@@ -1,0 +1,101 @@
+{
+  "post": "taste-bench-frontier-results（zh-TW）",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "最強的 AI，選對方向只有 59.7%（主標，副標限定為 14 個前沿模型）", "verdict": "完全支持", "card_quote": "14 個前沿模型在 Taste-Bench 上最高只有 59.7%（隨機基準 25%）", "note": "主標範圍由副標「14 個前沿模型最高 59.7%」限定；Average 的限定在第 4 張出現。"},
+      {"text": "把 agent 跑過的軌跡停在岔路口，只問「這兩個方向選哪個」", "verdict": "完全支持", "card_quote": "把軌跡凍結在岔路口，藏起後面所有的過程，只問模型「這兩個方向，你選哪個？」", "note": "taste-fork-outcome-labels:c3。"},
+      {"text": "亂猜是 25%", "verdict": "完全支持", "card_quote": "每次各 1/2 機率亂猜的隨機基準線是 25%", "note": "c4。"},
+      {"text": "刻度：Taste-Bench 502 題，14 個前沿模型；最強的 GPT-5.6 Sol 59.7%；解完 100%", "verdict": "完全支持", "card_quote": "最好的 GPT-5.6 Sol 59.7%", "note": "c6；502 題見 c2「造出 502 題的評測集 Taste-Bench」；100% 為解完的刻度端點。"}
+    ], "errors": []},
+    {"block": "第 3 張", "atoms": [
+      {"text": "停在岔路口出題，答案是事後結果比較好的那一邊", "verdict": "完全支持", "card_quote": "答案是事後結果比較好的那一邊", "note": "c2。"},
+      {"text": "同一個任務跑好幾次，中途會走向不同方向；把軌跡停在分歧點、藏起後面，只問模型選哪個", "verdict": "完全支持", "card_quote": "實務上，agent 系統常常對同一個任務跑好幾次，這些嘗試會在中途走向不同方向", "note": "taste-fork-outcome-labels:c3。"},
+      {"text": "前綴：任務＋岔路口之前的前文", "verdict": "部分支持", "card_quote": "題目是任務、前綴（岔路口之前的前文）、兩個候選", "note": "卡上前綴只指岔路口之前的前文，任務是與前綴並列的另一項；貼文把任務併進前綴的定義。"},
+      {"text": "候選 A 縮小模型、多訓練幾步；候選 B 維持模型大小、少訓練幾步；A 最終 loss 6.56 為答案，B 7.66 訓練跑到逾時；遮罩語言模型、loss 越低越好", "verdict": "完全支持", "card_quote": "候選 A 是縮小模型、多訓練幾步，候選 B 是維持模型大小、少訓練幾步；很多步之後，A 的最終 loss 是 6.56，B 是 7.66（B 的訓練跑到逾時）。loss 越低越好，所以答案是 A", "note": "taste-fork-outcome-labels:c6，標明是論文的例子。"},
+      {"text": "答案就是紀錄下來的結果，不需要人工標註", "verdict": "完全支持", "card_quote": "答案就是紀錄下來的結果，不需要人工標註", "note": "taste-fork-outcome-labels:c5；其限定條件（這一次誰贏）在第 8 張。"}
+    ], "errors": ["措辭與卡不同"]},
+    {"block": "第 4 張", "atoms": [
+      {"text": "14 個前沿模型，最高 59.7%，沒有模型接近解完", "verdict": "完全支持", "card_quote": "14 個前沿模型在 Taste-Bench 上最高只有 59.7%（隨機基準 25%），沒有模型接近解完", "note": "c1。"},
+      {"text": "對調順序考兩次、兩次都答對才算對，亂猜的基準線是 25%", "verdict": "完全支持", "card_quote": "每一題都考兩次、把 A、B 的順序對調，兩次都答對才算對", "note": "c4。"},
+      {"text": "GPT-5.6 Sol 59.7%、GPT-5.5 59.5%、Claude Opus 5 55.5%（Average），基準線 25%", "verdict": "完全支持", "card_quote": "最好的 GPT-5.6 Sol 59.7%，其次 GPT-5.5 59.5%、Claude Opus 5 55.5%；隨機基準 25%", "note": "c6。"},
+      {"text": "Average 是工程、研究兩類各算再 1:1 平均：工程 56.9%、研究 62.5%；502 題直接合併算 GPT-5.6 Sol 是 58.2%", "verdict": "完全支持", "card_quote": "502 題直接合併的嚴格準確率是 292/502 = 58.2%；工程 56.9%、研究 62.5%，取 1:1 平均得 59.7%", "note": "c5，帶出 c1#1、c6#2。"}
+    ], "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "決定性的證據出現得越晚，模型越答不準", "verdict": "完全支持", "card_quote": "決定性證據出現得越晚，模型越答不準", "note": "c1。"},
+      {"text": "每一題依「要看到多遠的未來，才能確定答案」分成四級", "verdict": "完全支持", "card_quote": "論文替每一題標註時間跨度（要看到多遠的未來，才能確定正確答案），分成四級", "note": "c10。"},
+      {"text": "14 個模型平均：前綴裡已經有決定性的事實 62.3%、前綴線索合起來就夠 42.9%、岔路口後第一個觀察就確定 31.5%、要做更多工作才確定 21.0%", "verdict": "完全支持", "card_quote": "14 個模型的平均準確率，隨時間跨度等級升高依序是 62.3%、42.9%、31.5%、21.0%", "note": "c11；各級名稱與 c10 定義一致。"},
+      {"text": "more work 是原本最高兩級合併", "verdict": "完全支持", "card_quote": "more work 是原本最高的兩級合併而成", "note": "c10#1。"},
+      {"text": "時間跨度由 GPT-5.5 讀過正確答案後標註", "verdict": "完全支持", "card_quote": "時間跨度的標註者是 GPT-5.5，它讀題目、前綴、兩個候選以及正確答案來判斷", "note": "c11#2。"}
+    ], "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "最難的是「繞路」題（主標，未限定工程）", "verdict": "部分支持", "card_quote": "構造（parallel／detour）的差距大於領域（工程／研究）的差距，繞路工程題最難", "note": "卡上說的是「繞路工程題最難」；繞路研究 50.8% 與平行研究 50.9% 幾乎相同，主標把最難擴大成所有繞路題。"},
+      {"text": "要比當時的 agent 更早看出會失敗", "verdict": "完全支持", "card_quote": "這個構造測的是受測模型能不能比當時行動的 agent 更早看出失敗", "note": "taste-fork-outcome-labels:c8。"},
+      {"text": "平行＝兩次獨立嘗試走向不同方向；繞路＝同一次嘗試走錯後自己改正", "verdict": "完全支持", "card_quote": "parallel（平行軌跡）是兩次獨立嘗試走向不同方向；detour（繞路軌跡）是同一次嘗試裡 agent 走錯後自己改正", "note": "c3。"},
+      {"text": "平行工程 58.1%／124 題、平行研究 50.9%／48 題、繞路工程 35.9%／266 題、繞路研究 50.8%／64 題（14 個模型平均）", "verdict": "完全支持", "card_quote": "14 個模型平均，平行工程 58.1%、平行研究 50.9%、繞路研究 50.8%、繞路工程 35.9%", "note": "c7；題數見 c3「平行工程 124、繞路工程 266、平行研究 48、繞路研究 64」。"},
+      {"text": "題目怎麼造的差距，大於工程還是研究的差距", "verdict": "完全支持", "card_quote": "構造（parallel／detour）的差距大於領域（工程／研究）的差距", "note": "c7。"},
+      {"text": "平行題比的是兩個走完的結果，繞路題要預見後果", "verdict": "完全支持", "card_quote": "兩條路都是 agent 真的走完的；detour 測的是「能不能比當時行動的 agent 更早看出這個方向會失敗」，這需要預見後果，而不是比較兩個結果", "note": "c8 部落格推論，直述、無驗證語氣，允許。"}
+    ], "errors": ["範圍被放大"]},
+    {"block": "第 7 張", "atoms": [
+      {"text": "想從自家 agent 紀錄挖評測題？存下這份配方", "verdict": "完全支持", "card_quote": "要用這套配方，需要的原料有三樣", "note": "taste-fork-outcome-labels:c19 部落格判斷。"},
+      {"text": "漏斗 4,657 → 1,809（通過 generator 自己的檢查）→ 729（通過太簡單過濾）→ 502（通過無法判定過濾），只留下 10.8%", "verdict": "完全支持", "card_quote": "generator 提出的 4,657 個候選岔路口中，1,809 個通過 generator 自己依 rubric（評分準則）的檢查，729 個通過 trivial 過濾，最後通過 undecidable 過濾的剩 502 題，只有 10.8%", "note": "taste-fork-outcome-labels:c13，重算 502/4657=10.78%。"},
+      {"text": "原料三樣：多次執行紀錄、可信的結果訊號、能讀完整軌跡的 generator", "verdict": "完全支持", "card_quote": "同一個任務的多次執行紀錄、每次執行一個可信的結果訊號（測試通過與否、評分）、一個能讀完整軌跡的 generator 模型", "note": "taste-fork-outcome-labels:c19。"},
+      {"text": "準備大約十倍的候選量；裁判不能包含 generator 本身", "verdict": "完全支持", "card_quote": "所以要準備大約十倍的候選量；裁判不能包含 generator 本身", "note": "taste-fork-outcome-labels:c14。"},
+      {"text": "工程題原料：GPT-5.4 與 GPT-5.5 的 agent 在 517 個 SWE-bench Pro 任務跑出的 2,677 條軌跡", "verdict": "完全支持", "card_quote": "工程類原料是論文作者自己讓 GPT-5.4 與 GPT-5.5 的 agent 在 517 個 SWE-bench Pro 任務上跑出的 2,677 條有評分的軌跡", "note": "taste-fork-outcome-labels:c13#1。"},
+      {"text": "研究題原料：METR 公開的 MALT 資料集裡 47 個任務的 1,132 次執行", "verdict": "完全支持", "card_quote": "研究類原料是 47 個 AI R&D 任務的 1,132 次 agent 執行，軌跡取自 METR 公開釋出的 MALT 資料集", "note": "taste-fork-outcome-labels:c13#2。"}
+    ], "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "分數裡混進了「格式」", "verdict": "完全支持", "card_quote": "分數混入了格式遵循的因素", "note": "c6#1／c7#1／c11#1。"},
+      {"text": "排名後段的 Grok 4.20 Reasoning、GPT-5.4 Mini、GPT-5.4 Nano，共有 1,004 次作答無法解析，被算成答錯", "verdict": "不支持", "card_quote": "排名後段的 Grok 4.20 Reasoning、GPT-5.4 Mini、GPT-5.4 Nano 分別有 459、112、93 次（共 1,004 次）作答無法解析而被計為答錯", "note": "卡上「共 1,004 次」是每個模型的總作答次數（分母，502 題×2），三個模型無法解析的次數是 459、112、93，加總 664；貼文把分母寫成無法解析的總數。"},
+      {"text": "標籤是「這一次誰贏」，一次的結果含有運氣，不等於期望上誰比較好", "verdict": "完全支持", "card_quote": "一次的結果含有運氣成分，所以標籤嚴格說是「這一次誰贏」，不等於「期望上誰比較好」", "note": "taste-fork-outcome-labels:c5#1；論文用過濾降低此問題的部分未提，屬可省略。"},
+      {"text": "繞路題的標籤，又更依賴出題規則與後面的過濾", "verdict": "完全支持", "card_quote": "detour 標籤的可信度，比 parallel 更依賴 generator 的規則與後面的過濾", "note": "taste-fork-outcome-labels:c8#1 部落格推論，直述允許。"},
+      {"text": "抽 100 題、172 次判斷中 170 次和自動標籤一致（98.8%）", "verdict": "部分支持", "card_quote": "有明確 A/B 判斷的 172 次判斷中，170 次與自動標籤一致（98.8%）", "note": "卡上 172 次限定為「有明確 A/B 判斷」的判斷；貼文略去，讀起來像全部判斷只有 172 次。"},
+      {"text": "審查員看過結果才判斷，驗證的不是「這個決策造成了結果差異」", "verdict": "完全支持", "card_quote": "審查員是看過結果才判斷的，所以這驗證的是「標籤和紀錄對得上」，不是「這個決策真的造成了結果差異」", "note": "taste-fork-outcome-labels:c15#1。"}
+    ], "errors": ["數字對不上", "限定條件掉了"]},
+    {"block": "第 9 張", "atoms": [
+      {"text": "AI 在長任務的岔路口選得出好方向嗎？還差得遠：最強的模型 59.7%，亂猜是 25%", "verdict": "完全支持", "card_quote": "14 個前沿模型在 Taste-Bench 上最高只有 59.7%（隨機基準 25%），沒有模型接近解完", "note": "c1；「還差得遠」對應「沒有模型接近解完」。"},
+      {"text": "題目來自 agent 自己的軌跡，停在岔路口，答案是事後結果比較好的那一邊", "verdict": "完全支持", "card_quote": "答案是事後結果比較好的那一邊", "note": "c2。"},
+      {"text": "證據在前綴裡 62.3%，要做更多工作才確定的只剩 21.0%", "verdict": "完全支持", "card_quote": "證據已經在前綴裡的題平均答對 62.3%，要做更多工作才看得出答案的題只剩 21.0%", "note": "c11。"},
+      {"text": "配方可以搬回自家：多次執行紀錄＋可信的結果訊號＋能讀完整軌跡的 generator", "verdict": "完全支持", "card_quote": "要用這套配方，需要的原料有三樣：同一個任務的多次執行紀錄、每次執行一個可信的結果訊號（測試通過與否、評分）、一個能讀完整軌跡的 generator 模型", "note": "taste-fork-outcome-labels:c19。"},
+      {"text": "論文：The Tasteful Agent（Wenbo Pan 等，2026）", "verdict": "找不到", "card_quote": "", "note": "卡上只有論文名，沒有作者與年份；屬書目資訊，請撰寫者確認是否已外部查證並標明來源非卡。"}
+    ], "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "現在的 agent 評測，大多只看最後有沒有把任務做完", "verdict": "完全支持", "card_quote": "現有的 agent 評測（例如讓 agent 修真實 GitHub 問題的 SWE-bench）屬於 end-to-end benchmark（端到端評測），只報告 agent 最後有沒有完成任務", "note": "taste-fork-outcome-labels:c2；「大多」比卡弱。"},
+      {"text": "長任務做到一半的決策，先測哪個假設、沿用哪個實作，常常就決定了成敗", "verdict": "完全支持", "card_quote": "LLM agent 做長任務時，中途的決策（先測哪個假設、沿用哪個實作）常常決定整體成敗", "note": "taste-fork-outcome-labels:c2。"},
+      {"text": "同一個任務跑好幾次，中途會走向不同方向；停在岔路口、藏起後面，只問「這兩個方向，你選哪個？」", "verdict": "完全支持", "card_quote": "出題方式是把軌跡凍結在岔路口，藏起後面所有的過程，只問模型「這兩個方向，你選哪個？」", "note": "taste-fork-outcome-labels:c3。"},
+      {"text": "答案就是事後結果比較好的那一邊，不需要人工標註", "verdict": "完全支持", "card_quote": "答案就是紀錄下來的結果，不需要人工標註", "note": "taste-fork-outcome-labels:c5 與 c2。"},
+      {"text": "14 個前沿模型最高 59.7%，亂猜是 25%，沒有模型接近解完", "verdict": "完全支持", "card_quote": "14 個前沿模型在 Taste-Bench 上最高只有 59.7%（隨機基準 25%），沒有模型接近解完", "note": "c1。"},
+      {"text": "證據越晚越答不準：前綴裡 62.3%，要做更多工作才確定的只剩 21.0%", "verdict": "完全支持", "card_quote": "證據已經在前綴裡的題平均答對 62.3%，要做更多工作才看得出答案的題只剩 21.0%", "note": "c11。"},
+      {"text": "最難的是「繞路」題", "verdict": "部分支持", "card_quote": "構造（parallel／detour）的差距大於領域（工程／研究）的差距，繞路工程題最難", "note": "卡上是繞路工程題最難；串文未限定工程，且全串沒有給出四格數字。"},
+      {"text": "要比當時的 agent 更早看出這個方向會失敗", "verdict": "完全支持", "card_quote": "這個構造測的是受測模型能不能比當時行動的 agent 更早看出失敗", "note": "taste-fork-outcome-labels:c8。"},
+      {"text": "原料三樣：多次執行紀錄、可信的結果訊號、能讀完整軌跡的 generator", "verdict": "完全支持", "card_quote": "同一個任務的多次執行紀錄、每次執行一個可信的結果訊號（測試通過與否、評分）、一個能讀完整軌跡的 generator 模型", "note": "taste-fork-outcome-labels:c19。"}
+    ], "errors": ["範圍被放大"]},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "用 agent 自己的軌跡出題，最強的模型在岔路口選對方向也只有 59.7%，亂猜是 25%", "verdict": "完全支持", "card_quote": "最好的 GPT-5.6 Sol 59.7%，其次 GPT-5.5 59.5%、Claude Opus 5 55.5%；隨機基準 25%", "note": "c6。"},
+      {"text": "59.7% 是工程、研究兩類各算再 1:1 平均；502 題直接合併算是 58.2%", "verdict": "完全支持", "card_quote": "59.7% 是 Average：工程 56.9%、研究 62.5% 取 1:1 平均；同一模型用 502 題直接合併算的嚴格準確率是 58.2%", "note": "c1#1／c5。"},
+      {"text": "排名後段的三個模型共 1,004 次作答無法解析而算錯，分數混進了格式遵循", "verdict": "不支持", "card_quote": "排名後段的 Grok 4.20 Reasoning、GPT-5.4 Mini、GPT-5.4 Nano 分別有 459、112、93 次（共 1,004 次）作答無法解析而被計為答錯，分數混入了格式遵循的因素", "note": "1,004 是每個模型的作答總次數；三個模型無法解析次數加總為 664。"},
+      {"text": "標籤是「這一次誰贏」，含有運氣", "verdict": "完全支持", "card_quote": "一次的結果含有運氣成分，所以標籤嚴格說是「這一次誰贏」", "note": "taste-fork-outcome-labels:c5#1。"},
+      {"text": "人工審查 98.8% 驗證的是標籤和紀錄對得上", "verdict": "完全支持", "card_quote": "人對標籤的 98.8% 驗證的是「自動標籤和記錄下來的結果對得上」，等於一致性檢查", "note": "taste-fork-outcome-labels:c16。"},
+      {"text": "論文：The Tasteful Agent（Wenbo Pan 等，2026）", "verdict": "找不到", "card_quote": "", "note": "書目資訊不在卡上，同第 9 張。"}
+    ], "errors": ["數字對不上"]},
+    {"block": "IG caption", "atoms": [
+      {"text": "最強的 AI 選對方向只有 59.7%？The Tasteful Agent 用軌跡出題", "verdict": "完全支持", "card_quote": "14 個前沿模型在 Taste-Bench 上最高只有 59.7%（隨機基準 25%）", "note": "下一行即限定 14 個前沿模型。"},
+      {"text": "成績單：14 個前沿模型，最高 59.7%，沒有模型接近解完", "verdict": "完全支持", "card_quote": "沒有模型接近解完", "note": "c1。"},
+      {"text": "越晚越難：決定性的證據出現得越晚，模型越答不準", "verdict": "完全支持", "card_quote": "決定性證據出現得越晚，模型越答不準", "note": "c1。"},
+      {"text": "最難的是「繞路」題：要比當時的 agent 更早看出會失敗", "verdict": "部分支持", "card_quote": "構造（parallel／detour）的差距大於領域（工程／研究）的差距，繞路工程題最難", "note": "與第 6 張同樣把繞路工程擴大為繞路題。"},
+      {"text": "造題配方、冷靜看 3 件事（各張主標摘要）", "verdict": "完全支持", "card_quote": "要用這套配方，需要的原料有三樣", "note": "結構性摘要，內容同第 7、8 張。"}
+    ], "errors": ["範圍被放大"]}
+  ],
+  "recalculations": [
+    {"block": "第 4 張", "expression": "(56.9 + 62.5) / 2", "result": "59.7"},
+    {"block": "第 4 張", "expression": "292 / 502", "result": "0.5817 → 58.2%"},
+    {"block": "第 6 張", "expression": "124 + 266 + 48 + 64", "result": "502"},
+    {"block": "第 7 張", "expression": "502 / 4657", "result": "0.1078 → 10.8%"},
+    {"block": "第 8 張／Threads 最後一則", "expression": "459 + 112 + 93", "result": "664（不是 1,004）"},
+    {"block": "第 8 張／Threads 最後一則", "expression": "502 * 2", "result": "1004（每個模型的作答總次數）"},
+    {"block": "第 8 張", "expression": "170 / 172", "result": "0.9884 → 98.8%"}
+  ],
+  "gaps": [
+    {"description": "第 3 張與 Threads 正文把「同一個任務跑好幾次、分歧前相同」寫成整個出題法；卡上說這種多次嘗試的對照只適用 parallel，detour 沒有平行分支可對照（taste-fork-outcome-labels:c1 的限定；c1 未被引用，故僅記為缺口）。", "card_quote": "這個「多次嘗試、分歧前相同」的對照只適用 parallel：detour 是同一次嘗試裡 agent 走錯後自己改正，沒有另一條平行的分支可以對照"},
+    {"description": "第 8 張人工審查的 172 次判斷，卡上限定為有明確 A/B 判斷者，貼文漏掉此限定。", "card_quote": "有明確 A/B 判斷的 172 次判斷中，170 次與自動標籤一致（98.8%）"}
+  ]
+}

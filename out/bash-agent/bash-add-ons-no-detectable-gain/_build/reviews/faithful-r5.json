@@ -1,0 +1,31 @@
+{
+  "post": "bash-add-ons-no-detectable-gain（zh-TW），本輪只審第 1 張",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "主標：在 Bash 上再加工具，分數看不出好處", "verdict": "完全支持",
+       "card_quote": "在 Bash 上再加東西，沒看到分數好處。 typed tools 與自造工具都只是讓 token 變多", "note": "「加工具」對應卡上的 typed tools 與自造工具，範圍沒有放大；部落格判斷可用作者口吻寫"},
+      {"text": "typed tools 是預先定義好的專用函式", "verdict": "完全支持",
+       "card_quote": "一端是 typed tool：預先定義好名稱與參數格式的函式", "note": "名詞的白話定義，沒有加入新的用途或範圍"},
+      {"text": "或讓 agent 自造工具（即 Bash+Synthesis）", "verdict": "完全支持",
+       "card_quote": "Bash+Synthesis 是 shell 加一個持久資料夾，prompt 鼓勵 agent 把常用步驟寫成可重用腳本，後續任務直接呼叫", "note": "卡 c1 自己也用「自造工具」一詞"},
+      {"text": "分數看不出好處，token 多半變多", "verdict": "完全支持",
+       "card_quote": "加了東西之後，每題總 token 多半變多", "note": "「多半」保留了例外，例外（Bash+Synthesis 249k）在第 5 張與 Threads 最後一則有交代"},
+      {"text": "但看不出差異，不等於沒有差異", "verdict": "完全支持",
+       "card_quote": "「看不出差異」不等於「沒有差異」", "note": "逐字對應"},
+      {"text": "在 Bash 上加 typed tools 的分數差（相對純 Bash）：TheAgentCompany −0.6、APEX-Agents −0.2，單位百分點", "verdict": "完全支持",
+       "card_quote": "加 typed tools（Bash+Tool − Bash）的配對分數差：TheAgentCompany −0.6 pp [−3.0, +1.9]，APEX-Agents −0.2 pp [−2.4, +1.9]", "note": "數字、單位與比較對象（純 Bash）都寫明"},
+      {"text": "兩個都落在誤差範圍內，看不出差別", "verdict": "完全支持",
+       "card_quote": "這四個區間都跨過 0，看不出差異", "note": "「誤差範圍」是信賴區間的白話說法；兩個區間確實跨過 0（重算確認）"},
+      {"text": "每題總 token（TheAgentCompany／Opus-4.8）：純 Bash 264k、Bash＋typed tools 569k", "verdict": "完全支持",
+       "card_quote": "例如 TheAgentCompany／Opus-4.8 從 Bash 的 264k 變成 Bash+Tool 的 569k", "note": "數字、設定、比較對象都對得上；「Bash＋typed tools」即卡上 Bash+Tool（shell 加 typed tools）"},
+      {"text": "封面整體沒有比內文說得滿", "verdict": "完全支持",
+       "card_quote": "能排除的只是「大於約 2 到 3 pp 的好處」；比這小的效果，這個實驗不能證明也不能否定。", "note": "封面副標已含「看不出差異不等於沒有差異」，2 到 3 pp 的限定在第 4、8 張與 Threads 出現；c1 的兩條 qualifiers 在第 5、6 張出現"}
+    ],
+     "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 1 張", "expression": "569/264", "result": "2.155（封面未寫倍數，僅確認 token 確實變多）"},
+    {"block": "第 1 張", "expression": "-3.0<0<1.9 且 -2.4<0<1.9", "result": "True，兩個 typed tools 區間都跨過 0，「誤差範圍內」成立"}
+  ],
+  "gaps": []
+}

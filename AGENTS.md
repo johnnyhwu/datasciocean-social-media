@@ -76,7 +76,7 @@ out/                                    發布包（程式產生）
         threads/post.md                     Threads：輪播貼文＋（有連結時）一則回覆
         _build/                             機器用：spec.json（內容規格，唯一的真相來源）、checks-b.json、審查用文字、reviewed-spec.json（審查通過版本）…
 docs/                                   status.md（各系列進度與發布網址）、stage2-token-usage.md（token 用量與流程觀察）
-tests/                                  回歸測試 `test_*.py`（`test_*_style.py` 各測一種視覺風格；`test_multicard.py` 雙卡與高密度版型；`test_figures.py` 卡上參考圖）+ fixtures/（舊貼文、系列檔與觀念卡，只給測試用）
+tests/                                  回歸測試 `test_*.py`（`test_bento.py` 共用 Bento 渲染核心；`test_*_style.py` 各測一種視覺風格；`test_multicard.py` 雙卡與高密度版型；`test_figures.py` 卡上參考圖）+ fixtures/（舊貼文、系列檔與觀念卡，只給測試用）
 ```
 
 **找東西的規則**：要發文，從 `out/README.md` 進去，打開貼文的 `README.md`；要改內容，改該貼文 `_build/spec.json`，然後依序重跑 `check_a.py` → `render.py` → `contact_sheet.py` → `build_package.py`（`contact_sheet.py` 要在 `build_package.py` 之前，README 才會有縮圖）。各腳本吃 spec.json 還是發布包資料夾不一致，常打錯，見 `make-social-post/SKILL.md`「腳本」。
@@ -87,6 +87,7 @@ tests/                                  回歸測試 `test_*.py`（`test_*_style
 
 - 已發布：系列 `skillopt`、`persona-aware-d2s`、`jev-cascade`、`sag`、`claude-code`、`cerebras-rag`、`llm-as-a-verifier`、`universal-rag`、`prompt-repetition`、`cer`，獨立貼文 `decision-transformer-reward-conditioning`、`bradley-terry-pairwise-preference`。模板 hash 與已發布貼文不一致是預期的（已發布的不重渲）。
 - 已定案、待發布：系列 `ragu`「GraphRAG 值不值得做」（2026-11-23 人 review 後整個重做；2026-11-27 人說四則定案：兩格式 `ready`、`members_locked`；第 1、2 則已發布（11-30、12-01）；見 `series/ragu/series.md`、`docs/status.md`）。
+- 審查全過、待人 review（2026-12-01，Dark Editorial × Bento，共用渲染核心 `bento.py`）：系列 `bash-agent`「給 Agent 一個 Bash 就夠了？」3 則（原獨立貼文 `bash-vs-typed-tools-results` 併入為第 1 則並以 spec 驅動重做，state 已重置）、系列 `tasteful-agent`「AI 的決策品味」3 則（原獨立貼文 `pairwise-eval-swap-order-twice` 併入為第 1 則）；見各 `series/<id>/series.md`、`docs/status.md`。
 - 獨立貼文（沒有系列）：spec 寫 `series: null`，視覺在 `standalone/<觀念 id>/`，發布包在 `out/standalone/`。
 
 ## 工作方式

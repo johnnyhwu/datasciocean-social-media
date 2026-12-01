@@ -1,0 +1,472 @@
+{
+  "series": "tasteful-agent",
+  "concept": "taste-bench-frontier-results",
+  "also_concepts": [
+    "taste-fork-outcome-labels"
+  ],
+  "lang": "zh-TW",
+  "status": "draft",
+  "style": "dark-exam-bento",
+  "latin_allow": [
+    "Wenbo",
+    "Pan",
+    "datasciocean",
+    "com",
+    "paper",
+    "intro",
+    "tasteful",
+    "agent"
+  ],
+  "hook": {
+    "style": "數字落差",
+    "title": "最強的 AI，選對方向只有 [[59.7%]]",
+    "subtitle": "把 agent 跑過的軌跡停在岔路口，只問「這兩個方向選哪個」。兩種順序都答對才算分，亂猜是 25%；14 個前沿模型最高 59.7%。",
+    "refs": [
+      "c1",
+      "c2",
+      "c6",
+      "taste-fork-outcome-labels:c3"
+    ],
+    "candidate": "T2-H1"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "最強的 AI，選對方向只有 [[59.7%]]",
+      "body": "把 agent 跑過的軌跡停在岔路口，只問「這兩個方向選哪個」。兩種順序都答對才算分，亂猜是 25%；14 個前沿模型最高 59.7%。",
+      "rows": [
+        [
+          "岔路口問題",
+          "這兩個方向，你選哪個？"
+        ],
+        [
+          "岔路口選項",
+          "A 方向｜B 方向"
+        ],
+        [
+          "刻度標題",
+          "Taste-Bench 502 題，14 個前沿模型"
+        ],
+        [
+          "標記一",
+          "亂猜｜25%"
+        ],
+        [
+          "標記二",
+          "最強的 GPT-5.6 Sol｜59.7%"
+        ],
+        [
+          "標記三",
+          "解完｜100%"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c4",
+        "c6",
+        "taste-fork-outcome-labels:c3"
+      ]
+    },
+    {
+      "layout": "recap",
+      "current": "taste-bench-frontier-results",
+      "title": "[[前情提要]]與這一則重點",
+      "refs": [
+        "結構"
+      ]
+    },
+    {
+      "layout": "context",
+      "label": "怎麼出題",
+      "title": "停在岔路口出題，\n答案是事後結果比較好的那一邊",
+      "body": "一種挖法是同一個任務跑兩次、走向不同方向（平行）；另一種是同一次執行走錯後自己改正（繞路），沒有另一條分支可以對照。把軌跡停在分歧點、藏起後面，只問模型選哪個。",
+      "rows": [
+        [
+          "前綴",
+          "任務＋前綴（岔路口之前的前文）"
+        ],
+        [
+          "岔路口",
+          "岔路口"
+        ],
+        [
+          "候選甲",
+          "候選 A｜縮小模型、多訓練幾步"
+        ],
+        [
+          "候選乙",
+          "候選 B｜維持模型大小、少訓練幾步"
+        ],
+        [
+          "藏起來",
+          "後面的過程藏起來"
+        ],
+        [
+          "結果甲",
+          "最終 loss 6.56｜✓ 答案"
+        ],
+        [
+          "結果乙",
+          "最終 loss 7.66｜訓練跑到逾時"
+        ],
+        [
+          "所以呢",
+          "答案就是紀錄下來的結果，不需要人工標註。"
+        ]
+      ],
+      "note": "論文的例子：任務是訓練一個遮罩語言模型，loss 越低越好",
+      "refs": [
+        "c2",
+        "taste-fork-outcome-labels:c3",
+        "taste-fork-outcome-labels:c5",
+        "taste-fork-outcome-labels:c6"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "成績單",
+      "title": "14 個前沿模型，最高 59.7%，\n沒有模型接近解完",
+      "body": "計分照第 1 則：對調順序考兩次、兩次都答對才算對，亂猜的基準線是 25%。",
+      "rows": [
+        [
+          "圖例",
+          "Taste-Bench 準確率（Average）"
+        ],
+        [
+          "橫條一",
+          "GPT-5.6 Sol｜59.7%"
+        ],
+        [
+          "橫條二",
+          "GPT-5.5｜59.5%"
+        ],
+        [
+          "橫條三",
+          "Claude Opus 5｜55.5%"
+        ],
+        [
+          "基準",
+          "亂猜的基準線｜25%"
+        ],
+        [
+          "所以呢",
+          "Average 是工程、研究兩類各算再 1:1 平均：工程 56.9%、研究 62.5%。502 題直接合併算，GPT-5.6 Sol 是 58.2%。"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "quals": [
+        "c1#1",
+        "c6#2"
+      ],
+      "fig_refs": [
+        "tasteful-agent/table4.png"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "越晚越難",
+      "title": "決定性的證據出現得越晚，\n模型越答不準",
+      "body": "每一題依「要看到多遠的未來，才能確定答案」分成四級。",
+      "rows": [
+        [
+          "圖例",
+          "14 個模型的平均準確率"
+        ],
+        [
+          "橫條一",
+          "前綴裡已經有決定性的事實｜62.3%"
+        ],
+        [
+          "橫條二",
+          "前綴裡的線索合起來就夠｜42.9%"
+        ],
+        [
+          "橫條三",
+          "岔路口後第一個觀察就確定｜31.5%"
+        ],
+        [
+          "橫條四",
+          "要做更多工作才確定｜21.0%"
+        ]
+      ],
+      "note": "標註者 GPT-5.5 看過正確答案才判斷；最後一級由兩級合併",
+      "refs": [
+        "c10",
+        "c11"
+      ],
+      "quals": [
+        "c10#1",
+        "c11#2"
+      ],
+      "fig_refs": [
+        "tasteful-agent/table6.png"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "最難的題",
+      "title": "工程題裡最難的是「繞路」：\n要比當時的 agent 更早看出會失敗",
+      "body": "岔路口有兩種來源：兩次獨立嘗試走向不同方向是「平行」；同一次嘗試走錯後自己改正是「繞路」。",
+      "rows": [
+        [
+          "欄一",
+          "工程"
+        ],
+        [
+          "欄二",
+          "研究"
+        ],
+        [
+          "列一",
+          "平行"
+        ],
+        [
+          "列二",
+          "繞路"
+        ],
+        [
+          "平行工程",
+          "58.1%｜124 題"
+        ],
+        [
+          "平行研究",
+          "50.9%｜48 題"
+        ],
+        [
+          "繞路工程",
+          "35.9%｜266 題"
+        ],
+        [
+          "繞路研究",
+          "50.8%｜64 題"
+        ],
+        [
+          "格子標題",
+          "14 個模型的平均準確率"
+        ],
+        [
+          "所以呢",
+          "題目怎麼造（平行／繞路）的差距，大於工程還是研究的差距；繞路工程題最難，只有 35.9%。"
+        ]
+      ],
+      "refs": [
+        "c3",
+        "c7",
+        "c8",
+        "taste-fork-outcome-labels:c7",
+        "taste-fork-outcome-labels:c8"
+      ],
+      "fig_refs": [
+        "tasteful-agent/table4.png"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "存起來 · 造題配方",
+      "title": "想從自家 agent 紀錄挖評測題？\n存下這份配方",
+      "body": "",
+      "rows": [
+        [
+          "漏斗一",
+          "候選岔路口｜4,657"
+        ],
+        [
+          "漏斗二",
+          "通過出題模型自己的檢查｜1,809"
+        ],
+        [
+          "漏斗三",
+          "通過「太簡單」過濾｜729"
+        ],
+        [
+          "漏斗四",
+          "通過「無法判定」過濾｜502"
+        ],
+        [
+          "漏斗結語",
+          "只留下 10.8%"
+        ],
+        [
+          "原料一",
+          "同一個任務的多次執行紀錄"
+        ],
+        [
+          "原料二",
+          "每次執行一個可信的結果訊號"
+        ],
+        [
+          "原料三",
+          "一個能讀完整軌跡、負責出題的模型"
+        ],
+        [
+          "提醒",
+          "準備大約十倍的候選量；過濾用的裁判模型不能包含出題模型本身"
+        ],
+        [
+          "原料來源",
+          "原料：工程題是 GPT-5.4 與 GPT-5.5 的 agent 在 517 個 SWE-bench Pro 任務跑出的 2,677 條軌跡；研究題是 METR 公開的 MALT 資料集裡 47 個任務的 1,132 次執行。"
+        ]
+      ],
+      "refs": [
+        "taste-fork-outcome-labels:c12",
+        "taste-fork-outcome-labels:c13",
+        "taste-fork-outcome-labels:c14",
+        "taste-fork-outcome-labels:c19"
+      ],
+      "quals": [
+        "taste-fork-outcome-labels:c13#1",
+        "taste-fork-outcome-labels:c13#2"
+      ],
+      "fig_refs": [
+        "tasteful-agent/figure8.png"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "冷靜看",
+      "title": "看這個 59.7% 之前，\n先知道 3 件事",
+      "body": "",
+      "rows": [
+        [
+          "濾鏡一標題",
+          "分數裡混進了「格式」"
+        ],
+        [
+          "濾鏡一內文",
+          "排名後段的 Grok 4.20 Reasoning、GPT-5.4 Mini、GPT-5.4 Nano，分別有 459、112、93 次作答無法解析，被算成答錯。"
+        ],
+        [
+          "濾鏡二標題",
+          "標籤是「這一次誰贏」"
+        ],
+        [
+          "濾鏡二內文",
+          "一次的結果含有運氣，不等於期望上誰比較好；繞路題的標籤，又更依賴出題規則與後面的過濾。"
+        ],
+        [
+          "濾鏡三標題",
+          "人工審查驗證的是「對得上」"
+        ],
+        [
+          "濾鏡三內文",
+          "抽 100 題、有明確 A/B 判斷的 172 次中，170 次和自動標籤一致（98.8%）；但審查員看過結果才判斷，驗證的不是「這個決策造成了結果差異」。"
+        ]
+      ],
+      "refs": [
+        "c6",
+        "c7",
+        "c11",
+        "taste-fork-outcome-labels:c5",
+        "taste-fork-outcome-labels:c8",
+        "taste-fork-outcome-labels:c15",
+        "taste-fork-outcome-labels:c16"
+      ],
+      "quals": [
+        "c6#1",
+        "c7#1",
+        "c11#1",
+        "taste-fork-outcome-labels:c5#1",
+        "taste-fork-outcome-labels:c8#1",
+        "taste-fork-outcome-labels:c15#1"
+      ]
+    },
+    {
+      "layout": "takeaway",
+      "question": "AI 在長任務的岔路口，選得出好方向嗎？",
+      "title": "還差得遠：最強的模型 59.7%，亂猜是 25%",
+      "rows": [
+        [
+          "帶走一",
+          "題目來自 agent 自己的軌跡｜停在岔路口，答案是事後結果比較好的那一邊"
+        ],
+        [
+          "帶走二",
+          "證據越晚出現，越答不準｜證據在前綴裡 62.3%，要做更多工作才確定的只剩 21.0%"
+        ],
+        [
+          "帶走三",
+          "配方可以搬回自家｜多次執行紀錄＋可信的結果訊號＋能讀完整軌跡的出題模型"
+        ],
+        [
+          "來源",
+          "論文：The Tasteful Agent（Wenbo Pan 等，2026；書目另查 arXiv）"
+        ],
+        [
+          "連結",
+          "完整拆解：datasciocean.com/paper-intro/tasteful-agent"
+        ],
+        [
+          "收藏標題",
+          "做 agent 評測前，先收藏這篇"
+        ],
+        [
+          "收藏內文",
+          "追蹤 @datasciocean，每天拆一篇 AI 論文"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c11",
+        "taste-fork-outcome-labels:c5",
+        "taste-fork-outcome-labels:c19"
+      ]
+    }
+  ],
+  "caption": {
+    "first": "最強的 AI 選對方向只有 59.7%？The Tasteful Agent 用軌跡出題",
+    "first_refs": [
+      "c1",
+      "c2"
+    ],
+    "nav": "先收藏，下次想從 agent 紀錄挖評測題時拿出來對一下 📌\n你們的 agent 評測，有在看中途決策，還是只看最後有沒有完成？留言聊聊 👇\n完整拆解：The Tasteful Agent 解析：用 agent 跑過的軌跡，量測並訓練 AI 的決策品味",
+    "hashtags": [
+      "TastefulAgent",
+      "AIAgent",
+      "LLM評測",
+      "AI工程師",
+      "論文拆解"
+    ]
+  },
+  "threads": {
+    "mode": "carousel",
+    "body": {
+      "text": "現在的 agent 評測，大多只看最後有沒有把任務做完。\n但長任務做到一半的決策，先測哪個假設、沿用哪個實作，常常就決定了成敗。\n\nThe Tasteful Agent 換了一種出題法：\n一種挖法是同一個任務跑兩次、中途走向不同方向；另一種是同一次執行走錯後自己改正。\n把軌跡停在岔路口、藏起後面，只問模型「這兩個方向，你選哪個？」\n答案就是事後結果比較好的那一邊，不需要人工標註。\n\n結果：14 個前沿模型最高 59.7%，亂猜是 25%，沒有模型接近解完。\n決定性的證據出現得越晚，越答不準：證據已經在前綴裡的題平均 62.3%，要做更多工作才確定的只剩 21.0%。\n工程題裡最難的是「繞路」題，要比當時的 agent 更早看出這個方向會失敗。\n\n想自己造題，原料有三樣：同一個任務的多次執行紀錄、每次一個可信的結果訊號、一個能讀完整軌跡、負責出題的模型。\n\n你們的 agent 評測，有在看中途決策嗎？還是只看最後的結果？",
+      "refs": [
+        "c1",
+        "c2",
+        "c11",
+        "taste-fork-outcome-labels:c2",
+        "taste-fork-outcome-labels:c3",
+        "taste-fork-outcome-labels:c5",
+        "taste-fork-outcome-labels:c8",
+        "taste-fork-outcome-labels:c19"
+      ],
+      "quals": []
+    },
+    "last": {
+      "text": "帶走一句：The Tasteful Agent 用 agent 自己的軌跡出題，最強的模型在岔路口選對方向也只有 59.7%，亂猜是 25%。\n\n要注意三件事：\n1. 59.7% 是工程、研究兩類各算再 1:1 平均；502 題直接合併算是 58.2%。\n2. 排名後段的三個模型分別有 459、112、93 次作答無法解析而算錯，分數混進了格式遵循。\n3. 標籤是「這一次誰贏」，含有運氣；人工審查 98.8% 驗證的是標籤和紀錄對得上。\n\n論文：The Tasteful Agent（Wenbo Pan 等，2026；書目另查 arXiv，非卡上資訊）\n完整拆解：datasciocean.com/paper-intro/tasteful-agent\n同系列：永遠只選 A 的 AI，憑什麼二選一拿 50%？（尚未發布）\n同系列：AI 的品味能訓練嗎？先問岔路口是誰找的（尚未發布）",
+      "link": "https://datasciocean.com/paper-intro/tasteful-agent/",
+      "refs": [
+        "c1",
+        "c5",
+        "c6",
+        "taste-fork-outcome-labels:c5",
+        "taste-fork-outcome-labels:c15",
+        "taste-fork-outcome-labels:c16"
+      ],
+      "quals": [
+        "c1#1",
+        "c6#1",
+        "taste-fork-outcome-labels:c5#1",
+        "taste-fork-outcome-labels:c15#1"
+      ]
+    }
+  }
+}
