@@ -114,12 +114,12 @@ def esc(s: str) -> str:
     return html.escape(s, quote=False)
 
 
-def marked(s: str) -> str:
-    """[[x]] → 綠色高亮；其他照字面（跳脫 HTML）。"""
+def marked(s: str, cls: str = "hl") -> str:
+    """[[x]] → 高亮（預設綠；封面的 50% 屬於「只考一次」，用珊瑚紅 co）；其他照字面（跳脫 HTML）。"""
     out, pos = [], 0
     for m in re.finditer(r"\[\[(.+?)\]\]", s):
         out.append(esc(s[pos:m.start()]))
-        out.append(f'<span class="hl">{esc(m.group(1))}</span>')
+        out.append(f'<span class="{cls}">{esc(m.group(1))}</span>')
         pos = m.end()
     out.append(esc(s[pos:]))
     return "".join(out).replace("\n", "<br/>")
@@ -186,7 +186,7 @@ def slide1(s: Slide, n, total):
 
     main = f"""
 <div>
-  <div class="h1 t">{marked(s.d['title'])}</div>
+  <div class="h1 t">{marked(s.d['title'], "co")}</div>
   <div class="sub t">{esc(s.d['body'])}</div>
 </div>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px;">
@@ -285,11 +285,11 @@ def slide3(s: Slide, n, total):
     <div style="position:relative; width:680px; height:26px; border-top:1px solid rgba(148,163,184,0.3); margin-top:4px; padding-top:4px;">{ticks}</div>
   </div>
 </div>
-<div style="display:grid; grid-template-columns: 390px 1fr; gap:20px; align-items:stretch;">
+<div style="display:grid; grid-template-columns: 330px 1fr; gap:20px; align-items:stretch;">
   <div class="card c-em box" style="display:flex; align-items:center; justify-content:center; padding:20px;">
-    <span class="t mono" style="font-size:40px; font-weight:700; color:#34D399; white-space:nowrap;">{esc(s.r('算式'))}</span>
+    <span class="t mono" style="font-size:34px; font-weight:700; color:#34D399; white-space:nowrap;">{esc(s.r('算式'))}</span>
   </div>
-  <div class="strip t" style="font-size:23px; display:flex; align-items:center;">{esc(s.r('所以呢'))}</div>
+  <div class="strip t" style="font-size:25px; display:flex; align-items:center;">{esc(s.r('所以呢'))}</div>
 </div>
 <div class="note t">{esc(s.d['note'])}</div>"""
     glows = '<div class="glow g-em" style="bottom:80px; right:-240px;"></div><div class="glow g-co" style="top:-240px; left:-260px;"></div>'
@@ -595,7 +595,7 @@ def main() -> int:
             ok = all(not v for v in items.values())
             failed |= not ok
             report.append({"slide": idx, "checks": [{"name": k, "ok": not v, "detail": v} for k, v in items.items()]})   # 與 render.py 的 checks-b.json 同格式（build_package／batch_check 讀）
-            alts[f"{idx:02d}"] = alt_text(d)
+            alts[f"{idx:02d}.png"] = alt_text(d)   # key 與 render.py 相同（build_package 用 "01.png" 查）
             print(f"{'PASS' if ok else 'FAIL'} {out_path.relative_to(ROOT)}")
             for k, v in items.items():
                 if v:
