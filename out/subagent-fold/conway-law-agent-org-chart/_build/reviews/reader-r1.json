@@ -1,0 +1,125 @@
+{
+  "post": "conway-law-agent-org-chart",
+  "skim": {
+    "conclusion": "多切一個 subagent 之前，先問這條邊界是技術需要還是只是照著組織圖切；系統會長成組織的溝通結構，所以往往要改的是組織（團隊改成貢獻 skill）。要不要把 subagent 折回去，一次只改一件事、看 eval 分數決定，而且不能只看總分，要逐題比對。",
+    "citations": [
+      {"quote": "這個 subagent，是技術需要，還是組織圖？"},
+      {"quote": "先問：「如果整個系統只由一個團隊負責，這條邊界還會存在嗎？」不會存在，它就只是組織圖的投影；真的要折，一次只改一件事，讓 eval 決定。"},
+      {"quote": "系統會長成組織的溝通結構"},
+      {"quote": "多切一個 agent 之前，先問這一句"},
+      {"quote": "要改的往往是組織：團隊改成貢獻 skill"},
+      {"quote": "要不要折，由分數決定：一次只改一件事"},
+      {"quote": "總分一樣是 15 題，退步卻藏在裡面"},
+      {"quote": "先問是不是組織圖；要折，讓 eval 逐題決定"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "很多 subagent 邊界不是技術需要，而是組織圖的投影；判斷方法是問「只有一個團隊負責時這條邊界還在嗎」，要折就一次改一件事，用 eval 逐題比對決定。",
+      "citations": [
+        {"quote": "先問是不是組織圖；要折，讓 eval 逐題決定"},
+        {"quote": "如果整個系統只由一個團隊負責，這條邊界還會存在嗎？"}
+      ]
+    },
+    "mechanism": {
+      "answer": "Conway's law：組織做出的系統會複製自己的溝通結構。每個團隊只輕鬆改自己擁有的部分、跨團隊協調成本高，所以系統邊界落在團隊邊界；而 agent 的邊界是 context 邊界，每條邊界都是一次會掉細節的摘要交接，所以比一般軟體更傷。",
+      "citations": [
+        {"quote": "設計系統的組織，做出來的系統結構會複製組織自己的溝通結構。"},
+        {"quote": "跨團隊的介面要協調，成本很高，系統邊界自然落在團隊邊界上"},
+        {"quote": "一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；agent 的邊界卻是 context 的邊界，每一條都變成一次摘要交接。"}
+      ]
+    },
+    "evidence": {
+      "answer": "Anthropic 的示範客服 agent：把一個 subagent 折進另一個之後延遲下降，但一個原本通過的流程壞掉（主 agent 自己用查訂單 tool 回答，沒問物流 specialist），且兩次執行只出現一次。其餘（Conway's law 三步、20 題例子、調查例子）標明是一般知識、推論或假設。",
+      "citations": [
+        {"quote": "Anthropic 的實例：一個示範用的客服 agent 把一個 subagent 折進另一個之後，延遲下降了，但一個原本通過的流程壞掉"},
+        {"quote": "這個失誤在兩次執行中只出現一次。"},
+        {"quote": "三種保留情況是 Anthropic 列的；調查的例子是假設的"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "折／折疊（fold）", "blocks_core": false, "note": "封面就出現「真的要折」，沒說折是什麼意思；第 2 張「折回單一 loop」才大致猜出是把 subagent 合併回主 agent。建議封面或第 2 張給一句白話。"},
+    {"term": "subagent", "blocks_core": false, "note": "未定義，但懂 Agent 的讀者大致猜得到（被主 agent 呼叫的子 agent）。"},
+    {"term": "eval", "blocks_core": false, "note": "未定義；工程師懂，一般讀者從第 7 張「eval 共 20 題」才理解是測驗題組。"},
+    {"term": "skill", "blocks_core": false, "note": "第 5 張主標核心詞，沒解釋 skill 和 tool 差在哪；第 2 張只說「要判斷的交給模型與 skill」。不影響主結論，但第 5 張的「團隊改成貢獻 skill」因此略抽象。"},
+    {"term": "specialist", "blocks_core": false, "note": "第 6 張「合併常一起被呼叫的 specialist」、第 7 張「物流 specialist」突然出現，沒說 specialist 就是 subagent 的另一種叫法。"},
+    {"term": "「氾濫」", "blocks_core": false, "note": "第 5 張加引號的「氾濫」前面完全沒鋪墊，看不出指的是 subagent 數量越拆越多。"},
+    {"term": "baseline", "blocks_core": false, "note": "第 6 張「先拿到 baseline」，工程師懂，一般讀者可能不懂。"},
+    {"term": "組織圖的投影", "blocks_core": false, "note": "封面有示意圖輔助，看得懂。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "判斷一條 subagent 邊界該不該留，要問哪一句話？回答「會存在」時有哪三種情況？",
+      "answer": "問「如果整個系統只由一個團隊負責，這條邊界還會存在嗎？」。會存在的三種情況：context 膨脹造成可量測的退化；需要平行執行且各自乾淨的 context；agent 選不對工具或指令互相衝突。",
+      "citations": [
+        {"quote": "如果整個系統只由一個團隊負責，這條邊界還會存在嗎？"},
+        {"quote": "context 膨脹，造成可量測的退化"},
+        {"quote": "需要平行執行、而且各自乾淨的 context"},
+        {"quote": "agent 選不對工具，或指令互相衝突"}
+      ]
+    },
+    {
+      "q": "為什麼跨團隊的系統邊界會落在團隊邊界上？",
+      "answer": "每個團隊只能輕鬆修改自己擁有的部分，跨團隊介面要協調、成本很高，所以邊界自然落在團隊邊界（貼文註明這是一般知識加推論）。",
+      "citations": [
+        {"quote": "每個團隊只能輕鬆修改自己擁有的部分"},
+        {"quote": "跨團隊的介面要協調，成本很高，系統邊界自然落在團隊邊界上"},
+        {"quote": "三步是一般知識加推論，一個合理的解釋"}
+      ]
+    },
+    {
+      "q": "三種折疊做法 A、B、C 各是什麼？",
+      "answer": "A：把 subagent 當 tool 呼叫；B：合併常一起被呼叫的 specialist；C：折成 skills 加 tools（一次一個，有無該 subagent 各跑一輪 eval）。",
+      "citations": [
+        {"quote": "A｜把 subagent 當 tool 呼叫"},
+        {"quote": "B｜合併常一起被呼叫的 specialist"},
+        {"quote": "C｜折成 skills 加 tools｜一次一個，有和沒有這個 subagent 各跑一輪 eval，再決定去留"}
+      ]
+    },
+    {
+      "q": "第 7 張的例子裡，總分沒變，為什麼還是有問題？",
+      "answer": "前後都過 15 題，但題號 3、7 從通過變失敗（被 11、18 變通過抵銷）；若 3、7 是絕對不能錯的流程，總分就把退步藏起來了。",
+      "citations": [
+        {"quote": "但題號 3、7 從通過變失敗，題號 11、18 從失敗變通過。如果 3、7 是絕對不能錯的流程，總分就把退步藏起來了。"}
+      ]
+    },
+    {
+      "q": "Anthropic 建議中央團隊最多幾個人？",
+      "answer": "貼文沒寫。只說中央團隊要刻意保持小，沒有給人數。",
+      "citations": [
+        {"quote": "而且要刻意保持小"}
+      ]
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有。封面問「技術需要還是組織圖」，內文給了判斷問題、原因與怎麼折，有兌現。只是封面副標的「真的要折」在看到第 2 張之前不知道折是什麼意思。",
+    "unclear_slides": [1, 5, 6]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "一個團隊對應一個 subagent，邊界可能只是照組織圖切的。", "quote": "一個團隊一個 subagent，邊界照著組織圖切", "no_takeaway": false},
+    {"slide": 3, "takeaway": "系統邊界依誰負責劃分而非技術需求，在 agent 上每條邊界都是一次摘要交接，所以更傷。", "quote": "系統邊界依「誰負責什麼」劃分，而不是依技術需求劃分", "no_takeaway": false},
+    {"slide": 4, "takeaway": "用一句話判斷邊界去留：會存在且符合三種技術理由就留，不會存在就改掉。", "quote": "不會存在：組織圖的投影", "no_takeaway": false},
+    {"slide": 5, "takeaway": "不是砍團隊，而是讓團隊改貢獻 skills／tools／知識庫，由小型中央團隊把關品質。", "quote": "Anthropic 不是叫團隊消失，而是改變團隊擁有的單位", "no_takeaway": false},
+    {"slide": 6, "takeaway": "照 A→B→C 逐步折，每步跑 eval，折疊版比較差才保留 subagent。", "quote": "主規則：折疊版分數比較差，才保留 subagent。", "no_takeaway": false},
+    {"slide": 7, "takeaway": "總分相同不代表沒退步，要逐題比對、每題多跑幾次。", "quote": "逐題比對，每題多跑幾次", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "真的要折，一次只改一件事，讓 eval 決定。", "why": "封面就出現「折」，還沒說折是把 subagent 合併回主 agent。"},
+    {"slide": 5, "quote": "subagent 拆掉之後，「氾濫」很可能換成 skill 的形式重演", "why": "前面沒提過 subagent 氾濫，加引號的「氾濫」突然出現，不知道指什麼。"},
+    {"slide": 5, "quote": "團隊改成貢獻 skill", "why": "沒解釋 skill 是什麼、和 tool 差在哪，主標核心詞較抽象。"},
+    {"slide": 6, "quote": "合併常一起被呼叫的 specialist", "why": "specialist 第一次出現，沒說就是 subagent；「1 做完，接著叫 2」的 1、2 也要想一下才懂是兩個 specialist。"},
+    {"slide": 6, "quote": "但回傳的仍是摘要，延遲也還在", "why": "前面沒提過拆 subagent 會帶來延遲，「延遲也還在」沒有鋪墊（第 7 張才又出現延遲）。"},
+    {"slide": 6, "quote": "「需要平行且乾淨的 context」是架構需求，分數反映不出來，要另外判斷。", "why": "為什麼分數反映不出來沒說明，讀起來有點跳。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "組織圖→照抄→agent 架構的左右對照一秒看懂；標籤清楚。"},
+    {"slide": 2, "can_state_claim": true, "issue": "三則重點清楚；底部的 01/02/03 進度條資訊量低，可有可無。小字略多。"},
+    {"slide": 3, "can_state_claim": true, "issue": "三步流程加箭頭導向結果，清楚。步驟文字字級偏小。"},
+    {"slide": 4, "can_state_claim": true, "issue": "問題＋會存在/不會存在雙欄好懂；底部「第二種的例子」與圖註字小、擠在下方，容易略過。"},
+    {"slide": 5, "can_state_claim": true, "issue": "各團隊貢獻→小型中央團隊的箭頭清楚；下方兩個文字卡（Eval 分兩層、氾濫）跟圖的關係較弱，像附錄。"},
+    {"slide": 6, "can_state_claim": true, "issue": "A→B→C 三階段清楚；每階段副文字字小。"},
+    {"slide": 7, "can_state_claim": true, "issue": "折疊前/後同為 15 題＋題號 3、7 紅、11、18 綠的對照很直接支撐主標；實例卡文字偏密。"},
+    {"slide": 8, "can_state_claim": true, "issue": "三句帶走清楚，無問題。"}
+  ]
+}

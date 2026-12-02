@@ -1,0 +1,95 @@
+{
+  "post": "subagent-boundary-lossy-handoff",
+  "skim": {
+    "conclusion": "把 agent 拆成一堆 subagent 時，每次交接只傳回摘要，摘要漏掉的細節（例如發票要先作廢）主 agent 看不到；而當初拆的主要理由（知識太多塞不進一個 prompt）可以用『需要才載入』解決，所以很多時候可以折回單一 loop，讓寫計畫的模型自己執行、邊看結果邊改計畫。不過 Anthropic 的證據強弱不一。",
+    "citations": [
+      {"quote": "沒有人做錯事，發票卻在交接時漏掉了"},
+      {"quote": "假設的客服情境：退貨 subagent 回報「可退貨」完全正確；但發票要先作廢不在它的任務裡，沒寫進回報，回答客人的 agent 永遠不會知道。"},
+      {"quote": "subagent 交回的是摘要，漏了什麼，主 agent 看不到"},
+      {"quote": "多 subagent 的五種毛病，最根本的是交接掉細節"},
+      {"quote": "知識改成需要才載入，拆 subagent 的主要理由就不見了"},
+      {"quote": "寫計畫的模型，就是執行計畫的模型"},
+      {"quote": "Anthropic 給的三個理由，證據各有多硬"},
+      {"quote": "每次交接只剩摘要；很多時候，可以折回單一 loop"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "多 subagent 架構很多時候可以折回單一 agent loop，因為每條 subagent 邊界都是一次會掉細節的摘要交接。",
+      "citations": [
+        {"quote": "Anthropic 最近一篇文章主張：這種架構很多時候可以折回單一 agent loop。"},
+        {"quote": "每次交接只剩摘要；很多時候，可以折回單一 loop"}
+      ]
+    },
+    "mechanism": {
+      "answer": "subagent 回傳的是自己寫的摘要，不在它任務範圍內的細節不會寫進去，主 agent 無從得知；agent 的邊界就是 context 的邊界，不像一般軟體的 API 能完整傳資料。當初拆的理由是知識全塞進 prompt 太長，但漸進式揭露讓 agent 平常只看目錄、需要才載入全文，這個理由就不成立；單一 loop 中寫計畫的模型就是執行者，看到新結果能當場改計畫。",
+      "citations": [
+        {"quote": "每一條 subagent 邊界，都是一次會掉細節的 context 交接。"},
+        {"quote": "原因：發票不在退貨 agent 的任務範圍"},
+        {"quote": "團隊邊界變成 API 邊界，資料還能完整傳過去"},
+        {"quote": "邊界是 context 的邊界，每一條都變成一次摘要交接"},
+        {"quote": "當初拆，主要是因為所有專業知識塞進一個 prompt 會太長。漸進式揭露：agent 一開始只看到每個 skill 和 tool 的名稱加一行描述，真正需要時才載入全文。"},
+        {"quote": "單一 loop 裡，模型每看到一批新結果，就能當場修改計畫。"}
+      ]
+    },
+    "evidence": {
+      "answer": "Anthropic 的觀察與個案：多個企業部署比較中單一 agent 加 skills 品質『經常』較好（無數字）；一個客戶換成單一 loop 執行時間約快 2 倍（單一案例、條件沒說明）；Claude Code 把 system prompt 縮減超過 80%（自家經驗）；從 Opus 4.5 起模型變強（只是觀察）。發票例子是假設的。",
+      "citations": [
+        {"quote": "多個企業部署的比較中，單一 agent 加 skills 品質「經常」勝過單一大 prompt 與 subagent 設計，成本與延遲也「常常」比較低；沒有數字、任務或模型資訊。"},
+        {"quote": "有個客戶把原本的多 agent 架構換成單一 loop，執行時間約快 2 倍"},
+        {"quote": "Claude Code 針對較強的模型，把 system prompt 比原本縮減超過 80%。這是 Claude Code 自己的經驗"},
+        {"quote": "一個 loop 能處理的事比多數團隊預期得多；這只是觀察，沒有跨模型比較"},
+        {"quote": "假設的客服例子"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "單一 loop／單一 agent loop", "blocks_core": true, "note": "第 1 張封面卡片標題、第 8 張主標都用，輪播內沒有一句白話說明『loop』是什麼（一個 agent 反覆呼叫工具、看結果的迴圈）。可從第 1 張右卡『主 agent 自己讀訂單原文』和第 6 張流程圖推出來，但要到第 6 張才看得到 loop 長怎樣。"},
+    {"term": "折回", "blocks_core": false, "note": "第 8 張主標用『折回單一 loop』，比喻性用詞，第 2 張結論句已出現，意思能猜到（合併回去）。"},
+    {"term": "subagent", "blocks_core": false, "note": "沒有明確定義，但第 1、2 張的例子與組織圖足以理解為主 agent 底下分工的子 agent。"},
+    {"term": "orchestrator", "blocks_core": false, "note": "第 2 張補充與組織圖有說明：負責把問題分派給各個 subagent。"},
+    {"term": "Frankenprompt", "blocks_core": false, "note": "自創詞，沒說來由，但後面描述『每個團隊往 system prompt 加一句，規則互相衝突』可懂。"},
+    {"term": "harness", "blocks_core": false, "note": "第 6 張有定義：包在模型外面的程式。但在流程圖第 3 步先出現，定義在圖下方。"},
+    {"term": "漸進式揭露", "blocks_core": false, "note": "第 5 張補充有定義。"},
+    {"term": "寫入閘門", "blocks_core": false, "note": "第 6 張圖註說明沒有定義並給白話理解。"},
+    {"term": "Opus 4.5", "blocks_core": false, "note": "第 7 張出現的模型名，沒說是 Anthropic 的模型，不影響主軸。"},
+    {"term": "specialist／planner", "blocks_core": false, "note": "第 2、6 張出現，字面可懂。"}
+  ],
+  "post_only_questions": [
+    {"q": "單一 loop 裡，模型寫完計畫之後，接下來依序發生什麼事？", "answer": "先輸出一批 tool calls，再由 harness 平行執行並把原始結果直接回傳，接著模型看到新結果、當場修改計畫（然後回到寫計畫）。", "citations": [{"quote": "步驟二｜模型輸出一批 tool calls"}, {"quote": "步驟三｜harness 平行執行｜原始結果直接回傳"}, {"quote": "步驟四｜模型看到新結果｜當場修改計畫"}]},
+    {"q": "第 1 張左邊那張卡上，黃色便條和紅色虛線框各代表什麼？", "answer": "黃色便條是退貨 agent 回報給主 agent 的那一句『可退貨』；紅色虛線框是沒寫進回報、掉在交接裡的資訊：發票已開立、要先作廢。", "citations": [{"quote": "回報一句：可退貨"}, {"quote": "發票已開立、要先作廢｜沒寫進回報"}]},
+    {"q": "單一 loop 的 context 裡，一開始就放著哪三樣東西？", "answer": "精簡的 system prompt、skill 目錄、tool 目錄。", "citations": [{"quote": "一開始就在 context：精簡的 system prompt、skill 目錄、tool 目錄"}]},
+    {"q": "「執行時間約快 2 倍」這個數字，貼文提醒了什麼限制？", "answer": "這是單一案例，比較條件沒說明。", "citations": [{"quote": "快 2 倍是單一案例，比較條件沒說明；拿去說服別人之前，記得這一點"}]},
+    {"q": "改成單一 loop 之後，那家公司客服的退款處理時間縮短了多少？", "answer": "貼文沒寫。第 2 張的客服案例只講品牌語氣難一致、延遲傷害體驗；快 2 倍是另一個客戶的執行時間，不是退款處理時間。", "citations": [{"quote": "一家公司的客服 agent 底下有十幾個 specialist subagent：品牌語氣難以保持一致，延遲也傷害了使用者體驗。"}]}
+  ],
+  "feel": {
+    "felt_misled": "沒有被騙的感覺。封面的發票例子在第 1、3 張都有標『假設的』，後面也真的解釋了為什麼會漏。唯一小落差：第 2 張主標寫『Anthropic 舉的例子』，但圖註又說組織圖名稱是假設的，一時分不清哪些是 Anthropic 的、哪些是作者假設的。",
+    "unclear_slides": [
+      "第 1 張：右卡標題『單一 loop』前面沒解釋 loop 是什麼，要看到第 6 張才懂。",
+      "第 7 張：主標說『Anthropic 給的三個理由』，但前面幾張沒有預告過『三個理由』，第一條『共享 context』這個說法也是第一次出現。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "拆成 subagent 時每個人都做對了，資訊還是在交接時掉了；單一 loop 因為自己讀原文就不會漏。", "quote": "主 agent 只拿到摘要，不知道發票要先作廢", "no_takeaway": false},
+    {"slide": 3, "takeaway": "agent 的邊界不像 API 能完整傳資料，每切一刀就多一次會漏的摘要。", "quote": "邊界是 context 的邊界，每一條都變成一次摘要交接", "no_takeaway": false},
+    {"slide": 4, "takeaway": "多 subagent 有五種毛病，交接掉細節最根本；換單一 loop 可能快很多，但快 2 倍只是一個案例。", "quote": "快 2 倍是單一案例，比較條件沒說明；拿去說服別人之前，記得這一點", "no_takeaway": false},
+    {"slide": 7, "takeaway": "折回單一 loop 的理由方向一致，但證據多是觀察或自家經驗，沒有硬數字；而且有些情況仍該保留 subagent。", "quote": "這只是觀察，沒有跨模型比較，也沒有「多強才夠」的門檻。", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "單一 loop", "why": "第 1 張的『loop』，前面沒有講（封面就出現），要到第 6 張才看到 loop 的流程。"},
+    {"slide": 2, "quote": "Anthropic 舉的例子：客服 agent 底下有十幾個 subagent", "why": "主標說是 Anthropic 的例子，但圖註寫『組織圖裡的團隊與 subagent 名稱是假設的例子』，讀者會疑惑哪部分是真的案例。"},
+    {"slide": 6, "quote": "harness 平行執行", "why": "第 6 張流程圖的 harness，前面沒有講，定義放在圖的下方，看圖時先卡一下。"},
+    {"slide": 7, "quote": "Anthropic 給的三個理由，證據各有多硬", "why": "第 7 張的『三個理由』，前面沒有講是哪三個理由；『共享 context』『模型變強了：從 Opus 4.5 起』都是第一次出現，前面幾張講的是摘要交接與按需載入，對應關係要自己推。"},
+    {"slide": 7, "quote": "例如 context 膨脹造成可量測的退化", "why": "同一張第 02 條說單一 loop 能『防止 context 膨脹』，下面又說 context 膨脹是保留 subagent 的理由，乍看有點矛盾，需要多想一下（意思是膨脹到可量測退化時才拆）。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "左右對照一眼看懂：左邊便條『可退貨』、紅框『沒寫進回報』，右邊打勾。底部『假設的客服例子』字偏小但可讀。"},
+    {"slide": 2, "can_state_claim": true, "issue": "組織圖清楚，『還有十幾個』呼應主標。無擠字。"},
+    {"slide": 3, "can_state_claim": true, "issue": "原文兩欄 → 箭頭 → 摘要便條『可退貨』，掉的那條用紅虛線框標出，主標在圖上看得到。下方一般軟體 vs Agent 對照清楚。"},
+    {"slide": 4, "can_state_claim": true, "issue": "清單式卡片，『最根本』標籤直接對應主標。第 05 條黃色警語字較小，但可讀。"},
+    {"slide": 5, "can_state_claim": true, "issue": "context 框內三種狀態（載入全文／需要時呼叫／不占 context）用實心、箭頭、空心圓區分，能看出『需要才載入』。但主標後半『拆 subagent 的主要理由就不見了』圖上看不到，要靠補充句。"},
+    {"slide": 6, "can_state_claim": true, "issue": "四步循環圖清楚，第 4 步『當場修改計畫』回到第 1 步。圖上沒有直接呈現『寫計畫＝執行計畫的同一個模型』與 orchestrator 的對照，要靠補充句。"},
+    {"slide": 7, "can_state_claim": true, "issue": "純文字卡片，不是圖；各條標題附證據強弱說明，可讀。沒有視覺化『多硬』的程度（例如強弱標記），要讀內文才知道。"},
+    {"slide": 8, "can_state_claim": true, "issue": "三條帶走清楚。來源與連結一行字偏小。"}
+  ]
+}

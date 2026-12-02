@@ -4,7 +4,9 @@
 
 ## 待發布
 
-（目前沒有）
+- 該不該拆 Subagent？ 第 1 則：[每拆一個 subagent，就多一次會掉細節的傳話](subagent-fold/subagent-boundary-lossy-handoff/README.md)
+- 該不該拆 Subagent？ 第 2 則：[多切一個 agent 之前，先問它是不是組織圖](subagent-fold/conway-law-agent-org-chart/README.md)
+- 該不該拆 Subagent？ 第 3 則：[規則寫在 prompt 是拜託，寫進 tool 才擋得住](subagent-fold/judgment-skill-hard-rules-tool-code/README.md)
 
 ## 給 Agent 一個 Bash 就夠了？（`bash-agent`）
 
@@ -94,6 +96,14 @@
 | 1 | `skillopt-overview` | Skill 怎麼調才有效？讓 AI 照紀律自己調 | 已發布 | 已發布 | [README](skillopt-overview/README.md) |
 | 2 | `skillopt-batch-evidence-minibatch`＋`skillopt-bounded-edit-budget` | 該改哪裡、改多少？別被一次失敗牽著走 | 已發布 | 已發布 | [README](skillopt-batch-evidence-minibatch/README.md) |
 | 3 | `skillopt-blind-acceptance-gate`＋`skillopt-epoch-level-control` | 改完真的有變好嗎？拿沒看過的題目測試它 | 已發布 | 已發布 | [README](skillopt-blind-acceptance-gate/README.md) |
+
+## 該不該拆 Subagent？（`subagent-fold`）
+
+| 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
+|---|---|---|---|---|---|
+| 1 | `subagent-boundary-lossy-handoff`＋`single-loop-progressive-disclosure` | 每拆一個 subagent，就多一次會掉細節的傳話 | 待發布 | 待發布 | [README](subagent-boundary-lossy-handoff/README.md) |
+| 2 | `conway-law-agent-org-chart`＋`subagent-fold-eval-gated-migration` | 多切一個 agent 之前，先問它是不是組織圖 | 待發布 | 待發布 | [README](conway-law-agent-org-chart/README.md) |
+| 3 | `judgment-skill-hard-rules-tool-code` | 規則寫在 prompt 是拜託，寫進 tool 才擋得住 | 待發布 | 待發布 | [README](judgment-skill-hard-rules-tool-code/README.md) |
 
 ## AI 的決策品味（`tasteful-agent`）
 

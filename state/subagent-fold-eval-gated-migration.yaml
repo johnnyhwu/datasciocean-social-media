@@ -1,0 +1,11 @@
+concept: subagent-fold-eval-gated-migration
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/subagent-fold/conway-law-agent-org-chart
+    merged_into: conway-law-agent-org-chart
+  threads_thread:
+    status: ready
+    pack: out/subagent-fold/conway-law-agent-org-chart
+    merged_into: conway-law-agent-org-chart
+posts: []

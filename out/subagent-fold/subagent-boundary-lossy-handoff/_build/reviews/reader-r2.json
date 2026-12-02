@@ -1,0 +1,88 @@
+{
+  "post": "subagent-boundary-lossy-handoff",
+  "skim": {
+    "conclusion": "把 agent 拆成多個 subagent 時，交接只傳摘要，細節（例如發票要先作廢）會在沒人犯錯的情況下掉；除此之外還有四種毛病。改成知識需要才載入，拆的主要理由就不成立，單一 loop 還能當場改計畫。不過支持折回的證據偏弱（沒數字、自家經驗、只是觀察），所以結論是「很多時候」可以折回單一 loop，拆之前先問 3 題。",
+    "citations": [
+      {"quote": "沒有人做錯事，發票卻在 agent 交接時漏掉了"},
+      {"quote": "一般軟體交接傳資料，agent 交接只剩摘要"},
+      {"quote": "除了交接掉細節，多 subagent 還有四種毛病"},
+      {"quote": "知識改成需要才載入，拆 subagent 的主要理由就不見了"},
+      {"quote": "計畫寫錯了？單一 loop 當場就改"},
+      {"quote": "三個理由的證據：沒數字、自家經驗、只是觀察"},
+      {"quote": "很多時候可以折回單一 loop；拆之前先問這 3 題"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "Anthropic 主張「一個團隊一個 subagent＋orchestrator」的架構，很多時候可以折回單一 agent loop。",
+      "citations": [
+        {"quote": "Anthropic 主張：這種架構很多時候可以折回單一 agent loop，也就是一個模型在一個 context 裡反覆「呼叫工具、看結果、決定下一步」。"},
+        {"quote": "很多時候可以折回單一 loop；拆之前先問這 3 題"}
+      ]
+    },
+    "mechanism": {
+      "answer": "(1) subagent 交回的是自己寫的摘要，省略的細節主 agent 看不到，每條邊界都是一次會掉細節的交接；(2) 當初拆是因為知識塞進一個 prompt 太長，漸進式揭露（只放名稱＋一行描述，需要才載入全文）讓這理由不成立；(3) 單一 loop 裡寫計畫與執行計畫是同一個模型，看到新結果可當場改計畫。",
+      "citations": [
+        {"quote": "subagent 做完事，回傳的是它自己寫的摘要，不是原始資料；摘要省略了什麼，主 agent 完全看不到。"},
+        {"quote": "每一條團隊邊界，都變成一次會掉細節的摘要交接；沒有人做錯事，資訊卻在交接時掉了。"},
+        {"quote": "改成 agent 一開始只看每個 skill 和 tool 的名稱加一行描述，真正需要時才載入全文（漸進式揭露）。"},
+        {"quote": "Anthropic 認為最大的差別是：寫計畫的模型，就是執行計畫的模型。"}
+      ]
+    },
+    "evidence": {
+      "answer": "證據偏弱，貼文自己也承認：多個企業部署的比較沒有數字；Claude Code system prompt 縮減超過 80% 是自家經驗且不全是漸進式揭露的功勞；Opus 4.5 起 loop 能做更多只是觀察；一個客戶換成單一 loop 執行時間約快 2 倍，是單一案例。",
+      "citations": [
+        {"quote": "多個企業部署的比較中，單一 agent 加 skills 品質「經常」勝過單一大 prompt 與 subagent 設計，成本與延遲也「常常」比較低；沒有數字、任務或模型資訊。"},
+        {"quote": "Claude Code 針對較強的模型，把 system prompt 縮減了超過 80%"},
+        {"quote": "從 Opus 4.5 起，一個 loop 能處理的事比多數團隊預期得多；沒有跨模型比較"},
+        {"quote": "有個客戶把多 agent harness 換成單一 loop，執行時間約快 2 倍"},
+        {"quote": "單一案例，比較條件沒說明"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "context", "blocks_core": false, "note": "核心句「邊界是 context 的邊界」靠這個詞，IG 從未白話解釋（例如「模型當下看得到的內容」）。工程師大多懂，一般讀者靠第 3 張圖（左邊有原文、右邊只剩便條）也能猜到，所以不算擋住核心，但建議第 2 或 3 張補半句。"},
+    {"term": "subagent", "blocks_core": false, "note": "封面就出現、沒定義；從「退貨 subagent 回報」與第 2 張組織圖可推出是「負責一塊子任務的 agent」。"},
+    {"term": "單一 loop / agent loop", "blocks_core": false, "note": "封面右卡出現時沒定義，第 2 張才定義（「一個模型在一個 context 裡反覆『呼叫工具、看結果、決定下一步』」），可接受。"},
+    {"term": "harness", "blocks_core": false, "note": "第 4 張「多 agent harness」首次出現時沒定義，第 6 張才定義「包在模型外面的程式」。"},
+    {"term": "specialist subagent", "blocks_core": false, "note": "第 2 張出現，沒定義，從上下文可猜是各專業的 subagent。"},
+    {"term": "Frankenprompt", "blocks_core": false, "note": "自創詞，但同行就解釋了（每個團隊往 system prompt 加一句，規則互相衝突）。"},
+    {"term": "漸進式揭露", "blocks_core": false, "note": "第 5 張補充有解釋，OK。"},
+    {"term": "寫入閘門", "blocks_core": false, "note": "第 6 張圖註有解釋，OK。"},
+    {"term": "Eval", "blocks_core": false, "note": "工程師懂；一般讀者可能不懂「評測」，但不影響核心。"}
+  ],
+  "post_only_questions": [
+    {"q": "單一 loop 裡，模型寫完計畫之後，接下來依序發生什麼事？", "answer": "模型輸出一批 tool calls → harness 平行執行、原始結果直接回傳 → 模型看到新結果、當場修改計畫（再回到計畫）。", "citations": [{"quote": "步驟二｜模型輸出一批 tool calls"}, {"quote": "步驟三｜harness 平行執行｜原始結果直接回傳"}, {"quote": "步驟四｜模型看到新結果｜當場修改計畫"}]},
+    {"q": "第 3 張上面那條藍色軌道和下面那條紅色軌道，各代表什麼？黃色便條代表什麼？", "answer": "藍色是一般軟體：團隊邊界變成 API 邊界，資料完整傳過去；紅色是 Agent：邊界是 context 的邊界，原文裡「發票已開立、要先作廢」沒寫進摘要；黃色便條「可退貨」是 subagent 交出去的摘要。", "citations": [{"quote": "一般軟體｜團隊邊界變成 API 邊界"}, {"quote": "資料還能完整傳過去"}, {"quote": "Agent｜邊界是 context 的邊界"}, {"quote": "摘要內容｜可退貨"}]},
+    {"q": "第 7 張三張卡片右上角的標籤（例如「沒數字」）在說什麼？", "answer": "在標示每個理由的證據強度：共享 context 的證據沒有數字；防止 context 膨脹的證據是 Anthropic 自家（Claude Code）經驗；模型變強只是觀察、沒有跨模型比較。", "citations": [{"quote": "三個理由的證據：沒數字、自家經驗、只是觀察"}, {"quote": "沒有數字、任務或模型資訊"}, {"quote": "沒有跨模型比較，也沒有「多強才夠」的門檻"}]},
+    {"q": "拆 subagent 之前，貼文要你先問哪三題？", "answer": "這條交接會掉什麼？當初拆，是因為 prompt 太長嗎？有可量測的退化嗎？", "citations": [{"quote": "這條交接會掉什麼？"}, {"quote": "當初拆，是因為 prompt 太長嗎？"}, {"quote": "有可量測的退化嗎？"}]},
+    {"q": "Anthropic 建議一個 loop 最多接幾個 skill？", "answer": "貼文沒寫。", "citations": []}
+  ],
+  "feel": {
+    "felt_misled": "沒有。封面明說是「假設的客服情境」，第 3 張把同一個例子講成機制，第 7 張也老實說證據偏弱、第 8 張用「很多時候」。唯一小落差：封面讓人以為會講「發票怎麼漏」的真實事件，其實是假設例子，但補充第一句就講了，不算騙。",
+    "unclear_slides": []
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "拆成 subagent 時主 agent 只拿到摘要，會漏掉發票要先作廢；單一 loop 自己讀原文就看得到。", "quote": "主 agent 只拿到摘要，不知道發票要先作廢", "no_takeaway": false},
+    {"slide": 3, "takeaway": "agent 的交接不像 API 能傳完整資料，每條邊界都會掉細節。", "quote": "每一條團隊邊界，都變成一次會掉細節的摘要交接；沒有人做錯事，資訊卻在交接時掉了。", "no_takeaway": false},
+    {"slide": 4, "takeaway": "多 subagent 除了掉細節，還有氾濫、prompt 打架、評測只顧局部、延遲；換單一 loop 有一例快約 2 倍但只是單一案例。", "quote": "執行時間約快 2 倍", "no_takeaway": false},
+    {"slide": 5, "takeaway": "知識需要才載入，就不必為了 prompt 太長而拆 subagent。", "quote": "這次沒用到，不占 context", "no_takeaway": false},
+    {"slide": 6, "takeaway": "單一 loop 由同一個模型寫計畫又看結果，可以邊做邊改計畫。", "quote": "模型看到新結果｜當場修改計畫", "no_takeaway": false},
+    {"slide": 7, "takeaway": "Anthropic 主張可以折的三個理由，證據都不硬，看待要保留；有可量測退化時還是可以留 subagent。", "quote": "不是全部都要折：如果 context 膨脹已經造成可量測的退化，Anthropic 列的保留情況之一就是留著 subagent。", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 3, "quote": "Agent｜邊界是 context 的邊界", "why": "context 在 IG 裡從沒白話解釋，這句是全篇核心機制；圖能幫忙猜，但沒碰過 context window 的讀者會卡一下。"},
+    {"slide": 4, "quote": "有個客戶把多 agent harness 換成單一 loop", "why": "harness 第一次出現在這裡，第 6 張才解釋。"},
+    {"slide": 7, "quote": "三個理由的證據", "why": "「三個理由」（共享 context、防止 context 膨脹、模型變強）在這頁才第一次被列出，前面沒鋪墊；而且「共享 context」這個理由為什麼支持折回，卡片只講證據沒講理由本身（雖然前面第 3 張的交接問題可以對應）。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "左右對照清楚，便條＋紅色虛線框「沒寫進回報」一眼看懂。字級 OK。"},
+    {"slide": 2, "can_state_claim": true, "issue": "組織圖清楚；下層小字（退貨團隊等）在手機上偏小，但不影響理解。"},
+    {"slide": 3, "can_state_claim": true, "issue": "藍色上軌只有抽象條紋，表示「完整資料」可以理解；紅色下軌原文→便條的對比很好。無擁擠。"},
+    {"slide": 4, "can_state_claim": true, "issue": "列表清楚；每項的灰色說明字偏小、5 項排得較密，手機上要放大看。"},
+    {"slide": 5, "can_state_claim": true, "issue": "context 框裡的常駐列與「這次沒用到，不占 context」等右側小字很小，手機上吃力。"},
+    {"slide": 6, "can_state_claim": true, "issue": "四步循環箭頭清楚。"},
+    {"slide": 7, "can_state_claim": true, "issue": "標籤對應證據強度看得懂；內文較長但不擠。"},
+    {"slide": 8, "can_state_claim": true, "issue": "3 題清楚；來源與連結字很小。"}
+  ]
+}

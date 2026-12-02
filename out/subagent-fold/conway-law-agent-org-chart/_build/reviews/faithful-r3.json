@@ -1,0 +1,91 @@
+{
+  "post": "conway-law-agent-org-chart",
+  "blocks": [
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "要不要折，由分數決定：一次只改一件事（主標）",
+          "verdict": "完全支持",
+          "card_quote": "遷移的原則是一次只改一件事，每一步都用 eval 確認沒有退步；要不要折，由分數決定，不由直覺決定",
+          "note": "c1；主標是 c1 的兩部分，未放大。"
+        },
+        {
+          "text": "折，就是把 subagent 收回主 agent、變成單一 loop",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "c3；名詞白話說明，未加新事實。"
+        },
+        {
+          "text": "Anthropic 的原則：一次只改一件事，每一步都用 eval 確認沒有退步",
+          "verdict": "完全支持",
+          "card_quote": "遷移的原則是一次只改一件事，每一步都用 eval 確認沒有退步",
+          "note": "c1 原作者解讀，主詞寫成 Anthropic，符合錨點寫法。"
+        },
+        {
+          "text": "我把三種做法讀成依序的三個階段",
+          "verdict": "完全支持",
+          "card_quote": "blog 把 A、B、C 三種做法讀成依序進行的階段，這是推論",
+          "note": "c9 部落格推論，以作者口吻寫，語氣未比卡強；限定條件在圖註。"
+        },
+        {
+          "text": "階段一 A：把 subagent 當 tool 呼叫，不必改寫 subagent 就能先拿到 baseline",
+          "verdict": "完全支持",
+          "card_quote": "好處是不必改寫 subagent，就能先拿到 baseline",
+          "note": "c5 設計參數，延續 Anthropic 主詞。"
+        },
+        {
+          "text": "A 回傳的仍是有損摘要，延遲也還在",
+          "verdict": "完全支持",
+          "card_quote": "回傳的仍然是有損摘要；每次呼叫都是多一層巢狀 loop，延遲還在",
+          "note": "c6。"
+        },
+        {
+          "text": "階段二 B：合併常一起被呼叫的 specialist",
+          "verdict": "完全支持",
+          "card_quote": "把會串接彼此輸出、碰同一份資料、常被一起呼叫的 specialist（負責單一領域的 subagent）合併",
+          "note": "c7；只取其中一項條件，是子集，未放大。"
+        },
+        {
+          "text": "specialist 是負責單一領域的 subagent",
+          "verdict": "完全支持",
+          "card_quote": "specialist（負責單一領域的 subagent）",
+          "note": "c7 名詞說明。"
+        },
+        {
+          "text": "如果生產流量裡很大一部分是「1 做完，接著叫 2」，這兩個就是緊密耦合的一對",
+          "verdict": "完全支持",
+          "card_quote": "如果很大一部分流量是「specialist 1 做完，接著叫 specialist 2」，這兩個就是緊密耦合的一對",
+          "note": "c7；「specialist 1/2」縮寫為「1/2」，意思不變。"
+        },
+        {
+          "text": "階段三 C：折成 skills 加 tools，一次一個，有和沒有這個 subagent 各跑一輪 eval，再決定去留",
+          "verdict": "完全支持",
+          "card_quote": "做法 C，折成 skills 加 tools：一次一個",
+          "note": "c8 另含：「有和沒有這個 subagent 分別跑一輪 eval，再決定去留」。"
+        },
+        {
+          "text": "主規則：折疊版分數比較差，才保留 subagent",
+          "verdict": "完全支持",
+          "card_quote": "判斷要不要留 subagent 的主規則：折疊版分數比較差，才保留 subagent",
+          "note": "c10 設計參數。"
+        },
+        {
+          "text": "我認為「需要平行且乾淨的 context」是架構需求，分數反映不出來，要另外判斷",
+          "verdict": "完全支持",
+          "card_quote": "blog 推論，三種保留情況裡的「需要平行且乾淨的 context」是架構需求，不是 eval 分數能反映的，要另外判斷",
+          "note": "c10#1 限定條件／c12 部落格推論，以作者口吻，語氣與卡相同；c10#1 已帶出。"
+        },
+        {
+          "text": "圖註：依序讀法是我的推論：Anthropic 稱 A 為好的第一步，沒明說三選一還是依序",
+          "verdict": "完全支持",
+          "card_quote": "依據是文章稱 A 為好的第一步",
+          "note": "c9 另含：「沒有明說是三選一還是依序」；「文章」即 Anthropic 的文章，主詞替換未改意思。"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [],
+  "gaps": []
+}

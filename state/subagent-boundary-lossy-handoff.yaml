@@ -1,0 +1,9 @@
+concept: subagent-boundary-lossy-handoff
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/subagent-fold/subagent-boundary-lossy-handoff
+  threads_thread:
+    status: ready
+    pack: out/subagent-fold/subagent-boundary-lossy-handoff
+posts: []

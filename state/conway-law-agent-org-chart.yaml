@@ -1,0 +1,9 @@
+concept: conway-law-agent-org-chart
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/subagent-fold/conway-law-agent-org-chart
+  threads_thread:
+    status: ready
+    pack: out/subagent-fold/conway-law-agent-org-chart
+posts: []

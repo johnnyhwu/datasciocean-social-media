@@ -18,6 +18,9 @@
 | `bash-add-ons-no-detectable-gain` | （未發布） | A3, A4, A5, A6 | 系列 bash-agent 第 3 則：三問檢查法（可帶走）；9 張 |
 | `taste-bench-frontier-results` | （未發布） | A3, A4, A5, A6 | 系列 tasteful-agent 第 2 則：第 7 張「從自家 agent 紀錄挖評測題」配方；9 張 |
 | `taste-privileged-teacher-distillation` | （未發布） | A3, A4, A6 | 系列 tasteful-agent 第 3 則；9 張；Threads 結尾問截斷詞表留誰的前 K 名 |
+| `subagent-boundary-lossy-handoff` | （未發布） | A1, A3, A4, A6 | 系列 subagent-fold 第 1 則：該不該拆 subagent（系統分工）；帶走張「拆之前先問這 3 題」＋追蹤 CTA；8 張；Threads 結尾提問 |
+| `judgment-skill-hard-rules-tool-code` | （未發布） | A1, A3, A4, A6 | 系列 subagent-fold 第 2 則：規則寫 prompt 還是 tool、元件放哪（系統分工）；可收藏「三個家」分類；8 張；Threads 結尾問哪條規則還只寫在 prompt |
+| `conway-law-agent-org-chart` | （未發布） | A1, A3, A4, A6 | 系列 subagent-fold 第 3 則：邊界是技術需要還是組織圖、eval 決定要不要折；8 張；Threads 結尾問哪條邊界其實是組織圖 |
 
 ## 判讀紀錄
 

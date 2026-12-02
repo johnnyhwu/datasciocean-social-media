@@ -1,0 +1,462 @@
+{
+  "post": "judgment-skill-hard-rules-tool-code",
+  "blocks": [
+    {
+      "block": "第 1 張",
+      "atoms": [
+        {
+          "text": "規則寫在 prompt 是拜託，寫進 tool 才擋得住（主標）",
+          "verdict": "完全支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，則是條件不符時直接擋下",
+          "note": "「拜託」是「請」的白話；c8 原作者解讀，補充主詞為 Anthropic，符合。"
+        },
+        {
+          "text": "Anthropic 的說法：規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，條件不符時直接擋下",
+          "verdict": "完全支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，則是條件不符時直接擋下",
+          "note": "錨點原作者解讀，主詞 Anthropic。"
+        },
+        {
+          "text": "左卡結語：只是「請」模型遵守，靠模型記得",
+          "verdict": "完全支持",
+          "card_quote": "必須百分之百遵守，不能靠模型記得",
+          "note": "與 c7「不能靠模型記得」對照，未加新事實。"
+        },
+        {
+          "text": "右卡結語：條件不符直接擋下，回傳模型看得懂的訊息",
+          "verdict": "完全支持",
+          "card_quote": "條件不符時直接擋下，並回傳模型看得懂的訊息",
+          "note": ""
+        },
+        {
+          "text": "左右卡範例句、「請」「✗ 擋下」、圖註「假設的退款例子」",
+          "verdict": "完全支持",
+          "card_quote": "以退款為例（自編）",
+          "note": "放行項；已標假設，與卡上退款例子自洽，未寫成卡上事實。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "沒驗證身分就退款？refund tool 直接擋下還指路（主標）",
+          "verdict": "完全支持",
+          "card_quote": "規則不靠模型記得，而是由 tool 的程式碼擋下並指路",
+          "note": ""
+        },
+        {
+          "text": "Anthropic 的做法：前置條件寫進 tool。如果 Y 需要 X 的輸出，就由 Y 的 tool 自己檢查，缺少時回傳一段模型能照著做的指示。",
+          "verdict": "完全支持",
+          "card_quote": "如果 Y 需要 X 的輸出，就由 Y 的 tool 自己檢查，缺少時回傳一段模型能照著做的指示",
+          "note": "設計參數，主詞為提出方，符合。"
+        },
+        {
+          "text": "對話一至五：refund（訂單 A）→ 尚未驗證身分，請先呼叫 verify_identity → verify_identity → 再呼叫 refund → 退款已送出",
+          "verdict": "完全支持",
+          "card_quote": "refund tool 回覆：尚未驗證身分，請先呼叫 verify_identity",
+          "note": "五步與卡上流程一致。"
+        },
+        {
+          "text": "硬限制放進 tool 內部，因為它們必須百分之百遵守，不能靠模型記得",
+          "verdict": "完全支持",
+          "card_quote": "硬限制（驗證、核准閘門） | tools 內部 | 必須百分之百遵守，不能靠模型記得",
+          "note": ""
+        },
+        {
+          "text": "硬性前置條件要盡量少，只保留真正必要的",
+          "verdict": "完全支持",
+          "card_quote": "硬性前置條件要盡量少，只保留真正必要的",
+          "note": ""
+        },
+        {
+          "text": "圖註：假設的退款例子",
+          "verdict": "完全支持",
+          "card_quote": "以退款為例（自編）",
+          "note": "c15 限定條件帶出。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 4 張",
+      "atoms": [
+        {
+          "text": "權限也寫進 tool，一個 loop 服務不同權限的人（主標）",
+          "verdict": "完全支持",
+          "card_quote": "這樣同一個 loop 就能服務不同權限的使用者",
+          "note": "內容支持；但本張未標主詞（見 errors）。"
+        },
+        {
+          "text": "每個 tool 自己檢查呼叫者能看什麼、能做什麼，不行就回傳一句白話的拒絕",
+          "verdict": "部分支持",
+          "card_quote": "每個 tool 自己檢查呼叫者能看什麼、能做什麼，不行就回傳一句白話的拒絕",
+          "note": "文字逐字相符；c16 是設計參數，本張補充與主標都沒有 Anthropic／提出方主詞（第 3、5 張有寫「Anthropic 的做法」，本張沒有），讀起來像作者直述的通則。"
+        },
+        {
+          "text": "不必每個權限等級各做一個 agent",
+          "verdict": "完全支持",
+          "card_quote": "不必每個權限等級各做一個 agent",
+          "note": ""
+        },
+        {
+          "text": "使用者甲／乙、refund tool 先檢查、結果甲退款已送出／乙一句白話的拒絕；圖註假設的例子",
+          "verdict": "完全支持",
+          "card_quote": "不行就回傳一句白話的拒絕",
+          "note": "放行項；已標假設，與卡自洽。"
+        }
+      ],
+      "errors": [
+        "錨點寫法不符"
+      ]
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "tool 依意圖分組（主標前半）",
+          "verdict": "完全支持",
+          "card_quote": "依使用者意圖分組，不要一支 API 一個 tool",
+          "note": ""
+        },
+        {
+          "text": "模型只要判斷使用者想做什麼（主標後半）",
+          "verdict": "部分支持",
+          "card_quote": "依意圖分組 | `track_order`，內部依序呼叫三支 API | 只要判斷使用者想追包裹",
+          "note": "卡上「模型只要判斷…」只出現在 c13 部落格自編例子（想追包裹）；主標把它寫成依意圖分組的一般效果，範圍比卡大。同張有例子與圖註，屬輕度。"
+        },
+        {
+          "text": "Anthropic 的做法：依使用者意圖分組，不要一支 API 一個 tool",
+          "verdict": "完全支持",
+          "card_quote": "依使用者意圖分組，不要一支 API 一個 tool",
+          "note": ""
+        },
+        {
+          "text": "左：get_order／get_shipment／get_carrier_status，模型自己判斷要串哪幾個、按什麼順序",
+          "verdict": "完全支持",
+          "card_quote": "自己判斷要串哪幾個、按什麼順序",
+          "note": ""
+        },
+        {
+          "text": "右：track_order，內部依序呼叫三支 API，模型只要判斷使用者想追包裹",
+          "verdict": "完全支持",
+          "card_quote": "只要判斷使用者想追包裹",
+          "note": ""
+        },
+        {
+          "text": "Anthropic 提到：system prompt 裡的 tool 定義超過 30 到 50 個，工具選擇的準確度通常會下降",
+          "verdict": "完全支持",
+          "card_quote": "System prompt 裡的 tool 定義超過 30 到 50 個，工具選擇的準確度通常會下降",
+          "note": "官方宣稱，主詞為宣稱方；計數，非比較性數字。"
+        },
+        {
+          "text": "但沒說是哪個模型、哪類任務的觀察",
+          "verdict": "完全支持",
+          "card_quote": "文章沒說是哪個模型、哪類任務的觀察",
+          "note": "c12 限定條件帶出。"
+        },
+        {
+          "text": "圖註：tool 的寫法是假設的例子",
+          "verdict": "完全支持",
+          "card_quote": "tool 長什麼樣（自編）",
+          "note": "c13 限定條件帶出。"
+        }
+      ],
+      "errors": [
+        "範圍被放大"
+      ]
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "Anthropic 主張多 agent 架構很多時候可以折回單一 loop",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "「不是全部都要折」限定條件在 Threads 最後一則出現。"
+        },
+        {
+          "text": "折完之後，多 agent 架構裡的元件各自找到新的家",
+          "verdict": "完全支持",
+          "card_quote": "折成單一 loop 之後，多 agent 架構裡的各種元件不會憑空消失，而是各自找到新的家",
+          "note": ""
+        },
+        {
+          "text": "需要判斷｜交給模型或 skill",
+          "verdict": "完全支持",
+          "card_quote": "需要判斷的交給模型或 skill",
+          "note": ""
+        },
+        {
+          "text": "router、意圖分類器｜模型讀清單，自己挑 skill 和 tool",
+          "verdict": "完全支持",
+          "card_quote": "router、意圖分類器 | 模型讀目錄，自己挑 skill 和 tool",
+          "note": "「目錄」→「清單」不改意思。"
+        },
+        {
+          "text": "步驟順序、領域流程｜寫成 skill：這是「團隊怎麼做事」的知識",
+          "verdict": "完全支持",
+          "card_quote": "步驟順序、領域流程 | skills | 這是「團隊怎麼做事」的知識",
+          "note": ""
+        },
+        {
+          "text": "絕不能違反｜寫進 tool",
+          "verdict": "完全支持",
+          "card_quote": "絕對不能違反的寫進 tool 程式碼",
+          "note": ""
+        },
+        {
+          "text": "驗證、核准閘門這類硬限制｜放在 tool 內部",
+          "verdict": "完全支持",
+          "card_quote": "硬限制（驗證、核准閘門） | tools 內部",
+          "note": ""
+        },
+        {
+          "text": "對話中途才需要的事，例如查記憶｜做成 tool，需要時才呼叫（放在「絕不能違反」堆）",
+          "verdict": "不支持",
+          "card_quote": "對話中途才需要的事（例如查記憶） | tools | 需要時才呼叫",
+          "note": "項目內容本身與 c9 相符，但被歸進「絕不能違反」堆，暗示查記憶是必須百分之百遵守的硬規則。卡上做成 tool 的理由是「需要時才呼叫」（按需），與 c1／c7「絕對不能違反」「必須百分之百遵守」是不同理由；分類框架把它的理由改成卡上沒有的說法。"
+        },
+        {
+          "text": "固定步驟｜留給一般程式碼；固定的機械式步驟｜一般程式碼",
+          "verdict": "完全支持",
+          "card_quote": "固定的機械式步驟留給一般程式碼",
+          "note": ""
+        },
+        {
+          "text": "便宜、幾乎每次都用到的，例如把口語說法對應到具體訂單｜程式碼預先載入，不值得讓模型每次都決定一遍（放在「固定步驟」堆）",
+          "verdict": "部分支持",
+          "card_quote": "便宜、幾乎每次都用到的東西（例如 entity resolution，把口語說法對應到具體訂單） | 程式碼預先載入 | 不值得讓模型每次都決定一遍",
+          "note": "內容逐項相符；但卡沒有把 entity resolution 稱為「固定的機械式步驟」，卡上的理由是便宜、幾乎每次都用到。歸入「固定步驟」堆是撰寫者的分類，比上一項輕（都是交給程式碼），列為輕度。"
+        },
+        {
+          "text": "圖註：router 搬去模型：Anthropic 只說它被折進主 loop",
+          "verdict": "完全支持",
+          "card_quote": "文章只說 router 被折進主 loop",
+          "note": "c5 限定條件帶出；本張把 router 放進「需要判斷」堆，等於隱含推論理由，圖註交代得當。"
+        }
+      ],
+      "errors": [
+        "夾帶卡上沒有的判斷"
+      ]
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "折成一個 loop 之後，Anthropic 把團隊貢獻的東西分成三種載體",
+          "verdict": "完全支持",
+          "card_quote": "團隊貢獻的東西有三種載體",
+          "note": ""
+        },
+        {
+          "text": "MCP tool：要執行動作、讀即時資料，或要回傳固定格式的結果",
+          "verdict": "完全支持",
+          "card_quote": "MCP tool | 要執行動作、讀即時資料，或要回傳固定格式的結果",
+          "note": ""
+        },
+        {
+          "text": "Skill：團隊「怎麼做事」：步驟、規則、判斷方式",
+          "verdict": "完全支持",
+          "card_quote": "Skill | 團隊「怎麼做事」：步驟、規則、判斷方式",
+          "note": ""
+        },
+        {
+          "text": "知識庫：偶爾才需要的參考資料：政策、指標定義、產品規格",
+          "verdict": "完全支持",
+          "card_quote": "知識庫 | 偶爾才需要的參考資料：政策、指標定義、產品規格",
+          "note": ""
+        },
+        {
+          "text": "知識庫放在搜尋或查詢 tool 後面，讓模型自己呼叫；或者當成參考檔案放進 skill",
+          "verdict": "完全支持",
+          "card_quote": "放在搜尋或查詢 tool 後面，讓模型自己呼叫；或者當成參考檔案放進 skill",
+          "note": ""
+        },
+        {
+          "text": "避免：由程式碼先檢索，再直接貼進 prompt",
+          "verdict": "完全支持",
+          "card_quote": "文章要求避免的是「由程式碼先檢索，再直接貼進 prompt」",
+          "note": ""
+        },
+        {
+          "text": "Anthropic 沒說理由",
+          "verdict": "部分支持",
+          "card_quote": "理由文章在這裡沒說",
+          "note": "卡上是「在這裡沒說」（限於該段），貼文寫成「Anthropic 沒說理由」，缺席型主張範圍略大於卡。"
+        },
+        {
+          "text": "我認為讀不讀、讀哪一段，應該交給模型按需決定",
+          "verdict": "完全支持",
+          "card_quote": "讀不讀、讀哪一段，應該交給模型按需決定",
+          "note": "部落格推論以作者口吻寫，語氣未比卡強。"
+        }
+      ],
+      "errors": [
+        "範圍被放大"
+      ]
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "要判斷的交給模型，絕不能違反的寫進 tool（主標）",
+          "verdict": "完全支持",
+          "card_quote": "需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼",
+          "note": "省略 skill 與第三類，屬封面式未說完整，帶走一已補 skill。"
+        },
+        {
+          "text": "需要判斷的交給模型或 skill｜router 搬去模型，步驟與流程寫成 skill",
+          "verdict": "完全支持",
+          "card_quote": "步驟順序、領域流程 | skills",
+          "note": ""
+        },
+        {
+          "text": "絕不能違反的寫進 tool｜驗證與前置條件由 tool 擋下並指路",
+          "verdict": "完全支持",
+          "card_quote": "規則不靠模型記得，而是由 tool 的程式碼擋下並指路",
+          "note": ""
+        },
+        {
+          "text": "權限不符就回一句白話的拒絕",
+          "verdict": "完全支持",
+          "card_quote": "不行就回傳一句白話的拒絕",
+          "note": ""
+        },
+        {
+          "text": "固定步驟留給程式碼｜便宜、幾乎每次都用到的，由程式碼預先載入",
+          "verdict": "部分支持",
+          "card_quote": "便宜、幾乎每次都用到的東西（例如 entity resolution，把口語說法對應到具體訂單） | 程式碼預先載入",
+          "note": "同第 6 張：卡未把預先載入的東西稱為「固定步驟」；輕度。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 正文",
+      "atoms": [
+        {
+          "text": "Anthropic 的說法：規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，條件不符時直接擋下，並回傳模型看得懂的訊息",
+          "verdict": "完全支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，則是條件不符時直接擋下，並回傳模型看得懂的訊息",
+          "note": ""
+        },
+        {
+          "text": "關鍵是「回傳模型看得懂的訊息」",
+          "verdict": "部分支持",
+          "card_quote": "並回傳模型看得懂的訊息",
+          "note": "卡上沒有說這一點是「關鍵」；屬強調用的框架句，輕度。"
+        },
+        {
+          "text": "假設模型想退款卻還沒驗證身分，refund tool 不只擋下，還回一句「請先呼叫 verify_identity」，模型照著做就能接下去",
+          "verdict": "完全支持",
+          "card_quote": "refund tool 回覆：尚未驗證身分，請先呼叫 verify_identity",
+          "note": "已標「假設」；「照著做」對應 c14「模型能照著做的指示」。"
+        },
+        {
+          "text": "硬性前置條件要盡量少，只保留真正必要的",
+          "verdict": "完全支持",
+          "card_quote": "硬性前置條件要盡量少，只保留真正必要的",
+          "note": ""
+        },
+        {
+          "text": "需要判斷的交給模型或 skill",
+          "verdict": "完全支持",
+          "card_quote": "需要判斷的交給模型或 skill",
+          "note": ""
+        },
+        {
+          "text": "便宜、幾乎每次都用到的，例如把口語說法對應到具體訂單，就由程式碼預先載入，不值得讓模型每次都決定一遍",
+          "verdict": "完全支持",
+          "card_quote": "便宜、幾乎每次都用到的東西（例如 entity resolution，把口語說法對應到具體訂單） | 程式碼預先載入 | 不值得讓模型每次都決定一遍",
+          "note": ""
+        },
+        {
+          "text": "權限也寫進 tool：每個 tool 自己檢查呼叫者能看什麼、能做什麼，同一個 loop 就能服務不同權限的使用者，不必每個權限等級各做一個 agent",
+          "verdict": "完全支持",
+          "card_quote": "每個 tool 自己檢查呼叫者能看什麼、能做什麼",
+          "note": "開頭已標 Anthropic，視為延續。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 最後一則",
+      "atoms": [
+        {
+          "text": "需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼",
+          "verdict": "完全支持",
+          "card_quote": "需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼",
+          "note": ""
+        },
+        {
+          "text": "router 搬去模型，Anthropic 只說它被折進主 loop",
+          "verdict": "完全支持",
+          "card_quote": "文章只說 router 被折進主 loop",
+          "note": ""
+        },
+        {
+          "text": "不是全部都要折，Anthropic 列了三種仍該保留 subagent 的情況",
+          "verdict": "完全支持",
+          "card_quote": "不是全部都要折：文章列了三種仍該保留 subagent 的情況",
+          "note": "c3 限定條件帶出。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "AI Agent 規則寫在 prompt 只是拜託？Anthropic：寫進 tool 才擋得住",
+          "verdict": "完全支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，則是條件不符時直接擋下",
+          "note": ""
+        },
+        {
+          "text": "硬限制：沒驗證身分就退款？refund tool 直接擋下還指路",
+          "verdict": "完全支持",
+          "card_quote": "由 tool 的程式碼擋下並指路",
+          "note": ""
+        },
+        {
+          "text": "權限也寫進 tool，一個 loop 服務不同權限的人",
+          "verdict": "完全支持",
+          "card_quote": "同一個 loop 就能服務不同權限的使用者",
+          "note": ""
+        },
+        {
+          "text": "tool 怎麼切：tool 依意圖分組，模型只要判斷使用者想做什麼",
+          "verdict": "部分支持",
+          "card_quote": "只要判斷使用者想追包裹",
+          "note": "同第 5 張主標：把自編例子的效果寫成通則。"
+        },
+        {
+          "text": "三種載體：團隊要交一份東西：tool、skill，還是知識庫？",
+          "verdict": "完全支持",
+          "card_quote": "團隊貢獻的東西有三種載體",
+          "note": ""
+        }
+      ],
+      "errors": [
+        "範圍被放大"
+      ]
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 5 張",
+      "expression": "卡 c12：30 到 50 個 tool 定義；貼文 30 到 50 個",
+      "result": "一致（計數，非比較性數字，無需換算）"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "c16 是設計參數，第 4 張沒有任何提出方主詞（Anthropic 的做法），整張讀成作者直述通則。"
+    },
+    {
+      "description": "第 6 張把 c9「對話中途才需要的事做成 tool」歸進「絕不能違反」堆，卡上該項的理由是「需要時才呼叫」，不是硬規則；理由被分類框架改寫。"
+    }
+  ]
+}
