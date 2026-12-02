@@ -1,0 +1,401 @@
+{
+  "series": "subagent-fold",
+  "concept": "judgment-skill-hard-rules-tool-code",
+  "lang": "zh-TW",
+  "status": "draft",
+  "style": "dark-orgchart-bento",
+  "latin_allow": [
+    "datasciocean",
+    "com",
+    "ai",
+    "concept",
+    "subagent",
+    "fold"
+  ],
+  "hook": {
+    "style": "正面對決",
+    "title": "規則寫在 prompt 是[[拜託]]，\n寫進 tool 才擋得住",
+    "subtitle": "Anthropic 的說法：規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，條件不符時直接擋下。",
+    "refs": [
+      "c8"
+    ],
+    "candidate": "T1"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "規則寫在 prompt 是[[拜託]]，\n寫進 tool 才擋得住",
+      "body": "Anthropic 的說法：規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，條件不符時直接擋下。",
+      "rows": [
+        [
+          "左卡標題",
+          "寫在 prompt"
+        ],
+        [
+          "左卡內容",
+          "system prompt：「請先驗證身分，再退款」"
+        ],
+        [
+          "左卡圖示",
+          "「請」"
+        ],
+        [
+          "左卡結語",
+          "只是「請」模型遵守，靠模型記得"
+        ],
+        [
+          "右卡標題",
+          "寫在 tool"
+        ],
+        [
+          "右卡內容",
+          "refund tool 的程式碼先檢查身分"
+        ],
+        [
+          "右卡圖示",
+          "✗ 擋下"
+        ],
+        [
+          "右卡結語",
+          "條件不符直接擋下，回傳模型看得懂的訊息"
+        ],
+        [
+          "示意註",
+          "假設的退款例子"
+        ]
+      ],
+      "refs": [
+        "c7",
+        "c8"
+      ]
+    },
+    {
+      "layout": "recap",
+      "current": "judgment-skill-hard-rules-tool-code",
+      "title": "[[前情提要]]與這一則重點",
+      "refs": [
+        "結構"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "硬限制",
+      "title": "沒驗證身分就退款？\nrefund tool [[直接擋下]]還指路",
+      "body": "Anthropic 的做法：前置條件寫進 tool。如果 Y 需要 X 的輸出，就由 Y 的 tool 自己檢查，缺少時回傳一段模型能照著做的指示。",
+      "rows": [
+        [
+          "對話一",
+          "模型｜呼叫 refund（訂單 A）"
+        ],
+        [
+          "對話二",
+          "refund tool｜尚未驗證身分，請先呼叫 verify_identity"
+        ],
+        [
+          "對話三",
+          "模型｜呼叫 verify_identity"
+        ],
+        [
+          "對話四",
+          "模型｜再呼叫 refund（訂單 A）"
+        ],
+        [
+          "對話五",
+          "refund tool｜退款已送出"
+        ],
+        [
+          "所以呢",
+          "硬限制放進 tool 內部，因為它們必須百分之百遵守，不能靠模型記得；但硬性前置條件要盡量少，只保留真正必要的。"
+        ]
+      ],
+      "note": "假設的退款例子",
+      "refs": [
+        "c7",
+        "c14",
+        "c15"
+      ],
+      "quals": [
+        "c15#1"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "權限",
+      "title": "權限也寫進 tool，\n一個 loop 服務[[不同權限]]的人",
+      "body": "Anthropic 的做法：每個 tool 自己檢查呼叫者能看什麼、能做什麼，不行就回傳一句白話的拒絕。",
+      "rows": [
+        [
+          "使用者一",
+          "使用者甲｜可以退款"
+        ],
+        [
+          "使用者二",
+          "使用者乙｜只能查詢"
+        ],
+        [
+          "迴圈",
+          "同一個 loop"
+        ],
+        [
+          "工具",
+          "refund tool｜先檢查呼叫者能做什麼"
+        ],
+        [
+          "結果一",
+          "甲：退款已送出"
+        ],
+        [
+          "結果二",
+          "乙：一句白話的拒絕"
+        ],
+        [
+          "對照",
+          "不必每個權限等級各做一個 agent"
+        ]
+      ],
+      "note": "使用者與權限是假設的例子",
+      "refs": [
+        "c16"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "tool 怎麼切",
+      "title": "一支 API 一個 tool？\nAnthropic 改成[[依意圖分組]]",
+      "body": "Anthropic 的做法：依使用者意圖分組，不要一支 API 一個 tool。",
+      "rows": [
+        [
+          "左標題",
+          "一支 API 一個 tool"
+        ],
+        [
+          "左工具",
+          "get_order｜get_shipment｜get_carrier_status"
+        ],
+        [
+          "左結語",
+          "模型自己判斷要串哪幾個、按什麼順序"
+        ],
+        [
+          "右標題",
+          "依意圖分組"
+        ],
+        [
+          "右工具",
+          "track_order"
+        ],
+        [
+          "右內部",
+          "內部依序呼叫三支 API"
+        ],
+        [
+          "右結語",
+          "模型只要判斷使用者想追包裹"
+        ],
+        [
+          "警示",
+          "Anthropic 提到：system prompt 裡的 tool 定義超過 30 到 50 個，工具選擇的準確度通常會下降；但沒說是哪個模型、哪類任務的觀察。"
+        ]
+      ],
+      "note": "tool 的寫法是假設的例子",
+      "refs": [
+        "c11",
+        "c12",
+        "c13"
+      ],
+      "quals": [
+        "c12#1",
+        "c13#1"
+      ]
+    },
+    {
+      "layout": "context",
+      "label": "存起來 · 該放哪",
+      "title": "這東西該放哪？\n模型、tool、程式碼[[三個家]]",
+      "body": "不只規則有家。Anthropic 主張多 agent 架構很多時候可以折回單一 loop；折完之後，原本的元件各自搬到：",
+      "rows": [
+        [
+          "堆一標題",
+          "需要判斷｜交給模型或 skill"
+        ],
+        [
+          "堆一項一",
+          "負責分派請求的 router、意圖分類器｜模型讀 skill 與 tool 清單，自己挑"
+        ],
+        [
+          "堆一項二",
+          "步驟順序、領域流程｜寫成 skill：這是「團隊怎麼做事」的知識"
+        ],
+        [
+          "堆二標題",
+          "要擋下或按需呼叫｜寫進 tool"
+        ],
+        [
+          "堆二項一",
+          "驗證、核准閘門這類硬限制｜放在 tool 內部"
+        ],
+        [
+          "堆二項二",
+          "對話中途才需要的事，例如查記憶｜做成 tool，需要時才呼叫"
+        ],
+        [
+          "堆三標題",
+          "不必模型決定｜交給程式碼"
+        ],
+        [
+          "堆三項一",
+          "固定的機械式步驟｜一般程式碼"
+        ],
+        [
+          "堆三項二",
+          "便宜、幾乎每次都用到的，例如把口語說法對應到具體訂單｜程式碼預先載入，不值得讓模型每次都決定一遍"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c9"
+      ],
+      "note": "router 搬去模型：Anthropic 只說它被折進主 loop",
+      "quals": [
+        "c5#1"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "三種載體",
+      "title": "團隊要交一份東西：\ntool、skill，還是[[知識庫]]？",
+      "body": "折成一個 loop 之後，Anthropic 把團隊貢獻的東西分成三種載體。",
+      "rows": [
+        [
+          "載體一",
+          "MCP tool｜要執行動作、讀即時資料，或要回傳固定格式的結果"
+        ],
+        [
+          "載體二",
+          "Skill｜團隊「怎麼做事」：步驟、規則、判斷方式"
+        ],
+        [
+          "載體三",
+          "知識庫｜偶爾才需要的參考資料：政策、指標定義、產品規格"
+        ],
+        [
+          "放法一",
+          "知識庫放在搜尋或查詢 tool 後面，讓模型自己呼叫"
+        ],
+        [
+          "放法二",
+          "或者當成參考檔案放進 skill"
+        ],
+        [
+          "避免",
+          "由程式碼先檢索，再直接貼進 prompt"
+        ],
+        [
+          "避免理由",
+          "Anthropic 在這裡沒說理由；我認為讀不讀、讀哪一段，應該交給模型按需決定。"
+        ]
+      ],
+      "refs": [
+        "c17",
+        "c18"
+      ],
+      "quals": [
+        "c18#1"
+      ]
+    },
+    {
+      "layout": "takeaway",
+      "question": "規則該寫在 prompt，還是寫進 tool？",
+      "title": "要判斷的交給模型，\n[[絕不能違反的]]寫進 tool",
+      "rows": [
+        [
+          "帶走一",
+          "需要判斷的交給模型或 skill｜router 搬去模型，步驟與流程寫成 skill"
+        ],
+        [
+          "帶走二",
+          "絕不能違反的寫進 tool｜驗證與前置條件由 tool 擋下並指路；權限不符就回一句白話的拒絕"
+        ],
+        [
+          "帶走三",
+          "不必模型決定的交給程式碼｜固定的機械式步驟，以及便宜、幾乎每次都用到的預先載入"
+        ],
+        [
+          "來源",
+          "來源：Anthropic 談把多 agent 折回單一 agent loop 的文章"
+        ],
+        [
+          "連結",
+          "完整拆解：datasciocean.com/ai-concept/subagent-fold"
+        ],
+        [
+          "收藏標題",
+          "設計 agent 的 tool 之前，先收藏這張分類"
+        ],
+        [
+          "收藏內文",
+          "追蹤 @datasciocean，每天拆一篇 AI 技術文章"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c5",
+        "c6",
+        "c7",
+        "c9",
+        "c14",
+        "c15",
+        "c16"
+      ]
+    }
+  ],
+  "caption": {
+    "first": "AI Agent 規則寫在 prompt 只是拜託？Anthropic：寫進 tool 才擋得住 👇",
+    "first_refs": [
+      "c8"
+    ],
+    "nav": "先收藏，下次設計 agent 的 tool 時拿出來對一下 📌\n你們的 agent，有哪條規則現在還只寫在 prompt 裡？留言聊聊 👇\n完整拆解：該不該拆 Subagent？Anthropic 談把多 Agent 折回單一 Agent Loop",
+    "hashtags": [
+      "Subagent",
+      "AIAgent",
+      "MCP",
+      "ToolUse",
+      "AI工程師"
+    ]
+  },
+  "threads": {
+    "mode": "carousel",
+    "body": {
+      "text": "Anthropic 的說法：規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，條件不符時直接擋下，並回傳模型看得懂的訊息。\n\n「回傳模型看得懂的訊息」是什麼意思？\n假設模型想退款卻還沒驗證身分，refund tool 不只擋下，還回一句「請先呼叫 verify_identity」，模型照著做就能接下去。\n\n但硬性前置條件要盡量少，只保留真正必要的。\n其他事情照「要不要判斷」分：需要判斷的交給模型或 skill；便宜、幾乎每次都用到的，例如把口語說法對應到具體訂單，就由程式碼預先載入，不值得讓模型每次都決定一遍。\n\n權限也寫進 tool：每個 tool 自己檢查呼叫者能看什麼、能做什麼，同一個 loop 就能服務不同權限的使用者，不必每個權限等級各做一個 agent。\n\n你們的 agent，有哪條規則現在還只寫在 prompt 裡？",
+      "refs": [
+        "c1",
+        "c8",
+        "c9",
+        "c14",
+        "c15",
+        "c16"
+      ],
+      "quals": [
+        "c15#1"
+      ]
+    },
+    "last": {
+      "text": "帶走一句：需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼。\n\n補充：router 搬去模型，Anthropic 只說它被折進主 loop；而且不是全部都要折，Anthropic 列了三種仍該保留 subagent 的情況。\n\n完整拆解：datasciocean.com/ai-concept/subagent-fold\n同系列：每拆一個 subagent，就多一次會掉細節的傳話（尚未發布）\n同系列：多切一個 agent 之前，先問它是不是組織圖（尚未發布）",
+      "link": "https://datasciocean.com/ai-concept/subagent-fold/",
+      "refs": [
+        "c1",
+        "c3",
+        "c5"
+      ],
+      "quals": [
+        "c3#1",
+        "c5#1"
+      ]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "post": "judgment-skill-hard-rules-tool-code",
+  "skim": {
+    "conclusion": "能講出來：絕不能違反的規則（例如退款前要驗證身分、權限）要寫在 tool 的程式碼裡讓它直接擋下，寫在 prompt 只是拜託模型；需要判斷的才交給模型。附帶：權限也寫進 tool，一個 loop 就能服務不同權限的人；tool 不要一支 API 一個。唯一卡住的是第 6 張主標只講了問題（一支 API 一個 tool 會讓模型自己想怎麼串），快滑時看不出建議做法是『依意圖分組』；第 3 張『折成單一 loop』對沒看過第 1 則的人有點突兀。",
+    "citations": [
+      {"quote": "規則寫在 prompt 是拜託，寫進 tool 才擋得住"},
+      {"quote": "需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼。"},
+      {"quote": "沒驗證身分就退款？refund tool 直接擋下還指路"},
+      {"quote": "權限也寫進 tool，一個 loop 服務不同權限的人"},
+      {"quote": "一支 API 一個 tool，模型得自己想怎麼串"},
+      {"quote": "要判斷的交給模型，絕不能違反的寫進 tool"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "設計 agent 時要分工：需要判斷的交給模型或 skill，絕不能違反的規則寫進 tool 程式碼，固定的機械式步驟留給一般程式碼。",
+      "citations": [
+        {"quote": "需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼。"},
+        {"quote": "要判斷的交給模型，絕不能違反的寫進 tool"}
+      ]
+    },
+    "mechanism": {
+      "answer": "寫在 prompt 只是請模型遵守、靠模型記得；寫在 tool 程式碼裡，條件不符時程式直接擋下，並回傳模型看得懂的訊息，模型就會照指示補做前置步驟。硬限制必須百分之百遵守，所以不能靠模型記得。",
+      "citations": [
+        {"quote": "只是「請」模型遵守，靠模型記得"},
+        {"quote": "條件不符直接擋下，回傳模型看得懂的訊息"},
+        {"quote": "硬限制：驗證、核准閘門｜tools 內部｜必須百分之百遵守，不能靠模型記得"},
+        {"quote": "前置條件寫進 tool：Y 需要 X 的輸出，就由 Y 的 tool 自己檢查"}
+      ]
+    },
+    "evidence": {
+      "answer": "主要是假設的退款例子與權限例子（都標明是假設），以及引述 Anthropic 的主張與觀察（tool 定義超過 30 到 50 個準確度通常下降）。沒有實驗數據證明『寫進 tool 比寫在 prompt 更可靠』，論點屬於 Anthropic 的設計建議。",
+      "citations": [
+        {"quote": "假設的退款例子"},
+        {"quote": "使用者與權限是假設的例子"},
+        {"quote": "Anthropic 主張多 agent 架構很多時候可以折回單一 loop"},
+        {"quote": "Anthropic 提到：system prompt 裡的 tool 定義超過 30 到 50 個，工具選擇的準確度通常會下降；沒說是哪個模型、哪類任務的觀察。"},
+        {"quote": "來源：Anthropic 談把多 agent 折回單一 agent loop 的文章"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "折成／折回單一 loop", "blocks_core": false, "note": "第 2 張前情提要與第 3 張才出現，沒說 loop 指的是 agent 的『模型呼叫 tool、看結果、再決定』迴圈，也沒說『折』是把多個 agent 合併成一個。不影響主論點（prompt vs tool），但第 3 張整張建立在這個詞上。"},
+    {"term": "skill", "blocks_core": false, "note": "封面副標就出現『交給模型或 skill』，第 3 張才補『這是「團隊怎麼做事」的知識』，第 7 張才完整定義。對不熟 Claude skills 的讀者，封面上 skill 是什麼不清楚。"},
+    {"term": "subagent", "blocks_core": false, "note": "第 2 張前情提要出現，未定義；工程師大致猜得到。"},
+    {"term": "router、意圖分類器", "blocks_core": false, "note": "第 3 張，未說明是多 agent 架構裡負責分派的元件，但上下文可猜。"},
+    {"term": "核准閘門", "blocks_core": false, "note": "第 3 張，沒解釋，猜得到是『需要核准才放行』。"},
+    {"term": "tool search 延遲載入", "blocks_core": false, "note": "第 6 張補充，未解釋 tool search 是什麼機制。"},
+    {"term": "載體", "blocks_core": false, "note": "第 7 張，『三種載體』用詞偏抽象，但下面三列有說明。"},
+    {"term": "知識庫的『由程式碼先檢索，再直接貼進 prompt』", "blocks_core": false, "note": "第 7 張，懂 RAG 的人會知道這是傳統 RAG 寫法，但貼文沒點明。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "退款例子裡，模型依序呼叫了哪些 tool？tool 各回了什麼？",
+      "answer": "依序：refund（訂單 A）→ refund tool 回『尚未驗證身分，請先呼叫 verify_identity』；verify_identity（貼文沒寫它回了什麼）；再呼叫 refund（訂單 A）→ refund tool 回『退款已送出』。",
+      "citations": [
+        {"quote": "模型｜呼叫 refund（訂單 A）"},
+        {"quote": "refund tool｜尚未驗證身分，請先呼叫 verify_identity"},
+        {"quote": "模型｜呼叫 verify_identity"},
+        {"quote": "模型｜再呼叫 refund（訂單 A）"},
+        {"quote": "refund tool｜退款已送出"}
+      ]
+    },
+    {
+      "q": "第 3 張每一列右邊的彩色小框代表什麼？紫色、藍色、灰色各是什麼意思？",
+      "answer": "小框是該元件折成單一 loop 後的『新家』（主標：元件不會消失，而是各自搬家）。顏色意義貼文沒寫，沒有圖例；只能自己推測：紫色是交給模型的（模型、skills），藍色是 tool（tools 內部、tools），灰色是程式碼或不需要了（不需要了、程式碼預先載入、包在 tool 裡的程式碼）。",
+      "citations": [
+        {"quote": "折完之後，原本的元件不會憑空消失，而是各自找到新的家"}
+      ]
+    },
+    {
+      "q": "一份「偶爾才需要的參考資料」應該做成三種載體裡的哪一種？",
+      "answer": "知識庫；放法是放在搜尋或查詢 tool 後面讓模型自己呼叫，或當成參考檔案放進 skill。",
+      "citations": [
+        {"quote": "知識庫｜偶爾才需要的參考資料：政策、指標定義、產品規格"},
+        {"quote": "知識庫有兩種放法：放在搜尋或查詢 tool 後面，讓模型自己呼叫；或者當成參考檔案放進 skill。"}
+      ]
+    },
+    {
+      "q": "tool 定義太多會怎樣？貼文提醒了什麼限制？",
+      "answer": "超過 30 到 50 個，工具選擇的準確度通常會下降；提醒的限制是這是沒說明哪個模型、哪類任務的觀察。對策是依意圖分組、不常用的用 tool search 延遲載入。",
+      "citations": [
+        {"quote": "Anthropic 提到：system prompt 裡的 tool 定義超過 30 到 50 個，工具選擇的準確度通常會下降；沒說是哪個模型、哪類任務的觀察。"},
+        {"quote": "不常用的 tool，再用 tool search 延遲載入。"}
+      ]
+    },
+    {
+      "q": "Anthropic 建議 MCP tool 一次最多回傳多少筆資料？",
+      "answer": "貼文沒寫。",
+      "citations": []
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有被騙的感覺。封面『寫在 prompt 是拜託、寫進 tool 才擋得住』在第 4、5 張有具體例子兌現。只是第 3 張（搬家表）、第 6 張（tool 怎麼切）、第 7 張（三種載體）講的是更廣的『折成單一 loop 後元件放哪』，跟封面主題略偏，像是第 1 則的延伸筆記；封面只承諾 prompt vs tool。",
+    "unclear_slides": [3]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "同一條『先驗證再退款』，寫 prompt 只能拜託，寫 tool 能真的擋下。", "quote": "條件不符直接擋下，回傳模型看得懂的訊息", "no_takeaway": false},
+    {"slide": 3, "takeaway": "多 agent 合成一個之後，各元件有固定去處；硬限制放 tools 內部。", "quote": "硬限制：驗證、核准閘門｜tools 內部｜必須百分之百遵守，不能靠模型記得", "no_takeaway": false},
+    {"slide": 4, "takeaway": "tool 擋下時順便告訴模型下一步，模型會自己補做驗證；前置條件由需要它的 tool 自己檢查，且要少。", "quote": "前置條件寫進 tool：Y 需要 X 的輸出，就由 Y 的 tool 自己檢查；硬性前置條件要盡量少，只保留真正必要的。", "no_takeaway": false},
+    {"slide": 5, "takeaway": "權限檢查放在 tool 裡，不必為每種權限做一個 agent。", "quote": "不必每個權限等級各做一個 agent", "no_takeaway": false},
+    {"slide": 6, "takeaway": "tool 應依使用者意圖包成一個（track_order），把串 API 的工作從模型身上拿掉。", "quote": "模型只要判斷使用者想追包裹", "no_takeaway": false},
+    {"slide": 7, "takeaway": "團隊貢獻的東西依用途分成 MCP tool、Skill、知識庫三種，讀什麼由模型按需決定。", "quote": "讀不讀、讀哪一段，應該交給模型按需決定。", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "需要判斷的交給模型或 skill", "why": "封面就用 skill，沒說是什麼；『交給模型或 skill』兩者差在哪要到第 3、7 張才知道。"},
+    {"slide": 3, "quote": "折成單一 loop，元件不會消失，而是各自搬家", "why": "沒看過第 1 則的人不知道『折』是把多個 agent 合併、loop 指什麼，以及是從哪裡『搬家』。第 2 張前情提要只有一句『可以折回單一 loop』，鋪墊不夠。"},
+    {"slide": 3, "quote": "依規則改寫計畫的程式碼｜不需要了", "why": "不清楚『改寫計畫』指什麼樣的程式碼。"},
+    {"slide": 3, "quote": "機械式處理：組 API 請求、解析串流、問完使用者後接回流程", "why": "『問完使用者後接回流程』意思模糊。"},
+    {"slide": 3, "quote": "右邊彩色小框的顏色", "why": "紫／藍／灰沒有圖例，要自己猜分類。"},
+    {"slide": 6, "quote": "一支 API 一個 tool，模型得自己想怎麼串", "why": "主標只講壞處，建議做法（依意圖分組）只在副標與右卡，快滑只看主標可能誤以為這是推薦寫法。"},
+    {"slide": 7, "quote": "要避免的是「由程式碼先檢索，再直接貼進 prompt」", "why": "其實就是常見的 RAG 寫法，但沒點明，讀者可能沒意識到這是在說 RAG；也沒說為什麼要避免（只有『我的理解』）。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "左右對照清楚，「請」vs「✗ 擋下」一秒讀懂。無擠壓問題。"},
+    {"slide": 2, "can_state_claim": true, "issue": "前情提要卡片清楚；下方 01/02/03 進度點偏空，資訊量少。"},
+    {"slide": 3, "can_state_claim": true, "issue": "七列偏密但字還讀得清；副說明灰字偏小偏淡。顏色分類無圖例。最後一列『包在 tool 裡的程式碼』換兩行，視覺上比其他框重。"},
+    {"slide": 4, "can_state_claim": true, "issue": "對話紀錄易讀，紅字擋下、綠字送出對比清楚。verify_identity 的回應沒列出，讀者可能好奇；整張下半部有點空。"},
+    {"slide": 5, "can_state_claim": true, "issue": "流程圖清楚；小瑕疵：兩個使用者的箭頭合成一支指向 loop，甲乙各自對應哪個結果靠文字『甲：』『乙：』才知道，可接受。"},
+    {"slide": 6, "can_state_claim": true, "issue": "左右對照清楚；只看主標會以為在推薦左邊，要看右卡綠色勾才知道右邊是建議。"},
+    {"slide": 7, "can_state_claim": true, "issue": "三色標籤清楚易讀；底部說明框文字較多但不擠。"},
+    {"slide": 8, "can_state_claim": true, "issue": "三句帶走清楚；來源與連結字偏小，但屬附註可接受。"}
+  ]
+}

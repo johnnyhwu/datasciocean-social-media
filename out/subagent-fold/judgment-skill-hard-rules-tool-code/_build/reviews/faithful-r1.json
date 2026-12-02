@@ -1,0 +1,415 @@
+{
+  "post": "judgment-skill-hard-rules-tool-code",
+  "blocks": [
+    {
+      "block": "第 1 張",
+      "atoms": [
+        {
+          "text": "主標：規則寫在 prompt 是拜託，寫進 tool 才擋得住",
+          "verdict": "完全支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，則是條件不符時直接擋下",
+          "note": "「拜託」是「請」的白話。c8 錨點為原作者解讀，封面未寫主詞屬封面可省略，但全篇沒有任何一處把此說法歸給 Anthropic（見第 4 張錯誤）"
+        },
+        {
+          "text": "補充：需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼",
+          "verdict": "完全支持",
+          "card_quote": "需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼",
+          "note": "c1 部落格判斷，可直接以作者口吻寫"
+        },
+        {
+          "text": "左卡：system prompt「請先驗證身分，再退款」、大字「請」",
+          "verdict": "完全支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守",
+          "note": "放行項；圖註標「假設的退款例子」，未寫成卡上事實"
+        },
+        {
+          "text": "左卡結語：只是「請」模型遵守，靠模型記得",
+          "verdict": "部分支持",
+          "card_quote": "硬限制（驗證、核准閘門）放進 tools 內部，理由是它們必須百分之百遵守，不能靠模型記得",
+          "note": "「只是請模型遵守」逐字；「靠模型記得」是由 c7「不能靠模型記得」反推 prompt 的性質，未加新事實，可接受"
+        },
+        {
+          "text": "右卡：refund tool 的程式碼先檢查身分、✗ 擋下",
+          "verdict": "完全支持",
+          "card_quote": "規則不靠模型記得，而是由 tool 的程式碼擋下並指路",
+          "note": "放行項，圖註標假設例子"
+        },
+        {
+          "text": "右卡結語：條件不符直接擋下，回傳模型看得懂的訊息",
+          "verdict": "完全支持",
+          "card_quote": "條件不符時直接擋下，並回傳模型看得懂的訊息",
+          "note": ""
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "Anthropic 主張多 agent 架構很多時候可以折回單一 loop",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "主詞為 Anthropic，符合原作者解讀；限定條件 c3#1「不是全部都要折」出現在 Threads 最後一則"
+        },
+        {
+          "text": "折完之後，原本的元件不會憑空消失，而是各自找到新的家",
+          "verdict": "完全支持",
+          "card_quote": "折成單一 loop 之後，多 agent 架構裡的各種元件不會憑空消失，而是各自找到新的家",
+          "note": ""
+        },
+        {
+          "text": "搬家一：router、意圖分類器 → 模型讀目錄，自己挑 skill 和 tool",
+          "verdict": "完全支持",
+          "card_quote": "router 與意圖分類器（先判斷「這個問題該交給哪個 subagent」的元件）搬去模型：模型讀目錄，自己挑 skill 和 tool",
+          "note": "限定條件 c5#1 在 Threads 最後一則"
+        },
+        {
+          "text": "搬家二：依規則改寫計畫的程式碼 → 不需要了，模型每一步自己決定",
+          "verdict": "完全支持",
+          "card_quote": "依規則改寫計畫的程式碼不需要了，理由是模型每一步自己決定",
+          "note": ""
+        },
+        {
+          "text": "搬家三：步驟順序、領域流程 → skills，團隊怎麼做事的知識",
+          "verdict": "完全支持",
+          "card_quote": "步驟順序、領域流程搬進 skills，理由是這是「團隊怎麼做事」的知識",
+          "note": ""
+        },
+        {
+          "text": "搬家四：硬限制：驗證、核准閘門 → tools 內部，必須百分之百遵守，不能靠模型記得",
+          "verdict": "完全支持",
+          "card_quote": "硬限制（驗證、核准閘門）放進 tools 內部，理由是它們必須百分之百遵守，不能靠模型記得",
+          "note": ""
+        },
+        {
+          "text": "搬家五：對話中途才需要的事，例如查記憶 → tools，需要時才呼叫",
+          "verdict": "完全支持",
+          "card_quote": "對話中途才需要的事（例如查記憶）做成 tools，需要時才呼叫",
+          "note": ""
+        },
+        {
+          "text": "搬家六：便宜、幾乎每次都用到的，例如把口語說法對應到具體訂單 → 程式碼預先載入，不值得讓模型每次都決定一遍",
+          "verdict": "完全支持",
+          "card_quote": "便宜、幾乎每次都用到的東西（例如 entity resolution，把口語說法對應到具體訂單）由程式碼預先載入，不值得讓模型每次都決定一遍",
+          "note": "省略 entity resolution 名稱，不改意思"
+        },
+        {
+          "text": "搬家七：機械式處理：組 API 請求、解析串流、問完使用者後接回流程 → 包在 tool 裡的程式碼，固定步驟",
+          "verdict": "完全支持",
+          "card_quote": "機械式處理（組 API 請求、解析串流、問完使用者後接回流程）是固定步驟，寫成程式碼，包在 tool 裡",
+          "note": "限定條件 c10#1 在 Threads 最後一則"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 4 張",
+      "atoms": [
+        {
+          "text": "主標：沒驗證身分就退款？refund tool 直接擋下還指路",
+          "verdict": "完全支持",
+          "card_quote": "規則不靠模型記得，而是由 tool 的程式碼擋下並指路",
+          "note": "部落格舉例，圖註標假設"
+        },
+        {
+          "text": "補充：規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，條件不符時直接擋下，並回傳模型看得懂的訊息",
+          "verdict": "部分支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，則是條件不符時直接擋下，並回傳模型看得懂的訊息",
+          "note": "文字逐字；但 c8 anchor_type 為原作者解讀，主詞須寫成 Anthropic。本張未提 Anthropic，第 1 張、Threads 正文、caption 也都以無主詞直述呈現，全篇無一處歸屬"
+        },
+        {
+          "text": "對話一至五：refund（訂單 A）→ 尚未驗證身分，請先呼叫 verify_identity → verify_identity → 再呼叫 refund → 退款已送出",
+          "verdict": "完全支持",
+          "card_quote": "退款例子：模型呼叫 refund（訂單 A），refund tool 回覆「尚未驗證身分，請先呼叫 verify_identity」；模型呼叫 verify_identity 後再呼叫 refund，tool 回覆退款已送出",
+          "note": ""
+        },
+        {
+          "text": "圖註：假設的退款例子",
+          "verdict": "完全支持",
+          "card_quote": "這是 blog 自編的例子",
+          "note": "c15#1 已帶出"
+        },
+        {
+          "text": "所以呢：前置條件寫進 tool：Y 需要 X 的輸出，就由 Y 的 tool 自己檢查；硬性前置條件要盡量少，只保留真正必要的",
+          "verdict": "完全支持",
+          "card_quote": "前置條件寫進 tool：如果 Y 需要 X 的輸出，就由 Y 的 tool 自己檢查，缺少時回傳一段模型能照著做的指示；硬性前置條件要盡量少，只保留真正必要的",
+          "note": "省略「回傳指示」一句，由對話例子補上，不改意思"
+        }
+      ],
+      "errors": [
+        "錨點寫法不符：c8 為原作者解讀，主詞應寫成 Anthropic；本張補充（及第 1 張、Threads 正文首段、caption 括號句）皆未歸屬給 Anthropic"
+      ]
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "主標：權限也寫進 tool，一個 loop 服務不同權限的人",
+          "verdict": "完全支持",
+          "card_quote": "權限檢查寫進 tool：每個 tool 自己檢查呼叫者能看什麼、能做什麼，不行就回傳一句白話的拒絕；這樣同一個 loop 就能服務不同權限的使用者",
+          "note": ""
+        },
+        {
+          "text": "補充：每個 tool 自己檢查呼叫者能看什麼、能做什麼，不行就回傳一句白話的拒絕",
+          "verdict": "完全支持",
+          "card_quote": "每個 tool 自己檢查呼叫者能看什麼、能做什麼，不行就回傳一句白話的拒絕",
+          "note": ""
+        },
+        {
+          "text": "使用者甲可以退款、乙只能查詢、甲退款已送出、乙一句白話的拒絕、refund tool 先檢查呼叫者能做什麼",
+          "verdict": "完全支持",
+          "card_quote": "不行就回傳一句白話的拒絕",
+          "note": "放行項；圖註標假設的例子，內部自洽"
+        },
+        {
+          "text": "對照：不必每個權限等級各做一個 agent",
+          "verdict": "完全支持",
+          "card_quote": "不必每個權限等級各做一個 agent",
+          "note": ""
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "Anthropic 的做法是 tool 依使用者意圖分組，不要一支 API 一個 tool；不常用的 tool，再用 tool search 延遲載入",
+          "verdict": "完全支持",
+          "card_quote": "tool 要依使用者意圖分組，不要一支 API 一個 tool；不常用的 tool，再用 tool search 延遲載入",
+          "note": "設計參數，主詞為提出方，未用「最佳」「應該」"
+        },
+        {
+          "text": "主標與左右對照：get_order、get_shipment、get_carrier_status，模型自己判斷要串哪幾個、按什麼順序；track_order 內部依序呼叫三支 API，模型只要判斷使用者想追包裹",
+          "verdict": "完全支持",
+          "card_quote": "一支 API 一個 tool 時（get_order、get_shipment、get_carrier_status），模型要自己判斷串哪幾個、按什麼順序；依意圖分組成 track_order、內部依序呼叫三支 API，模型只要判斷使用者想追包裹",
+          "note": "圖註「tool 的寫法是假設的例子」帶出 c13#1"
+        },
+        {
+          "text": "Anthropic 提到：system prompt 裡的 tool 定義超過 30 到 50 個，工具選擇的準確度通常會下降；沒說是哪個模型、哪類任務的觀察",
+          "verdict": "完全支持",
+          "card_quote": "System prompt 裡的 tool 定義超過 30 到 50 個，工具選擇的準確度通常會下降",
+          "note": "官方宣稱主詞為宣稱方；c12#1 限定條件已帶出；計數，非比較性數字"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "折成一個 loop 之後，Anthropic 把團隊貢獻的東西分成三種載體",
+          "verdict": "部分支持",
+          "card_quote": "團隊貢獻的東西有三種載體",
+          "note": "「三種載體」逐字；「折成一個 loop 之後」的時間框架 c17 文字本身沒寫，但與 c4「折成單一 loop 之後…各自找到新的家」脈絡一致，未加新事實，不列錯"
+        },
+        {
+          "text": "MCP tool：要執行動作、讀即時資料，或要回傳固定格式的結果",
+          "verdict": "完全支持",
+          "card_quote": "MCP tool | 要執行動作、讀即時資料，或要回傳固定格式的結果",
+          "note": ""
+        },
+        {
+          "text": "Skill：團隊「怎麼做事」：步驟、規則、判斷方式",
+          "verdict": "完全支持",
+          "card_quote": "skill 適合團隊「怎麼做事」：步驟、規則、判斷方式",
+          "note": ""
+        },
+        {
+          "text": "知識庫：偶爾才需要的參考資料：政策、指標定義、產品規格",
+          "verdict": "完全支持",
+          "card_quote": "知識庫適合偶爾才需要的參考資料：政策、指標定義、產品規格",
+          "note": ""
+        },
+        {
+          "text": "知識庫有兩種放法：放在搜尋或查詢 tool 後面，讓模型自己呼叫；或者當成參考檔案放進 skill",
+          "verdict": "完全支持",
+          "card_quote": "知識庫有兩種放法：放在搜尋或查詢 tool 後面，讓模型自己呼叫；或者當成參考檔案放進 skill",
+          "note": ""
+        },
+        {
+          "text": "要避免的是「由程式碼先檢索，再直接貼進 prompt」",
+          "verdict": "完全支持",
+          "card_quote": "文章要求避免的是「由程式碼先檢索，再直接貼進 prompt」",
+          "note": "本張補充已寫明 Anthropic"
+        },
+        {
+          "text": "我的理解是，讀不讀、讀哪一段，應該交給模型按需決定",
+          "verdict": "完全支持",
+          "card_quote": "理由文章在這裡沒說；blog 推論是讀不讀、讀哪一段，應該交給模型按需決定",
+          "note": "以作者口吻標明是理解，c18#1 已帶出"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "主標：要判斷的交給模型，絕不能違反的寫進 tool",
+          "verdict": "完全支持",
+          "card_quote": "需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼",
+          "note": ""
+        },
+        {
+          "text": "帶走一：需要判斷的交給模型或 skill；router 搬去模型讀目錄，步驟與流程寫成 skill",
+          "verdict": "完全支持",
+          "card_quote": "router 與意圖分類器（先判斷「這個問題該交給哪個 subagent」的元件）搬去模型：模型讀目錄，自己挑 skill 和 tool",
+          "note": ""
+        },
+        {
+          "text": "帶走二：驗證、權限、前置條件由 tool 程式碼擋下並指路",
+          "verdict": "部分支持",
+          "card_quote": "權限檢查寫進 tool：每個 tool 自己檢查呼叫者能看什麼、能做什麼，不行就回傳一句白話的拒絕",
+          "note": "驗證、前置條件「擋下並指路」有卡支持（c15、c14）；權限在卡上是回傳「一句白話的拒絕」，不是指路。合併後對權限略有改寫，輕微"
+        },
+        {
+          "text": "帶走三：組 API 請求、解析串流包在 tool 裡；每次都用到的預先載入",
+          "verdict": "部分支持",
+          "card_quote": "便宜、幾乎每次都用到的東西（例如 entity resolution，把口語說法對應到具體訂單）由程式碼預先載入",
+          "note": "前半逐字（c10）；後半把「便宜、幾乎每次都用到的」縮成「每次都用到的」，掉了「便宜」這個條件，使預先載入的範圍看起來涵蓋所有常用項目（含昂貴的）。第 3 張有完整寫法"
+        }
+      ],
+      "errors": [
+        "範圍被放大：帶走三「每次都用到的預先載入」省略卡上「便宜」條件（c9）",
+        "措辭與卡不同：帶走二把權限檢查也寫成「擋下並指路」，卡上權限是「回傳一句白話的拒絕」（輕微）"
+      ]
+    },
+    {
+      "block": "Threads 正文",
+      "atoms": [
+        {
+          "text": "規則寫在 prompt 裡，只是「請」模型遵守。寫在 tool 的程式碼裡，條件不符就直接擋下，還回傳模型看得懂的訊息",
+          "verdict": "部分支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守；寫在 tool 的程式碼裡，則是條件不符時直接擋下，並回傳模型看得懂的訊息",
+          "note": "文字忠實，但 c8 原作者解讀未歸屬 Anthropic"
+        },
+        {
+          "text": "把多 agent 折回單一 loop 之後，原本那些元件不會憑空消失，而是各自找到新的家",
+          "verdict": "完全支持",
+          "card_quote": "折成單一 loop 之後，多 agent 架構裡的各種元件不會憑空消失，而是各自找到新的家",
+          "note": "Threads 正文全文沒有提到 Anthropic；c4 為設計參數，未用「最佳」「應該」，以無主詞描述，勉強可接受"
+        },
+        {
+          "text": "router、意圖分類器 → 模型讀目錄，自己挑 skill 和 tool；步驟順序、領域流程 → skills",
+          "verdict": "完全支持",
+          "card_quote": "router、意圖分類器 | 模型讀目錄，自己挑 skill 和 tool",
+          "note": ""
+        },
+        {
+          "text": "驗證、核准閘門這類硬限制 → tools 內部，因為必須百分之百遵守，不能靠模型記得",
+          "verdict": "完全支持",
+          "card_quote": "硬限制（驗證、核准閘門）放進 tools 內部，理由是它們必須百分之百遵守，不能靠模型記得",
+          "note": ""
+        },
+        {
+          "text": "舉個假設的例子：refund（訂單 A）→ 尚未驗證身分，請先呼叫 verify_identity → verify_identity 後再退款 → 退款已送出",
+          "verdict": "完全支持",
+          "card_quote": "退款例子：模型呼叫 refund（訂單 A），refund tool 回覆「尚未驗證身分，請先呼叫 verify_identity」；模型呼叫 verify_identity 後再呼叫 refund，tool 回覆退款已送出",
+          "note": "標明假設，c15#1 帶出"
+        },
+        {
+          "text": "權限：每個 tool 自己檢查呼叫者能看什麼、能做什麼，同一個 loop 就能服務不同權限的使用者，不必每個權限等級各做一個 agent",
+          "verdict": "完全支持",
+          "card_quote": "每個 tool 自己檢查呼叫者能看什麼、能做什麼，不行就回傳一句白話的拒絕。這樣同一個 loop 就能服務不同權限的使用者，不必每個權限等級各做一個 agent",
+          "note": ""
+        }
+      ],
+      "errors": [
+        "錨點寫法不符：首段 c8（原作者解讀）未以 Anthropic 為主詞，Threads 正文全文未提 Anthropic"
+      ]
+    },
+    {
+      "block": "Threads 最後一則",
+      "atoms": [
+        {
+          "text": "帶走一句：需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼",
+          "verdict": "完全支持",
+          "card_quote": "需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼",
+          "note": ""
+        },
+        {
+          "text": "router 搬去模型是 Anthropic 說的（被折進主 loop）；「選擇本身就是模型擅長的判斷」是我的推論",
+          "verdict": "完全支持",
+          "card_quote": "「選擇本身就是模型擅長的判斷」這個理由是 blog 的推論；文章只說 router 被折進主 loop",
+          "note": "c5#1"
+        },
+        {
+          "text": "「問完使用者後接回流程」原文是 resuming a clarification，Anthropic 沒有解釋，這是我的理解",
+          "verdict": "完全支持",
+          "card_quote": "「問完使用者後接回流程」原文是 resuming a clarification，文章沒有解釋，這個理解是 blog 的推論",
+          "note": "c10#1"
+        },
+        {
+          "text": "不是全部都要折：Anthropic 列了三種仍該保留 subagent 的情況",
+          "verdict": "完全支持",
+          "card_quote": "不是全部都要折：文章列了三種仍該保留 subagent 的情況",
+          "note": "c3#1"
+        },
+        {
+          "text": "「補充兩件事」後面列了第一、第二、第三共三件",
+          "verdict": "不支持",
+          "card_quote": "",
+          "note": "內部不自洽（非卡內容問題）"
+        }
+      ],
+      "errors": [
+        "其他：寫「補充兩件事」卻列出三點，內部不自洽"
+      ]
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "規則寫在 prompt 只是拜託，寫進 tool 才擋得住：AI agent 元件的新家",
+          "verdict": "完全支持",
+          "card_quote": "折成單一 loop 之後，多 agent 架構裡的各種元件不會憑空消失，而是各自找到新的家",
+          "note": ""
+        },
+        {
+          "text": "硬限制：沒驗證身分就退款？refund tool 直接擋下還指路（規則寫在 prompt 裡，只是「請」模型遵守）",
+          "verdict": "部分支持",
+          "card_quote": "規則寫在 prompt 裡，只是「請」模型遵守",
+          "note": "c8 原作者解讀未歸屬 Anthropic；退款例子未在 caption 標假設（內文第 4 張已標）"
+        },
+        {
+          "text": "權限也寫進 tool，一個 loop 服務不同權限的人",
+          "verdict": "完全支持",
+          "card_quote": "這樣同一個 loop 就能服務不同權限的使用者",
+          "note": ""
+        },
+        {
+          "text": "tool 怎麼切：一支 API 一個 tool，模型得自己想怎麼串",
+          "verdict": "完全支持",
+          "card_quote": "一支 API 一個 tool 時（get_order、get_shipment、get_carrier_status），模型要自己判斷串哪幾個、按什麼順序",
+          "note": ""
+        },
+        {
+          "text": "團隊要交一份東西，先分清是 tool、skill 還是知識庫",
+          "verdict": "完全支持",
+          "card_quote": "團隊貢獻的東西有三種載體",
+          "note": ""
+        }
+      ],
+      "errors": [
+        "錨點寫法不符：括號句 c8（原作者解讀）未歸屬 Anthropic（與第 4 張同一問題）"
+      ]
+    }
+  ],
+  "recalculations": [
+    {
+      "item": "30 到 50 個 tool 定義",
+      "calc": "卡上原數字照抄，無衍生數字需重算",
+      "result": "一致"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "c8（原作者解讀）的歸屬：全篇沒有任何一處把「prompt 只是請、tool 程式碼直接擋下」寫成 Anthropic 的說法"
+    },
+    {
+      "description": "c9 的「便宜」條件在第 8 張帶走三被省略（第 3 張有完整寫法）"
+    }
+  ]
+}

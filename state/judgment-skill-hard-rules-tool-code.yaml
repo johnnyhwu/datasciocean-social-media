@@ -1,0 +1,9 @@
+concept: judgment-skill-hard-rules-tool-code
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/subagent-fold/judgment-skill-hard-rules-tool-code
+  threads_thread:
+    status: ready
+    pack: out/subagent-fold/judgment-skill-hard-rules-tool-code
+posts: []

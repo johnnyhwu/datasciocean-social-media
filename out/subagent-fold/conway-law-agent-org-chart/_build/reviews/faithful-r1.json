@@ -1,0 +1,434 @@
+{
+  "post": "conway-law-agent-org-chart",
+  "blocks": [
+    {
+      "block": "第 1 張",
+      "atoms": [
+        {
+          "text": "這個 subagent，是技術需要，還是組織圖？",
+          "verdict": "完全支持",
+          "card_quote": "會存在，代表有技術理由，這種邊界可以留；不會存在，這條邊界只是組織圖的投影，應該改掉",
+          "note": "封面以問句呈現 c1 的二分。"
+        },
+        {
+          "text": "先問：「如果整個系統只由一個團隊負責，這條邊界還會存在嗎？」不會存在，它就只是組織圖的投影",
+          "verdict": "完全支持",
+          "card_quote": "多切一個 agent 之前，先問：「如果整個系統只由一個團隊負責，這條邊界還會存在嗎？」會存在，代表有技術理由，這種邊界可以留；不會存在，這條邊界只是組織圖的投影，應該改掉",
+          "note": ""
+        },
+        {
+          "text": "真的要折，一次只改一件事，讓 eval 決定",
+          "verdict": "完全支持",
+          "card_quote": "遷移的原則是一次只改一件事，每一步都用 eval 確認沒有退步；要不要折，由分數決定，不由直覺決定",
+          "note": "subagent-fold-eval-gated-migration:c1；Anthropic 歸屬在第 6 張寫明。"
+        },
+        {
+          "text": "組織圖／agent 架構兩欄與照抄箭頭：一個團隊一個 subagent，邊界照著組織圖切（名稱是假設的例子）",
+          "verdict": "完全支持",
+          "card_quote": "Agent 架構變成組織圖的複製品，就是 Conway's law 在 agent 上的表現",
+          "note": "放行項：自編示意，圖註已標假設；與 c2「每個團隊各做一個 subagent」、c6、c8 自洽。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 2 張",
+      "atoms": [
+        {
+          "text": "前情提要回顧頁",
+          "verdict": "完全支持",
+          "card_quote": "",
+          "note": "結構元素，另行審查；第 3 則細節與 c1、subagent-fold-eval-gated-migration:c1/c13 不衝突。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "Conway's law 說：設計系統的組織，做出來的系統結構會複製組織自己的溝通結構（主標：系統會長成組織的溝通結構）",
+          "verdict": "完全支持",
+          "card_quote": "Conway's law 說：設計系統的組織，做出來的系統結構會複製組織自己的溝通結構",
+          "note": ""
+        },
+        {
+          "text": "Agent 架構變成組織圖的複製品，就是它在 agent 上的表現",
+          "verdict": "完全支持",
+          "card_quote": "Agent 架構變成組織圖的複製品，就是 Conway's law 在 agent 上的表現",
+          "note": "部落格判斷，可直述。"
+        },
+        {
+          "text": "步驟一：每個團隊只能輕鬆修改自己擁有的部分",
+          "verdict": "完全支持",
+          "card_quote": "每個團隊只能輕鬆修改自己擁有的部分",
+          "note": ""
+        },
+        {
+          "text": "步驟二：跨團隊的介面要協調，成本很高，系統邊界自然落在團隊邊界上",
+          "verdict": "完全支持",
+          "card_quote": "跨團隊的介面要協調，成本很高，所以系統邊界自然落在團隊邊界上",
+          "note": ""
+        },
+        {
+          "text": "步驟三：每個團隊只為自己那一塊優化，例如寫只測自己子任務的 eval",
+          "verdict": "完全支持",
+          "card_quote": "每個團隊只為自己那一塊負責，也就只為那一塊優化，例如寫只測自己子任務的 eval",
+          "note": ""
+        },
+        {
+          "text": "結果：系統邊界依「誰負責什麼」劃分，而不是依技術需求劃分",
+          "verdict": "完全支持",
+          "card_quote": "結果是：系統邊界依「誰負責什麼」劃分，而不是依技術需求劃分",
+          "note": ""
+        },
+        {
+          "text": "為什麼特別傷：一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；agent 的邊界卻是 context 的邊界，每一條都變成一次摘要交接",
+          "verdict": "部分支持",
+          "card_quote": "放到 agent 上特別傷：一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；Agent 的邊界卻是 context 的邊界，每一條團隊邊界都變成一次有損的摘要交接",
+          "note": "(1) c9 anchor_type 是原作者解讀，主詞應寫成 Anthropic；本張全無 Anthropic，寫成直述事實。(2) 卡上是「有損的摘要交接」，貼文掉了「有損」，而「有損」正是「特別傷」的理由核心。"
+        },
+        {
+          "text": "圖註：1968 年 Melvin Conway 提出；三步是一般知識加推論，一個合理的解釋",
+          "verdict": "完全支持",
+          "card_quote": "Conway's law 由 Melvin Conway 在 1968 年提出",
+          "note": "c7#1「這三步是一般知識加 blog 的推論；blog 的小結稱之為「一個合理的解釋」」、c8#1 已帶出。"
+        }
+      ],
+      "errors": [
+        "錨點寫法不符",
+        "措辭與卡不同"
+      ]
+    },
+    {
+      "block": "第 4 張",
+      "atoms": [
+        {
+          "text": "問題：如果整個系統只由一個團隊負責，這條邊界還會存在嗎？",
+          "verdict": "完全支持",
+          "card_quote": "「如果整個系統只由一個團隊負責，這條邊界還會存在嗎？」",
+          "note": ""
+        },
+        {
+          "text": "會存在：有技術理由，可以留",
+          "verdict": "完全支持",
+          "card_quote": "會存在，代表有技術理由，這種邊界可以留",
+          "note": ""
+        },
+        {
+          "text": "三種保留情況：context 膨脹，造成可量測的退化／需要平行執行、而且各自乾淨的 context／agent 選不對工具，或指令互相衝突（Anthropic 列的）",
+          "verdict": "完全支持",
+          "card_quote": "文章列了三種仍該保留 subagent 的情況：context 膨脹，造成可量測的退化；需要平行執行、而且各自乾淨的 context；agent 選不對工具，或指令互相衝突",
+          "note": "c11 原作者解讀，圖註寫明 Anthropic；放在「會存在」下與 c1 source_quote「例如可量測的 context 膨脹、需要平行且乾淨的 context、工具太多選不準」一致；c3#1「不是全部都要折」由此帶出。"
+        },
+        {
+          "text": "不會存在：組織圖的投影，這條邊界應該改掉",
+          "verdict": "完全支持",
+          "card_quote": "不會存在，這條邊界只是組織圖的投影，應該改掉",
+          "note": ""
+        },
+        {
+          "text": "第二種的例子：同時調查幾個互不相關的方向…分給幾個 subagent 各自讀、各自回報比較合適（假設的）",
+          "verdict": "完全支持",
+          "card_quote": "需要平行且乾淨 context 的例子：同時調查幾個互不相關的方向，每個方向都要讀大量文件；混在同一個 context 裡會互相干擾，分給幾個 subagent 各自讀、各自回報比較合適",
+          "note": "部落格舉例，圖註標假設，c12#1 帶出。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "主標：要改的往往是組織",
+          "verdict": "部分支持",
+          "card_quote": "文章不是叫團隊消失，而是改變團隊擁有的單位；組織邊界換了，系統邊界才不會被慢慢拉回原狀",
+          "note": "claims 支持「要改組織」，但頻率判斷「往往」只出現在卡的 title，任何 claim 的 text 都沒有；依規則只看 claims，屬夾帶。caption 重複此句。"
+        },
+        {
+          "text": "團隊改成貢獻 skill；各團隊貢獻 skills／tools／知識庫",
+          "verdict": "完全支持",
+          "card_quote": "折成一個之後，各團隊不再擁有一個 agent，而是貢獻 skills（寫給 agent 看的做事說明）、tools（agent 可以呼叫的功能）或知識庫",
+          "note": ""
+        },
+        {
+          "text": "Anthropic 不是叫團隊消失，而是改變團隊擁有的單位；組織邊界換了，系統邊界才不會被慢慢拉回原狀",
+          "verdict": "完全支持",
+          "card_quote": "文章不是叫團隊消失，而是改變團隊擁有的單位；組織邊界換了，系統邊界才不會被慢慢拉回原狀",
+          "note": "原作者解讀，主詞 Anthropic 正確。"
+        },
+        {
+          "text": "小型中央團隊擁有 system prompt 與端到端品質；每個新的 skill、tool、eval 上線前都要經過它審核，而且要刻意保持小",
+          "verdict": "完全支持",
+          "card_quote": "一個小型中央團隊擁有 system prompt 與端到端品質，每個新的 skill、tool、eval 上線前都要經過它審核；中央團隊要刻意保持小",
+          "note": ""
+        },
+        {
+          "text": "Eval 分兩層：中央團隊維護一套端到端 eval，各團隊上線 skill 時附上只測該 skill 的小 eval；起步用 10 個人工確認過答案的範例就夠了",
+          "verdict": "完全支持",
+          "card_quote": "Eval 分兩層：中央團隊維護一套端到端 eval，各團隊上線 skill 時，附上只測該 skill 的小 eval；起步用 10 個 golden examples（人工確認過正確答案的範例）就夠了",
+          "note": "subagent-fold-eval-gated-migration:c4；10 是非比較計數；同張已寫明 Anthropic。"
+        },
+        {
+          "text": "subagent 拆掉之後，「氾濫」很可能換成 skill 的形式重演",
+          "verdict": "完全支持",
+          "card_quote": "Subagent 拆掉之後，「氾濫」這個問題很可能換成 skill 的形式重演",
+          "note": "部落格判斷，保留「很可能」。"
+        },
+        {
+          "text": "Anthropic 的做法是每個團隊指定一位直接負責人，並依使用量與成本資料決定去留，沒人用的 skill 就刪掉",
+          "verdict": "完全支持",
+          "card_quote": "每個團隊指定一位 DRI（Directly Responsible Individual，直接負責人）負責自己的 skill…依使用量與成本資料決定去留，沒人用的 skill 就刪掉",
+          "note": "設計參數，主詞為 Anthropic。"
+        }
+      ],
+      "errors": [
+        "夾帶卡上沒有的判斷"
+      ]
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "要不要折，由分數決定：一次只改一件事；Anthropic 的遷移原則：一次只改一件事，每一步都用 eval 確認沒有退步",
+          "verdict": "完全支持",
+          "card_quote": "遷移的原則是一次只改一件事，每一步都用 eval 確認沒有退步；要不要折，由分數決定，不由直覺決定",
+          "note": ""
+        },
+        {
+          "text": "我把三種做法讀成依序的三個階段；圖註：依序讀法是我的推論，Anthropic 稱 A 為好的第一步，沒明說三選一還是依序",
+          "verdict": "完全支持",
+          "card_quote": "blog 把 A、B、C 三種做法讀成依序進行的階段，這是推論：文章原話是可以「合併、當 tool 呼叫，或用 skills 和 tools 取代」，沒有明說是三選一還是依序；依據是文章稱 A 為好的第一步",
+          "note": ""
+        },
+        {
+          "text": "A 把 subagent 當 tool 呼叫：不必改寫 subagent 就能先拿到 baseline",
+          "verdict": "完全支持",
+          "card_quote": "好處是不必改寫 subagent，就能先拿到 baseline",
+          "note": ""
+        },
+        {
+          "text": "A 但回傳的仍是摘要，延遲也還在",
+          "verdict": "部分支持",
+          "card_quote": "回傳的仍然是有損摘要；每次呼叫都是多一層巢狀 loop，延遲還在",
+          "note": "掉了「有損」，意思略弱化但方向一致；不列 blocker。"
+        },
+        {
+          "text": "B 合併常一起被呼叫的 specialist；看生產流量：很大一部分是「1 做完，接著叫 2」，這兩個就是緊密耦合的一對",
+          "verdict": "完全支持",
+          "card_quote": "看生產流量，如果很大一部分流量是「specialist 1 做完，接著叫 specialist 2」，這兩個就是緊密耦合的一對",
+          "note": "省略「從使用量最大的開始」等條件，為子集。"
+        },
+        {
+          "text": "C 折成 skills 加 tools：一次一個，有和沒有這個 subagent 各跑一輪 eval，再決定去留",
+          "verdict": "完全支持",
+          "card_quote": "做法 C，折成 skills 加 tools：一次一個…有和沒有這個 subagent 分別跑一輪 eval，再決定去留",
+          "note": ""
+        },
+        {
+          "text": "主規則：折疊版分數比較差，才保留 subagent",
+          "verdict": "完全支持",
+          "card_quote": "判斷要不要留 subagent 的主規則：折疊版分數比較差，才保留 subagent",
+          "note": ""
+        },
+        {
+          "text": "「需要平行且乾淨的 context」是架構需求，分數反映不出來，要另外判斷",
+          "verdict": "完全支持",
+          "card_quote": "blog 推論，三種保留情況裡的「需要平行且乾淨的 context」是架構需求，不是 eval 分數能反映的，要另外判斷",
+          "note": "c10#1 帶出；部落格推論可不標，但此句緊接 Anthropic 主規則，讀者可能誤讀為 Anthropic 所說，提請注意。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "假設 eval 共 20 題，折疊前後都通過 15 題；題號 3、7 從通過變失敗，題號 11、18 從失敗變通過；如果 3、7 是絕對不能錯的流程，總分就把退步藏起來了（主標：總分一樣是 15 題，退步卻藏在裡面）",
+          "verdict": "完全支持",
+          "card_quote": "假設 eval 共 20 題，折疊前後的通過題數一樣是 15 題，但題號 3、7 從通過變失敗，題號 11、18 從失敗變通過；如果題號 3、7 是絕對不能錯的流程，總分就把退步藏起來了",
+          "note": "部落格舉例，補充與圖註標假設；數字重算一致。"
+        },
+        {
+          "text": "Anthropic 的實例：示範用的客服 agent 把一個 subagent 折進另一個之後，延遲下降了，但一個原本通過的流程壞掉：主 agent 手上已經有查訂單的 tool，就自己回答了，沒有去問物流 specialist 實際的送達日期",
+          "verdict": "完全支持",
+          "card_quote": "文章給了一個實例：一個示範用的客服 agent，把一個 subagent 折進另一個之後，延遲下降了，但一個原本通過的流程壞掉：主 agent 手上已經有查訂單的 tool，就自己回答了，沒有去問物流 specialist 實際的送達日期",
+          "note": "官方宣稱，主詞 Anthropic。"
+        },
+        {
+          "text": "這個失誤在兩次執行中只出現一次",
+          "verdict": "完全支持",
+          "card_quote": "這個失誤在兩次執行中只出現一次",
+          "note": "c16#1 示範用客服 agent 已在同句帶出。"
+        },
+        {
+          "text": "逐題比對，每題多跑幾次；每一條會一起執行的串接、每一條絕對不能違反的規則，都要有題目；每題要跑幾次才夠，Anthropic 沒說",
+          "verdict": "完全支持",
+          "card_quote": "所以每題要多跑幾次，而且每一條會一起執行的串接都要有題目",
+          "note": "另據 c13「折疊後不能只看總分，要逐題比對」、c18「agent 絕對不能違反的每一條規則，也都要有對應的題目」；c17#1 帶出。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "先問是不是組織圖；要折，讓 eval 逐題決定",
+          "verdict": "完全支持",
+          "card_quote": "折疊後不能只看總分，要逐題比對：哪些任務從通過變失敗，哪些從失敗變通過",
+          "note": "併 c1 與 subagent-fold-eval-gated-migration:c1。"
+        },
+        {
+          "text": "只由一個團隊負責時這條邊界還在，才有技術理由留",
+          "verdict": "完全支持",
+          "card_quote": "會存在，代表有技術理由，這種邊界可以留；不會存在，這條邊界只是組織圖的投影",
+          "note": "「才」與卡的二分邏輯一致。"
+        },
+        {
+          "text": "一次只改一件事；有和沒有這個 subagent 各跑一輪 eval，折疊版分數比較差才保留",
+          "verdict": "完全支持",
+          "card_quote": "判斷要不要留 subagent 的主規則：折疊版分數比較差，才保留 subagent",
+          "note": "c10#1 已在第 6 張帶出。"
+        },
+        {
+          "text": "別只看總分：逐題比對、每題多跑幾次，每條串接與絕不能違反的規則都要有題目",
+          "verdict": "完全支持",
+          "card_quote": "題目除了涵蓋生產環境中每一條會一起執行的 agent 串接，agent 絕對不能違反的每一條規則，也都要有對應的題目",
+          "note": ""
+        },
+        {
+          "text": "來源、連結、收藏／追蹤",
+          "verdict": "完全支持",
+          "card_quote": "",
+          "note": "放行項／結構元素。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 正文",
+      "atoms": [
+        {
+          "text": "多切一個 agent 之前，先問一句：「如果整個系統只由一個團隊負責，這條邊界還會存在嗎？」",
+          "verdict": "完全支持",
+          "card_quote": "多切一個 agent 之前，先問：「如果整個系統只由一個團隊負責，這條邊界還會存在嗎？」",
+          "note": ""
+        },
+        {
+          "text": "會存在，代表有技術理由，例如可量測的 context 膨脹、需要平行且乾淨的 context、工具太多選不準",
+          "verdict": "完全支持",
+          "card_quote": "**會存在**：代表有技術理由，例如可量測的 context 膨脹、需要平行且乾淨的 context、工具太多選不準。這種邊界可以留。",
+          "note": "c1 source_quote 逐字。"
+        },
+        {
+          "text": "不會存在，這條邊界只是組織圖的投影，應該改掉",
+          "verdict": "完全支持",
+          "card_quote": "不會存在，這條邊界只是組織圖的投影，應該改掉",
+          "note": ""
+        },
+        {
+          "text": "這是 Conway's law 在 agent 上的表現：設計系統的組織，做出來的系統結構會複製組織自己的溝通結構",
+          "verdict": "完全支持",
+          "card_quote": "Conway's law 說：設計系統的組織，做出來的系統結構會複製組織自己的溝通結構",
+          "note": "併 c6。"
+        },
+        {
+          "text": "一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；agent 的邊界卻是 context 的邊界，每一條都變成一次摘要交接",
+          "verdict": "部分支持",
+          "card_quote": "一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；Agent 的邊界卻是 context 的邊界，每一條團隊邊界都變成一次有損的摘要交接",
+          "note": "同第 3 張：c9 是原作者解讀，此句前後未寫 Anthropic（Anthropic 到下一段才出現且只綁遷移原則），寫成直述；且掉了「有損」。"
+        },
+        {
+          "text": "真的要折，Anthropic 的原則是一次只改一件事，每一步都用 eval 確認沒有退步",
+          "verdict": "完全支持",
+          "card_quote": "遷移的原則是一次只改一件事，每一步都用 eval 確認沒有退步",
+          "note": ""
+        },
+        {
+          "text": "而且不能只看總分：他們舉的示範客服 agent，折疊後延遲下降，卻有一個原本通過的流程壞掉；這個失誤在兩次執行中只出現一次",
+          "verdict": "部分支持",
+          "card_quote": "一個示範用的客服 agent，把一個 subagent 折進另一個之後，延遲下降了，但一個原本通過的流程壞掉",
+          "note": "實例本身逐句有卡支持、c16#1 已帶出；但卡上沒有把此實例說成「總分不變藏住退步」的例證（卡沒說該實例的總分），用冒號把兩者綁在一起略強於卡；不列 blocker，提請注意。"
+        }
+      ],
+      "errors": [
+        "錨點寫法不符",
+        "措辭與卡不同"
+      ]
+    },
+    {
+      "block": "Threads 最後一則",
+      "atoms": [
+        {
+          "text": "多切一個 agent 之前，先問「只有一個團隊負責時，這條邊界還在嗎？」；真的要折，一次只改一件事，讓 eval 逐題比對決定",
+          "verdict": "完全支持",
+          "card_quote": "遷移的原則是一次只改一件事，每一步都用 eval 確認沒有退步；要不要折，由分數決定",
+          "note": ""
+        },
+        {
+          "text": "「為什麼會長成組織圖」的三步是一般知識加推論，一個合理的解釋",
+          "verdict": "完全支持",
+          "card_quote": "這三步是一般知識加 blog 的推論；blog 的小結稱之為「一個合理的解釋」",
+          "note": ""
+        },
+        {
+          "text": "把 A、B、C 三種做法讀成依序的階段是我的推論，Anthropic 沒明說",
+          "verdict": "完全支持",
+          "card_quote": "blog 把 A、B、C 三種做法讀成依序進行的階段，這是推論",
+          "note": ""
+        },
+        {
+          "text": "每題要跑幾次才夠，Anthropic 沒說",
+          "verdict": "完全支持",
+          "card_quote": "每題要跑幾次才夠，文章沒說",
+          "note": ""
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "AI Agent 的 subagent 邊界，是技術需要還是組織圖？",
+          "verdict": "完全支持",
+          "card_quote": "會存在，代表有技術理由，這種邊界可以留；不會存在，這條邊界只是組織圖的投影",
+          "note": ""
+        },
+        {
+          "text": "改組織：要改的往往是組織：團隊改成貢獻 skill",
+          "verdict": "部分支持",
+          "card_quote": "文章不是叫團隊消失，而是改變團隊擁有的單位",
+          "note": "同第 5 張，「往往」不在任何 claim。"
+        },
+        {
+          "text": "其餘條列（先問一句、怎麼折、總分一樣是 15 題）",
+          "verdict": "完全支持",
+          "card_quote": "折疊前後的通過題數一樣是 15 題",
+          "note": "重複投影片標題；假設限定在第 7 張出現。"
+        }
+      ],
+      "errors": [
+        "夾帶卡上沒有的判斷"
+      ]
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 7 張",
+      "expression": "15 - 2 (題號 3、7 變失敗) + 2 (題號 11、18 變通過)",
+      "result": "15，與折疊後通過 15 題一致"
+    },
+    {
+      "block": "第 7 張",
+      "expression": "20 - 15",
+      "result": "5 題未通過，與總題數 20 自洽"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "c9（原作者解讀）在第 3 張與 Threads 正文都未歸屬 Anthropic，且「有損的摘要交接」的「有損」在第 3 張、第 6 張、Threads 都被省略。"
+    }
+  ]
+}

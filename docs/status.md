@@ -114,3 +114,7 @@ CLAUDE.md 只留「進行中的系列」；已發布完的系列與歷史細節�
 ## tasteful-agent「AI 的決策品味」（審查全過，待人 review）
 
 2026-12-01，3 則（The Tasteful Agent 6 張卡合併成 3 則）：① `pairwise-eval-swap-order-twice`（7 張，PR #5 的獨立貼文併入）② `taste-bench-frontier-results`＋`taste-fork-outcome-labels`（9 張）③ `taste-privileged-teacher-distillation`＋`taste-advice-deployment-gap`＋`forward-kl-truncation-teacher-topk`（9 張）。版型 `series/tasteful-agent/render_slides.py`。四類審查全過、系列讀者測試（封面 4／3／4）存 `out/tasteful-agent/_series-reader-test.json`，等人 review 後才 `state.py ready`／`members_locked`。合併理由：`series/tasteful-agent/series.md`。
+
+## subagent-fold「該不該拆 Subagent？」（人已接受，三則 ready，待發布）
+
+2026-12-02，3 則（subagent-fold 5 張卡合併成 3 則），發文順序：① `subagent-boundary-lossy-handoff`＋`single-loop-progressive-disclosure`（8 張）② `conway-law-agent-org-chart`＋`subagent-fold-eval-gated-migration`（8 張）③ `judgment-skill-hard-rules-tool-code`（8 張）。版型 `series/subagent-fold/render_slides.py`（Dark Org-Chart Editorial × Bento）。忠實者、讀者、編輯審查全過；系列讀者測試（封面 4／3／4，原順序）後把組織圖那則提前到第 2 則，存 `out/subagent-fold/_series-reader-test.json`。2026-12-02 人 review 成品接受，三則 `state.py ready --hook-accepted`、`members_locked: true`。合併理由：`series/subagent-fold/series.md`。

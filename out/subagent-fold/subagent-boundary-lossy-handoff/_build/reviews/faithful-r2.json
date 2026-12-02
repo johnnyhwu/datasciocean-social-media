@@ -1,0 +1,473 @@
+{
+  "post": "subagent-boundary-lossy-handoff",
+  "blocks": [
+    {
+      "block": "第 1 張",
+      "atoms": [
+        {
+          "text": "主標：沒有人做錯事，發票卻在 agent 交接時漏掉了",
+          "verdict": "完全支持",
+          "card_quote": "可是這張訂單的發票已經開立、要先作廢；發票不在退貨 agent 的任務範圍，所以沒寫進回報，負責回答客人的那個 agent 永遠不會知道。沒有人做錯事，資訊卻在交接時掉了",
+          "note": "把「資訊」具體化為卡上同一例子的發票，未放大；補充標明假設情境。"
+        },
+        {
+          "text": "補充：假設的客服情境，退貨 subagent 回報「可退貨」完全正確",
+          "verdict": "完全支持",
+          "card_quote": "系統把問題轉給專管退貨的小 agent，它讀完訂單原文，回報一句「可退貨」，這句話完全正確",
+          "note": "「假設的」對應 c6/c7 限定條件「這是 blog 為了說明而設計的情境」。"
+        },
+        {
+          "text": "補充：發票要先作廢不在它的任務裡，回答客人的 agent 永遠不會知道",
+          "verdict": "完全支持",
+          "card_quote": "發票不在退貨 agent 的任務範圍，所以沒寫進回報，負責回答客人的那個 agent 永遠不會知道",
+          "note": ""
+        },
+        {
+          "text": "左卡：拆成 subagent，退貨 agent 讀完訂單原文、回報可退貨；發票已開立要先作廢沒寫進回報；主 agent 只拿到摘要，不知道發票要先作廢",
+          "verdict": "完全支持",
+          "card_quote": "拆成 subagent 時，主 agent 只拿到「可退貨」這份摘要，不知道發票已開立、需先作廢",
+          "note": "放行項 3：流程畫法。"
+        },
+        {
+          "text": "右卡：單一 loop，主 agent 自己讀訂單原文、看得見發票狀態、回答時一併處理作廢",
+          "verdict": "完全支持",
+          "card_quote": "同一個問題換成單一 loop：主 agent 自己讀訂單原文，看得見發票狀態，回答時一併處理作廢",
+          "note": ""
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 2 張",
+      "atoms": [
+        {
+          "text": "主標＋補充：企業裡的 agent 很常是每個團隊各做一個 subagent，平台團隊再疊一個 orchestrator 負責分派",
+          "verdict": "完全支持",
+          "card_quote": "企業裡的 agent 很常長成這樣：每個團隊各做一個 subagent（被上層叫去處理某一件子任務的 agent），平台團隊再疊一個 orchestrator（負責把問題分派給各個 subagent 的上層 agent）",
+          "note": ""
+        },
+        {
+          "text": "組織圖的退貨／物流／發票 subagent 與團隊、「平台團隊做的，負責分派」「還有其他團隊」",
+          "verdict": "完全支持",
+          "card_quote": "每個團隊各做一個 subagent",
+          "note": "放行項 1：圖註標「假設的例子」，未寫成卡上事實，與 c2 結構一致。"
+        },
+        {
+          "text": "Anthropic 舉的例子：一家公司的客服 agent 底下有十幾個 specialist subagent，品牌語氣難以保持一致，延遲也傷害了使用者體驗",
+          "verdict": "完全支持",
+          "card_quote": "文章的例子：一家公司的客服 agent 底下有十幾個 specialist subagent，品牌語氣難以保持一致，延遲也傷害了使用者體驗",
+          "note": "官方宣稱，主詞為 Anthropic，符合。"
+        },
+        {
+          "text": "Anthropic 主張：這種架構很多時候可以折回單一 agent loop",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "限定條件 c3#1 在第 7 張「保留」與 Threads 最後一則出現。"
+        },
+        {
+          "text": "也就是一個模型在一個 context 裡反覆「呼叫工具、看結果、決定下一步」",
+          "verdict": "完全支持",
+          "card_quote": "在 loop 裡反覆「呼叫工具、看結果、決定下一步」，知識和工具平常只放目錄，需要時才載入",
+          "note": "一個模型、一個 context 對應 c4 text「一個模型、一個 context window」；主詞為提出方 Anthropic。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "主標：一般軟體交接傳資料，agent 交接只剩摘要",
+          "verdict": "完全支持",
+          "card_quote": "一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；Agent 的邊界卻是 context 的邊界，每一條團隊邊界都變成一次有損的摘要交接",
+          "note": ""
+        },
+        {
+          "text": "補充：Anthropic 的說法：subagent 做完事，回傳的是它自己寫的摘要，不是原始資料；摘要省略了什麼，主 agent 完全看不到",
+          "verdict": "完全支持",
+          "card_quote": "Subagent 做完事，回傳給主 agent 的是它自己寫的摘要，不是原始資料；摘要省略了什麼，主 agent 完全看不到",
+          "note": "原作者解讀，主詞已寫明 Anthropic。"
+        },
+        {
+          "text": "一般軟體：團隊邊界變成 API 邊界，資料還能完整傳過去；Agent：邊界是 context 的邊界",
+          "verdict": "完全支持",
+          "card_quote": "一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；Agent 的邊界卻是 context 的邊界",
+          "note": "延續同張補充的 Anthropic 主詞。"
+        },
+        {
+          "text": "訂單欄位：退貨條件：符合；發票：已開立，要先作廢（沒寫進摘要）；摘要：可退貨",
+          "verdict": "完全支持",
+          "card_quote": "可是這張訂單的發票已經開立、要先作廢；發票不在退貨 agent 的任務範圍，所以沒寫進回報",
+          "note": "放行項 2：「退貨條件：符合」為示意欄位，圖註標假設的例子，與卡上「可退貨」一致。"
+        },
+        {
+          "text": "所以呢：每一條團隊邊界，都變成一次會掉細節的摘要交接",
+          "verdict": "完全支持",
+          "card_quote": "每一條團隊邊界都變成一次有損的摘要交接",
+          "note": "「會掉細節」是「有損」的白話，不改意思。"
+        },
+        {
+          "text": "所以呢：沒有人做錯事，資訊卻在交接時掉了",
+          "verdict": "完全支持",
+          "card_quote": "沒有人做錯事，資訊卻在交接時掉了",
+          "note": "c7 限定條件由圖註「假設的例子」帶出。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 4 張",
+      "atoms": [
+        {
+          "text": "主標：除了交接掉細節，多 subagent 還有四種毛病",
+          "verdict": "完全支持",
+          "card_quote": "文章列了多 subagent 架構的五種失敗模式，其中「Context 管理」是：要決定 agent 之間交換哪些資訊，來回傳遞時細節會掉",
+          "note": "5−1＝4，已重算。"
+        },
+        {
+          "text": "補充：Anthropic 列了五種失敗模式",
+          "verdict": "完全支持",
+          "card_quote": "文章列了五種失敗模式",
+          "note": ""
+        },
+        {
+          "text": "補充：我認為最根本的是第一項：交接時細節會掉",
+          "verdict": "完全支持",
+          "card_quote": "blog 說五項裡最根本的是這一項",
+          "note": "部落格判斷，可用作者口吻。"
+        },
+        {
+          "text": "毛病一 Context 管理：要決定 agent 之間交換哪些資訊，來回傳遞時細節會掉（最根本）",
+          "verdict": "完全支持",
+          "card_quote": "Context 管理 | 要決定 agent 之間交換哪些資訊，來回傳遞時細節會掉",
+          "note": ""
+        },
+        {
+          "text": "毛病二 Subagent 氾濫：每個團隊各出一個，功能重疊、沒有標準、沒有負責人",
+          "verdict": "完全支持",
+          "card_quote": "失敗模式「Subagent 氾濫」：每個團隊各出一個，最後有大量功能重疊、沒有標準、沒有負責人的 subagent",
+          "note": "省略「大量」，語氣較弱，不算放大。"
+        },
+        {
+          "text": "毛病三 Frankenprompt：每個團隊往 system prompt 加一句，規則互相衝突，語氣也不一致",
+          "verdict": "完全支持",
+          "card_quote": "失敗模式「Frankenprompt」：每個團隊往 system prompt 加一句，規則互相衝突，語氣也不一致",
+          "note": ""
+        },
+        {
+          "text": "毛病四 Eval 過度局部：各團隊只為自己的子任務調分數，沒人維護整體",
+          "verdict": "完全支持",
+          "card_quote": "各團隊只為自己的子任務調分數，沒人維護整體，決策依據是被稀釋過的分數",
+          "note": ""
+        },
+        {
+          "text": "毛病五 延遲：多層架構本身就拉長時間",
+          "verdict": "完全支持",
+          "card_quote": "失敗模式「延遲」：多層架構本身就拉長時間",
+          "note": ""
+        },
+        {
+          "text": "Anthropic 提到，有個客戶把多 agent harness 換成單一 loop，執行時間約快 2 倍；單一案例，比較條件沒說明",
+          "verdict": "完全支持",
+          "card_quote": "有個客戶把多 agent harness（包在模型外面、負責執行工具與設上限的程式）換成單一 loop，執行時間約快 2 倍",
+          "note": "官方宣稱主詞為 Anthropic；比較對象為該客戶原本的多 agent harness；c13#1、c13#2 限定條件已帶出。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "主標＋補充：Anthropic 說，當初拆 subagent 主要是因為所有專業知識塞進一個 prompt 會太長；知識改成需要才載入，這個理由就不見了",
+          "verdict": "完全支持",
+          "card_quote": "當初拆 subagent 的主要理由，是「所有專業知識塞進一個 prompt 會太長」；知識改成按需載入之後，這個理由就不成立了",
+          "note": "「不見了」＝「不成立」；限定條件 single-loop-progressive-disclosure:c1#1 在第 7 張與第 8 張出現。"
+        },
+        {
+          "text": "補充：agent 一開始只看每個 skill 和 tool 的名稱加一行描述，真正需要時才載入全文（漸進式揭露）",
+          "verdict": "完全支持",
+          "card_quote": "漸進式揭露（progressive disclosure）的意思是：agent 一開始只看到每個 skill 和 tool 的名稱加一行描述，真正需要時才把全文或完整定義載入 context",
+          "note": ""
+        },
+        {
+          "text": "定義：skill＝寫給 agent 看的做事說明；tool＝agent 可以呼叫的功能",
+          "verdict": "完全支持",
+          "card_quote": "領域知識寫成 skills（寫給 agent 看的做事說明），能力做成 tools（agent 可以呼叫的功能，例如查訂單）",
+          "note": ""
+        },
+        {
+          "text": "例子：使用者問「我的訂單到哪了？」；一開始在 context 的是精簡 system prompt、skill 目錄、tool 目錄",
+          "verdict": "完全支持",
+          "card_quote": "客服例子：使用者問「我的訂單到哪了？」，一開始就在 context 的是 skill 目錄、tool 目錄與精簡的 system prompt",
+          "note": "圖註「假設的客服例子」帶出 c7#1。"
+        },
+        {
+          "text": "物流 skill 模型判斷後載入全文；查訂單 tool 需要時才呼叫；退貨 skill、發票 skill 這次沒用到，不占 context",
+          "verdict": "完全支持",
+          "card_quote": "模型判斷後載入物流 skill 全文，需要時呼叫查訂單 tool，退貨 skill、發票 skill 這次沒用到，不占 context",
+          "note": ""
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "主標：計畫寫錯了？單一 loop 當場就改",
+          "verdict": "完全支持",
+          "card_quote": "中途發現不對很難改；單一 loop 裡，模型每看到一批新結果，就能當場修改計畫",
+          "note": "「寫錯了」對應「發現不對」，未放大。"
+        },
+        {
+          "text": "補充：Anthropic 認為最大的差別是：寫計畫的模型，就是執行計畫的模型",
+          "verdict": "完全支持",
+          "card_quote": "和 orchestrator 架構最大的差別是：寫計畫的模型，就是執行計畫的模型",
+          "note": ""
+        },
+        {
+          "text": "補充：orchestrator 架構裡，上層寫好計畫交給 specialist 執行，中途發現不對很難改",
+          "verdict": "完全支持",
+          "card_quote": "orchestrator 架構裡，planner 寫好計畫交給 specialist（負責單一領域的 subagent）執行，中途發現不對很難改",
+          "note": "「上層」代 planner，白話不改意思。"
+        },
+        {
+          "text": "步驟：模型寫計畫（寫在 context，可隨時改）→ 輸出一批 tool calls → harness 平行執行、原始結果直接回傳 → 模型看到新結果當場修改計畫",
+          "verdict": "完全支持",
+          "card_quote": "模型寫計畫、輸出一批 tool calls，harness 平行執行、原始結果直接回傳",
+          "note": "「寫在 context，可隨時改」見卡上 source_quote：模型寫計畫（寫在 context，可隨時改）；步驟四見 c17。"
+        },
+        {
+          "text": "harness 是包在模型外面的程式；決策都由模型做，harness 只負責執行工具與設上限，例如回合預算、成本預算、寫入閘門",
+          "verdict": "完全支持",
+          "card_quote": "單一 loop 裡，決策都由模型做，harness（包在模型外面的程式）只負責執行工具與設上限",
+          "note": "上限清單見同條 text「上限包括回合預算、成本預算、寫入閘門」。"
+        },
+        {
+          "text": "圖註：寫入閘門 Anthropic 沒有定義，可以理解成修改資料前的檢查或核准",
+          "verdict": "完全支持",
+          "card_quote": "寫入閘門（write gate）文章沒有定義，blog 推論可以理解成修改資料前的檢查或核准",
+          "note": "部落格推論不必標，語氣未加強。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "補充：Anthropic 為什麼主張可以折？他給了三個理由",
+          "verdict": "完全支持",
+          "card_quote": "文章給了三個理由：",
+          "note": ""
+        },
+        {
+          "text": "主標：三個理由的證據：沒數字、自家經驗、只是觀察",
+          "verdict": "完全支持",
+          "card_quote": "這份證據沒有數字、任務或模型資訊",
+          "note": "另見「這是 Claude Code 自己的經驗」「只是從 Opus 4.5 起的觀察」；三項各有卡上限定條件支持。"
+        },
+        {
+          "text": "共享 context：多個企業部署的比較中，單一 agent 加 skills 品質「經常」勝過單一大 prompt 與 subagent 設計，成本與延遲也「常常」比較低；沒有數字、任務或模型資訊",
+          "verdict": "完全支持",
+          "card_quote": "多個企業部署的比較中，單一 agent 加 skills 在品質上「經常」勝過單一大 prompt 與 subagent 設計，成本與延遲也「常常」比較低",
+          "note": ""
+        },
+        {
+          "text": "防止 context 膨脹：Claude Code 針對較強的模型，把 system prompt 縮減了超過 80%；縮減包含漸進式揭露的效果，但不全是它的功勞，Anthropic 沒說其餘來自哪裡",
+          "verdict": "完全支持",
+          "card_quote": "Claude Code 針對較強的模型，把 system prompt 縮減了超過 80%",
+          "note": "比較對象為縮減前；c11#1、c11#2 帶出（「自家經驗」標籤＝Claude Code 自己的經驗）。"
+        },
+        {
+          "text": "模型變強了：從 Opus 4.5 起，一個 loop 能處理的事比多數團隊預期得多；沒有跨模型比較，也沒有「多強才夠」的門檻",
+          "verdict": "完全支持",
+          "card_quote": "文章的說法是，從 Opus 4.5 起，模型能在單一 loop 裡處理的事比多數團隊預期得多",
+          "note": "主詞延續補充的 Anthropic；c12#1 帶出。"
+        },
+        {
+          "text": "保留：不是全部都要折：如果 context 膨脹已經造成可量測的退化，Anthropic 列的保留情況之一就是留著 subagent",
+          "verdict": "完全支持",
+          "card_quote": "不是全部都要折：文章列了三種仍該保留 subagent 的情況",
+          "note": "另見 single-loop c14「三個保留條件判斷：context 膨脹、需要平行乾淨的 context、選錯工具或指令衝突」與 c1#1。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "主標：很多時候可以折回單一 loop",
+          "verdict": "部分支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "內容有卡支持，但 c3 為原作者解讀，主標以作者口吻直述，本張沒有補充寫明「Anthropic 主張」；同張只有底部來源行與帶走三提到 Anthropic。"
+        },
+        {
+          "text": "帶走一：subagent 回傳的是自己寫的摘要，省略了什麼，主 agent 看不到",
+          "verdict": "完全支持",
+          "card_quote": "Subagent 做完事，回傳給主 agent 的是它自己寫的摘要，不是原始資料；摘要省略了什麼，主 agent 完全看不到",
+          "note": "問句清單形式的機制描述；主詞同樣未寫 Anthropic，但已在第 3 張明示。"
+        },
+        {
+          "text": "帶走二：當初拆是因為 prompt 太長嗎？知識改成需要才載入，這個理由就不成立",
+          "verdict": "完全支持",
+          "card_quote": "知識改成按需載入之後，這個理由就不成立了",
+          "note": ""
+        },
+        {
+          "text": "帶走三：context 膨脹造成可量測的退化，是 Anthropic 列的保留情況之一",
+          "verdict": "完全支持",
+          "card_quote": "blog 列的仍該保留 subagent 的情況之一，是 context 膨脹，造成可量測的退化",
+          "note": "另見 c3#1「文章列了三種仍該保留 subagent 的情況」。"
+        },
+        {
+          "text": "來源行：Anthropic 談把多 agent 折回單一 agent loop 的文章",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "放行項 4。"
+        }
+      ],
+      "errors": [
+        "錨點寫法不符"
+      ]
+    },
+    {
+      "block": "Threads 正文",
+      "atoms": [
+        {
+          "text": "每個團隊各做一個 subagent，平台團隊再疊一個 orchestrator；企業裡的 agent 很常長成這樣",
+          "verdict": "完全支持",
+          "card_quote": "企業裡的 agent 很常長成這樣：每個團隊各做一個 subagent",
+          "note": ""
+        },
+        {
+          "text": "Anthropic 最近一篇文章主張：這種架構很多時候可以折回單一 agent loop",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "c3#1 在最後一則出現。"
+        },
+        {
+          "text": "問題出在交接",
+          "verdict": "完全支持",
+          "card_quote": "多 subagent 架構的毛病很多，但最根本的是每次交接都經過一份別人寫的摘要",
+          "note": "部落格判斷，作者口吻可。"
+        },
+        {
+          "text": "一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；agent 的邊界卻是 context 的邊界",
+          "verdict": "完全支持",
+          "card_quote": "一般軟體的團隊邊界會變成 API 邊界，資料還能完整傳過去；Agent 的邊界卻是 context 的邊界",
+          "note": "緊接在 Anthropic 文章段之後解釋其理由，主詞視為延續。"
+        },
+        {
+          "text": "subagent 做完事，回傳的是它自己寫的摘要，不是原始資料；摘要省略了什麼，主 agent 完全看不到",
+          "verdict": "完全支持",
+          "card_quote": "Subagent 做完事，回傳給主 agent 的是它自己寫的摘要，不是原始資料；摘要省略了什麼，主 agent 完全看不到",
+          "note": ""
+        },
+        {
+          "text": "假設客人問退貨和發票，退貨 subagent 回報「可退貨」完全正確，但發票要先作廢不在它的任務裡，就沒寫進回報；沒有人做錯事，資訊卻在交接時掉了",
+          "verdict": "完全支持",
+          "card_quote": "發票不在退貨 agent 的任務範圍，所以沒寫進回報，負責回答客人的那個 agent 永遠不會知道。沒有人做錯事，資訊卻在交接時掉了",
+          "note": "「假設」帶出 c6#1、c7#1。"
+        },
+        {
+          "text": "當初拆的主要理由，是專業知識全塞進一個 prompt 會太長；改成平常只放名稱加一行描述、需要時才載入全文，這個理由就不成立了",
+          "verdict": "完全支持",
+          "card_quote": "當初拆 subagent 的主要理由，是「所有專業知識塞進一個 prompt 會太長」；知識改成按需載入之後，這個理由就不成立了",
+          "note": "c1#1 在最後一則出現；主詞延續 Anthropic 文章段。"
+        },
+        {
+          "text": "結尾提問：有幾條邊界是技術上非切不可的？",
+          "verdict": "完全支持",
+          "card_quote": "這些邊界常常只是組織圖的投影，不是技術上非切不可",
+          "note": "結構元素，前提與 c4 一致。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 最後一則",
+      "atoms": [
+        {
+          "text": "每一條 subagent 邊界都是一次摘要交接，沒寫進摘要的細節就消失",
+          "verdict": "完全支持",
+          "card_quote": "每一條 subagent 邊界都是一次有損的 context（模型當下看得到的全部資訊）交接",
+          "note": "另見 c1「被省略的細節就此消失」。"
+        },
+        {
+          "text": "Anthropic 主張這種架構很多時候可以折回單一 loop",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": ""
+        },
+        {
+          "text": "「單一 agent 加 skills 品質經常較好」來自多個企業部署的比較，沒有數字、任務或模型資訊",
+          "verdict": "完全支持",
+          "card_quote": "單一 agent 加 skills 品質「經常」較好、成本延遲「常常」較低 | 多個企業部署的比較 | 沒有數字、任務或模型資訊",
+          "note": ""
+        },
+        {
+          "text": "「快約 2 倍」是一個客戶的單一案例，比較條件沒說明",
+          "verdict": "部分支持",
+          "card_quote": "單一 loop 執行時間約快 2 倍 | 一個客戶的案例 | 單一案例，比較條件沒說明",
+          "note": "限定條件正確，但這則文字裡「快約 2 倍」沒寫比較對象（多 agent harness 換成單一 loop），Threads 正文也沒提到；只能靠附圖第 4 張補足。"
+        },
+        {
+          "text": "也不是全部都要折：Anthropic 列了三種仍該保留 subagent 的情況，例如 context 膨脹造成可量測的退化",
+          "verdict": "完全支持",
+          "card_quote": "不是全部都要折：文章列了三種仍該保留 subagent 的情況",
+          "note": ""
+        }
+      ],
+      "errors": [
+        "其他"
+      ]
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "AI Agent 拆成多個 subagent，交接只剩摘要？Anthropic：很多時候可以折回",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "另見 c5「回傳給主 agent 的是它自己寫的摘要」。"
+        },
+        {
+          "text": "各小節標：為什麼會掉／五種毛病／解法／怎麼運作／冷靜看（與第 3–7 張主標相同）",
+          "verdict": "完全支持",
+          "card_quote": "知識改成按需載入之後，這個理由就不成立了",
+          "note": "與對應投影片判定相同；caption 開頭已以 Anthropic 為主詞。"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [
+    {
+      "expression": "五種失敗模式扣掉 Context 管理：5−1＝4，對上第 4 張「還有四種毛病」",
+      "result": ""
+    },
+    {
+      "expression": "三個理由（共享 context、防止 context 膨脹、模型變強了）＝3，對上第 7 張「三個理由」",
+      "result": ""
+    },
+    {
+      "expression": "帶走張問題數＝3，對上「這 3 題」",
+      "result": ""
+    },
+    {
+      "expression": "約快 2 倍、超過 80% 為卡上原數字，未衍生",
+      "result": ""
+    }
+  ],
+  "gaps": [
+    {
+      "description": "第 8 張主標「很多時候可以折回單一 loop」以作者口吻直述原作者解讀（c3），同張沒有寫明 Anthropic 為主詞（只有底部來源行）"
+    },
+    {
+      "description": "Threads 最後一則的「快約 2 倍」在文字中沒有比較對象（該客戶原本的多 agent harness）"
+    }
+  ]
+}
