@@ -18,7 +18,8 @@ members:
     planned_title: 在 Bash 上再加工具，看不出分數好處
     summary: 看不出差異不等於沒有差異；有 exec 時 typed tool 不能單獨當權限邊界
 hashtag: BashAgent
-status: planning
+status: locked
+members_locked: true   # 2026-12-02 人要求發第 1 則，視為接受系列名、各則標題與第 1 則 hook
 ---
 
 # 給 Agent 一個 Bash 就夠了？
