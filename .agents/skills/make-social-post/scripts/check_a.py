@@ -78,6 +78,14 @@ def main(spec_path: str) -> int:
         c = claims[cid]
         return c["text"] + " " + " ".join(c.get("source_quotes", [])) + " " + " ".join(str(q.get("text", "")) for q in c.get("qualifiers", []))
 
+    def scope_only(cid, n):
+        """數字 n 在這條主張裡只出現在 source: figure_caption 的限定條件（範圍），不在主張本文、引文或一般限定條件。"""
+        c = claims[cid]
+        qs = c.get("qualifiers", [])
+        main = c["text"] + " " + " ".join(c.get("source_quotes", [])) + " " + " ".join(str(q.get("text", "")) for q in qs if q.get("source") != "figure_caption")
+        scope = " ".join(str(q.get("text", "")) for q in qs if q.get("source") == "figure_caption")
+        return n not in numbers(main) and n in numbers(scope)
+
     blocks = []  # (name, text_fields, refs, quals, kind)
     for i, sl in enumerate(doc["slides"], 1):
         blocks.append((f"slide{i:02d}({sl['layout']})", slide_texts(sl), sl.get("refs"), sl.get("quals", []), sl))
@@ -137,6 +145,8 @@ def main(spec_path: str) -> int:
                     hint.append(f"{name}: 數字 {n} 不在引用主張原文（交忠實者重點檢查）")
                     continue
                 ok_t = any(claims[r].get("comparison_target") or claims[r].get("numeric_kind") == "non_comparative" for r in inref)
+                if not ok_t and all(scope_only(r, n) for r in inref):
+                    ok_t = True   # 數字只出現在圖說範圍限定（source: figure_caption）：契約規定它只交代範圍（模型、預算、資料集），不是比較數字（2026-12-02）
                 if not ok_t:
                     err.append(f"{name}: 數字 {n} 的引用主張 {inref} 沒有 comparison_target")
         # 8. 圖上的名稱（拉丁字詞）要被引用的主張涵蓋

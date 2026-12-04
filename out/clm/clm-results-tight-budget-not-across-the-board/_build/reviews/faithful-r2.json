@@ -1,0 +1,107 @@
+{"post":"clm-results-tight-budget-not-across-the-board",
+"blocks":[
+{"block":"第 1 張","atoms":[
+{"text":"論文說高 11.4%，換成絕對值約 6 點","verdict":"完全支持","card_quote":"論文摘要與引言的「高 11.4%」是相對值，換成絕對點數約 6 點","note":"部落格考證，「換成絕對值」即標明換算"},
+{"text":"讓模型自己用 Bash 改 context 的 CLM","verdict":"完全支持","card_quote":"把模型當前的 context 鏡像成一個檔案，模型用 Bash 想改哪裡就改哪裡","note":""},
+{"text":"論文摘要的數字用的都是當下最好看的相對值或設定","verdict":"完全支持","card_quote":"表中每一列，論文摘要用的都是當下最好看的相對值或設定","note":"部落格判斷，作者口吻可"},
+{"text":"「高 11.4%」→ 約 6 點，BrowseComp-Plus 準確率，相對值換成絕對值","verdict":"完全支持","card_quote":"BCP | 59.4% | 約 53.3%（由「相對高 11.4%」反推） | 約 +6.1 點 | 少 21.5%","note":""},
+{"text":"「高 5%、少 59% FLOPs」→ 單一最好看的設定，EdgeBench 32K、Qwen3.6-27B 那一格","verdict":"完全支持","card_quote":"論文摘要的「高 5%、少 59% FLOPs」對應的就是這一格（44.6 除以 42.3 約 +5.4%；179 除以 437 約 41%），是單一最好看的設定","note":""},
+{"text":"「最多提升 35.9 點」→ 起點是完全沒指令；單一任務、32K 預算，不是對人手寫 skill","verdict":"完全支持","card_quote":"KV Store 單一任務，test 38.3 到 74.2；起點是「完全沒指令」，不是對人手寫 skill","note":"32K 由 c10 qualifier（圖說）支持：KV Store（32K 預算）上的 skill 演化"}
+],"errors":[]},
+{"block":"第 2 張","atoms":[{"text":"前情提要（系列 planned_title 與 summary）","verdict":"完全支持","card_quote":"","note":"結構元素，不需對證"}],"errors":[]},
+{"block":"第 3 張","atoms":[
+{"text":"準確率只贏兩個基準，第三個贏在成本","verdict":"完全支持","card_quote":"準確率真正贏的是 BCP 和 TBLite；TB2.1 只贏在成本","note":""},
+{"text":"同一個模型 Qwen3.6-27B、32K 預算、100 輪上限","verdict":"完全支持","card_quote":"所有方法用同一個模型（Qwen3.6-27B）、同一個 agent 框架（Mini-SWE-Agent）、32K 預算、100 輪上限","note":""},
+{"text":"最強對手 Summary","verdict":"完全支持","card_quote":"乾淨對照是 CLM 對最強對手 Summary：","note":""},
+{"text":"Summary 是用固定規則做摘要的 harness","verdict":"部分支持","card_quote":"目前的主流做法，是由 harness（包在模型外面、負責跑 agent 迴圈與組裝每輪 context 的程式）用固定規則做摘要","note":"卡上對 Summary 的描述是「Codex 風格的摘要 harness」；「用固定規則」來自第二張卡對主流做法的一般描述，套到 Summary 身上屬白話連結，未改變比較結論，不列 error"},
+{"text":"harness＝包在模型外面、負責跑 agent 迴圈的程式","verdict":"完全支持","card_quote":"harness（包在模型外面、負責跑 agent 迴圈與組裝每輪 context 的程式）","note":""},
+{"text":"BrowseComp-Plus：CLM 59.4 對 Summary 約 53.3；53.3% 由「相對高 11.4%」反推","verdict":"完全支持","card_quote":"BCP | 59.4% | 約 53.3%（由「相對高 11.4%」反推） | 約 +6.1 點 | 少 21.5%","note":"圖標題只寫「準確率」未寫 %，圖註有 53.3%，可接受"},
+{"text":"TBLite：73.7 對 67.0","verdict":"完全支持","card_quote":"TBLite | 73.7% | 67.0% | +6.7 點 | 少 9%","note":""},
+{"text":"TB2.1：89 個終端機任務，準確率打平，只贏在成本","verdict":"完全支持","card_quote":"TB2.1 | 與 Summary 打平 | 同左 | 約 0 | 少 29.5%","note":"89 個任務見 c3：TB2.1（TerminalBench 2.1）：89 個終端機任務"},
+{"text":"FLOPs：BCP 少 21.5%、TBLite 少 9%、TB2.1 少 29.5%","verdict":"完全支持","card_quote":"TB2.1 | 與 Summary 打平 | 同左 | 約 0 | 少 29.5%","note":"BCP、TBLite 見上兩條原文"},
+{"text":"準確率在兩個基準贏約 6～7 點；成本在三個基準省 9%～29.5%","verdict":"完全支持","card_quote":"BCP | 59.4% | 約 53.3%（由「相對高 11.4%」反推） | 約 +6.1 點 | 少 21.5%","note":"6.1/6.7 合寫、三個節省的範圍（放行項 2）"}
+],"errors":[]},
+{"block":"第 4 張","atoms":[
+{"text":"EdgeBench-10：10 個程式庫優化任務，agent 連續優化 12 小時，評分 0 到 100","verdict":"完全支持","card_quote":"EdgeBench-10：從 EdgeBench 挑 10 個程式庫優化任務，跑 12 小時，評分 0 到 100。","note":""},
+{"text":"32K（Qwen3.6-27B）：CLM 44.6 對 Summary 42.3","verdict":"完全支持","card_quote":"32K，Qwen3.6-27B | 44.6（179 PF） | 42.3（437 PF）","note":""},
+{"text":"128K：47.3 對 47.8","verdict":"完全支持","card_quote":"128K 時準確率優勢消失：CLM 47.3 對 Summary 47.8","note":""},
+{"text":"32K：179 對 437 PF，少約 59%","verdict":"完全支持","card_quote":"179 除以 437 約 41%","note":"1 − 0.41 ≈ 59%，與卡上「少 59% FLOPs」對應"},
+{"text":"128K：142 對 222 PF，少約 36%","verdict":"完全支持","card_quote":"只剩約 36% 的算力節省（\\( (222 - 142) / 222 \\)）","note":""},
+{"text":"預算放寬到 128K，準確率優勢消失","verdict":"完全支持","card_quote":"128K 時準確率優勢消失","note":""},
+{"text":"封面的「高 5%、少 59% FLOPs」就是 32K 這一格","verdict":"完全支持","card_quote":"論文摘要的「高 5%、少 59% FLOPs」對應的就是這一格","note":""},
+{"text":"預算一放寬，只剩省算力這個優勢","verdict":"完全支持","card_quote":"CLM 的優勢在「預算緊、context 壓力大」時最明顯，預算放寬就收斂成省成本","note":""},
+{"text":"可能是預算寬裕時管理壓力小，策略差距也跟著縮小","verdict":"完全支持","card_quote":"合理的推論（非論文原文）：預算寬裕時，管理壓力小，管理策略的差距也縮小。","note":"以「可能是」保留推論語氣，未寫成論文結論"},
+{"text":"PF＝每次試驗的平均 prefix-reuse PFLOPs","verdict":"完全支持","card_quote":"PF 指每次試驗的平均 prefix-reuse PFLOPs。","note":""}
+],"errors":[]},
+{"block":"第 5 張","atoms":[
+{"text":"改策略不必改程式，寫一段指令就行","verdict":"完全支持","card_quote":"既然 context 管理變成模型自己的行為，想改變它的策略，不必改 harness 程式，直接用文字告訴模型就行。","note":""},
+{"text":"成績之外，論文也想證明 CLM 好調","verdict":"部分支持","card_quote":"這三個實驗量的是「模型有沒有照指令做」，沒有報任務正確率，所以證明的是可控性，不是這些策略比較好（我的觀察，論文沒有明講）。","note":"「證明的是可控性」在卡上是 blog 的觀察且註明論文沒有明講；貼文寫成「論文也想證明」，把部落格判斷的定性歸給論文方的意圖"},
+{"text":"在 context 放一段指令或 skill（教模型怎麼做事的文字說明）","verdict":"完全支持","card_quote":"在 context 裡放一段指令或 skill 文件（skill 在這裡就是一份教模型怎麼做事的文字說明）","note":""},
+{"text":"用 Claude 4.6 Sonnet 測了三種","verdict":"完全支持","card_quote":"論文用 BrowseComp-Plus 的題目與 Claude 4.6 Sonnet，各用一句附加在任務訊息後面的指令，測三種行為","note":""},
+{"text":"壓縮時機：超過 Y tokens 就壓縮到約 4K；設定 48,000 tokens 預算、200 輪上限、30 道較長的題目","verdict":"完全支持","card_quote":"指令一：壓縮時機…設定：48,000 tokens 預算、200 輪上限，30 道較長的題目","note":""},
+{"text":"設 16K → 16.0K；24K → 23.6K；32K → 30.9K","verdict":"完全支持","card_quote":"\\( Y \\) 設 16K／24K／32K，第一次壓縮約在 16.0K／23.6K／30.9K，貼著指令走","note":""},
+{"text":"壓縮位置：只在子任務邊界壓縮；四個問題串在同一個 session、24,000 tokens 預算；0.40 → 0.88","verdict":"完全支持","card_quote":"只在子任務邊界壓縮 | 壓縮位置 | 邊界附近兩輪內有壓縮的比例 | 0.40 升到 0.88","note":"設定見 qualifier：四個問題串在同一個 session，24,000 tokens 預算"},
+{"text":"備份習慣：每次編輯前先備份到新資料夾；16,000 tokens 預算、200 道題；0.00 → 0.68","verdict":"完全支持","card_quote":"每次編輯前先備份到新資料夾 | 備份習慣 | 編輯前有完整備份的比例 | 0.00 升到 0.68","note":""},
+{"text":"量的是模型有沒有照指令做，沒報任務正確率：證明可控，不代表策略比較好","verdict":"完全支持","card_quote":"這三個實驗量的是「模型有沒有照指令做」，沒有報任務正確率，所以證明的是可控性，不是這些策略比較好","note":""},
+{"text":"前兩個指令附了檔案路徑與範例，比一句話具體","verdict":"完全支持","card_quote":"指令一和二都直接寫出了 context 檔案的路徑，並且附上具體做法的範例。所以這些指令比「一句話」更具體","note":""},
+{"text":"第一個實驗的 context 大小是 harness 餵給模型的，成功有一部分可能要歸功於這個提示","verdict":"完全支持","card_quote":"這個實驗裡模型知道自己用了多少，是 harness 把大小餵給它的，不是模型自己感知的。推論：指令一的成功有一部分要歸功於這個提示。","note":""}
+],"errors":["錨點寫法不符"]},
+{"block":"第 6 張","atoms":[
+{"text":"dev 漲 61.5 點，沒參與挑選的 test 只漲 35.9","verdict":"完全支持","card_quote":"dev 上從 22.3% 升到 83.8%（+61.5 點），定案後在沒參與挑選的 test 上只有 38.3% 到 74.2%（+35.9 點）","note":""},
+{"text":"讓另一個模型讀成功與失敗的軌跡，自動改寫 skill，一輪輪重複；模型權重和 harness 都不動","verdict":"完全支持","card_quote":"這一步讓另一個模型看 agent 的成功與失敗紀錄，自動把 \\( s \\) 改寫得更好，一輪輪重複。","note":"權重與 harness 不動：目標是：模型權重和 harness 都不動"},
+{"text":"dev＝用來挑 skill 的 102 題；test＝定案後才評一次、沒參與挑選的題目","verdict":"完全支持","card_quote":"dev 是用來挑 skill 的題目，test 是定案後才評一次、沒參與挑選的題目","note":"102 題見 c7：最後在 102 題的開發集（dev）評分"},
+{"text":"起點 22.3／38.3；演化後 83.8／74.2","verdict":"完全支持","card_quote":"起點：完全沒有管理指令 | 22.3% | 38.3%","note":"演化後選出的 skill | 83.8% | 74.2%"},
+{"text":"在 dev 上試很多候選、報最高的，分數會系統性偏高，這叫 selection effect","verdict":"完全支持","card_quote":"在 dev（開發集）上試很多候選，再報最高的那個，分數會系統性偏高","note":""},
+{"text":"編的例子：100 份真實 70% 的候選，dev 上最高的看起來約 81%","verdict":"完全支持","card_quote":"自編例子：100 份候選的真實水準都是 70%，\\( n = 102 \\)，SE 約 4.5 個百分點。100 份裡的最高分，期望值約高出 2.5 個 SE，也就是 dev 上看起來約 81%","note":"已標明是編的例子"},
+{"text":"能拿來報成績的是 test","verdict":"完全支持","card_quote":"要報成績就用沒參與挑選的 test。","note":""},
+{"text":"KV Store 任務、32K 預算；Fable 5.1 改寫 Qwen3.6-27B 用的 skill","verdict":"完全支持","card_quote":"assisted evolution 是 Qwen3.6-27B 當 agent、Claude Fable 5.1 當 proposer","note":"32K 見 qualifier 圖說"}
+],"errors":[]},
+{"block":"第 7 張","atoms":[
+{"text":"緊預算下較省、不輸，這句可以信","verdict":"完全支持","card_quote":"可以相信的是「緊預算下，CLM 以較低成本達到相當或稍好的準確率」","note":"放行項 5"},
+{"text":"省下來的可能是整套設計的功勞，還不能說「context 是檔案」這個想法本身就是主因","verdict":"完全支持","card_quote":"所以能說的是「整套設計」在緊預算下划算，還不能說「context 是檔案」這個想法本身就是主因。","note":""},
+{"text":"CLM 享有剩 2,048 tokens 提醒、編輯回合不計輪數、超預算退回重試；對手有沒有論文沒說明，也沒有實驗把輔助關掉；system prompt 與 skill 內容也沒給","verdict":"完全支持","card_quote":"CLM 同時享有編輯回合不計輪數、退回重試、剩 2,048 tokens 的提醒，沒有任何實驗把這些輔助關掉；零樣本實驗中 CLM 的 system prompt 與 skill 內容也沒給","note":"對手未說明見 c7"},
+{"text":"2 點以內的小勝不算數；三次取最好、沒有變異數","verdict":"完全支持","card_quote":"分數是 best-of-three，不是平均，各方法同樣處理，但沒有變異數可看，約 2 點以內的差距分不出是真差距還是雜訊。","note":""},
+{"text":"FLOPs 是公式算的理論值，不是實測延遲或帳單","verdict":"完全支持","card_quote":"論文通篇的「少 X% FLOPs」都是這個公式算出來的理論值，不是實測延遲或帳單。","note":""},
+{"text":"沒有一個模型從頭走到尾；零樣本 Qwen3.6-27B 與 Claude 4.6 Sonnet，RL Qwen3.5-9B，Software World GPT-5.6-Sol","verdict":"完全支持","card_quote":"零樣本用 Qwen3.6-27B 與 Claude 4.6 Sonnet，RL 用 Qwen3.5-9B，skill 演化用 Opus 5 或 Fable 5.1 當 proposer，Software World 用 GPT-5.6-Sol。沒有任何一個模型從頭走到尾。","note":""},
+{"text":"各實驗的模型都不一樣","verdict":"部分支持","card_quote":"沒有任何一個模型從頭走到尾。","note":"卡上說的是沒有一個模型貫穿全部；「各實驗的模型都不一樣」比卡強，且第二張卡顯示零樣本與 assisted 演化都用 Qwen3.6-27B（assisted evolution 是 Qwen3.6-27B 當 agent），字面不成立"},
+{"text":"skill 演化證明有 skill 比沒 skill 好，不是比人手寫的好；長時間任務上演化後是否更強，論文沒有這組實驗","verdict":"完全支持","card_quote":"所以證明的是「有 skill 比沒 skill 好」，不是「演化出的 skill 比人手寫的好」。","note":"長時間任務見：論文沒有這組實驗"}
+],"errors":["措辭與卡不同"]},
+{"block":"第 8 張","atoms":[
+{"text":"我的看法：最有信心的是預算緊的時候","verdict":"完全支持","card_quote":"預算緊 | EdgeBench 32K 時 CLM 較準又省；128K 時準確率打平，只剩省成本（圖 11、論文 Figure 19） | 直接，最強","note":"部落格推論，以作者口吻寫"},
+{"text":"預算緊｜直接，最強｜EdgeBench 32K 較準又省；128K 打平只剩省成本","verdict":"完全支持","card_quote":"EdgeBench 32K 時 CLM 較準又省；128K 時準確率打平，只剩省成本","note":""},
+{"text":"模型夠強｜間接｜小模型 9B 很少編輯 context，一半任務完全不編輯","verdict":"完全支持","card_quote":"9B 很少編輯 context，一半任務完全不編輯（論文 Appendix F）","note":"放行項 4"},
+{"text":"任務長｜沒有驗證｜沒有實驗單獨改變任務長度","verdict":"完全支持","card_quote":"任務長 | 沒有實驗單獨改變任務長度 | 弱，論文未驗證","note":""},
+{"text":"目前不是完全放手，harness 還是要當外部保險","verdict":"完全支持","card_quote":"目前不是完全放手，仍需外部保險","note":""},
+{"text":"三個條件同時成立是我編的組合，論文沒測過；不用三個條件齊備","verdict":"完全支持","card_quote":"「三者同時成立」是我編的組合，論文沒測過三者的交互作用，它只是決定「從哪裡開始試」的經驗法則，不是必要條件。","note":""},
+{"text":"先從預算緊的場景試","verdict":"部分支持","card_quote":"它只是決定「從哪裡開始試」的經驗法則","note":"卡上「從哪裡開始試」指的是三條件組合這個經驗法則；「先從預算緊的場景試」是撰寫者由「直接，最強」延伸出的行動建議，卡上沒有這句，但方向不違背卡"}
+],"errors":["夾帶卡上沒有的判斷"]},
+{"block":"第 9 張","atoms":[
+{"text":"相對值還是絕對值？「高 11.4%」換成絕對值約 6 點","verdict":"完全支持","card_quote":"論文摘要與引言的「高 11.4%」是相對值，換成絕對點數約 6 點","note":""},
+{"text":"跑三次取最好那次的數字要打折，約 2 點以內的小勝不該當證據","verdict":"完全支持","card_quote":"看到任何「取最好的一次」的數字都要打折，例如 best-of-three（EdgeBench 就是）。","note":"後半：約 2 點以內的小勝都不該當證據。"},
+{"text":"要報成績就用沒參與挑選的 test；自動優化 prompt、skill 的迴圈都適用","verdict":"完全支持","card_quote":"任何自動優化 prompt、skill、超參數的迴圈都適用，不限於這篇論文。","note":""},
+{"text":"來源、連結、收藏、追蹤","verdict":"完全支持","card_quote":"","note":"結構元素"}
+],"errors":[]},
+{"block":"Threads 正文","atoms":[
+{"text":"CLM 不是全面領先，是在預算緊的時候較省、不輸","verdict":"完全支持","card_quote":"不能相信的是論文摘要給人的那種「全面大幅領先」的印象","note":"前半見 c1：緊預算下，CLM 以較低成本達到相當或稍好的準確率"},
+{"text":"「高 11.4%」是相對值；換成絕對值，對最強對手 Summary 約多 6 點","verdict":"完全支持","card_quote":"論文摘要與引言的「高 11.4%」是相對值，換成絕對點數約 6 點","note":""},
+{"text":"EdgeBench 預算 32K 時，CLM 分數較高、算力只要約 4 成","verdict":"部分支持","card_quote":"32K 時 CLM 明顯贏：Qwen 上 +2.3 點、成本只要約 4 成。","note":"「約 4 成」只對 Qwen3.6-27B；正文未標模型（IG 第 4 張有標），範圍略寬但不構成誤導，不列 error"},
+{"text":"放寬到 128K，準確率優勢就消失，只剩省成本","verdict":"完全支持","card_quote":"在 EdgeBench 上把預算放寬到 128K，準確率優勢就消失，只剩省成本。","note":""},
+{"text":"自動改寫 skill，dev 漲 61.5 點，test 只漲 35.9 點","verdict":"完全支持","card_quote":"dev 上從 22.3% 升到 83.8%（+61.5 點），定案後在沒參與挑選的 test 上只有 38.3% 到 74.2%（+35.9 點）","note":""},
+{"text":"用來挑的資料，不能拿來報成績","verdict":"完全支持","card_quote":"要報成績就用沒參與挑選的 test。","note":""}
+],"errors":[]},
+{"block":"Threads 最後一則","atoms":[
+{"text":"剩 2,048 tokens 編輯提醒、編輯回合不計輪數、超預算退回重試；對手有沒有論文沒說明","verdict":"完全支持","card_quote":"CLM 享有編輯回合不計輪數、超預算退回重試、剩 2,048 tokens 提醒，對手是否同樣未說明","note":""},
+{"text":"EdgeBench 三次取最好，沒有變異數，2 點以內分不出真假","verdict":"完全支持","card_quote":"分數是 best-of-three，不是平均，各方法同樣處理，但沒有變異數可看，約 2 點以內的差距分不出是真差距還是雜訊。","note":""},
+{"text":"FLOPs 是公式算的理論值，不是延遲或帳單","verdict":"完全支持","card_quote":"論文通篇的「少 X% FLOPs」都是這個公式算出來的理論值，不是實測延遲或帳單。","note":""}
+],"errors":[]},
+{"block":"IG caption","atoms":[
+{"text":"各條摘要（128K 優勢消失、寫一段指令就行、dev 61.5／test 35.9、緊預算下較省不輸、最有信心是預算緊）","verdict":"完全支持","card_quote":"128K 時準確率優勢消失","note":"與第 4～8 張主標一致，對應原文見各張"}
+],"errors":[]}
+],
+"recalculations":[
+{"block":"第 3 張","expression":"59.4-53.3; 73.7-67.0; 59.4/53.3-1","result":"6.1; 6.7; 0.1144（≈11.4%）"},
+{"block":"第 4 張","expression":"1-179/437; (222-142)/222; 44.6/42.3-1","result":"0.590（少約 59%）; 0.360（少約 36%）; 0.054"},
+{"block":"第 6 張","expression":"83.8-22.3; 74.2-38.3","result":"61.5; 35.9"},
+{"block":"第 6 張","expression":"70+2.5*sqrt(0.7*0.3/102)*100","result":"SE=4.54 點；≈81.3%"}
+],
+"gaps":[]}

@@ -1,0 +1,115 @@
+{
+  "post": "out/clm/context-edit-cost-by-position",
+  "blocks": [
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "主標：只獎勵便宜，直接放棄最划算",
+          "verdict": "部分支持",
+          "card_quote": "如果對所有軌跡都獎勵便宜，最便宜的做法是什麼都不做、直接放棄",
+          "note": "success-gated-efficiency-advantage:c1。卡的條件是「對所有軌跡都獎勵便宜」（不設門檻地比成本），結論是「最便宜的做法」是直接放棄；主標把條件寫成「只獎勵便宜」（讀起來像獎勵裡只剩便宜一項），結論寫成「最划算」。同一張圖左表標的是「對全部軌跡比成本」，與主標的「只獎勵便宜」不是同一個條件。意思方向一致，但條件與結論的措辭都和卡不同。"
+        },
+        {
+          "text": "論文用 RL 教模型編輯 context",
+          "verdict": "完全支持",
+          "card_quote": "前一章改的是 context 裡的文字，這一章改模型權重，讓模型從「最後有沒有答對」學會怎麼編輯 context。",
+          "note": "success-gated-efficiency-advantage:c2"
+        },
+        {
+          "text": "同一題讓模型完整跑好幾次，每一次叫一條軌跡，再依結果加減分",
+          "verdict": "完全支持",
+          "card_quote": "同一題先抽一組（group）完整軌跡，每條軌跡的 advantage（優勢）等於它的得分相對於組內平均的好壞",
+          "note": "success-gated-efficiency-advantage:c4；「每一次叫一條軌跡」為放行的白話。"
+        },
+        {
+          "text": "效率加減分＝比平均便宜就加分、比平均貴就扣分",
+          "verdict": "完全支持",
+          "card_quote": "白話：答對的軌跡裡，比平均便宜的加分、比平均貴的扣分；答錯的完全不參與。",
+          "note": "success-gated-efficiency-advantage:c7。補充裡的定義未帶「答對的軌跡裡」，但這張就是要對比「全部比」與「只在答對內比」，門檻在右標與「所以呢」出現，c9 也描述了對全部比的版本，不算限定條件掉了。"
+        },
+        {
+          "text": "左標：對全部軌跡比成本，平均成本 1.625，只列答錯那條的分數",
+          "verdict": "完全支持",
+          "card_quote": "對全部比成本，平均成本 1.625",
+          "note": "success-gated-efficiency-advantage:c9；重算 (2+1+0.5+3)/4=1.625。"
+        },
+        {
+          "text": "四條軌跡的成本與對錯：0.5 錯、2.0 對、1.0 對、3.0 對（左右兩表）",
+          "verdict": "完全支持",
+          "card_quote": "成本分別是 2.0（對）、1.0（對）、0.5（錯）、3.0（對）",
+          "note": "success-gated-efficiency-advantage:c8"
+        },
+        {
+          "text": "左軌跡一：0.5｜錯｜+0.69；其餘三條寫「—」",
+          "verdict": "完全支持",
+          "card_quote": "\\( (1.625 - 0.5) / 1.625 \\approx +0.69 \\)，失敗反而被獎勵",
+          "note": "success-gated-efficiency-advantage:c9；重算 0.6923≈+0.69。「—」為放行項。"
+        },
+        {
+          "text": "右標：只在答對的軌跡之間比，答對的平均成本 2.0",
+          "verdict": "完全支持",
+          "card_quote": "答對的成本平均 \\( \\bar{c} = (2+1+3)/3 = 2.0 \\)",
+          "note": "success-gated-efficiency-advantage:c8"
+        },
+        {
+          "text": "右軌跡一：0.5｜錯｜0，不參與",
+          "verdict": "完全支持",
+          "card_quote": "只在答對的軌跡內比 | 0，不參與",
+          "note": "success-gated-efficiency-advantage:c9"
+        },
+        {
+          "text": "右軌跡二：2.0｜對｜＝平均",
+          "verdict": "完全支持",
+          "card_quote": "答對的成本平均 \\( \\bar{c} = (2+1+3)/3 = 2.0 \\)",
+          "note": "success-gated-efficiency-advantage:c8；放行項，成本等於答對平均 2.0（重算 (2-2)/2=0）。"
+        },
+        {
+          "text": "右軌跡三：1.0｜對｜+0.5；右軌跡四：3.0｜對｜−0.5",
+          "verdict": "完全支持",
+          "card_quote": "\\( \\tau_2 \\) 是 \\( (2-1)/2 = +0.5 \\)，\\( \\tau_4 \\) 是 \\( (2-3)/2 = -0.5 \\)",
+          "note": "success-gated-efficiency-advantage:c8"
+        },
+        {
+          "text": "左結果：答錯的那條成本最低，對全部比成本時拿到約 +0.69：失敗反而被獎勵",
+          "verdict": "完全支持",
+          "card_quote": "\\( \\tau_3 \\) 成本最低卻答錯 … 對全部比成本，平均成本 1.625 | \\( (1.625 - 0.5) / 1.625 \\approx +0.69 \\)，失敗反而被獎勵",
+          "note": "success-gated-efficiency-advantage:c8、c9"
+        },
+        {
+          "text": "先分對錯，再只在答對的軌跡之間比成本，論文叫它 success-gated",
+          "verdict": "完全支持",
+          "card_quote": "做法是先分對錯，再只在答對的軌跡之間比成本。 … 這種設計叫 success-gated：只有答對的軌跡才參與效率比較。",
+          "note": "success-gated-efficiency-advantage:c1；設計參數，主詞為論文，符合。"
+        },
+        {
+          "text": "效率項只是排序用的小項：0.25 ×（±0.5）＝ ±0.125，遠小於對錯造成的差距",
+          "verdict": "完全支持",
+          "card_quote": "效率項只是排序用的小項，\\( 0.25 \\times (\\pm 0.5) = \\pm 0.125 \\)，遠小於對錯造成的差距。",
+          "note": "success-gated-efficiency-advantage:c8；重算 0.125。"
+        },
+        {
+          "text": "圖註：這是為了說明編的例子：同一題抽 4 條軌跡",
+          "verdict": "完全支持",
+          "card_quote": "用四條軌跡舉例（自編例子）",
+          "note": "success-gated-efficiency-advantage:c8；部落格舉例已標明為編的例子。"
+        }
+      ],
+      "errors": [
+        {
+          "type": "措辭與卡不同",
+          "where": "主標「只獎勵便宜，直接放棄最划算」",
+          "detail": "卡（success-gated-efficiency-advantage:c1）的條件是「對所有軌跡都獎勵便宜」、結論是「最便宜的做法是什麼都不做、直接放棄」；主標寫成「只獎勵便宜」與「最划算」，條件變成「獎勵只看便宜」，和同張左表「對全部軌跡比成本」的條件不一致。"
+        }
+      ]
+    }
+  ],
+  "recalculations": [
+    {"what": "對全部軌跡的平均成本", "formula": "(2.0+1.0+0.5+3.0)/4", "result": 1.625, "post": "1.625", "match": true},
+    {"what": "答錯那條在對全部比時的效率分", "formula": "(1.625-0.5)/1.625", "result": 0.6923, "post": "+0.69", "match": true},
+    {"what": "答對軌跡的平均成本", "formula": "(2.0+1.0+3.0)/3", "result": 2.0, "post": "2.0", "match": true},
+    {"what": "答對軌跡的效率分", "formula": "(2.0-c)/2.0 for c in [2.0,1.0,3.0]", "result": [0.0, 0.5, -0.5], "post": "＝平均、+0.5、−0.5", "match": true},
+    {"what": "效率項加權後大小", "formula": "0.25*0.5", "result": 0.125, "post": "±0.125", "match": true}
+  ],
+  "gaps": []
+}

@@ -132,6 +132,19 @@ code, out = run("check_a.py", spec_in(TMP / "pending", mut(with_fig)))
 check("程式 A：引用 pending 主張（圖也不能用）→ 抓得到", code == 1 and "不得使用" in out, out)
 write_card(FIG_YAML.format(sha=SHA))
 
+# 圖說範圍限定（source: figure_caption）裡的數字（模型版本、預算）只交代範圍，不需要 comparison_target（2026-12-02 clm）
+QUAL_YAML = ("  qualifiers:\n  - text: 這組比較的設定是 GPT-5.4、32K 上限\n    source_quote: \"圖一 — Jev 的級聯流程。（來源：原始論文）\"\n{src}")
+def with_scope(s):
+    s["slides"][2]["body"] += "比較設定：GPT-5.4、32K 上限。"
+    s["slides"][2]["quals"] = ["c5#1"]
+write_card(QUAL_YAML.format(src="    source: figure_caption\n") + FIG_YAML.format(sha=SHA))
+code, out = run("check_a.py", spec_in(TMP / "scope", mut(with_scope)))
+check("程式 A：數字只在圖說範圍限定裡 → 不要求 comparison_target（測誤殺）", code == 0, out)
+write_card(QUAL_YAML.format(src="") + FIG_YAML.format(sha=SHA))
+code, out = run("check_a.py", spec_in(TMP / "scope-bad", mut(with_scope)))
+check("程式 A：同樣的數字在一般限定條件裡 → 仍要 comparison_target", code == 1 and "沒有 comparison_target" in out, out)
+write_card(FIG_YAML.format(sha=SHA))
+
 # ---- 組包：審查材料與 caption 出處 ----
 d = TMP / "pack"
 sp = spec_in(d, mut(with_fig))

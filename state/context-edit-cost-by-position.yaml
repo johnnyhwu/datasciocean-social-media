@@ -1,0 +1,9 @@
+concept: context-edit-cost-by-position
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/clm/context-edit-cost-by-position
+  threads_thread:
+    status: ready
+    pack: out/clm/context-edit-cost-by-position
+posts: []

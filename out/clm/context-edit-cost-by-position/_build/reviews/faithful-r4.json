@@ -1,0 +1,135 @@
+{
+  "post": "out/clm/context-edit-cost-by-position",
+  "blocks": [
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "主標：對全部軌跡獎勵便宜，直接放棄最便宜",
+          "verdict": "完全支持",
+          "card_quote": "如果對所有軌跡都獎勵便宜，最便宜的做法是什麼都不做、直接放棄",
+          "note": "success-gated-efficiency-advantage:c1；「直接放棄最便宜」是同句的壓縮，未放大"
+        },
+        {
+          "text": "論文用 RL 教模型編輯 context",
+          "verdict": "完全支持",
+          "card_quote": "RL 改模型權重，讓模型從「最後有沒有答對」學會怎麼編輯 context",
+          "note": "success-gated-efficiency-advantage:c2"
+        },
+        {
+          "text": "同一題讓模型完整跑好幾次，每一次叫一條軌跡，再依結果加減分",
+          "verdict": "完全支持",
+          "card_quote": "同一題先抽一組完整軌跡，每條軌跡的 advantage（優勢）等於它的得分相對於組內平均的好壞",
+          "note": "success-gated-efficiency-advantage:c4；放行項白話"
+        },
+        {
+          "text": "效率加減分＝比平均便宜就加分、比平均貴就扣分",
+          "verdict": "完全支持",
+          "card_quote": "比平均便宜的加分、比平均貴的扣分",
+          "note": "success-gated-efficiency-advantage:c7；卡上定義限於答對軌跡，此處為通用定義，限定「只在答對的軌跡之間比」由右標與所以呢列帶出，左側對全部比的算法對應 c9，不構成放大"
+        },
+        {
+          "text": "左標：對全部軌跡比成本，平均成本 1.625",
+          "verdict": "完全支持",
+          "card_quote": "同一組例子若對全部軌跡比成本（平均成本 1.625）",
+          "note": "success-gated-efficiency-advantage:c9；重算 (2+1+0.5+3)/4=1.625"
+        },
+        {
+          "text": "左軌跡一：成本 0.5、錯、效率加減分 +0.69",
+          "verdict": "完全支持",
+          "card_quote": "答錯的那條拿到約 +0.69",
+          "note": "success-gated-efficiency-advantage:c9；重算 (1.625-0.5)/1.625≈0.692"
+        },
+        {
+          "text": "左軌跡二～四：2.0 對、1.0 對、3.0 對，分數不列（—）",
+          "verdict": "完全支持",
+          "card_quote": "成本分別是 2.0（對）、1.0（對）、0.5（錯）、3.0（對）",
+          "note": "success-gated-efficiency-advantage:c8；「—」為放行項"
+        },
+        {
+          "text": "右標：只在答對的軌跡之間比，答對的平均成本 2.0",
+          "verdict": "完全支持",
+          "card_quote": "答對的成本平均 2.0",
+          "note": "success-gated-efficiency-advantage:c8；重算 (2+1+3)/3=2.0"
+        },
+        {
+          "text": "右軌跡一：0.5 錯，0，不參與",
+          "verdict": "完全支持",
+          "card_quote": "只在答對的軌跡內比，它拿 0，不參與",
+          "note": "success-gated-efficiency-advantage:c9"
+        },
+        {
+          "text": "右軌跡二：2.0 對，＝平均",
+          "verdict": "完全支持",
+          "card_quote": "答對的成本平均 2.0",
+          "note": "success-gated-efficiency-advantage:c8；放行項，(2-2)/2=0"
+        },
+        {
+          "text": "右軌跡三：1.0 對，+0.5",
+          "verdict": "完全支持",
+          "card_quote": "成本 1.0 的那條效率 advantage 是 +0.5",
+          "note": "success-gated-efficiency-advantage:c8；重算 (2-1)/2=0.5"
+        },
+        {
+          "text": "右軌跡四：3.0 對，−0.5",
+          "verdict": "完全支持",
+          "card_quote": "成本 3.0 的是 −0.5",
+          "note": "success-gated-efficiency-advantage:c8；重算 (2-3)/2=-0.5"
+        },
+        {
+          "text": "左結果：答錯的那條成本最低，對全部比成本時拿到約 +0.69：失敗反而被獎勵",
+          "verdict": "完全支持",
+          "card_quote": "答錯的那條拿到約 +0.69，失敗反而被獎勵",
+          "note": "success-gated-efficiency-advantage:c9；「成本最低」見 c8「成本 0.5 的那條成本最低卻答錯」"
+        },
+        {
+          "text": "所以呢：先分對錯，再只在答對的軌跡之間比成本，論文叫它 success-gated",
+          "verdict": "完全支持",
+          "card_quote": "做法是先分對錯，再只在答對的軌跡之間比成本。CLM 的 RL 就只在「已經答對」的軌跡之間，依成本（prefix-reuse FLOPs）排序加減分，這種設計叫 success-gated",
+          "note": "success-gated-efficiency-advantage:c1；卡上命名句為被動「這種設計叫」，主詞為論文的 RL 設計；c18 亦稱「success-gated 效率 advantage 是論文唯一真正算新的部分」，歸屬論文可接受"
+        },
+        {
+          "text": "效率項只是排序用的小項：0.25 ×（±0.5）＝ ±0.125，遠小於對錯造成的差距",
+          "verdict": "完全支持",
+          "card_quote": "效率項只是排序用的小項，0.25 ×（±0.5）= ±0.125，遠小於對錯造成的差距",
+          "note": "success-gated-efficiency-advantage:c8；重算 0.25×0.5=0.125；權重 0.25 見 c7"
+        },
+        {
+          "text": "圖註：這是為了說明編的例子：同一題抽 4 條軌跡",
+          "verdict": "完全支持",
+          "card_quote": "自編例子：同一題抽 4 條軌跡",
+          "note": "success-gated-efficiency-advantage:c8；部落格舉例，已標明為編的例子，錨點寫法相符"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 6 張",
+      "expression": "全部軌跡平均成本 (2+1+0.5+3)/4 = 1.625 ✓",
+      "result": ""
+    },
+    {
+      "block": "第 6 張",
+      "expression": "答錯那條對全部比 (1.625-0.5)/1.625 = 0.6923 ≈ +0.69 ✓",
+      "result": ""
+    },
+    {
+      "block": "第 6 張",
+      "expression": "答對平均成本 (2+1+3)/3 = 2.0 ✓",
+      "result": ""
+    },
+    {
+      "block": "第 6 張",
+      "expression": "成本 1.0：(2-1)/2 = +0.5 ✓；成本 3.0：(2-3)/2 = −0.5 ✓；成本 2.0：(2-2)/2 = 0（＝平均）✓",
+      "result": ""
+    },
+    {
+      "block": "第 6 張",
+      "expression": "0.25 × 0.5 = 0.125 ✓",
+      "result": ""
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,94 @@
+{
+  "post": "clm-context-as-editable-file",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "主標：只想刪 3 條沒用的，摘要卻改寫了另外 97 條（副標標明是假設例子）", "verdict": "完全支持", "card_quote": "具體差別（自編例子）：context 裡有 100 條搜尋結果，編號 30、31、57 的三條沒用，其餘要原文保留。如果工具只有「把全部歷史壓成摘要」，模型只能全壓，其他 97 條的原文就被改寫了", "note": "部落格舉例，補充以「假設」標明，主標與副標合看不比內文滿"},
+      {"text": "CLM 讓模型把 context 當檔案改，只刪那 3 條", "verdict": "完全支持", "card_quote": "CLM 可以直接寫一小段程式，只刪那三條", "note": "與 c1 鏡像成檔案的機制一致"},
+      {"text": "左卡：工具只有壓成摘要→全部歷史壓成一份摘要→其他 97 條原文被改寫", "verdict": "完全支持", "card_quote": "如果工具只有「把全部歷史壓成摘要」，模型只能全壓，其他 97 條的原文就被改寫了", "note": "逐點對應"},
+      {"text": "右卡：CLM context 是一個檔案；刪 30、31、57；寫一小段程式只刪那三條；其他 97 條原文保留", "verdict": "完全支持", "card_quote": "編號 30、31、57 的三條沒用，其餘要原文保留", "note": "編號與卡一致"}],
+     "errors": []},
+    {"block": "第 2 張", "atoms": [
+      {"text": "主標：context 爆了，過去總有一件事鎖在人手裡", "verdict": "完全支持", "card_quote": "過去的方法把其中一件或兩件鎖在人手裡", "note": "「總有一件」與「其中一件或兩件」等義"},
+      {"text": "Agent 跑得越久，context 越容易爆，總得有人決定留什麼、丟什麼", "verdict": "完全支持", "card_quote": "LLM agent 跑得越久，context（模型每一輪讀進去的整份文字）就越容易爆", "note": "背景說明"},
+      {"text": "論文認為現有兩條路有同一個天花板：模型能做的操作都是人事先設計好的", "verdict": "完全支持", "card_quote": "論文認為這兩條路有同一個天花板：模型能做的操作，都是人類事先設計好的。", "note": "原作者解讀，主詞為論文"},
+      {"text": "harness 定義：包在模型外面、負責跑 agent 迴圈與組裝每輪 context 的程式", "verdict": "完全支持", "card_quote": "harness（包在模型外面、負責跑 agent 迴圈與組裝每輪 context 的程式）", "note": "逐字對應"},
+      {"text": "第一類 harness 定義：固定規則決定何時與怎麼改；Codex 風格摘要用到預算 75% 時整段歷史換成摘要", "verdict": "完全支持", "card_quote": "harness 定義 | 外部程式，固定規則 | Codex 風格摘要：context 用到預算的 75% 時，整段歷史換成一份摘要。", "note": "75% 有比較對象（預算）"},
+      {"text": "第二類 action-based：模型決定何時、人設計的選單決定怎麼改；ACM 可呼叫壓縮、卸載、檢索", "verdict": "完全支持", "card_quote": "action-based | 模型決定「何時用」，但「能做哪些操作」是人預先設計的 | Self-Compact：模型自己決定何時壓縮。ACM：模型可呼叫壓縮、卸載、檢索這幾個工具", "note": "放行項 4 的白話整理"},
+      {"text": "第三類 CLM：模型決定何時、模型自己寫程式決定怎麼改；context 是一個檔案，用 Bash 想改哪裡就改哪裡", "verdict": "完全支持", "card_quote": "CLM：模型連「怎麼改」都自己決定。", "note": "「何時」欄的模型由同頁但書限定"},
+      {"text": "但書：CLM 的何時並非完全由模型決定，實驗中 harness 在剩 2,048 tokens 時提醒", "verdict": "完全支持", "card_quote": "一個但書：CLM 的 when 並非完全由模型決定，實驗中靠 harness 在剩 2,048 tokens 時提醒。", "note": "c1#1、c4#1 限定條件已帶出"}],
+     "errors": []},
+    {"block": "第 3 張", "atoms": [
+      {"text": "主標：CLM 的做法：context 就是一個檔案，用 Bash 改", "verdict": "完全支持", "card_quote": "把模型當前的 context 鏡像成一個檔案，模型用 Bash 想改哪裡就改哪裡", "note": "主詞為方法名"},
+      {"text": "這是介面設計，不是新演算法", "verdict": "完全支持", "card_quote": "這是介面設計，不是新演算法。", "note": "c1#2"},
+      {"text": "標準 LM 每一輪只能把新內容接在後面，CLM 讓模型直接決定下一輪 context 的完整內容", "verdict": "完全支持", "card_quote": "一句話：標準 LM 每一輪只能把新內容接在 context 後面，CLM 則讓模型直接決定下一輪 context 的完整內容。", "note": "逐句對應"},
+      {"text": "步驟一至四：寫進檔案、路徑在 system prompt；用 Bash 或 Python 改；改完自動同步 LLM server；下一輪看到改過的 context", "verdict": "完全支持", "card_quote": "harness 把當前 context 寫進檔案，路徑寫在 system prompt。", "note": "其餘步驟亦逐字見 c8 source_quotes"},
+      {"text": "沒動檔案時新生成 token 照舊接在後面", "verdict": "完全支持", "card_quote": "如果模型這輪沒動檔案，新生成的 token 照舊接在後面", "note": "逐字"},
+      {"text": "論文把改寫寫成任意函數，但實作上只能是模型寫得出來的 Bash 或程式", "verdict": "完全支持", "card_quote": "論文把 CLM 的改寫函數寫成「任意函數」，但實作上它只能是模型寫得出來的 Bash 或程式", "note": "部落格判斷，未加強"}],
+     "errors": []},
+    {"block": "第 4 張", "atoms": [
+      {"text": "主標：放手之後，模型自己發明了計分板和筆記欄", "verdict": "完全支持", "card_quote": "論文觀察到模型會自己發明新做法，例如在 context 裡維護一個「計分板」", "note": "筆記欄＝notes 角色，白話"},
+      {"text": "補充：論文觀察到，模型會在 context 裡做出模板沒有的東西", "verdict": "部分支持", "card_quote": "新增一種原本模板沒有的角色 notes，專門放自己的內部筆記。", "note": "卡上「原本模板沒有」只用在 notes 角色，補充把它套到所有發明（計分板、批次刪除、compact_turns），卡上說法是「自己發明新做法」"},
+      {"text": "計分板：163 次原地編輯追蹤子 agent 狀態", "verdict": "完全支持", "card_quote": "在 context 裡維護一個「計分板」，用 163 次原地編輯追蹤子 agent 的狀態", "note": "計數，非比較性"},
+      {"text": "新角色 notes 放內部筆記", "verdict": "完全支持", "card_quote": "新增一種原本模板沒有的角色 notes，專門放自己的內部筆記。", "note": "逐字"},
+      {"text": "用迴圈批次刪掉沒用的搜尋結果；compact_turns 同一次任務被呼叫 37 次", "verdict": "完全支持", "card_quote": "用迴圈批次刪掉沒用的搜尋結果，或自己定義輔助函數 compact_turns（同一次任務中被呼叫 37 次）。", "note": "逐字"},
+      {"text": "多 agent：swarm 是工作區多個 context 檔案；subagent 啟動與結束是建立與刪除一個 context 檔案", "verdict": "完全支持", "card_quote": "agent swarm（一群平行工作的 agent）就是在工作區放多個 context 檔案；subagent（由主 agent 啟動的子 agent）的啟動與結束，就是建立與刪除一個 context 檔案。", "note": "設計參數"}],
+     "errors": ["範圍被放大"]},
+    {"block": "第 5 張", "atoms": [
+      {"text": "context 滿了，要決定對哪一塊做什麼", "verdict": "完全支持", "card_quote": "context 滿了，面前有一堆內容，到底該對哪一塊做什麼？", "note": "白話"},
+      {"text": "這張表是我依論文歸納的三個失敗原因整理的", "verdict": "完全支持", "card_quote": "依據是論文歸納的三個失敗原因（摘要會遺漏或編造、沒有原地編輯就得重寫整盤、只能存檔卻不能從 live context 踢掉）。整理成決策表是我的整合，推論，非論文原文。", "note": "限定條件 context-chunk c1#1 已帶出"},
+      {"text": "五格條件與動作：逐字不大→留；逐字很大→存檔留指標 grep；大意→摘要；沒用→刪；結構固定常小改→原地改", "verdict": "完全支持", "card_quote": "之後要逐字用到，但很大 | 存到檔案，context 只留指標，要用時再 grep", "note": "其餘四格逐字見 c1 source_quotes；原地編輯→原地改屬放行項 3"},
+      {"text": "五格理由：任何改寫都可能失真；摘要有損存檔無損；省空間失真可接受；留著只佔空間；重寫整份又貴又容易抄錯", "verdict": "完全支持", "card_quote": "原地編輯 | 重寫整份又貴又容易抄錯", "note": "其餘理由逐字見 c3"},
+      {"text": "例子：封面 3 條沒用的搜尋結果屬於「已經沒用→直接刪」", "verdict": "完全支持", "card_quote": "編號 30、31、57 的三條沒用", "note": "放行項 2"},
+      {"text": "只有摘要的 harness 缺的是存檔和原地改", "verdict": "完全支持", "card_quote": "這張表也能用來檢查任何一套 harness 缺了哪一格：只有摘要的 harness，缺的是「存檔」和「原地編輯」。", "note": "部落格推論，直述可"}],
+     "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "主標：少了原地改和踢出 context，簡單任務也失手", "verdict": "完全支持", "card_quote": "選單裡少了「原地改」和「從 context 踢掉」，連簡單任務都會失手", "note": "部落格判斷；限定條件（skill 讀數、同團隊自建測做不做得到）在第 7 張"},
+      {"text": "論文自建小考 ContextBench，只量 context 管理本身；指令已明講該做什麼，能全部記住的 agent 一定全對", "verdict": "完全支持", "card_quote": "作者先自建一個小測試 ContextBench，專門量 context 管理本身，用來展示現有方法連簡單任務都做不好。設計上刻意不需要推理或知識：任務指令已經明講該做什麼，所以能把全部內容記住的 agent 一定全對", "note": "設計參數"},
+      {"text": "CLM 接近滿分，明顯高於其他方法（GPT-5.4、32K 上限）", "verdict": "完全支持", "card_quote": "結果直接看下圖：CLM 的表現明顯高於其他方法，接近滿分。", "note": "設定在圖註，c11#2 已帶出"},
+      {"text": "四個任務定義：Needle 2～8 行重要句加 140 行雜訊；Sudoku 16×16 每回合只改一格；KV Store SET 存檔、24 次 GET 撈回；Log Triage 24 次查詢與計數", "verdict": "完全支持", "card_quote": "Needle Retention | 選擇性保留 | 每個區塊有 2～8 行重要句（needle）和 140 行雜訊，要原文保留 needle、丟掉雜訊", "note": "其餘三列逐字見 c8；卸載與檢索→存檔與撈回屬放行項 3"},
+      {"text": "失手：現有方法失手的三個原因：摘要會遺漏或編造；沒有原地編輯每改一格得重寫整盤；能存檔卻沒辦法從 context 踢掉", "verdict": "部分支持", "card_quote": "論文歸納了三個失敗原因：", "note": "內容逐點對應 c12，但 c12 錨點是原作者解讀，主詞應為論文方；此列寫成「現有方法失手的三個原因」直述，未標是論文歸納（第 5 張補充雖提到「論文歸納的三個失敗原因」，但本列本身未歸屬）"}],
+     "errors": ["錨點寫法不符"]},
+    {"block": "第 7 張", "atoms": [
+      {"text": "主標：小考接近滿分？先看三個前提；CLM 的想法簡單又通用", "verdict": "完全支持", "card_quote": "「讓模型對自己的 context 有寫入權」這個想法簡單、通用", "note": "部落格判斷"},
+      {"text": "濾鏡一標題：何時改不是全靠模型", "verdict": "完全支持", "card_quote": "CLM 的 when 並非完全由模型決定", "note": "c18#1"},
+      {"text": "剩 2,048 tokens 時 harness 提醒該編輯 context 了", "verdict": "完全支持", "card_quote": "離預算上限還剩 2,048 tokens 時，harness 會送出「該編輯 context 了」的提醒。", "note": "設計參數"},
+      {"text": "理由是現有模型估不準自己用了多少", "verdict": "部分支持", "card_quote": "論文的理由是現有模型對自己用了多少 context 沒有準確感知", "note": "卡上是「論文的理由」，貼文去掉歸屬直述，讀起來像已確立事實；支撐此說的證據（c13）只測 50 個輸入、非主要實驗模型，限定未出現"},
+      {"text": "ContextBench 上 CLM 的 skill 裡有 harness 給的 token 用量讀數", "verdict": "完全支持", "card_quote": "ContextBench 上的 CLM 帶有一份 skill，摘錄（論文 Table 4）中有 harness 提供的 [context: ~N/M tokens] 用量讀數", "note": "c11#1、c14#1"},
+      {"text": "對手有沒有同樣待遇，論文沒說明", "verdict": "完全支持", "card_quote": "論文沒說明對手（如 Codex 風格的摘要 harness，下文稱 Summary）有沒有享受同樣的待遇", "note": "部落格判斷"},
+      {"text": "濾鏡二：指令已明講要刪哪段，測不到判斷該留什麼；同一團隊設計，形式正好需要 CLM 才有的刪除與原地改", "verdict": "完全支持", "card_quote": "因為指令已經明講「把這整段 filler 從你的 context 刪掉」，測的是「做不做得到」，不是「判斷該留什麼」。這個 benchmark 由同一團隊設計，任務形式正好需要 CLM 才有的「從 live context 刪除、原地修改」", "note": "標籤「小考有偏」是對此打折的白話標籤"},
+      {"text": "接近滿分證明的是操作範圍夠大，不是策略比較聰明", "verdict": "完全支持", "card_quote": "所以 CLM 接近滿分，證明的是操作範圍夠大，不是管理策略比較聰明。", "note": "c11#3、c12#1"},
+      {"text": "濾鏡三：能寫又會讀回就是持久化通道；摘要、筆記、記憶都有；CLM 面積比摘要大因為編輯不受限", "verdict": "完全支持", "card_quote": "凡是「模型能寫、之後又會讀回」的地方（摘要、筆記、記憶、CLM 的 context 檔案），都是持久化通道，不限於 CLM。", "note": "部落格推論，未用驗證語氣"},
+      {"text": "論文提到可編輯 context 可能讓注入的指令跨輪留下，但沒做實驗也沒提出防禦", "verdict": "完全支持", "card_quote": "論文第 6 節提到，可編輯的 context 可能成為注入的提示或自我生成的指令跨輪持續的管道。", "note": "c16#1 帶出：論文沒有做任何實驗，也沒有提出防禦"},
+      {"text": "評價：是否優於固定流程加好的 prompt，論文沒有直接證明", "verdict": "完全支持", "card_quote": "是否優於「固定流程加好的 prompt」，論文沒有直接證明。", "note": "逐字"}],
+     "errors": ["措辭與卡不同"]},
+    {"block": "第 8 張", "atoms": [
+      {"text": "主標：CLM 把 context 交給模型改；動手前先問這 3 題", "verdict": "完全支持", "card_quote": "CLM 兩件都交給模型", "note": "c1；限定條件在第 2、7 張"},
+      {"text": "帶走一：之後要原文而且很大就存檔留指標：摘要有損，存檔無損", "verdict": "完全支持", "card_quote": "存到檔案，context 只留指標，要用時再 grep | 摘要有損，存檔無損", "note": "決策表一格，未使用 pending 的 c4 判斷順序"},
+      {"text": "帶走二：只有摘要的 harness 缺存檔和原地改", "verdict": "完全支持", "card_quote": "只有摘要的 harness，缺的是「存檔」和「原地編輯」。", "note": "放行項 3"},
+      {"text": "帶走三：摘要、筆記、記憶、context 檔案都是持久化通道，後面幾輪看起來像我自己寫的", "verdict": "完全支持", "card_quote": "這樣的內容在後面幾輪看起來是「我自己寫的」，比一次性的注入更難被辨認。", "note": "部落格推論"}],
+     "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "不再替模型設計壓縮工具，直接把 context 變成檔案讓它用 Bash 自己改；這是 Context Language Models 論文的做法，叫 CLM", "verdict": "完全支持", "card_quote": "Context Language Models 這篇論文提出的做法叫 CLM：把模型當前的 context 鏡像成一個檔案，模型用 Bash 想改哪裡就改哪裡", "note": "hook 字面可由卡支持"},
+      {"text": "harness 用固定規則做摘要，模型完全沒有發言權", "verdict": "完全支持", "card_quote": "第一類模型完全沒有發言權", "note": "c2 亦有「用固定規則做摘要」"},
+      {"text": "action-based 讓模型決定何時壓縮，但能做哪些操作是人設計好的選單", "verdict": "完全支持", "card_quote": "第二類模型有發言權，但只能在人類給的選單裡選。", "note": "背景說明"},
+      {"text": "CLM 連怎麼改都交給模型", "verdict": "完全支持", "card_quote": "CLM：模型連「怎麼改」都自己決定。", "note": "when 的但書在最後一則"},
+      {"text": "假設 100 條搜尋結果 3 條沒用；只有摘要時其他 97 條原文也被改寫；CLM 寫程式只刪那 3 條", "verdict": "完全支持", "card_quote": "如果工具只有「把全部歷史壓成摘要」，模型只能全壓，其他 97 條的原文就被改寫了；CLM 可以直接寫一小段程式，只刪那三條。", "note": "標明假設"},
+      {"text": "模型自己發明計分板、筆記欄、同一次任務被呼叫 37 次的輔助函數", "verdict": "完全支持", "card_quote": "自己定義輔助函數 compact_turns（同一次任務中被呼叫 37 次）", "note": "c9"}],
+     "errors": []},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "CLM 把 context 變成檔案讓模型用 Bash 改，何時與怎麼改都交給模型；介面設計不是新演算法", "verdict": "完全支持", "card_quote": "何時做與怎麼做是兩件事，過去的方法把其中一件或兩件鎖在人手裡，CLM 兩件都交給模型。", "note": "下一句帶出 when 但書"},
+      {"text": "何時改並非完全由模型決定，剩 2,048 tokens 時 harness 提醒；對手有沒有同樣待遇論文沒說明", "verdict": "完全支持", "card_quote": "一個但書：CLM 的 when 並非完全由模型決定，實驗中靠 harness 在剩 2,048 tokens 時提醒。", "note": "c1#1、c12"},
+      {"text": "CLM 在論文自建 ContextBench 接近滿分，但由同一團隊設計，測做不做得到不是判斷該留什麼", "verdict": "完全支持", "card_quote": "這個 benchmark 由同一團隊設計", "note": "context-chunk c13"},
+      {"text": "我依論文歸納的三個失敗原因整理成五格（五格內容）", "verdict": "完全支持", "card_quote": "整理成決策表是我的整合，推論，非論文原文。", "note": "限定已帶出"}],
+     "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "context 爆了，讓模型用 Bash 自己改；各要點重述各頁標題", "verdict": "完全支持", "card_quote": "模型用 Bash 想改哪裡就改哪裡", "note": "條列重述內頁標題，無新增主張"}],
+     "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 1 張", "expression": "100 - 3", "result": "97"}
+  ],
+  "gaps": [
+    {"description": "第 7 張直述「現有模型估不準自己用了多少」，卡上支撐此說的證據只測 50 個輸入、而且不是主要實驗用的模型，此限定條件在整則貼文未出現", "card_quote": "只測了 50 個輸入，而且測的是 GPT-5.4、Claude 4.6 Sonnet、GPT-5.4-mini，不是主要實驗用的 Qwen3.6-27B，論文沒說明原因。"}
+  ]
+}
