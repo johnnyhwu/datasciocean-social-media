@@ -1,0 +1,98 @@
+{
+  "post": "discard-history-relevance-at-the-time",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "留著越來越貴", "verdict": "完全支持", "card_quote": "進了上下文的每個 token，之後每一輪都要再付一次錢", "note": "intermediate-results-out-of-context:c1；封面口語化，不含數字"},
+      {"text": "丟錯了可能回不去", "verdict": "完全支持", "card_quote": "整個架構最根本的賭注，是賭模型在當下就能做出正確的取捨，一旦賭錯，沒有回頭路", "note": "c6，封面用「可能」比卡弱"},
+      {"text": "一塊 context 有 5 種處理法，選法看它之後怎麼用、有多大", "verdict": "完全支持", "card_quote": "之後要逐字用到，而且不大 | 留在 context", "note": "context-chunk:c1；整理成表是 blog 推論的限定條件在第 2 張圖註與 Threads 最後一則出現"},
+      {"text": "只有一招：整段壓成摘要；論文歸納：摘要會遺漏或編造細節", "verdict": "完全支持", "card_quote": "摘要式壓縮會遺漏或編造資訊（Needle、Sudoku）。", "note": "context-chunk:c12 原作者解讀；ContextBench 限定條件在第 8 張濾鏡三"},
+      {"text": "五種動作：留著、存到檔案、壓成摘要、直接刪、原地改", "verdict": "完全支持", "card_quote": "結構固定、常常只改一小處 | 原地編輯", "note": "context-chunk:c1"}
+    ], "errors": []},
+    {"block": "第 2 張", "atoms": [
+      {"text": "之後要逐字用到而且不大→留著，任何改寫都可能失真", "verdict": "完全支持", "card_quote": "留在 context | 任何改寫都可能失真", "note": "context-chunk:c1/c3"},
+      {"text": "逐字用到但很大→存到檔案，context 只留指標，要用再 grep；摘要有損，存檔無損", "verdict": "完全支持", "card_quote": "存到檔案，context 只留指標，要用時再 grep | 摘要有損，存檔無損", "note": "context-chunk:c3"},
+      {"text": "只需要大意→壓成摘要，省空間，失真可以接受", "verdict": "完全支持", "card_quote": "壓成摘要 | 省空間，失真可以接受", "note": "context-chunk:c3"},
+      {"text": "已經沒用→直接刪，留著只佔空間", "verdict": "完全支持", "card_quote": "直接刪 | 留著只佔空間", "note": "context-chunk:c3"},
+      {"text": "結構固定常小改→原地改，重寫整份又貴又容易抄錯", "verdict": "完全支持", "card_quote": "原地編輯 | 重寫整份又貴又容易抄錯", "note": "context-chunk:c3"},
+      {"text": "只會壓成摘要的 harness 缺存檔和原地改這兩格", "verdict": "完全支持", "card_quote": "只有摘要的 harness，缺的是「存檔」和「原地編輯」", "note": "context-chunk:c5；「包在模型外面」是放行的名詞白話定義"},
+      {"text": "圖註：依論文歸納的失敗原因整理，不是論文原文", "verdict": "完全支持", "card_quote": "依據是論文歸納的三個失敗原因（摘要會遺漏或編造、沒有原地編輯就得重寫整盤、只能存檔卻不能從 live context 踢掉）。整理成決策表是我的整合，推論，非論文原文。", "note": "context-chunk:c1 限定條件已帶出"}
+    ], "errors": []},
+    {"block": "第 3 張", "atoms": [
+      {"text": "全部留著，每個 token 之後每一輪都要再付一次", "verdict": "完全支持", "card_quote": "模型每一輪都要把前面的全部內容重新讀一遍，所以進了上下文的每個 token，之後每一輪都要再付一次錢", "note": "intermediate:c1；一般知識限定條件在第 8 張濾鏡一"},
+      {"text": "模型沒有跨呼叫的記憶，每一輪把整份 context 重讀", "verdict": "完全支持", "card_quote": "無狀態：模型本身沒有跨呼叫的記憶。每一輪，系統都要把整份上下文重新送給模型", "note": "intermediate:c2"},
+      {"text": "一筆結果的成本是大小乘以剩餘輪數", "verdict": "完全支持", "card_quote": "所以它的成本是「大小乘以剩餘輪數」。", "note": "intermediate:c5"},
+      {"text": "假設的例子：500 個 open issue 找 20 個標題含 bug", "verdict": "完全支持", "card_quote": "假設專案有 500 個 open issue，其中 20 個符合。", "note": "intermediate:c4，已標假設"},
+      {"text": "945,000 對 48,600，之後 9 輪重讀 token，差約 19 倍；假設兩邊模型輸出相同；每筆 200、標題 20、起始 5,000", "verdict": "完全支持", "card_quote": "Tool-only（500 筆完整結果進上下文） | 500 × 200 = 100,000 token | 約 105,000 | 約 945,000", "note": "intermediate:c6 及其兩個限定條件都在圖例與圖註；19.44 倍經重算"},
+      {"text": "結果大、只用到一小部分就留在模型外；結果小或每輪都要參考原文就直接放進來", "verdict": "完全支持", "card_quote": "結果小或之後每輪都要參考原文，就直接放進上下文。", "note": "intermediate:c12、c1#3"}
+    ], "errors": []},
+    {"block": "第 4 張", "atoms": [
+      {"text": "Google 與 Purdue 的 SKILL.state：每一步只看任務指令、描述世界現在長什麼樣的狀態、最新觀察；思考過程用完就丟", "verdict": "完全支持", "card_quote": "模型每一步只看三樣東西：任務指令、一份描述「世界現在長什麼樣」的結構化狀態、這一步的最新觀察。模型的思考過程用完就丟", "note": "c2 設計參數，主詞為方法名"},
+      {"text": "prompt 大小大致固定", "verdict": "完全支持", "card_quote": "...大小大致固定（Σ 可能隨任務複雜度緩慢變化，但跟走了幾步無關）", "note": "skillstate:c1#1"},
+      {"text": "1+2+…+10=55 對 10 個 1=10；每格 1 單位是簡化", "verdict": "完全支持", "card_quote": "傳統做法加起來是 \\( 1+2+\\cdots+10=(1+10)\\times10/2=55 \\)", "note": "skillstate:c9 及其限定條件（圖註）"},
+      {"text": "倉儲環境 100→200 步：保留完整歷史的對照組約 4.7 倍（理論 4 倍），SKILL.state 約 1.9 倍（理論 2 倍）", "verdict": "完全支持", "card_quote": "Stateful 對照組（同樣有結構化狀態，但還保留完整對話歷史）的總 token 成長了約 4.7 倍，接近理論預期的 4 倍", "note": "skillstate:c10；合成環境限定條件在第 8 張濾鏡二"},
+      {"text": "保留歷史總量隨步數平方成長、只留狀態是線性", "verdict": "完全支持", "card_quote": "整體成本從隨步數平方成長，變成線性成長", "note": "skillstate:c1；主標「成本只加倍」內文明確為總 token"}
+    ], "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "Anthropic 談 subagent 的文章指出：subagent 回傳的是自己寫的摘要，不是原始資料；摘要省略什麼主 agent 看不到", "verdict": "完全支持", "card_quote": "Subagent 做完事，回傳給主 agent 的是它自己寫的摘要，不是原始資料；摘要省略了什麼，主 agent 完全看不到。", "note": "subagent:c5，主詞為文章"},
+      {"text": "客人問能不能退、發票怎麼處理；退貨 agent 讀完原文回報可退貨，完全正確", "verdict": "完全支持", "card_quote": "它讀完訂單原文，回報一句「可退貨」，這句話完全正確。", "note": "subagent:c6，圖註標為部落格設計的情境"},
+      {"text": "主 agent 不知道發票已開立、需先作廢；單一 loop 自己讀原文、看得見發票狀態、一併處理作廢", "verdict": "完全支持", "card_quote": "結果 | 主 agent 不知道發票已開立、需先作廢 | 回答時一併處理作廢", "note": "subagent:c8"},
+      {"text": "沒有人做錯事，資訊卻在交接時掉了", "verdict": "完全支持", "card_quote": "沒有人做錯事，資訊卻在交接時掉了。", "note": "subagent:c7"},
+      {"text": "只留摘要、丟掉原文，就是在賭摘要沒漏掉要緊的東西", "verdict": "完全支持", "card_quote": "任何為了效率丟掉原始資料、只留摘要或萃取結果的系統，都在做同一種賭注", "note": "c7 部落格判斷，作者口吻可"},
+      {"text": "文章也列了三種仍該保留 subagent 的情況", "verdict": "完全支持", "card_quote": "當然也不是全部都要折。文章列了三種仍該保留 subagent 的情況", "note": "subagent:c3#1"}
+    ], "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "能不能丟不看模型多強，看當下判斷得出有沒有用；拿掉回頭核對原始資料的路", "verdict": "完全支持", "card_quote": "要不要丟掉歷史，關鍵問題不是模型夠不夠強，而是相關性能不能在資訊出現的當下就被正確判斷", "note": "c1 部落格判斷"},
+      {"text": "賭錯就沒有回頭路", "verdict": "完全支持", "card_quote": "一旦賭錯，沒有回頭路", "note": "c6"},
+      {"text": "論文自己承認的三種失效：欄位無法事先固定；早期觀察後來才發現有關、事後找不回；任務要的就是歷史本身（稽核、debug 溯源）", "verdict": "完全支持", "card_quote": "某個早期觀察，當下沒被判斷為重要，後來才發現有關：因為沒寫進狀態，事後也找不回來。", "note": "c5"},
+      {"text": "失效二是三者中最容易在正式環境踩到", "verdict": "完全支持", "card_quote": "這是三者中最現實、最容易在正式環境踩到的一項。", "note": "c6"},
+      {"text": "代數題把階乘規則判低相關刪掉，明天問階乘規則不在（假設情境）", "verdict": "完全支持", "card_quote": "今天問代數題時把「跟階乘有關的規則」判斷成低相關刪掉，明天問到階乘題目時，這條規則就是必要的，卻已經被錯誤刪掉了。", "note": "relevance:c5，已標假設"},
+      {"text": "有明確當下問題→按相關性刪；不知道之後會被問什麼→只合併重複、不按相關性刪", "verdict": "完全支持", "card_quote": "有的話用 relevance 思路；沒有的話，也就是要對所有未來情境都成立的情況，只能用 redundancy 思路。", "note": "relevance:c1、c3；把兩者稱作「同樣的問題」是跨卡框景，未改變卡意"}
+    ], "errors": []},
+    {"block": "第 7 張", "atoms": [
+      {"text": "伺服器只能沿用開頭完全相同的快取，從第一個改動 token 起後面全部重算", "verdict": "完全支持", "card_quote": "所以伺服器只能沿用「開頭完全相同」的那一段，第一個不同的 token 之後全部重算。", "note": "context-edit:c4"},
+      {"text": "論文附錄例子（Qwen3.6-27B）：只追加沿用 18,000→1.41；改中間 10,000→5.74；改開頭 0→10.81（×10^14 FLOPs）；7.7 倍", "verdict": "完全支持", "card_quote": "改開頭（等於沒有快取） | 0 | \\( 10.81\\times10^{14} \\) FLOPs（追加的 7.7 倍）", "note": "context-edit:c7；10.81/1.41=7.67 經重算；單位與比較對象都標明"},
+      {"text": "長度為說明而選、非實測；理論計算量，不是延遲或帳單", "verdict": "完全支持", "card_quote": "論文通篇的「少 X% FLOPs」都是這個公式算出來的理論值，不是實測延遲或帳單。", "note": "c7 兩個限定條件"},
+      {"text": "穩定的放前面、常變動的放最後", "verdict": "完全支持", "card_quote": "context 由前到後，依變動頻率排列，穩定的放前面", "note": "context-edit:c10"},
+      {"text": "標準服務的情況；論文另提 SCR，改中間後仍能重用留下的快取", "verdict": "完全支持", "card_quote": "改動中間內容之後，仍然重用所有留下來的 token 的快取，減少重新 prefill。", "note": "SCR 限定條件"},
+      {"text": "要刪要改，盡量改在後面", "verdict": "完全支持", "card_quote": "自己做 agent 時：改 context 盡量改在後面", "note": "context-edit:c13"}
+    ], "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "「每輪重付」是一般知識，Is Bash All You Need 只提供一張 token 拆解表當旁證", "verdict": "完全支持", "card_quote": "本節的機制屬一般知識，不是論文內容，論文只提供表 6 的旁證。", "note": "intermediate:c1#1"},
+      {"text": "有快取時單價較低、token 數沒少，金額差距會變小", "verdict": "完全支持", "card_quote": "它降低單價，但沒有減少 token 數", "note": "intermediate:c1#2"},
+      {"text": "SKILL.state 最有說服力的長任務數字都來自論文自設的合成環境", "verdict": "完全支持", "card_quote": "最有說服力的長任務數字，全部來自自己設計、自己控制的合成環境。", "note": "c9#1、skillstate:c10#1"},
+      {"text": "軟體版本庫 25 步時保留完整歷史的對照組 0.94 贏過 SKILL.state 0.88", "verdict": "完全支持", "card_quote": "就是前面那個 Stateful 0.94、SKILL.state 0.88 的反例。", "note": "c9#2"},
+      {"text": "ContextBench 是同一團隊設計、專門量 context 管理的小測試；測做不做得到，不是判斷該留什麼", "verdict": "完全支持", "card_quote": "測的是「做不做得到」，不是「判斷該留什麼」。這個 benchmark 由同一團隊設計", "note": "context-chunk:c6、c13"},
+      {"text": "「摘要會遺漏或編造」來自自建小考", "verdict": "完全支持", "card_quote": "作者先自建一個小測試 ContextBench，專門量 context 管理本身", "note": "context-chunk:c12#1"}
+    ], "errors": []},
+    {"block": "第 9 張", "atoms": [
+      {"text": "全部留著成本一路累積；每個 token 之後每輪都要再付一次", "verdict": "完全支持", "card_quote": "進了上下文的每個 token，之後每一輪都要再付一次。", "note": "intermediate:c14/c1"},
+      {"text": "做會跑很久的 agent 先列狀態欄位；當下判斷不了該不該記的資訊，那部分還需要保留歷史", "verdict": "完全支持", "card_quote": "如果你正在做會跑很久的 agent，可以先替自己的 domain 列一份狀態欄位，再找出哪些資訊沒辦法在出現的當下決定該不該記：那些地方，就是你還需要保留歷史的地方。", "note": "c16"},
+      {"text": "判斷不了就先別丟原文", "verdict": "完全支持", "card_quote": "如果不能，或需要稽核軌跡，或狀態關聯密集，優先考慮 ReAct，或「狀態加有限歷史」的混合做法", "note": "c14 部落格判斷"},
+      {"text": "穩定的放前面、常變動的放最後，別讓改開頭害後面全部重算", "verdict": "完全支持", "card_quote": "第一個不同的 token 之後全部重算", "note": "context-edit:c4、c10"}
+    ], "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "每一塊各自決定：留著、存檔、壓成摘要、直接刪、原地改", "verdict": "完全支持", "card_quote": "context 滿了，面前有一堆內容，到底該對哪一塊做什麼？", "note": "context-chunk:c1"},
+      {"text": "模型每一輪把整份 context 重讀，每個 token 之後每一輪再付一次", "verdict": "完全支持", "card_quote": "模型每一輪都要把前面的全部內容重新讀一遍", "note": "intermediate:c1；一般知識與快取限定條件在最後一則"},
+      {"text": "Google 與 Purdue 的 SKILL.state 只留狀態、歷史全丟：步數加倍，成本只約加倍", "verdict": "完全支持", "card_quote": "SKILL.state 只成長約 1.9 倍，接近理論預期的 2 倍", "note": "skillstate:c2、c10；合成環境限定條件在最後一則"},
+      {"text": "論文自己承認：早期觀察當下沒被判為重要、後來才發現有關，就找不回來", "verdict": "完全支持", "card_quote": "因為沒寫進狀態，事後也找不回來。", "note": "c5"},
+      {"text": "subagent 交接同一個坑（假設的例子）：可退貨正確、發票要先作廢沒寫進去", "verdict": "完全支持", "card_quote": "可是這張訂單的發票已經開立、要先作廢；發票不在它的任務範圍，所以沒寫進回報", "note": "subagent:c6/c7，已標假設"},
+      {"text": "能不能丟不看模型多強，看有沒有用能不能在資訊出現的當下判斷對", "verdict": "完全支持", "card_quote": "關鍵問題不是模型夠不夠強，而是相關性能不能在資訊出現的當下就被正確判斷", "note": "c1"}
+    ], "errors": []},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "先問有沒有用、現在判斷得出來嗎；判斷不了就還需要保留歷史或原文", "verdict": "完全支持", "card_quote": "那些地方，就是你還需要保留歷史的地方。", "note": "c16、c14"},
+      {"text": "每輪重付是一般知識，論文只提供 token 拆解表旁證；有快取時金額差距變小", "verdict": "完全支持", "card_quote": "所以「別讓大量資料進上下文」的價值在有快取時仍成立，只是金額差距變小。", "note": "intermediate:c1#1、#2"},
+      {"text": "SKILL.state 長任務數字來自自建合成環境", "verdict": "完全支持", "card_quote": "最有說服力的長任務數字，全部來自自己設計、自己控制的合成環境。", "note": "skillstate:c10#1"},
+      {"text": "五格表是部落格依 CLM 論文的失敗原因整理的，不是論文原文", "verdict": "完全支持", "card_quote": "整理成決策表是我的整合，推論，非論文原文。", "note": "context-chunk:c1#1"}
+    ], "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "context 爆了別只會壓縮，丟錯一塊就救不回來", "verdict": "完全支持", "card_quote": "一旦賭錯，沒有回頭路", "note": "c6；口語框景，內文有完整脈絡"},
+      {"text": "各張主標條列", "verdict": "完全支持", "card_quote": "自己做 agent 時：改 context 盡量改在後面", "note": "與已審過的各張主標一致"}
+    ], "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 3 張", "expression": "945000 / 48600", "result": "19.44，約 19 倍"},
+    {"block": "第 7 張", "expression": "10.81 / 1.41", "result": "7.67，約 7.7 倍"},
+    {"block": "第 4 張", "expression": "2**2 ; 2**1 ; sum(1..10)", "result": "4 ; 2 ; 55"}
+  ],
+  "gaps": []
+}

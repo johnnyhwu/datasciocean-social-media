@@ -4,6 +4,9 @@
 
 ## 待發布
 
+- 讓模型自己改 Context 第 1 則：[把 context 變成一個檔案，讓模型自己改](clm/clm-context-as-editable-file/README.md)
+- 讓模型自己改 Context 第 2 則：[改 context 越前面越貴；只獎勵便宜，模型會直接放棄](clm/context-edit-cost-by-position/README.md)
+- 讓模型自己改 Context 第 3 則：[論文說高 11.4%，換成絕對值約 6 點](clm/clm-results-tight-budget-not-across-the-board/README.md)
 - 該不該拆 Subagent？ 第 1 則：[每拆一個 subagent，就多一次會掉細節的傳話](subagent-fold/subagent-boundary-lossy-handoff/README.md)
 - 該不該拆 Subagent？ 第 2 則：[多切一個 agent 之前，先問它是不是組織圖](subagent-fold/conway-law-agent-org-chart/README.md)
 - 該不該拆 Subagent？ 第 3 則：[規則寫在 prompt 是拜託，寫進 tool 才擋得住](subagent-fold/judgment-skill-hard-rules-tool-code/README.md)
@@ -43,9 +46,9 @@
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
 |---|---|---|---|---|---|
-| 1 | `clm-context-as-editable-file`＋`context-chunk-keep-offload-compress-delete` | 把 context 變成一個檔案，讓模型自己改 | 未做 | 未做 | [README](clm-context-as-editable-file/README.md) |
-| 2 | `context-edit-cost-by-position`＋`success-gated-efficiency-advantage` | 改 context 越前面越貴；只獎勵便宜，模型會直接放棄 | 未做 | 未做 | [README](context-edit-cost-by-position/README.md) |
-| 3 | `clm-results-tight-budget-not-across-the-board`＋`clm-text-steering-and-skill-evolution` | 論文說高 11.4%，換成絕對值約 6 點 | 未做 | 未做 | [README](clm-results-tight-budget-not-across-the-board/README.md) |
+| 1 | `clm-context-as-editable-file`＋`context-chunk-keep-offload-compress-delete` | 把 context 變成一個檔案，讓模型自己改 | 待發布 | 待發布 | [README](clm-context-as-editable-file/README.md) |
+| 2 | `context-edit-cost-by-position`＋`success-gated-efficiency-advantage` | 改 context 越前面越貴；只獎勵便宜，模型會直接放棄 | 待發布 | 待發布 | [README](context-edit-cost-by-position/README.md) |
+| 3 | `clm-results-tight-budget-not-across-the-board`＋`clm-text-steering-and-skill-evolution` | 論文說高 11.4%，換成絕對值約 6 點 | 待發布 | 待發布 | [README](clm-results-tight-budget-not-across-the-board/README.md) |
 
 ## JEV 串接 Judge 系列（`jev-cascade`）
 
@@ -134,4 +137,5 @@
 |---|---|---|---|
 | `bradley-terry-pairwise-preference` | 已發布 | 已發布 | [README](standalone/bradley-terry-pairwise-preference/README.md) |
 | `decision-transformer-reward-conditioning` | 已發布 | 已發布 | [README](standalone/decision-transformer-reward-conditioning/README.md) |
+| `discard-history-relevance-at-the-time` | 未做 | 未做 | [README](standalone/discard-history-relevance-at-the-time/README.md) |
 

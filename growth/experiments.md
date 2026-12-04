@@ -24,6 +24,7 @@
 | `clm-context-as-editable-file` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 1 則：context 變成檔案、模型用 Bash 改（系統怎麼搭）；可收藏「留／存檔／壓／刪／原地改」決策表；8 張；Threads 開場系統取捨句（A2 首次）、結尾問 context 爆掉怎麼處理 |
 | `context-edit-cost-by-position` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 2 則：改 context 的成本看位置（KV 快取）、success-gated 效率獎勵（系統怎麼搭）；可收藏「改 context 前先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會改開頭 |
 | `clm-results-tight-budget-not-across-the-board` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 3 則：論文數字怎麼讀（相對值、best-of-three、dev 對 test）、什麼時候該放手給模型；可收藏「讀論文數字先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會換成絕對值 |
+| `discard-history-relevance-at-the-time` | （未發布） | A2, A3, A4, A5, A6 | 跨卡綜述獨立貼文（5 個來源、7 張卡）：Context 爆了怎麼辦；第 2 張放可收藏的五格決策表（A5 首次試）；9 張；Threads 開場「不是全部壓成摘要，而是每一塊各自決定」、結尾問踩過丟錯資料的坑嗎 |
 
 ## 判讀紀錄
 

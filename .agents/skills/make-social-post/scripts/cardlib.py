@@ -190,9 +190,11 @@ def parse_card(path: Path) -> Card:
 
 def spec_claims(doc: dict) -> dict[str, dict]:
     """一則貼文引用得到的所有主張。主卡（doc["concept"]）用裸 id（c1）；併入的卡（doc["also_concepts"]）
-    用「卡id:cN」，例如 confidence-three-metrics:c3。限定條件標記也一樣加前綴（卡id:c3#1）。"""
+    用「卡id:cN」，例如 confidence-three-metrics:c3。限定條件標記也一樣加前綴（卡id:c3#1）。
+    `cite_concepts`（跨卡綜述貼文，2026-12-04）：只借主張、不併入狀態的卡，引用寫法同 also_concepts（卡id:cN）；
+    這些卡多半已隨別的系列 ready／published，state.py 不會把它們標成 merged_into 這一則，也不必出現在系列檔的 also。"""
     out = {c["id"]: c for c in parse_card(WIKI / "wiki" / "concepts" / f"{doc['concept']}.md").claims}
-    for other in doc.get("also_concepts") or []:
+    for other in (doc.get("also_concepts") or []) + (doc.get("cite_concepts") or []):
         for c in parse_card(WIKI / "wiki" / "concepts" / f"{other}.md").claims:
             out[f"{other}:{c['id']}"] = c
     return out

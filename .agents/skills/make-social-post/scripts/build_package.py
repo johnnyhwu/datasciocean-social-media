@@ -338,7 +338,7 @@ def readme_md(d: dict, title: str, series: dict | None, pack: Path, build: Path)
     L = [f"# {title}", "",
          "| 項目 | 內容 |", "|---|---|",
          f"| 系列 | {series['name'] if series else '（獨立貼文）'} |",
-         f"| 觀念 | `{d['concept']}`（卡：`concept-wiki/wiki/concepts/{d['concept']}.md`）" + "".join(f"；併入 `{o}`" for o in d.get("also_concepts") or []) + " |",
+         f"| 觀念 | `{d['concept']}`（卡：`concept-wiki/wiki/concepts/{d['concept']}.md`）" + "".join(f"；併入 `{o}`" for o in d.get("also_concepts") or []) + "".join(f"；引用 `{o}`" for o in d.get("cite_concepts") or []) + " |",
          f"| hook 樣態 | {d['hook']['style']} |",
          f"| IG 輪播 | {STATUS_ZH.get(st.get('ig_carousel', 'not_tried'), st.get('ig_carousel'))}（{len(d['slides'])} 張） |",
          f"| Threads 串文 | {STATUS_ZH.get(st.get('threads_thread', 'not_tried'), st.get('threads_thread'))}（{2 if d['threads'].get('mode') == 'carousel' else len(d['threads']['items']) + 2} 則） |", "",
