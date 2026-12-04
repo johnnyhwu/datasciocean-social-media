@@ -1,6 +1,6 @@
 # AGENTS.md
 
-這個 repo 是 **Stage 2：把觀念卡做成 IG 輪播與 Threads 串文，並用官方 API 發布**（DataSci Ocean，繁體中文）。進入專案後先讀完這份。
+這個 repo 是 **Presentation Layer（Stage 2）**：把 `concept-wiki` 的觀念卡做成吸引人的 IG 輪播與 Threads 串文，並用官方 API 發布（DataSci Ocean，繁體中文）。**事實正確是底線，但讓觀眾想看、覺得跟自己切身相關，才是本層的 Top Priority。** 進入專案後先讀完這份。
 
 ```
 datasciocean-concept-wiki（Stage 1，submodule：concept-wiki/）
@@ -27,7 +27,7 @@ datasciocean-concept-wiki（Stage 1，submodule：concept-wiki/）
 
 ## 不可違反的規則
 
-1. **只讀卡，不讀 blog。** Stage 2 不讀 `concept-wiki/blog/`。**卡是貼文內容的上限，貼文是卡的子集**，不得加入卡上沒有的判斷、數字、比較詞、缺席型主張。blog 沉默不等於「論文沒有做」。例外：論文**書目資訊**（作者、年份、arXiv 連結）卡上沒有時，可外部查證，並標明來源非卡（`anchor-writing-rules.md`）。
+1. **只讀卡，不讀 blog；卡是事實錨點，不是表達牢籠。** Stage 2 不讀 `concept-wiki/blog/`。**事實錨點嚴格鎖死**：貼文引用的所有數字、實驗條件、論文歸因、技術因果與核心限定條件，必須來自觀念卡且不得扭曲或誇大（blog 沉默不等於「論文沒有做」；論文書目資訊卡上沒有時可外部查證，見 `anchor-writing-rules.md`）。**呈現層渲染明確放寬**：為了吸引點擊與建立共鳴，允許加入**業界普遍背景、工程師／AI 使用者的日常痛點、反差提問、生活比喻與口語渲染**（只要不捏造具體數據、不把背景現象當成論文實驗結論）。亦鼓勵從 `concept-wiki/wiki/clusters.md` 跨多張相關觀念卡組合成單一痛點大題目。
 2. **單向。** 不修改卡、不退回 Stage 1。寫不出合格貼文就標 `unsuitable` 並附原因，或刪掉做不出來的那張投影片。
 3. **`pending_author_confirmation` 的主張一律不用；`author_confirmed` 的寫法取保守。**
 4. **審查者要獨立、要嚴格。** 每輪用全新的 subagent，審查者看不到撰寫者的推理；忠實者預設不通過、必須引用卡上原文；撰寫者不能反駁審查者，只能標「爭議」交給人。**審查通過後新增文字、改數字／符號／論文資訊、圖上畫的東西變了，要重審改過的區塊**（哪些改動免審、怎麼列範圍：`review-loop.md`）。
@@ -40,7 +40,7 @@ datasciocean-concept-wiki（Stage 1，submodule：concept-wiki/）
 11. **寧可暫停，也不降低標準。** 存量不足時暫停發文，不為了維持每天一則而放行未通過審查的內容。
 12. **預設由 Agent 從頭做到尾，人只 review 成品**（人 2026-11-10，UniversalRAG 兩則實測滿意）：選卡與合併、系列名與標題、hook、版型、審查迴圈都由 Agent 照 skill 自己決定，不中途問人；審查全部通過才交成品，交付時列出 hook 候選與選擇理由。人 review 成品說沒問題，就視為接受 hook、系列名與標題（`state.py ready --hook-accepted`，系列加 `members_locked`）。**仍要停下來問人**：審查者爭議、輪數用完仍有 blocker、要違反本檔規則才做得出來的取捨、發布。**新圖型不必先出樣張**（2026-10-12）：可直接在貼文裡做，但要附程式 B 檢查與回歸測試，交貼文時明講新增了哪些圖型。**問人時要說明選項的下游後果**，並附發出去的樣子。
 13. **審查者要求改人選的 hook 時，要告知人**（原文、改後、原因）。與審查者對語氣或留白有爭議時，標「爭議」交給人，人可以改審查者提示詞。
-14. **封面 hook 以吸引點擊為先，不欺騙為界**：可以沒說完整（留白、反差、口語語氣詞），但主標副標合看字面為真、範圍不放大、限定條件在內文出現（`references/hooks.md`）。取捨時預設選更吸引人。封面要**獨立可懂**（不假設讀者看過系列），口語活潑；圖上不放 emoji。
+14. **封面 hook 以「吸引點擊＋切身相關」為第一優先，不欺騙為界**：優先從**讀者日常痛點、業界熱門爭議或具體工程取捨**切入，**去論文縮寫化**（封面與 Threads 首句避免冷門論文縮寫當主角，論文只當背後的證據）；可以沒說完整（留白、反差、口語語氣詞、合理的情境鋪陳），只要事實主張與數字忠於卡、範圍不放大、限定條件在內文出現（`references/hooks.md`）。取捨時預設選更吸引人。封面要**獨立可懂**（不假設讀者看過系列），口語活潑；圖上不放 emoji。
 15. **不要自己 commit 或 push**；commit 與 push 由人決定時機（人明確要求時例外；commit 時 `git status` 裡不是這次改的變更，例如 submodule 指標，先說明再問）。發布前 push `ig/jpg/` 的規則見 `publish-flow.md`。
 16. **憑證只放 `.env`**（已在 `.gitignore`）：token 與 App Secret 不得出現在聊天、log、錯誤訊息、commit；**不要 `cat .env`、不要要求人把 token 貼進聊天**，用 `whoami`、`token-status`、`token-info` 檢查即可。
 17. **卡上主張附的圖（`figures`）只是參考，不是證據**（2026-10-24 上游契約）。貼文內容只能來自主張文字與限定條件；要放視覺就由程式**重製**，圖上內容以這張引用的主張為準、原圖的範圍不得放大、`pending_author_confirmation` 主張的圖不能用；選主張時要用 Read 實際看圖；重製圖要派重製圖審查者。完全不用卡上的圖是合法的（`anchor-writing-rules.md`「參考圖」、`figure-prompt.md`）。
