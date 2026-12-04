@@ -140,6 +140,20 @@ class IGClient:
             p["is_ai_generated"] = "true"
         return self._call("POST", f"{self._uid()}/media", p)["id"]
 
+    def create_reel_container(self, video_url: str, caption: str | None = None,
+                              share_to_feed: bool = True, is_ai_generated: bool = False) -> str:
+        """建立 IG Reels 影片容器（media_type=REELS）。video_url 必須為公開 HTTPS MP4 直連。"""
+        p: dict = {
+            "media_type": "REELS",
+            "video_url": video_url,
+            "share_to_feed": "true" if share_to_feed else "false",
+        }
+        if caption:
+            p["caption"] = caption
+        if is_ai_generated:
+            p["is_ai_generated"] = "true"
+        return self._call("POST", f"{self._uid()}/media", p)["id"]
+
     def container_status(self, container_id: str) -> str:
         return self._call("GET", container_id, {"fields": "status_code"}).get("status_code", "")
 

@@ -38,6 +38,7 @@ class ThreadsClient(ig_api.IGClient):
                           {"fields": "quota_usage,config,reply_quota_usage,reply_config"})
 
     def create_post(self, media_type: str, text: str | None = None, image_url: str | None = None,
+                    video_url: str | None = None,
                     link_attachment: str | None = None, reply_to_id: str | None = None,
                     children: list[str] | None = None, carousel_item: bool = False) -> str:
         p: dict = {"media_type": media_type}
@@ -45,6 +46,8 @@ class ThreadsClient(ig_api.IGClient):
             p["text"] = text
         if image_url:
             p["image_url"] = image_url
+        if video_url:
+            p["video_url"] = video_url
         if carousel_item:                                  # 輪播的子項：只放圖，不發佈，也不放文字
             p["is_carousel_item"] = "true"
         if children:                                       # 輪播本體：media_type=CAROUSEL，children 是子項 container id
