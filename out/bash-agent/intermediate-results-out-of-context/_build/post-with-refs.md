@@ -143,7 +143,8 @@ Bash 或 PTC 只讓 20 個標題進來，約 48,600，差約 19 倍（數字都�
 
 論文：Is Bash All You Need?（Microsoft、CMU）
 完整拆解：datasciocean.com/paper-intro/is-bash-all-you-need
-同系列：拿掉 60 個專用工具，只給 AI 一個 Bash（尚未發布）
+同系列：拿掉 60 個專用工具，只給 AI 一個 Bash
+https://www.threads.com/@datasciocean/post/Dgco7SYgYCS
 同系列：在 Bash 上再加工具，看不出分數好處（尚未發布）
 引用：c1, c9, ptc-batching-vs-reach:c1, ptc-batching-vs-reach:c11, ptc-batching-vs-reach:c8
 

@@ -1,0 +1,23 @@
+concept: intermediate-results-out-of-context
+formats:
+  ig_carousel:
+    status: published
+  threads_thread:
+    status: published
+posts:
+- post_id: intermediate-results-out-of-context:ig_carousel
+  format: ig_carousel
+  series_id: bash-agent
+  url: https://www.instagram.com/p/DggZyMvH9lQ/
+  published_at: 2026-12-04T00:21:42+0000
+  hook_type: 代價與取捨
+  mentions: []
+  backfilled: []
+- post_id: intermediate-results-out-of-context:threads_thread
+  format: threads_thread
+  series_id: bash-agent
+  url: https://www.threads.com/@datasciocean/post/DggaHUTH50G
+  published_at: 2026-12-04T00:23:45+0000
+  hook_type: 代價與取捨
+  mentions: []
+  backfilled: []

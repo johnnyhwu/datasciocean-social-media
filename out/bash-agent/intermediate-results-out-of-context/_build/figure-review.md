@@ -4,7 +4,7 @@
 
 ## 第 6 張
 
-- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/worktrees/datasciocean-social-media-bash-and-tasteful-series/out/bash-agent/intermediate-results-out-of-context/ig/06.png
+- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-bash-2/out/bash-agent/intermediate-results-out-of-context/ig/06.png
 - 重製圖上的文字（貼文最終文字）：
   - 版型：table
   - 小標籤：PTC 對 Bash
@@ -23,7 +23,7 @@
   - 圖註：跟 Bash 比，PTC 只在 TheAgentCompany／GPT-5.5 這一格比較省 token
 
 ### 原圖 is-bash-all-you-need/table9.png
-- 檔案：/Users/johnnyhwu/Desktop/datasciocean/worktrees/datasciocean-social-media-bash-and-tasteful-series/concept-wiki/wiki/figures/is-bash-all-you-need/table9.png
+- 檔案：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-bash-2/concept-wiki/wiki/figures/is-bash-all-you-need/table9.png
 - blog 圖說原文（不是主張）：表 9 — 各介面兩兩比較的配對分數差，正數代表前者較好，括號內為 95% bootstrap 信賴區間（來源：原始論文 Table 9。）
 - 附這張圖的主張：ptc-batching-vs-reach:c7, ptc-batching-vs-reach:c8
 

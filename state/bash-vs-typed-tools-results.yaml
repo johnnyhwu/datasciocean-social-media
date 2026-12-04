@@ -20,4 +20,5 @@ posts:
   published_at: 2026-12-02T13:16:14+0000
   hook_type: 反直覺斷言
   mentions: []
-  backfilled: []
+  backfilled:
+  - intermediate-results-out-of-context
