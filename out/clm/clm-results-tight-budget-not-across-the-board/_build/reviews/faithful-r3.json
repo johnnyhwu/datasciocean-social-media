@@ -1,0 +1,44 @@
+{"post":"clm-results-tight-budget-not-across-the-board",
+"blocks":[
+{"block":"第 5 張","atoms":[
+{"text":"主標：改策略不必改程式，寫一段指令就行","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c1「想改變它的策略，不必改 harness 程式，直接用文字告訴模型就行」","note":"「改程式」即卡上的「改 harness 程式」；補充與所以呢已帶出指令比一句話具體的限定條件"},
+{"text":"context 管理變成模型自己的行為，想改策略，就在 context 放一段指令或 skill（教模型怎麼做事的文字說明）","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c1「既然 context 管理變成模型自己的行為」；c3「在 context 裡放一段指令或 skill 文件（skill 在這裡就是一份教模型怎麼做事的文字說明）」","note":""},
+{"text":"用 Claude 4.6 Sonnet 測了三種","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4「論文用 BrowseComp-Plus 的題目與 Claude 4.6 Sonnet，各用一句附加在任務訊息後面的指令測三種行為」","note":"省略 BrowseComp-Plus 題目，屬子集"},
+{"text":"卡一：壓縮時機｜超過 Y tokens 就壓縮到約 4K｜設定：48,000 tokens 預算、200 輪上限、30 道較長的題目","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4「「超過 Y tokens 就壓縮到約 4K」」；qualifier「壓縮時機實驗的設定是 48,000 tokens 預算、200 輪上限、30 道較長的題目」","note":""},
+{"text":"設 16K → 第一次壓縮在 16.0K｜設 24K → 23.6K｜設 32K → 30.9K","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4「Y 設 16K／24K／32K，第一次壓縮時的 context 大小（中位數）約在 16.0K／23.6K／30.9K，貼著指令走」","note":"放行項：排版；未寫「中位數」「約」，依放行項不計"},
+{"text":"卡二：壓縮位置｜只在子任務邊界壓縮｜設定：四個問題串在同一個 session、24,000 tokens 預算","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4「「只在子任務邊界壓縮」」；qualifier「子任務邊界實驗的設定是四個問題串在同一個 session、24,000 tokens 預算」","note":""},
+{"text":"邊界附近兩輪內有壓縮的比例｜無指令 0.40｜有指令 0.88","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4「邊界附近兩輪內有壓縮的比例從 0.40 升到 0.88」；comparison_target「無指令對照組（0.40、0.00）」","note":""},
+{"text":"卡三：備份習慣｜每次編輯前先備份到新資料夾｜設定：16,000 tokens 預算、200 道題","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4「「每次編輯前先備份到新資料夾」」；qualifier「備份實驗的設定是 16,000 tokens 預算、200 道題」","note":""},
+{"text":"編輯前有完整備份的比例｜無指令 0.00｜有指令 0.68","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4「編輯前有完整備份的比例從 0.00 升到 0.68」","note":""},
+{"text":"量的是「模型有沒有照指令做」，沒有報任務正確率：證明可控，不代表策略比較好","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c5「這三個引導實驗量的是「模型有沒有照指令做」，沒有報任務正確率，所以證明的是可控性，不是這些策略比較好」","note":"部落格判斷，作者口吻可"},
+{"text":"前兩個指令附了檔案路徑與範例，比一句話具體","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4 qualifier「指令一和二都直接寫出了 context 檔案的路徑並附上具體做法的範例，比「一句話」更具體」","note":""},
+{"text":"第一個實驗的 context 大小是 harness 餵給模型的，成功有一部分可能要歸功於這個提示","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c4 qualifier「指令一的實驗裡，模型知道自己用了多少，是 harness 把大小餵給它的；blog 推論指令一的成功有一部分要歸功於這個提示」","note":"加「可能」比卡更保守，未變強"}
+],"errors":[]},
+{"block":"第 7 張","atoms":[
+{"text":"主標：緊預算下較省、不輸，這句可以信","verdict":"完全支持","card_quote":"c1「可以相信的是「緊預算下，CLM 以較低成本達到相當或稍好的準確率」」","note":"放行項：「較省、不輸」對應卡上措辭"},
+{"text":"省下來的可能是整套設計的功勞，還不能說「context 是檔案」這個想法本身就是主因","verdict":"完全支持","card_quote":"c1 qualifier「沒有任何實驗把「自由編輯」的功勞從 harness 的輔助設計裡拆出來，所以能說的是「整套設計」在緊預算下划算，還不能說「context 是檔案」這個想法本身就是主因」","note":"未比卡強"},
+{"text":"濾鏡一標題：沒拆開自由編輯與輔助的功勞（harness 有幫忙）","verdict":"完全支持","card_quote":"c17「沒有拆開「自由編輯」與「harness 輔助」的功勞」","note":""},
+{"text":"CLM 享有剩 2,048 tokens 的編輯提醒、編輯回合不計輪數、超預算退回重試；對手有沒有，論文沒說明","verdict":"完全支持","card_quote":"c4 qualifier「CLM 享有編輯回合不計輪數、超預算退回重試、剩 2,048 tokens 提醒，對手是否同樣未說明」","note":""},
+{"text":"也沒有實驗把這些輔助關掉；零樣本實驗裡 CLM 的 system prompt 與 skill 內容也沒給","verdict":"完全支持","card_quote":"c17「沒有任何實驗把這些輔助關掉；零樣本實驗中 CLM 的 system prompt 與 skill 內容也沒給」","note":""},
+{"text":"濾鏡二標題：2 點以內的小勝不算數","verdict":"完全支持","card_quote":"c18「約 2 點以內的小勝都不該當證據」","note":"內文有「約 2 點以內」"},
+{"text":"EdgeBench 每個任務跑三次取最好的一次，沒有變異數，約 2 點以內分不出真差距還是雜訊","verdict":"完全支持","card_quote":"c8「每個任務跑三次，取最好的一次（best-of-three）」；c9 qualifier「分數是 best-of-three，不是平均，沒有變異數可看，約 2 點以內的差距分不出是真差距還是雜訊」","note":""},
+{"text":"FLOPs 是公式算的理論值，不是實測延遲或帳單","verdict":"完全支持","card_quote":"c4 qualifier「FLOPs 是論文公式算出來的理論值，不是實測延遲或帳單」","note":""},
+{"text":"零樣本實驗用 Qwen3.6-27B 與 Claude 4.6 Sonnet，RL 用 Qwen3.5-9B，Software World 用 GPT-5.6-Sol：沒有任何一個模型從頭走到尾","verdict":"完全支持","card_quote":"c18「零樣本用 Qwen3.6-27B 與 Claude 4.6 Sonnet、RL 用 Qwen3.5-9B、skill 演化用 Opus 5 或 Fable 5.1 當 proposer、Software World 用 GPT-5.6-Sol，沒有任何一個模型從頭走到尾」","note":"省略 skill 演化一項，屬子集"},
+{"text":"skill 演化證明的是「有 skill 比沒 skill 好」，不是比人手寫的好","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c17「skill 演化證明的是「有 skill 比沒 skill 好」，不是「演化出的 skill 比人手寫的好」」","note":""},
+{"text":"長時間任務上演化後是否更強，論文沒有這組實驗","verdict":"完全支持","card_quote":"clm-text-steering-and-skill-evolution:c17「「演化後的 CLM 在 EdgeBench 這類長時間任務上更強」，論文沒有這組實驗」","note":""}
+],"errors":[]},
+{"block":"第 8 張","atoms":[
+{"text":"主標：什麼時候該讓模型自己管 context？","verdict":"完全支持","card_quote":"c19「blog 對「什麼條件下值得把自由度交給模型」的判斷」","note":"問句，無主張"},
+{"text":"我的看法：最有信心的是預算緊的時候","verdict":"完全支持","card_quote":"c19「預算緊有直接證據（EdgeBench 32K 時 CLM 較準又省，128K 時只剩省成本），是最強的」","note":"部落格推論，作者口吻可"},
+{"text":"條件一：預算緊｜直接，最強｜EdgeBench 32K 時 CLM 較準又省；128K 時準確率打平，只剩省成本","verdict":"完全支持","card_quote":"c19 source「預算緊 | EdgeBench 32K 時 CLM 較準又省；128K 時準確率打平，只剩省成本（圖 11、論文 Figure 19） | 直接，最強」","note":""},
+{"text":"條件二：模型夠強｜間接｜小模型 9B 很少編輯 context，一半任務完全不編輯","verdict":"完全支持","card_quote":"c19「模型夠強只有間接證據（不同模型、不同設定的比較）」；source「9B 很少編輯 context，一半任務完全不編輯」","note":"放行項：「間接」白話；「小模型」為相對 27B 的描述，未改意思"},
+{"text":"條件三：任務長｜沒有驗證｜沒有實驗單獨改變任務長度","verdict":"完全支持","card_quote":"c19「任務長沒有實驗單獨驗證」；source「任務長 | 沒有實驗單獨改變任務長度 | 弱，論文未驗證」","note":"放行項"},
+{"text":"目前不是完全放手，harness 還是要當外部保險","verdict":"完全支持","card_quote":"c19「目前也不是完全放手，仍需 harness 輔助作外部保險」","note":""},
+{"text":"三個條件同時成立是我編的組合，論文沒測過；它只是決定從哪裡開始試的經驗法則，不是必要條件","verdict":"完全支持","card_quote":"c19 qualifier「「長任務、預算緊、模型夠強三者同時成立」是 blog 編的組合，論文沒測過三者的交互作用，只是決定從哪裡開始試的經驗法則，不是必要條件」","note":"c19 另一 qualifier（成本為理論 FLOPs）已在第 7 張出現"}
+],"errors":[]}
+],
+"recalculations":[
+{"item":"第 5 張 卡一：實測第一次壓縮點 / 指令門檻","calc":"16.0/16=1.000, 23.6/24=0.983, 30.9/32=0.966","result":"與卡上數字一致，貼文未另寫衍生數字"},
+{"item":"第 5 張 卡二、卡三差距","calc":"0.88-0.40=0.48；0.68-0.00=0.68","result":"貼文未寫衍生差距，只列原值，與卡一致"}
+],
+"gaps":[]}

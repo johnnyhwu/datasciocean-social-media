@@ -39,6 +39,14 @@
 | 1 | `claude-code-agentic-loop-and-tools`＋`claude-code-permission-blast-radius` | 讓 Claude Code 自己改檔案、下指令，不會出事嗎？ | 已發布 | 已發布 | [README](claude-code-agentic-loop-and-tools/README.md) |
 | 2 | `claude-code-extension-and-context` | Claude Code 靠六個機制，擴充能力又管住 context | 已發布 | 已發布 | [README](claude-code-extension-and-context/README.md) |
 
+## 讓模型自己改 Context（`clm`）
+
+| 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
+|---|---|---|---|---|---|
+| 1 | `clm-context-as-editable-file`＋`context-chunk-keep-offload-compress-delete` | 把 context 變成一個檔案，讓模型自己改 | 未做 | 未做 | [README](clm-context-as-editable-file/README.md) |
+| 2 | `context-edit-cost-by-position`＋`success-gated-efficiency-advantage` | 改 context 越前面越貴；只獎勵便宜，模型會直接放棄 | 未做 | 未做 | [README](context-edit-cost-by-position/README.md) |
+| 3 | `clm-results-tight-budget-not-across-the-board`＋`clm-text-steering-and-skill-evolution` | 論文說高 11.4%，換成絕對值約 6 點 | 未做 | 未做 | [README](clm-results-tight-budget-not-across-the-board/README.md) |
+
 ## JEV 串接 Judge 系列（`jev-cascade`）
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |

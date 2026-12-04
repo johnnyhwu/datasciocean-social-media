@@ -1,0 +1,134 @@
+{
+  "post": "clm-results-tight-budget-not-across-the-board",
+  "skim": {
+    "conclusion": "CLM 論文摘要的數字看起來比實際大：相對值 11.4% 換成絕對值只有約 6 點；準確率只在兩個基準贏，第三個只贏在成本；預算放寬到 128K 準確率優勢就沒了；自動改寫 skill 在挑選用的 dev 上漲很多，但沒參與挑選的 test 漲得少。能信的只有『緊預算下更省、不輸』，讀論文數字時要先問三題（相對還是絕對、是不是取最好一次、是不是 dev）。",
+    "citations": [
+      {"quote": "論文說高 11.4%，換成絕對值約 6 點"},
+      {"quote": "Context Language Models 論文摘要的數字，用的都是當下最好看的相對值或設定。"},
+      {"quote": "準確率只贏兩個基準，第三個贏在成本"},
+      {"quote": "預算放寬到 128K，準確率優勢消失"},
+      {"quote": "dev 上漲 61.5 點，沒參與挑選的 test 只漲 35.9"},
+      {"quote": "能信的是：緊預算下更省、不輸"},
+      {"quote": "讀論文數字，先問這 3 題"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "CLM（讓模型自己用 Bash 改 context）不是全面領先：論文摘要的數字是挑最好看的相對值或設定，實際上只在緊預算下以較低成本打平或稍好；預算放寬後準確率優勢消失，而挑 skill 用的分數不能拿來報成績。",
+      "citations": [
+        {"quote": "Context Language Models 論文摘要的數字，用的都是當下最好看的相對值或設定。"},
+        {"quote": "緊預算下以較低成本打平或稍好；預算放寬到 128K 準確率優勢消失，挑 skill 的分數不能報成績"},
+        {"quote": "能說的是「整套設計」在緊預算下划算，還不能說「context 是檔案」這個想法本身就是主因。"}
+      ]
+    },
+    "mechanism": {
+      "answer": "優勢只在預算緊時出現，貼文給的理由是推測：預算寬裕時 context 管理壓力小，策略差距跟著縮小。dev 分數偏高的理由是 selection effect：在 dev 上試很多候選再報最高的，分數會系統性偏高。另外貼文提醒 CLM 有 harness 輔助、沒有拆開功勞，所以不能說是『context 是檔案』這個想法本身造成的。",
+      "citations": [
+        {"quote": "優勢在預算緊、context 壓力大時最明顯；預算放寬就收斂成省成本。可能是預算寬裕時管理壓力小，策略差距也縮小。"},
+        {"quote": "在 dev 上試很多候選、報最高的，分數會系統性偏高（selection effect）。"},
+        {"quote": "CLM 享有剩 2,048 tokens 的編輯提醒、編輯回合不計輪數、超預算退回重試；對手有沒有，論文沒說明，也沒有實驗把這些輔助關掉。"}
+      ]
+    },
+    "evidence": {
+      "answer": "32K 預算、Qwen3.6-27B、對 Summary：BCP 59.4 對約 53.3、TBLite 73.7 對 67.0、TB2.1 準確率打平，FLOPs 分別少 21.5%、9%、29.5%。EdgeBench-10：32K 時 44.6 對 42.3、算力 179 對 437 PF；128K 時 47.3 對 47.8、算力 142 對 222 PF。skill 演化：dev 22.3→83.8、test 38.3→74.2。",
+      "citations": [
+        {"quote": "BrowseComp-Plus（深度研究）｜59.4｜約 53.3"},
+        {"quote": "TBLite（終端機任務輕量版）｜73.7｜67.0"},
+        {"quote": "TB2.1｜89 個終端機任務：準確率打平，只贏在成本"},
+        {"quote": "預算 32K｜44.6｜42.3"},
+        {"quote": "預算 128K｜47.3｜47.8"},
+        {"quote": "32K：179 對 437 PF，只要約 4 成"},
+        {"quote": "起點：完全沒有管理指令｜22.3｜38.3"},
+        {"quote": "演化後選出的 skill｜83.8｜74.2"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "harness", "blocks_core": true, "note": "第 3 張補充首次出現（Summary 是『Codex 風格的摘要 harness』），第 7 張圖上標籤『harness 有幫忙』、第 8 張『仍需 harness 當外部保險』都靠它，但輪播內從沒用白話說 harness 是什麼（包住模型的外層程式？）。不在背景詞清單。"},
+    {"term": "Summary（對手）", "blocks_core": false, "note": "只說是『Codex 風格的摘要 harness』，大概猜得到是『把舊 context 摘要掉』的做法，但沒講它怎麼運作；不影響看懂『CLM 對最強對手』的比較。"},
+    {"term": "BCP", "blocks_core": true, "note": "封面圖上第一列就寫『BCP 準確率』，封面沒定義；要到第 3 張才從 BrowseComp-Plus 和『BCP：FLOPs 少 21.5%』自己對出 BCP＝BrowseComp-Plus，沒有明寫。封面是主軸數字所在。"},
+    {"term": "EdgeBench", "blocks_core": false, "note": "封面出現沒定義，第 4 張補充有定義（10 個程式庫優化任務、評分 0–100），讀到第 4 張就懂。"},
+    {"term": "Software World", "blocks_core": true, "note": "封面圖上『多 65% → 約 1.8 個百分點，Software World 的加速，基期很小』，整個輪播都沒說 Software World 是什麼、『加速』量的是什麼，只在第 7 張提到它用 GPT-5.6-Sol。封面四個翻譯之一無法理解。"},
+    {"term": "KV Store", "blocks_core": false, "note": "封面與第 6 張圖註出現，沒說明是什麼任務；不影響 dev/test 的主軸。"},
+    {"term": "TBLite / TB2.1", "blocks_core": false, "note": "第 3 張有括號說明（終端機任務輕量版、89 個終端機任務），夠用。"},
+    {"term": "PF / prefix-reuse PFLOPs", "blocks_core": false, "note": "第 4 張圖註說 PF＝每次試驗的平均 prefix-reuse PFLOPs，但 prefix-reuse 沒解釋；靠旁邊『只要約 4 成』『省約 36%』就懂是算力比較。"},
+    {"term": "assisted 設定", "blocks_core": false, "note": "第 6 張圖註，沒解釋；不影響。"},
+    {"term": "零樣本", "blocks_core": false, "note": "第 7 張出現，沒白話定義（大概是沒訓練直接用）；不影響。"},
+    {"term": "best-of-three", "blocks_core": false, "note": "第 9 張出現，第 7 張已用白話說『每個任務跑三次取最好的一次』，對得起來。"},
+    {"term": "selection effect", "blocks_core": false, "note": "第 6 張有白話解釋與自編例子。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "（順序題）自動改寫 skill 的流程裡，dev 和 test 各在什麼時候用？哪一個先？",
+      "answer": "dev 先：在一輪輪自動改寫 skill 的過程中，用 dev（102 題）來挑 skill；skill 定案後才在 test 上評一次，test 沒參與挑選。",
+      "citations": [
+        {"quote": "dev＝用來挑 skill 的 102 題；test＝定案後才評一次、沒參與挑選的題目"},
+        {"quote": "讓另一個模型讀成功與失敗的軌跡，自動改寫 skill，一輪輪重複；模型權重和 harness 都不動。"}
+      ]
+    },
+    {
+      "q": "（圖的編碼題）第 6 張每組的黃色長條和綠色長條各代表什麼？第 5 張灰色和藍色的短橫條各代表什麼？",
+      "answer": "第 6 張：黃色＝dev 分數、綠色＝test 分數（長條旁直接標 dev / test）。第 5 張：灰色＝無指令、藍色＝有指令。",
+      "citations": [
+        {"quote": "起點：完全沒有管理指令｜22.3｜38.3"},
+        {"quote": "圖例｜無指令｜有指令"},
+        {"quote": "邊界附近兩輪內有壓縮的比例｜0.40｜0.88"}
+      ]
+    },
+    {
+      "q": "依第 4 張，預算 128K 時 CLM 和 Summary 的分數各是多少？誰比較高？",
+      "answer": "CLM 47.3、Summary 47.8，Summary 稍高（差 0.5）。",
+      "citations": [{"quote": "預算 128K｜47.3｜47.8"}]
+    },
+    {
+      "q": "依第 8 張，哪一個條件的證據最強？",
+      "answer": "預算緊。",
+      "citations": [
+        {"quote": "我整合論文證據的判斷：預算緊的證據最強。"},
+        {"quote": "預算緊｜直接，最強｜EdgeBench 32K 時 CLM 較準又省；128K 時準確率打平，只剩省成本"}
+      ]
+    },
+    {
+      "q": "CLM 在 TB2.1 上的準確率具體是百分之多少？",
+      "answer": "貼文沒寫（只說和 Summary 準確率打平、FLOPs 少 29.5%，沒有給具體數字）。",
+      "citations": [
+        {"quote": "TB2.1｜89 個終端機任務：準確率打平，只贏在成本"},
+        {"quote": "TB2.1：少 29.5%"}
+      ]
+    }
+  ],
+  "feel": {
+    "felt_misled": "大致沒有被騙，封面說『數字要打折』，內文確實一路在打折。兩處小疑慮：(1) 第 6 張主標『dev 上漲 61.5 點，test 只漲 35.9』，但圖上 test 起點 38.3 本來就比 dev 起點 22.3 高 16 點，最終只差 83.8 對 74.2（約 9.6 點）；漲幅差距有一大半來自起點不同，主標讓 selection effect 看起來比圖上更大。(2) 第 7 張說『約 2 點以內分不出真差距還是雜訊』，但第 8 張把『預算緊』列為『直接，最強』，引用的 EdgeBench 32K 是 44.6 對 42.3，只差 2.3 點，剛好擦邊；讀者會想問最強的證據是不是其實是第 3 張的 BCP、TBLite（差 6 點多）。",
+    "unclear_slides": [
+      "第 1 張：『多 65% → 約 1.8 個百分點，Software World 的加速，基期很小』看不懂 Software World 是什麼、加速量的是什麼，後面也沒再講",
+      "第 5 張：和主軸（讀論文數字、緊預算才划算）的關聯較弱，像插入另一個主題"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "論文摘要的四個漂亮數字，換算後都小很多或只是單一最好的設定。", "quote": "Context Language Models 論文摘要的數字，用的都是當下最好看的相對值或設定。", "no_takeaway": false},
+    {"slide": 3, "takeaway": "同條件下 CLM 在 BCP、TBLite 準確率贏約 6～7 點，TB2.1 打平，三個都比較省算力；摘要的 11.4% 其實是約 6 點。", "quote": "論文說的「高 11.4%」是 BCP 上的相對值，換成絕對值約 +6.1 點。", "no_takeaway": false},
+    {"slide": 4, "takeaway": "CLM 的準確率優勢只在預算緊時出現，預算放寬就只剩省算力。", "quote": "優勢在預算緊、context 壓力大時最明顯；預算放寬就收斂成省成本。", "no_takeaway": false},
+    {"slide": 5, "takeaway": "只要在 context 放一段指令，模型就會照著改變壓縮時機、位置和備份習慣，但這只證明可控，不證明比較好。", "quote": "量的是「模型有沒有照指令做」，沒有報任務正確率：證明可控，不代表策略比較好。", "no_takeaway": false},
+    {"slide": 6, "takeaway": "自動改寫 skill 確實有效，但要看沒參與挑選的 test，dev 上的分數會偏高。", "quote": "在 dev 上試很多候選、報最高的，分數會系統性偏高（selection effect）。", "no_takeaway": false},
+    {"slide": 7, "takeaway": "能說的只有整套設計在緊預算下划算；harness 輔助、雜訊和換模型拼湊的證據讓更強的結論站不住。", "quote": "能說的是「整套設計」在緊預算下划算，還不能說「context 是檔案」這個想法本身就是主因。", "no_takeaway": false},
+    {"slide": 8, "takeaway": "要不要把 context 管理交給模型，先看預算緊不緊；模型強弱與任務長短的證據較弱或沒有。", "quote": "我整合論文證據的判斷：預算緊的證據最強。", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "「多 65%」→ 約 1.8 個百分點 Software World 的加速，基期很小", "why": "第 1 張的 Software World 與『加速』前面沒有講，後面各張也沒有解釋這個數字從哪來、量的是什麼。"},
+    {"slide": 1, "quote": "約 6 點 BCP 準確率：相對值換成絕對值", "why": "第 1 張的 BCP 前面沒有講；要到第 3 張才能自己把 BCP 對到 BrowseComp-Plus。"},
+    {"slide": 1, "quote": "起點是完全沒指令 KV Store 單一任務、32K 預算，不是對人手寫 skill", "why": "第 1 張的 KV Store 與 skill 前面沒有講（skill 到第 5 張才定義、KV Store 一直沒定義），封面這列看不太懂在比什麼。"},
+    {"slide": 3, "quote": "對最強對手 Summary（Codex 風格的摘要 harness）", "why": "第 3 張的 harness 前面沒有講，之後第 7、8 張的論點（harness 有幫忙、harness 當外部保險）都依賴它。"},
+    {"slide": 6, "quote": "dev 上漲 61.5 點，沒參與挑選的 test 只漲 35.9", "why": "看圖發現 test 起點比 dev 高 16 點，漲幅差距一部分來自起點不同，主標會讓人高估 dev 與 test 的落差。"},
+    {"slide": 6, "quote": "自編例子：100 份真實水準都是 70% 的候選，dev 上最高的看起來約 81%。", "why": "沒說 81% 怎麼來（題數 102 題造成的抽樣雜訊？），只能先相信。小問題。"},
+    {"slide": 8, "quote": "9B 很少編輯 context，一半任務完全不編輯；訓練前 CLM 落後 Summary", "why": "第 8 張的『9B』與『訓練前』前面沒有講清楚：9B 只在第 7 張 RL 那句帶過，『訓練』這個實驗在輪播裡沒有鋪墊。"},
+    {"slide": 8, "quote": "預算緊｜直接，最強｜EdgeBench 32K 時 CLM 較準又省", "why": "和第 7 張『2 點以內的小勝不算數』放在一起看，44.6 對 42.3 只差 2.3 點，讀者會疑惑這為什麼是最強證據。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "對照表清楚，左右『論文摘要說 → 換算之後』一眼懂；但 BCP、Software World、KV Store 沒定義，第 3、4 列的換算看不出比較對象。字級夠大。"},
+    {"slide": 3, "can_state_claim": true, "issue": "成對橫條清楚，綠＝CLM、紅＝Summary，兩個基準 CLM 都較長，主標看得到。TB2.1 沒有長條也沒數字，只有一行字說打平；『第三個贏在成本』要靠下方三個小 chip 才看到，chip 字偏小。Summary『約 53.3』有圖註說明是反推，OK。"},
+    {"slide": 4, "can_state_claim": true, "issue": "32K CLM 較長、128K 兩條幾乎一樣長甚至 Summary 稍長，主標『優勢消失』看得到。但 32K 的差距（44.6 對 42.3）在圖上也不大，對照第 7 張『2 點以內不算數』會覺得 32K 的優勢本身也薄。算力差距（179 對 437）只在 chip 裡，沒有畫成圖，而這其實是更大的差距。主標寫『準確率』但圖上單位是『分數（0～100）』，用詞不一致。"},
+    {"slide": 5, "can_state_claim": true, "issue": "第 2、3 張卡的灰（無指令）藍（有指令）對照一眼懂；第 1 張卡用 chip 『設 16K → 第一次壓縮在 16.0K』，意思是實際壓縮點貼近設定值，要想一下才懂，沒畫圖。主標『寫一段指令就行』看得到。"},
+    {"slide": 6, "can_state_claim": true, "issue": "黃＝dev、綠＝test 標在長條旁，清楚。但主標講的是『漲幅』(61.5 vs 35.9)，圖上畫的是絕對值，讀者要自己減；而且圖上一眼看到的是 test 起點比 dev 高、最終只差約 10 點，跟主標強調的落差感不完全一致。"},
+    {"slide": 8, "can_state_claim": true, "issue": "三列條件＋證據強度色標（直接最強／間接／沒有驗證）清楚，綠黃紅語意對。無數字圖，無字級問題。"}
+  ]
+}

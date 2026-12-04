@@ -1,0 +1,9 @@
+concept: clm-context-as-editable-file
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/clm/clm-context-as-editable-file
+  threads_thread:
+    status: ready
+    pack: out/clm/clm-context-as-editable-file
+posts: []

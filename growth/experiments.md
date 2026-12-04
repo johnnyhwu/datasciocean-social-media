@@ -21,6 +21,9 @@
 | `subagent-boundary-lossy-handoff` | （未發布） | A1, A3, A4, A6 | 系列 subagent-fold 第 1 則：該不該拆 subagent（系統分工）；帶走張「拆之前先問這 3 題」＋追蹤 CTA；8 張；Threads 結尾提問 |
 | `judgment-skill-hard-rules-tool-code` | （未發布） | A1, A3, A4, A6 | 系列 subagent-fold 第 2 則：規則寫 prompt 還是 tool、元件放哪（系統分工）；可收藏「三個家」分類；8 張；Threads 結尾問哪條規則還只寫在 prompt |
 | `conway-law-agent-org-chart` | （未發布） | A1, A3, A4, A6 | 系列 subagent-fold 第 3 則：邊界是技術需要還是組織圖、eval 決定要不要折；8 張；Threads 結尾問哪條邊界其實是組織圖 |
+| `clm-context-as-editable-file` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 1 則：context 變成檔案、模型用 Bash 改（系統怎麼搭）；可收藏「留／存檔／壓／刪／原地改」決策表；8 張；Threads 開場系統取捨句（A2 首次）、結尾問 context 爆掉怎麼處理 |
+| `context-edit-cost-by-position` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 2 則：改 context 的成本看位置（KV 快取）、success-gated 效率獎勵（系統怎麼搭）；可收藏「改 context 前先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會改開頭 |
+| `clm-results-tight-budget-not-across-the-board` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 3 則：論文數字怎麼讀（相對值、best-of-three、dev 對 test）、什麼時候該放手給模型；可收藏「讀論文數字先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會換成絕對值 |
 
 ## 判讀紀錄
 

@@ -1,0 +1,123 @@
+{
+  "post": "clm-results-tight-budget-not-across-the-board",
+  "skim": {
+    "conclusion": "CLM（讓模型自己用 Bash 改 context）的成績沒有論文摘要寫的那麼亮眼：相對值 11.4% 換成絕對值只多約 6 點、準確率只在兩個基準贏；預算放寬到 128K 準確率優勢就消失；自動改寫 skill 在挑選用的 dev 上的漲幅比沒參與挑選的 test 誇大。能信的是：預算緊時較省、不輸。讀論文數字要先問相對/絕對、是否取最好、是否報 dev。",
+    "citations": [
+      {"quote": "論文說高 11.4%，換成絕對值約 6 點"},
+      {"quote": "讓模型自己用 Bash 改 context 的 CLM，論文摘要的數字用的都是當下最好看的相對值或設定。"},
+      {"quote": "準確率只贏兩個基準，第三個贏在成本"},
+      {"quote": "預算放寬到 128K，準確率優勢消失"},
+      {"quote": "挑 skill 用的 dev 漲 61.5 點，沒參與挑選的 test 只漲 35.9"},
+      {"quote": "緊預算下較省、不輸，這句可以信"},
+      {"quote": "讀論文數字，先問這 3 題"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "CLM 不是全面領先：論文摘要挑了最好看的相對值與設定；真正站得住的是「預算緊時以較低成本打平或稍好」。",
+      "citations": [
+        {"quote": "論文摘要的數字用的都是當下最好看的相對值或設定。"},
+        {"quote": "緊預算下較省、不輸，這句可以信"},
+        {"quote": "我的看法：最有信心的是預算緊的時候。"}
+      ]
+    },
+    "mechanism": {
+      "answer": "數字被放大的理由：相對值看起來比絕對值大；「高 5%、少 59% FLOPs」只是 32K 那一格；在 dev 上試很多候選再報最高會系統性偏高（selection effect）。CLM 在緊預算才有優勢的可能原因：預算寬裕時管理壓力小、策略差距縮小。另外省下的可能是整套 harness 輔助的功勞。",
+      "citations": [
+        {"quote": "BrowseComp-Plus 準確率：相對值換成絕對值"},
+        {"quote": "封面的「高 5%、少 59% FLOPs」就是 32K 這一格。預算一放寬，只剩省算力這個優勢；可能是預算寬裕時管理壓力小，策略差距也跟著縮小。"},
+        {"quote": "在 dev 上試很多候選、報最高的，分數會系統性偏高，這叫 selection effect。"},
+        {"quote": "省下來的可能是整套設計的功勞，還不能說「context 是檔案」這個想法本身就是主因。"}
+      ]
+    },
+    "evidence": {
+      "answer": "Qwen3.6-27B、32K 下對 Summary：BCP 59.4 vs 約 53.3、TBLite 73.7 vs 67.0、TB2.1 打平，FLOPs 省 9%～29.5%；EdgeBench-10 32K 44.6 vs 42.3（179 對 437 PF），128K 47.3 vs 47.8（142 對 222 PF）；skill 演化 dev 22.3→83.8、test 38.3→74.2；Claude 4.6 Sonnet 指令遵循實驗 0.40→0.88、0.00→0.68 等。",
+      "citations": [
+        {"quote": "準確率在兩個基準贏約 6～7 點；成本在三個基準省 9%～29.5%。"},
+        {"quote": "32K：179 對 437 PF，少約 59%"},
+        {"quote": "128K：142 對 222 PF，少約 36%"},
+        {"quote": "dev＝用來挑 skill 的 102 題；test＝定案後才評一次、沒參與挑選的題目"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "CLM", "blocks_core": false, "note": "封面副標即白話說明「讓模型自己用 Bash 改 context」。"},
+    {"term": "Summary（對手）", "blocks_core": false, "note": "第 3 張補充有定義「用固定規則做摘要的 harness」。封面沒提，但封面也沒用到這個名字。"},
+    {"term": "harness", "blocks_core": false, "note": "第 3 張有括號定義。"},
+    {"term": "skill", "blocks_core": false, "note": "封面表格與第 2 張已出現，第 5 張才定義「教模型怎麼做事的文字說明」；主標第 6 張出現前已定義，不擋主軸，但封面那一行要到第 5 張才懂。"},
+    {"term": "dev / test", "blocks_core": false, "note": "第 6 張主標出現，同頁定義框立刻說明。"},
+    {"term": "selection effect", "blocks_core": false, "note": "第 6 張同句有解釋與數字例子。"},
+    {"term": "BrowseComp-Plus / BCP、TBLite、TB2.1", "blocks_core": false, "note": "有括號簡介（深度研究、終端機任務輕量版、89 個終端機任務），BCP 縮寫要自己對上 BrowseComp-Plus。"},
+    {"term": "EdgeBench / EdgeBench-10", "blocks_core": false, "note": "封面出現，第 4 張才說明是 10 個程式庫優化任務。"},
+    {"term": "PF / prefix-reuse PFLOPs", "blocks_core": false, "note": "第 4 張圖註有寫 PF 是什麼，但 prefix-reuse 沒白話；只要知道是算力即可。"},
+    {"term": "KV Store 任務", "blocks_core": false, "note": "第 6 張圖註，沒說明是什麼任務。"},
+    {"term": "零樣本實驗", "blocks_core": false, "note": "第 7 張出現，沒白話說明。"},
+    {"term": "RL", "blocks_core": false, "note": "第 7 張「RL 用 Qwen3.5-9B」，不在背景詞清單、沒定義。"},
+    {"term": "Software World", "blocks_core": false, "note": "第 7 張，沒說是什麼實驗。"},
+    {"term": "子任務邊界", "blocks_core": false, "note": "第 5 張，大致可從「四個問題串在同一個 session」推出。"},
+    {"term": "演化（skill 演化）", "blocks_core": false, "note": "第 6 張補充有說明是讓另一個模型讀軌跡自動改寫 skill。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "自動改寫 skill 的流程裡，dev 和 test 各在什麼時候用？哪一個先？",
+      "answer": "dev 先：改寫過程中用 dev（102 題）來挑 skill；test 在 skill 定案後才評一次，沒參與挑選。",
+      "citations": [{"quote": "dev＝用來挑 skill 的 102 題；test＝定案後才評一次、沒參與挑選的題目"}]
+    },
+    {
+      "q": "第 6 張黃色與綠色長條各代表什麼？第 5 張灰色與藍色短橫條各代表什麼？",
+      "answer": "第 6 張：黃色是 dev 分數、綠色是 test 分數（長條旁標籤直接寫 dev / test）。第 5 張：灰色是「無指令」、藍色是「有指令」時的比例。",
+      "citations": [{"quote": "起點：完全沒有管理指令｜22.3｜38.3"}, {"quote": "圖例｜無指令｜有指令"}]
+    },
+    {
+      "q": "依第 4 張，預算 128K 時 CLM 和 Summary 的分數各是多少？誰比較高？",
+      "answer": "CLM 47.3、Summary 47.8，Summary 略高。",
+      "citations": [{"quote": "組二｜預算 128K｜47.3｜47.8"}]
+    },
+    {
+      "q": "依第 8 張，哪一個條件的證據最強？",
+      "answer": "預算緊。",
+      "citations": [{"quote": "條件一｜預算緊｜直接，最強｜EdgeBench 32K 時 CLM 較準又省；128K 時準確率打平，只剩省成本"}]
+    },
+    {
+      "q": "CLM 在 TB2.1 上的準確率具體是百分之多少？",
+      "answer": "貼文沒寫（只說準確率打平、FLOPs 少 29.5%）。",
+      "citations": [{"quote": "TB2.1｜89 個終端機任務：準確率打平，只贏在成本"}]
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有被騙的感覺：封面的三個「翻譯」分別在第 3、4、6 張兌現。唯一小困惑在第 6 張：封面說論文的「最多提升 35.9 點」問題在「起點是完全沒指令」，但第 6 張主標把 35.9 寫成「只漲」並用 dev 61.5 對比，讀者會疑惑：35.9 本來就是 test 的數字，論文到底有沒有拿 dev 報成績？批評對象不太清楚。",
+    "unclear_slides": [
+      "第 6 張：dev 起點 22.3 比 test 起點 38.3 低很多，沒解釋為何兩組題目起點差這麼大；也不清楚論文是否真的報了 dev 61.5。",
+      "第 7 張：主標說「這句可以信」，但整頁內容幾乎都是在打折，底部「評價」框談 skill 演化，和主標關係鬆散。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "論文摘要的 11.4% 是相對值，實際只多約 6 點；其他亮眼數字也是挑出來的。", "quote": "論文說高 11.4%，換成絕對值約 6 點", "no_takeaway": false},
+    {"slide": 3, "takeaway": "CLM 準確率只在 2 個基準贏 6～7 點，但 3 個基準都比較省。", "quote": "準確率在兩個基準贏約 6～7 點；成本在三個基準省 9%～29.5%。", "no_takeaway": false},
+    {"slide": 4, "takeaway": "預算緊時 CLM 稍好又省很多；預算寬時分數打平甚至略輸，只剩省算力。", "quote": "預算一放寬，只剩省算力這個優勢", "no_takeaway": false},
+    {"slide": 5, "takeaway": "寫段指令模型就會照做，可控，但不代表做得更好。", "quote": "證明可控，不代表策略比較好。", "no_takeaway": false},
+    {"slide": 6, "takeaway": "自動挑 skill 的 dev 分數會灌水，要看 test 才準。", "quote": "能拿來報成績的是 test。", "no_takeaway": false},
+    {"slide": 7, "takeaway": "可以信緊預算下較省，但功勞可能來自 harness 輔助、2 點內差距是雜訊、各實驗模型不同。", "quote": "2 點以內的小勝不算數", "no_takeaway": false},
+    {"slide": 8, "takeaway": "要讓模型自己管 context，先從預算緊的場景試，harness 仍當保險。", "quote": "不用三個條件齊備，先從預算緊的場景試。", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "起點是完全沒指令｜單一任務、32K 預算，不是對人手寫 skill", "why": "封面就出現 skill 與「人手寫 skill」，要到第 5 張才定義 skill、第 6 張才知道是自動改寫 skill 的實驗；前面沒鋪墊。"},
+    {"slide": 1, "quote": "EdgeBench 32K、Qwen3.6-27B 那一格", "why": "EdgeBench 與 32K 預算在封面沒鋪墊，第 4 張才解釋；不影響理解封面主旨。"},
+    {"slide": 2, "quote": "挑 skill 的分數不能報成績（這一則）", "why": "skill 尚未定義，「挑 skill 的分數」看不懂，到第 6 張才明白。"},
+    {"slide": 3, "quote": "Summary 的 53.3% 由「相對高 11.4%」反推。", "why": "看得懂；只是讀者會想知道為什麼論文沒直接給 Summary 的數字。"},
+    {"slide": 4, "quote": "PF＝每次試驗的平均 prefix-reuse PFLOPs。", "why": "prefix-reuse 沒白話，不影響主軸。另外 4 張主標寫「準確率優勢消失」，但圖上是「分數（0～100）」，用詞不一致。"},
+    {"slide": 6, "quote": "挑 skill 用的 dev 漲 61.5 點，沒參與挑選的 test 只漲 35.9", "why": "dev 和 test 起點差 16 點（22.3 vs 38.3）沒解釋；「只漲」暗示被誇大，但沒說論文是否用 dev 報成績，與封面「最多提升 35.9 點」的批評點（起點沒指令）不一致。"},
+    {"slide": 7, "quote": "零樣本實驗用 Qwen3.6-27B 與 Claude 4.6 Sonnet，RL 用 Qwen3.5-9B，Software World 用 GPT-5.6-Sol", "why": "「零樣本實驗」「RL」「Software World」都是前面沒鋪墊就出現的實驗名稱；RL 實驗在本則輪播從沒介紹過（只在第 2 張前情提要隱約提到「只獎勵便宜」）。"},
+    {"slide": 7, "quote": "濾鏡二標題｜2 點以內的小勝不算數", "why": "第 4 張 32K 的差距是 2.3 點，剛好擦邊，第 8 張卻把它當「直接，最強」的證據；讀者會想問 2.3 點算不算數。"},
+    {"slide": 8, "quote": "小模型 9B 很少編輯 context，一半任務完全不編輯", "why": "9B 只在第 7 張濾鏡內文順帶出現過，這裡沒說是哪個實驗；看得懂大意。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "對照表清楚，左「論文摘要說」右「換算之後」。"},
+    {"slide": 3, "can_state_claim": true, "issue": "兩組成對橫條清楚，軸 0～80% 從 0 起；TB2.1 沒有長條、只有文字框，主標「第三個贏在成本」靠下方 FLOPs 標籤支撐，可看懂。FLOPs 標籤沒寫比較對象（少 21.5% 是相對 Summary），要從上下文推。"},
+    {"slide": 4, "can_state_claim": true, "issue": "32K 與 128K 對照清楚，看得出 128K 時 Summary 略高。主標用「準確率」但軸標是「分數（0～100）」，用詞不一致；PF 單位需讀圖註。"},
+    {"slide": 5, "can_state_claim": true, "issue": "第二、三卡有無指令/有指令成對橫條，清楚；第一卡只有數字標籤（設定值→實際值），可讀。比例欄沒有單位說明（0.40 是比例，可理解）。"},
+    {"slide": 6, "can_state_claim": true, "issue": "看得到 dev 漲幅大於 test；但主標的 61.5、35.9 要自己相減，圖上沒直接標漲幅。dev 與 test 起點不同（22.3 vs 38.3）未說明。"},
+    {"slide": 8, "can_state_claim": true, "issue": "條件/證據表，色碼（綠直接最強、黃間接、紅沒驗證）一眼可懂。"},
+    {"slide": 9, "can_state_claim": true, "issue": "檢查表，非數據圖，清楚。"}
+  ]
+}

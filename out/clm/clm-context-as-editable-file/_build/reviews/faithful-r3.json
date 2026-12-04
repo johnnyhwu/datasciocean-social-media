@@ -1,0 +1,301 @@
+{
+  "post": "clm-context-as-editable-file",
+  "blocks": [
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "主標：現有方法少了原地改和踢出 context，簡單任務也失手",
+          "verdict": "完全支持",
+          "card_quote": "小結：現有方法要嘛由程式定死，要嘛讓模型從人設計的選單裡挑；選單裡少了「原地改」和「從 context 踢掉」，連簡單任務都會失手。",
+          "note": "context-chunk-keep-offload-compress-delete:c14，部落格判斷，可直接作者口吻；主詞寫「現有方法」屬放行項。c14 兩條限定條件（skill 用量讀數、同一團隊自建且測「做不做得到」）在第 7 張濾鏡一、濾鏡二出現。"
+        },
+        {
+          "text": "補充：論文自建小考 ContextBench，只量 context 管理本身",
+          "verdict": "完全支持",
+          "card_quote": "作者先自建一個小測試 ContextBench，專門量 context 管理本身，用來展示現有方法連簡單任務都做不好。",
+          "note": "context-chunk-keep-offload-compress-delete:c6，設計參數，主詞為論文作者方。"
+        },
+        {
+          "text": "補充：指令已明講該做什麼，能全部記住的 agent 一定全對",
+          "verdict": "完全支持",
+          "card_quote": "任務指令已經明講該做什麼，所以能把全部內容記住的 agent 一定全對，分數差異只反映管理能力。",
+          "note": "context-chunk-keep-offload-compress-delete:c6。"
+        },
+        {
+          "text": "任務一：Needle Retention｜選擇性保留｜2～8 行重要句混在 140 行雜訊裡，重要句要原文保留",
+          "verdict": "完全支持",
+          "card_quote": "Needle Retention | 選擇性保留 | 每個區塊有 2～8 行重要句（needle）和 140 行雜訊，要原文保留 needle、丟掉雜訊",
+          "note": "context-chunk-keep-offload-compress-delete:c8；省略「每個區塊」與「丟掉雜訊」為子集，未改變意思。"
+        },
+        {
+          "text": "任務二：Sudoku Sketchpad｜原地小改｜16×16 數獨，每回合只改一格",
+          "verdict": "完全支持",
+          "card_quote": "Sudoku Sketchpad | 原地小改 | 16×16 數獨棋盤，每回合下一步，只改一格，不重寫整盤",
+          "note": "context-chunk-keep-offload-compress-delete:c8。"
+        },
+        {
+          "text": "任務三：KV Store｜存檔與撈回｜SET 資料先存檔，24 次 GET 查詢時撈回來",
+          "verdict": "完全支持",
+          "card_quote": "KV Store | 卸載與檢索 | 一批批 SET 資料，要先存到檔案，之後 24 次 GET 查詢時撈回來",
+          "note": "「卸載與檢索」寫「存檔與撈回」屬放行用語。"
+        },
+        {
+          "text": "任務四：Log Triage｜存檔與撈回｜一批批 log，之後 24 次查詢與計數",
+          "verdict": "完全支持",
+          "card_quote": "Log Triage | 卸載與檢索 | 一批批 log，之後 24 次查詢與計數",
+          "note": "context-chunk-keep-offload-compress-delete:c8。"
+        },
+        {
+          "text": "結果：CLM 接近滿分，明顯高於其他方法",
+          "verdict": "完全支持",
+          "card_quote": "結果直接看下圖：CLM 的表現明顯高於其他方法，接近滿分。",
+          "note": "context-chunk-keep-offload-compress-delete:c11；限定條件 #2（GPT-5.4、32K）在本張圖註，#1（skill 用量讀數）與 #3（操作範圍夠大、非策略聰明）在第 7 張。"
+        },
+        {
+          "text": "失手標題：論文歸納：其他方法失手的三個原因",
+          "verdict": "完全支持",
+          "card_quote": "論文歸納了三個失敗原因：",
+          "note": "context-chunk-keep-offload-compress-delete:c12，原作者解讀，主詞為論文。"
+        },
+        {
+          "text": "原因一：摘要會遺漏或編造｜Needle 和 Sudoku 都栽在這裡",
+          "verdict": "完全支持",
+          "card_quote": "摘要式壓縮會遺漏或編造資訊（Needle、Sudoku）。",
+          "note": "「栽在這裡」為卡上括號對應的白話。"
+        },
+        {
+          "text": "原因二：沒有原地編輯｜每改一格，都得重寫整盤數獨",
+          "verdict": "完全支持",
+          "card_quote": "沒有原地編輯的方法，每改一格都得重寫整盤數獨。",
+          "note": ""
+        },
+        {
+          "text": "原因三：存得進檔案，踢不出 context｜資料存到檔案了，卻沒辦法從 context 主動刪掉",
+          "verdict": "完全支持",
+          "card_quote": "一般工具能把資料存到檔案，卻沒辦法把它從 live context 主動踢掉。",
+          "note": "「live context」寫「context」屬放行用語。c12 限定條件（ContextBench 上歸納、證明的是操作範圍夠大）在第 7 張濾鏡二出現。"
+        },
+        {
+          "text": "圖註：各方法都用 GPT-5.4、context 上限 32K 比較",
+          "verdict": "完全支持",
+          "card_quote": "圖 1 — ContextBench 的四個任務，以及 CLM 與各基線方法（GPT-5.4、32K 上限）的準確率比較。（來源：原始論文 Figure 2。）",
+          "note": "context-chunk-keep-offload-compress-delete:c11 限定條件 #2（source: figure_caption）。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "主標：一塊 context 該留、存檔、壓、刪，還是原地改？",
+          "verdict": "完全支持",
+          "card_quote": "context 滿了，面前有一堆內容，到底該對哪一塊做什麼？",
+          "note": "context-chunk-keep-offload-compress-delete:c1，五個動作對應決策表五格。"
+        },
+        {
+          "text": "補充：context 滿了，要決定對哪一塊做什麼",
+          "verdict": "完全支持",
+          "card_quote": "context 滿了，面前有一堆內容，到底該對哪一塊做什麼？",
+          "note": ""
+        },
+        {
+          "text": "補充：這張表是我依論文歸納的三個失敗原因整理的",
+          "verdict": "完全支持",
+          "card_quote": "依據是論文歸納的三個失敗原因（摘要會遺漏或編造、沒有原地編輯就得重寫整盤、只能存檔卻不能從 live context 踢掉）。整理成決策表是我的整合，推論，非論文原文。",
+          "note": "c1 限定條件 #1；以作者口吻標明是自己整理，Threads 最後一則另寫「不是論文原文」。"
+        },
+        {
+          "text": "動作一：之後要逐字用到，而且不大｜留在 context｜任何改寫都可能失真",
+          "verdict": "完全支持",
+          "card_quote": "之後要逐字用到，而且不大 | 留在 context",
+          "note": "理由欄對證 c3：「留在 context | 任何改寫都可能失真」。"
+        },
+        {
+          "text": "動作二：之後要逐字用到，但很大｜存檔，context 只留指標，要用時再 grep｜摘要有損，存檔無損",
+          "verdict": "完全支持",
+          "card_quote": "之後要逐字用到，但很大 | 存到檔案，context 只留指標，要用時再 grep",
+          "note": "理由欄對證 c3：「存到檔案，context 只留指標，要用時再 grep | 摘要有損，存檔無損」。"
+        },
+        {
+          "text": "動作三：只需要大意｜壓成摘要｜省空間，失真可以接受",
+          "verdict": "完全支持",
+          "card_quote": "只需要大意 | 壓成摘要",
+          "note": "理由欄對證 c3：「壓成摘要 | 省空間，失真可以接受」。"
+        },
+        {
+          "text": "動作四：已經沒用｜直接刪｜留著只佔空間",
+          "verdict": "完全支持",
+          "card_quote": "已經沒用 | 直接刪",
+          "note": "理由欄對證 c3：「直接刪 | 留著只佔空間」。"
+        },
+        {
+          "text": "動作五：結構固定、常常只改一小處｜原地改｜重寫整份又貴又容易抄錯",
+          "verdict": "完全支持",
+          "card_quote": "結構固定、常常只改一小處 | 原地編輯",
+          "note": "「原地編輯」寫「原地改」屬放行用語；理由欄對證 c3：「原地編輯 | 重寫整份又貴又容易抄錯」。"
+        },
+        {
+          "text": "例子：封面那 3 條沒用的搜尋結果，屬於這一格",
+          "verdict": "完全支持",
+          "card_quote": "具體差別（自編例子）：context 裡有 100 條搜尋結果，編號 30、31、57 的三條沒用，其餘要原文保留。",
+          "note": "放行項 1：撰寫者把假設例子對應到「已經沒用→直接刪」；c5 為部落格舉例，封面已標「假設」，未寫成卡上事實。"
+        },
+        {
+          "text": "所以呢：同一份 context，不同的塊要用不同動作",
+          "verdict": "完全支持",
+          "card_quote": "context 滿了，要決定對哪一塊做什麼",
+          "note": "c1 主張文字的白話重述，未加新事實。"
+        },
+        {
+          "text": "所以呢：拿這張表，就能檢查你的 harness 缺哪一格",
+          "verdict": "完全支持",
+          "card_quote": "這張表也能用來檢查任何一套 harness 缺了哪一格",
+          "note": "context-chunk-keep-offload-compress-delete:c5，部落格推論。未使用 pending 的 c4（判斷順序）。"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "主標：小考接近滿分？先看三個前提（三個濾鏡都被框成小考成績的前提）",
+          "verdict": "部分支持",
+          "card_quote": "所以 CLM 接近滿分，證明的是操作範圍夠大，不是管理策略比較聰明。",
+          "note": "卡上直接限定 ContextBench 成績的是 skill 用量讀數（context-chunk-keep-offload-compress-delete:c11#1）與同一團隊設計、測「做不做得到」（c13、c11#3）。濾鏡三（可編輯 context 的注入持久化，c16、c17）卡上沒有把它連到小考分數；濾鏡一的 2,048 tokens 提醒卡上寫在「論文實驗裡」，沒說是小考的設定（見下一條）。主標把三者都寫成「小考接近滿分」的前提，範圍比卡上的連結大。"
+        },
+        {
+          "text": "濾鏡一標籤／標題：harness 有幫忙；「何時改」不是全靠模型",
+          "verdict": "完全支持",
+          "card_quote": "一個但書：CLM 的 when 並非完全由模型決定，實驗中靠 harness 在剩 2,048 tokens 時提醒。",
+          "note": "c1 限定條件 #1、c4 限定條件 #1、c18 限定條件 #1。"
+        },
+        {
+          "text": "濾鏡一內文：離預算上限剩 2,048 tokens 時，harness 會提醒「該編輯 context 了」（放在「小考接近滿分？」主標下，並以「小考裡 CLM 還帶著…」接續）",
+          "verdict": "部分支持",
+          "card_quote": "離預算上限還剩 2,048 tokens 時，harness 會送出「該編輯 context 了」的提醒。",
+          "note": "提醒本身完全對得上（c11）。但卡上是「論文實驗裡，CLM 另外享有幾項 harness 輔助」，並未說這個提醒用在 ContextBench；c14 也把兩者分開寫：「實驗裡的提醒（剩 2,048 tokens），以及 ContextBench skill 摘錄（論文 Table 4）中的 [context: ~N/M tokens] 讀數」。本張以「小考接近滿分？」為題、再以「小考裡 CLM 還帶著」接續，讀者會讀成小考也有這個提醒。"
+        },
+        {
+          "text": "濾鏡一內文：小考裡 CLM 還帶著一份給模型看的 skill 說明，上面有 harness 給的 token 用量",
+          "verdict": "完全支持",
+          "card_quote": "以及 ContextBench skill 摘錄（論文 Table 4）中的 [context: ~N/M tokens] 讀數，都是在補這個缺口。",
+          "note": "context-chunk-keep-offload-compress-delete:c11#1／c14#1：「ContextBench 上的 CLM 帶有一份 skill，摘錄（論文 Table 4）中有 harness 提供的 [context: ~N/M tokens] 用量讀數」。「給模型看的 skill 說明」屬放行項 3。"
+        },
+        {
+          "text": "濾鏡一內文：對手有沒有同樣待遇，論文沒說明",
+          "verdict": "部分支持",
+          "card_quote": "how 完全交給模型，when 由模型決定但靠 harness 輔助。論文沒說明對手（如 Codex 風格的摘要 harness，下文稱 Summary）有沒有享受同樣的待遇，這影響「CLM 勝出」能歸功於誰",
+          "note": "卡上 c12 的「同樣待遇」指 when 的 harness 輔助（c11 的實驗輔助）。本張把這句接在 ContextBench skill 用量讀數之後，讀起來涵蓋小考的 skill；卡上沒有對 ContextBench skill 的對手待遇作此陳述。"
+        },
+        {
+          "text": "濾鏡二標籤／標題：小考有偏；測的是「做不做得到」",
+          "verdict": "完全支持",
+          "card_quote": "因為指令已經明講「把這整段 filler 從你的 context 刪掉」，測的是「做不做得到」，不是「判斷該留什麼」。",
+          "note": "context-chunk-keep-offload-compress-delete:c13，部落格推論；「有偏」是對 c13 打折的標籤，未比卡強。"
+        },
+        {
+          "text": "濾鏡二內文：指令已明講要刪哪段，測不到「判斷該留什麼」",
+          "verdict": "完全支持",
+          "card_quote": "因為指令已經明講要把某段內容從 context 刪掉，測的是「做不做得到」，不是「判斷該留什麼」",
+          "note": "c13 主張文字。"
+        },
+        {
+          "text": "濾鏡二內文：題目由同一團隊設計，形式正好需要 CLM 才有的刪除與原地改",
+          "verdict": "完全支持",
+          "card_quote": "這個 benchmark 由同一團隊設計，任務形式正好需要 CLM 才有的「從 live context 刪除、原地修改」",
+          "note": "c13；c14#2 限定條件。"
+        },
+        {
+          "text": "濾鏡二內文：接近滿分只說明操作範圍夠大，不代表策略比較聰明",
+          "verdict": "完全支持",
+          "card_quote": "所以 CLM 接近滿分，證明的是操作範圍夠大，不是管理策略比較聰明。",
+          "note": "context-chunk-keep-offload-compress-delete:c11#3、c12#1，部落格推論，作者口吻可。"
+        },
+        {
+          "text": "濾鏡三標籤／標題：安全未解；模型寫了又讀回的地方，指令可能一直留著",
+          "verdict": "完全支持",
+          "card_quote": "凡是「模型能寫、之後又會讀回」的地方（摘要、筆記、記憶、CLM 的 context 檔案），都是持久化通道，不限於 CLM。",
+          "note": "c17（部落格推論）＋ c16「可能成為注入的提示或自我生成的指令跨輪持續的管道」；「未解」對應 c16#1 沒有實驗也沒有防禦。"
+        },
+        {
+          "text": "濾鏡三內文：論文提到，可編輯的 context 可能讓注入的指令跨輪留下，但沒有做實驗，也沒提出防禦",
+          "verdict": "完全支持",
+          "card_quote": "論文第 6 節提到，可編輯的 context 可能成為注入的提示或自我生成的指令跨輪持續的管道。",
+          "note": "c16 原作者解讀，主詞為論文；限定條件 c16#1「論文沒有做任何實驗，也沒有提出防禦，只說未來要研究。」已帶出。"
+        },
+        {
+          "text": "濾鏡三內文：摘要、筆記、記憶都有這個問題；CLM 編輯不受限，暴露的範圍比摘要更大",
+          "verdict": "完全支持",
+          "card_quote": "CLM 的面積比摘要大，因為編輯不受限。",
+          "note": "c17，部落格推論；「摘要、筆記、記憶」出自同一條 source_quote 的括號。"
+        },
+        {
+          "text": "評價：是否優於「固定流程加好的 prompt」，論文沒有直接證明",
+          "verdict": "完全支持",
+          "card_quote": "但它是設計選擇，不是新演算法，是否優於「固定流程加好的 prompt」，論文沒有直接證明。",
+          "note": "c18，部落格判斷；c18#1 限定條件在濾鏡一。"
+        }
+      ],
+      "errors": ["範圍被放大"]
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "先問的問題：context 快爆了，還要整段壓成摘要嗎？",
+          "verdict": "完全支持",
+          "card_quote": "這張表也能用來檢查任何一套 harness 缺了哪一格：只有摘要的 harness，缺的是「存檔」和「原地編輯」。",
+          "note": "修辭問句，未陳述新事實；呼應 context-chunk-keep-offload-compress-delete:c5。"
+        },
+        {
+          "text": "主標：CLM 把 context 交給模型改",
+          "verdict": "完全支持",
+          "card_quote": "CLM 把模型當前的 context 鏡像成一個檔案，模型用 Bash 想改哪裡就改哪裡",
+          "note": "c1，設計參數，主詞為方法名 CLM；c1#1（when 有 harness 提醒）在第 7 張，c1#2（介面設計非新演算法）在第 3 張。"
+        },
+        {
+          "text": "主標：動手前先問這 3 題",
+          "verdict": "完全支持",
+          "card_quote": "context 滿了，要決定對哪一塊做什麼",
+          "note": "takeaway 框架；三題各自對證於下。未宣稱這是卡上的判斷順序（未使用 pending 的 c4）。"
+        },
+        {
+          "text": "帶走一：這塊之後還要原文嗎？要、而且很大，就存檔留指標：摘要有損，存檔無損",
+          "verdict": "完全支持",
+          "card_quote": "之後要逐字用到，但很大 | 存到檔案，context 只留指標，要用時再 grep",
+          "note": "理由對證 c3：「存到檔案，context 只留指標，要用時再 grep | 摘要有損，存檔無損」。問句形式與 pending 的 c4 措辭相近，但這裡只取 c1 的條件，未主張「先問」的順序。"
+        },
+        {
+          "text": "帶走二：你的 harness 缺哪一格？只會壓成摘要，就補上「存檔」和「原地改」兩種動作",
+          "verdict": "完全支持",
+          "card_quote": "這張表也能用來檢查任何一套 harness 缺了哪一格：只有摘要的 harness，缺的是「存檔」和「原地編輯」。",
+          "note": "context-chunk-keep-offload-compress-delete:c5；「缺」轉成「補上」是行動化的白話，未加新事實。"
+        },
+        {
+          "text": "帶走三：模型寫了、之後又會讀回嗎？會，那裡就可能藏住指令",
+          "verdict": "完全支持",
+          "card_quote": "凡是「模型能寫、之後又會讀回」的地方（摘要、筆記、記憶、CLM 的 context 檔案），都是持久化通道，不限於 CLM。",
+          "note": "c17，部落格推論，作者口吻可。"
+        },
+        {
+          "text": "帶走三：後面幾輪看起來像「我自己寫的」，比一次性的注入更難辨認",
+          "verdict": "完全支持",
+          "card_quote": "這樣的內容在後面幾輪看起來是「我自己寫的」，比一次性的注入更難被辨認。",
+          "note": "c17。"
+        },
+        {
+          "text": "來源、連結、收藏標題、收藏內文",
+          "verdict": "完全支持",
+          "card_quote": "Context Language Models 這篇論文提出的做法叫 CLM",
+          "note": "結構元素（來源行、文章網址、收藏／追蹤邀請），不需對證。"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [],
+  "gaps": []
+}

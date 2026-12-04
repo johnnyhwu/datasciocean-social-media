@@ -1,0 +1,9 @@
+concept: clm-results-tight-budget-not-across-the-board
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/clm/clm-results-tight-budget-not-across-the-board
+  threads_thread:
+    status: ready
+    pack: out/clm/clm-results-tight-budget-not-across-the-board
+posts: []

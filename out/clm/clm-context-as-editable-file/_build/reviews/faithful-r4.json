@@ -1,0 +1,21 @@
+{"post":"clm-context-as-editable-file","blocks":[{"block":"第 7 張","atoms":[
+{"text":"主標：讀 CLM 的結果前，先看三個前提","verdict":"完全支持","card_quote":"論文實驗裡，CLM 另外享有幾項 harness 輔助","note":"「前提」指底下三個閱讀結果時要知道的限定條件（harness 輔助、ContextBench 打折、安全未解），各自有卡上依據；未把任一事說成另一事的原因，範圍與底下內容相符。"},
+{"text":"補充：看 CLM 的結果之前，先知道這三件事","verdict":"完全支持","card_quote":"blog 對 ContextBench 的打折","note":"引導句，不含新事實。"},
+{"text":"濾鏡一標籤：harness 有幫忙","verdict":"完全支持","card_quote":"論文實驗裡，CLM 另外享有幾項 harness 輔助","note":"c11。"},
+{"text":"濾鏡一標題：「何時改」不是全靠模型","verdict":"完全支持","card_quote":"CLM 的 when 並非完全由模型決定，實驗中靠 harness 在剩 2,048 tokens 時提醒","note":"c1#1／c4#1／c18#1。"},
+{"text":"論文實驗裡，離預算上限剩 2,048 tokens 時，harness 會提醒「該編輯 context 了」","verdict":"完全支持","card_quote":"離預算上限還剩 2,048 tokens 時，harness 會送出「該編輯 context 了」的提醒","note":"c11，數字直接對上。"},
+{"text":"對手有沒有同樣待遇，論文沒說明","verdict":"完全支持","card_quote":"論文沒說明對手（如 Codex 風格的摘要 harness）有沒有享受同樣的待遇","note":"c12，部落格判斷以作者口吻寫，未比卡強。"},
+{"text":"ContextBench 上，CLM 也帶著一份給模型看的 skill 說明，上面有 harness 給的 token 用量","verdict":"完全支持","card_quote":"ContextBench 上的 CLM 帶有一份 skill，摘錄（論文 Table 4）中有 harness 提供的 [context: ~N/M tokens] 用量讀數","note":"context-chunk-keep-offload-compress-delete:c11#1／c14#1；「給模型看的 skill 說明」為放行稱呼。"},
+{"text":"濾鏡二標籤：小考有偏","verdict":"完全支持","card_quote":"這個 benchmark 由同一團隊設計，任務形式正好需要 CLM 才有的「從 live context 刪除、原地修改」","note":"context-chunk-keep-offload-compress-delete:c13；「有偏」是對「同一團隊設計、形式正好需要 CLM 才有的操作」的標籤式白話，未加新事實。"},
+{"text":"濾鏡二標題：測的是「做不做得到」","verdict":"完全支持","card_quote":"測的是「做不做得到」，不是「判斷該留什麼」","note":"context-chunk-keep-offload-compress-delete:c13。"},
+{"text":"指令已明講要刪哪段，測不到「判斷該留什麼」","verdict":"完全支持","card_quote":"因為指令已經明講要把某段內容從 context 刪掉，測的是「做不做得到」，不是「判斷該留什麼」","note":"「測不到」對應「不是」，意思不變。"},
+{"text":"題目由同一團隊設計，形式正好需要 CLM 才有的刪除與原地改","verdict":"完全支持","card_quote":"這個 benchmark 由同一團隊設計，任務形式正好需要 CLM 才有的「從 live context 刪除、原地修改」","note":"context-chunk-keep-offload-compress-delete:c13／c14#2；live context→context 為用語統一。"},
+{"text":"接近滿分只說明操作範圍夠大，不代表策略比較聰明","verdict":"完全支持","card_quote":"blog 推論這只證明 CLM 的操作範圍夠大，不是管理策略比較聰明","note":"context-chunk-keep-offload-compress-delete:c11#3；「接近滿分」出自 c11 text「CLM 的表現明顯高於其他方法，接近滿分」。"},
+{"text":"濾鏡三標籤：安全未解","verdict":"完全支持","card_quote":"論文沒有做任何實驗，也沒有提出防禦，只說未來要研究","note":"c16#1。"},
+{"text":"濾鏡三標題：模型寫了又讀回的地方，指令可能一直留著","verdict":"完全支持","card_quote":"凡是「模型能寫、之後又會讀回」的地方（摘要、筆記、記憶、CLM 的 context 檔案），都是持久化通道","note":"c17 配合 c16「跨輪持續的管道」；「可能」保留了不確定性。"},
+{"text":"論文提到，可編輯的 context 可能讓注入的指令跨輪留下","verdict":"完全支持","card_quote":"論文第 6 節提到，可編輯的 context 可能成為注入的提示或自我生成的指令跨輪持續的管道","note":"c16，原作者解讀，主詞為論文。"},
+{"text":"但沒有做實驗，也沒提出防禦","verdict":"完全支持","card_quote":"論文沒有做任何實驗，也沒有提出防禦","note":"c16#1。"},
+{"text":"摘要、筆記、記憶都有這個問題","verdict":"完全支持","card_quote":"凡是「模型能寫、之後又會讀回」的地方（摘要、筆記、記憶、CLM 的 context 檔案），都是持久化通道，不限於 CLM","note":"c17 部落格推論，另起一句以作者口吻寫，未歸給論文。"},
+{"text":"CLM 編輯不受限，暴露的範圍比摘要更大","verdict":"完全支持","card_quote":"CLM 的面積比摘要大，因為編輯不受限","note":"c17；「暴露的範圍」是「面積」的白話。"},
+{"text":"評價：是否優於「固定流程加好的 prompt」，論文沒有直接證明","verdict":"完全支持","card_quote":"是否優於「固定流程加好的 prompt」，論文沒有直接證明","note":"c18；其限定條件（when 靠 harness 提醒）已在濾鏡一出現。"}
+],"errors":[]}],"recalculations":[],"gaps":[]}

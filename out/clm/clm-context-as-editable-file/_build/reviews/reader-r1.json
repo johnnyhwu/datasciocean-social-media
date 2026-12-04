@@ -1,0 +1,138 @@
+{
+  "post": "clm-context-as-editable-file",
+  "skim": {
+    "conclusion": "如果管理 context 的工具只有「整段壓成摘要」，連想留的內容都會被改寫。CLM 把 context 變成一個檔案，讓模型用 Bash 自己改，不再只能從人設計好的操作裡挑。模型放手去改之後，還自己發明了新的整理方式。少了原地改和把資料踢出 context 這兩種能力，連簡單任務都會失手。不過小考接近滿分這件事有前提要看，動手前先問自己 3 題。",
+    "citations": [
+      {"quote": "只想刪 3 條沒用的，摘要卻改寫了另外 97 條"},
+      {"quote": "假設 context 裡有 100 條搜尋結果、3 條沒用。工具只有「整段壓成摘要」就只能全壓；CLM 讓模型把 context 當檔案改，只刪那 3 條。"},
+      {"quote": "context 爆了，過去總有一件事鎖在人手裡"},
+      {"quote": "CLM 的做法：context 就是一個檔案，用 Bash 改"},
+      {"quote": "放手之後，模型自己發明了計分板和筆記欄"},
+      {"quote": "少了原地改和踢出 context，簡單任務也失手"},
+      {"quote": "小考接近滿分？先看三個前提"},
+      {"quote": "CLM 把 context 交給模型改；動手前先問這 3 題"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "管理 context 時，過去的做法不是由 harness 用固定規則處理，就是讓模型從人設計好的選單裡挑操作。CLM 把 context 變成一個檔案，讓模型用 Bash 或程式自己決定怎麼改，所以能做到精細的操作，例如只刪掉沒用的那幾條，不必把全部壓成摘要。",
+      "citations": [
+        {"quote": "論文認為現有的兩條路有同一個天花板：模型能做的操作，都是人事先設計好的。"},
+        {"quote": "CLM 的做法：context 就是一個檔案，用 Bash 改"},
+        {"quote": "CLM 讓模型把 context 當檔案改，只刪那 3 條。"}
+      ]
+    },
+    "mechanism": {
+      "answer": "harness 先把當前 context 寫進一個檔案，模型用 Bash 或 Python 去改它。檔案一改完就自動同步給 LLM server，所以下一輪模型看到的就是改過的 context。因為改法是模型自己寫的程式，操作不再侷限於人給的選單，可以刪掉單幾條、原地改一小處，或把內容存成檔案、context 只留指標。",
+      "citations": [
+        {"quote": "harness 把當前 context 寫進檔案｜路徑寫在 system prompt"},
+        {"quote": "模型用 Bash 或 Python 改它｜像編輯其他檔案一樣"},
+        {"quote": "檔案一改完，自動同步給 LLM server"},
+        {"quote": "下一輪模型看到的，就是改過的 context"},
+        {"quote": "標準 LM 每一輪只能把新內容接在後面，CLM 則讓模型直接決定下一輪 context 的完整內容。"}
+      ]
+    },
+    "evidence": {
+      "answer": "證據有兩類。一是論文自建的小考 ContextBench（比較設定是 GPT-5.4、context 上限 32K），CLM 接近滿分，明顯高於其他方法，現有方法失手的原因有三個。二是質性觀察：模型自己發明了計分板（163 次原地編輯）、notes 角色、批次刪除，以及一個被呼叫 37 次的 compact_turns。貼文也提醒，小考是同一團隊設計的，測的是「做不做得到」。輪播裡沒有 CLM 或對手的具體分數。",
+      "citations": [
+        {"quote": "論文自建小考 ContextBench，只量 context 管理本身：指令已明講該做什麼，能全部記住的 agent 一定全對。CLM 接近滿分，明顯高於其他方法。"},
+        {"quote": "現有方法失手的三個原因：摘要會遺漏或編造；沒有原地編輯，每改一格都得重寫整盤；能存檔，卻沒辦法把資料從 context 踢掉。"},
+        {"quote": "比較設定：GPT-5.4、context 上限 32K"},
+        {"quote": "在 context 裡維護一個計分板，用 163 次原地編輯追蹤子 agent 的狀態"},
+        {"quote": "接近滿分，證明的是操作範圍夠大，不是策略比較聰明。"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "CLM", "blocks_core": false, "note": "第 1 張的副標就出現了，旁邊用「讓模型把 context 當檔案改」解釋它在做什麼，看得懂。全名 Context Language Models 要到第 8 張的來源才出現。"},
+    {"term": "harness", "blocks_core": false, "note": "第 2 張有白話定義：「包在模型外面、負責跑 agent 迴圈與組裝每輪 context 的程式」。"},
+    {"term": "action-based", "blocks_core": false, "note": "第 2 張的表格標題，沒有白話定義。不過從同一列的「模型可呼叫壓縮、卸載、檢索這幾個工具」大致猜得出意思。"},
+    {"term": "ACM", "blocks_core": false, "note": "第 2 張出現的縮寫，沒有解釋，只知道它是 action-based 的一個例子。"},
+    {"term": "Codex 風格摘要", "blocks_core": false, "note": "第 2 張出現。沒說 Codex 是什麼，但後面的「用到預算的 75% 時，整段歷史換成一份摘要」已經說明了做法。"},
+    {"term": "卸載", "blocks_core": false, "note": "第 2 張出現，沒有定義。讀者可能看不出它和第 5 張的「存檔」是不是同一件事。"},
+    {"term": "LLM server", "blocks_core": false, "note": "第 3 張出現，沒有定義，但大致猜得到是跑模型的那台服務。"},
+    {"term": "任意函數", "blocks_core": false, "note": "第 3 張「論文把改寫寫成『任意函數』」，前面沒有鋪墊，看不出這句是在批評什麼。"},
+    {"term": "新角色 notes／模板", "blocks_core": false, "note": "第 4 張出現。「角色」指對話裡的 role（例如 user、assistant），「模板」指什麼，都沒有說明。"},
+    {"term": "compact_turns", "blocks_core": false, "note": "第 4 張有說明是「自己定義的輔助函數」，可以接受。"},
+    {"term": "agent swarm／subagent／子 agent", "blocks_core": false, "note": "第 4 張出現，沒有定義，但不影響主軸。"},
+    {"term": "ContextBench", "blocks_core": false, "note": "第 6 張有白話定義：「論文自建小考，只量 context 管理本身」。"},
+    {"term": "踢出 context", "blocks_core": false, "note": "第 6 張的主標用語。第 5 張只講到「存檔，context 只留指標」，沒有用「踢出」這個說法。要讀到第 6 張的紅框才知道它和存檔的差別。"},
+    {"term": "skill（CLM 的 skill）", "blocks_core": false, "note": "第 7 張「CLM 的 skill 裡也有 harness 給的 token 用量讀數」，前面完全沒提過 CLM 有 skill，看不懂這是什麼。"},
+    {"term": "持久化通道", "blocks_core": false, "note": "第 7 張濾鏡三的標題，用「能寫又會讀回」描述，算有解釋。但要讀內文才知道它跟「注入的指令」有關。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "CLM 運作時，模型用 Bash 改完 context 檔案之後，接著發生什麼？下一輪模型看到的是什麼？",
+      "answer": "檔案一改完，就自動同步給 LLM server。下一輪模型看到的，就是改過的 context。",
+      "citations": [
+        {"quote": "檔案一改完，自動同步給 LLM server"},
+        {"quote": "下一輪模型看到的，就是改過的 context"}
+      ]
+    },
+    {
+      "q": "第 1 張右邊卡片裡，標著 30、31、57、有紅色橫線劃過的那幾行代表什麼？左邊卡片上那張斜放的粉紅色便條代表什麼？",
+      "answer": "30、31、57 是那 3 條沒用的搜尋結果，模型寫一小段程式只刪掉它們（紅線代表刪除），其他 97 條原文保留。粉紅色便條代表「全部歷史壓成一份摘要」，結果其他 97 條的原文也被改寫了。",
+      "citations": [
+        {"quote": "寫一小段程式，只刪那三條"},
+        {"quote": "其他 97 條原文保留"},
+        {"quote": "全部歷史壓成一份摘要"},
+        {"quote": "其他 97 條的原文被改寫了"}
+      ]
+    },
+    {
+      "q": "依第 5 張的表，一塊「之後要逐字用到、但很大」的 context，該怎麼處理？理由是什麼？",
+      "answer": "存檔，context 只留指標，要用時再 grep。理由是摘要有損，存檔無損。",
+      "citations": [
+        {"quote": "之後要逐字用到，但很大｜存檔，context 只留指標，要用時再 grep｜摘要有損，存檔無損"}
+      ]
+    },
+    {
+      "q": "依第 2 張，action-based 這類做法由誰決定何時改、能做哪些操作又是誰決定的？",
+      "answer": "何時改由模型決定。能做哪些操作是人設計的選單，例如 ACM 讓模型可呼叫壓縮、卸載、檢索這幾個工具。",
+      "citations": [
+        {"quote": "action-based｜模型｜人設計的選單｜ACM：模型可呼叫壓縮、卸載、檢索這幾個工具"}
+      ]
+    },
+    {
+      "q": "CLM 在 ContextBench 上的準確率具體是百分之多少？",
+      "answer": "貼文沒寫。只說「接近滿分」，沒有給具體百分比。",
+      "citations": [
+        {"quote": "CLM 接近滿分，明顯高於其他方法。"}
+      ]
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有被封面騙的感覺。封面副標寫明「假設 context 裡有 100 條搜尋結果」，第 5 張也回頭把這 3 條歸進「直接刪」那一格。唯一的小落差是：封面讓我期待看到 CLM 在「只刪 3 條」這類情境的實際成績，但第 6 張只有「接近滿分」，沒有數字。",
+    "unclear_slides": [
+      "第 3 張最後的「所以呢」：「論文把改寫寫成『任意函數』，但實作上，它只能是模型寫得出來的 Bash 或程式。」看不太懂這句想表達什麼。",
+      "第 7 張濾鏡一的「CLM 的 skill 裡也有 harness 給的 token 用量讀數」：skill 前面沒出現過。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "只能整段壓成摘要的工具，會連沒問題的內容一起改寫。能把 context 當檔案改，就能只刪掉該刪的。", "quote": "工具只有「整段壓成摘要」就只能全壓；CLM 讓模型把 context 當檔案改，只刪那 3 條。", "no_takeaway": false},
+    {"slide": 2, "takeaway": "三類做法裡，只有 CLM 連「怎麼改」都交給模型。不過 CLM 的「何時改」仍有 harness 幫忙提醒。", "quote": "論文認為現有的兩條路有同一個天花板：模型能做的操作，都是人事先設計好的。", "no_takeaway": false},
+    {"slide": 4, "takeaway": "給模型自由改 context 之後，它會自己發明管理手段，而且用得很頻繁（163 次編輯、37 次呼叫）。", "quote": "論文觀察到，模型會在 context 裡做出模板沒有的東西。", "no_takeaway": false},
+    {"slide": 5, "takeaway": "不同性質的 context 該用不同處理方式。只會做摘要的 harness 少了「存檔」和「原地改」兩種能力。", "quote": "拿來檢查你的 harness：只有摘要的 harness，缺的是「存檔」和「原地改」。", "no_takeaway": false},
+    {"slide": 6, "takeaway": "在只考 context 管理本身的小考裡，CLM 接近滿分。其他方法失手，是因為摘要會失真、不能原地改，或不能把資料踢出 context。", "quote": "CLM 接近滿分，明顯高於其他方法。", "no_takeaway": false},
+    {"slide": 7, "takeaway": "接近滿分不代表 CLM 的策略比較聰明，只證明它的操作範圍比較大。而且 harness 有幫忙，安全問題也還沒解決。", "quote": "接近滿分，證明的是操作範圍夠大，不是策略比較聰明。", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 2, "quote": "ACM：模型可呼叫壓縮、卸載、檢索這幾個工具", "why": "第 2 張的 ACM，前面沒有講。「卸載」也沒定義，看不出它和第 5 張的「存檔」是否相同。不擋主軸。"},
+    {"slide": 2, "quote": "Codex 風格摘要：用到預算的 75% 時，整段歷史換成一份摘要", "why": "第 2 張的 Codex，前面沒有講。不過後半句已經說明了做法，影響很小。"},
+    {"slide": 3, "quote": "論文把改寫寫成「任意函數」，但實作上，它只能是模型寫得出來的 Bash 或程式。", "why": "第 3 張的「任意函數」，前面沒有講。讀者不知道論文的原始說法是什麼，也就看不出這句在提醒什麼限制，「所以呢」沒有落地。"},
+    {"slide": 4, "quote": "新增一種原本模板沒有的角色，專門放自己的內部筆記", "why": "第 4 張的「角色」和「模板」，前面沒有講。不熟對話格式（system、user、assistant 等 role）的讀者，會看不懂「新增角色」是什麼意思。"},
+    {"slide": 6, "quote": "少了原地改和踢出 context，簡單任務也失手", "why": "第 6 張主標的「踢出 context」，前面沒有講。第 5 張只說「存檔，context 只留指標」，要讀到紅框才知道「能存檔卻踢不掉」是另一回事。"},
+    {"slide": 7, "quote": "ContextBench 上，CLM 的 skill 裡也有 harness 給的 token 用量讀數。", "why": "第 7 張的 skill，前面沒有講。不知道 CLM 有 skill，也不知道它指什麼。"},
+    {"slide": 8, "quote": "摘要、筆記、記憶、context 檔案都是持久化通道，後面幾輪看起來像「我自己寫的」", "why": "如果沒細讀第 7 張的「注入的指令」，會看不出這句在警告安全風險：被注入的內容會被模型當成自己寫的。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "左右對照很清楚：左邊便條把全部壓成摘要，右邊只劃掉 30、31、57 三行。看圖就懂主標。字的大小沒問題。"},
+    {"slide": 2, "can_state_claim": true, "issue": "三列對照表的「誰決定何時改／誰決定怎麼改」，配上紅綠標籤一眼可讀。主標「鎖在人手裡」對應到紅色的「固定規則」和「人設計的選單」，看得出來。但書那行字偏小，但讀得到。"},
+    {"slide": 3, "can_state_claim": true, "issue": "四步流程圖清楚。「這一輪沒動檔案」放在虛線框裡，和流程的關係稍弱，但可以理解。"},
+    {"slide": 4, "can_state_claim": true, "issue": "四張卡片列出模型的發明，有呼應主標的「計分板和筆記欄」。卡片內文字偏小（約 IG 全螢幕下勉強可讀）。"},
+    {"slide": 5, "can_state_claim": true, "issue": "決策表的左欄情境、右欄動作加理由，配上色碼，對照清楚。「直接刪」列下面那行紅字呼應封面，很有用。右側理由的灰字偏小、對比偏低。"},
+    {"slide": 6, "can_state_claim": false, "issue": "主標說「簡單任務也失手」，但圖只有四個任務的介紹卡，沒有任何分數，也看不到 CLM 和其他方法的對照。「失手」只能從底部紅框的文字讀到，「接近滿分」也只在副標，圖上看不到。建議至少放 CLM 和對手的分數對照。"},
+    {"slide": 7, "can_state_claim": true, "issue": "三張濾鏡卡內文字多又小，密度高，手機上要放大才能讀。標題本身可以獨立讀懂。"},
+    {"slide": 8, "can_state_claim": true, "issue": "三題清單清楚，沒有問題。"}
+  ]
+}
