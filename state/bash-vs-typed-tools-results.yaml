@@ -1,0 +1,24 @@
+concept: bash-vs-typed-tools-results
+formats:
+  ig_carousel:
+    status: published
+  threads_thread:
+    status: published
+posts:
+- post_id: bash-vs-typed-tools-results:ig_carousel
+  format: ig_carousel
+  series_id: bash-agent
+  url: https://www.instagram.com/p/DgcopYcgUQp/
+  published_at: 2026-12-02T13:14:42+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []
+- post_id: bash-vs-typed-tools-results:threads_thread
+  format: threads_thread
+  series_id: bash-agent
+  url: https://www.threads.com/@datasciocean/post/Dgco7SYgYCS
+  published_at: 2026-12-02T13:16:14+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled:
+  - intermediate-results-out-of-context

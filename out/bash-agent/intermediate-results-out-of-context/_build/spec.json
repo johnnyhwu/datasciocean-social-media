@@ -395,7 +395,7 @@
       ]
     },
     "last": {
-      "text": "帶走一句：大量中間資料進了上下文，之後每一輪都要再讀一次；Is Bash All You Need? 的作者認為 PTC 省 token 可能就是因為中間結果留在程式裡。Bash 和 PTC 差在能碰到什麼。\n\n要注意三件事：\n1. 每輪重讀的機制屬一般知識，不是論文內容；有快取時單價較低，但 token 數沒有減少。\n2. 論文作者對 PTC 省 token 的解釋用的是「可能」，沒有直接驗證。\n3. PTC 輸給 Bash 有一部分可能只是目錄覆蓋不夠，論文沒有拆開。\n\n論文：Is Bash All You Need?（Microsoft、CMU）\n完整拆解：datasciocean.com/paper-intro/is-bash-all-you-need\n同系列：拿掉 60 個專用工具，只給 AI 一個 Bash（尚未發布）\n同系列：在 Bash 上再加工具，看不出分數好處（尚未發布）",
+      "text": "帶走一句：大量中間資料進了上下文，之後每一輪都要再讀一次；Is Bash All You Need? 的作者認為 PTC 省 token 可能就是因為中間結果留在程式裡。Bash 和 PTC 差在能碰到什麼。\n\n要注意三件事：\n1. 每輪重讀的機制屬一般知識，不是論文內容；有快取時單價較低，但 token 數沒有減少。\n2. 論文作者對 PTC 省 token 的解釋用的是「可能」，沒有直接驗證。\n3. PTC 輸給 Bash 有一部分可能只是目錄覆蓋不夠，論文沒有拆開。\n\n論文：Is Bash All You Need?（Microsoft、CMU）\n完整拆解：datasciocean.com/paper-intro/is-bash-all-you-need\n同系列：拿掉 60 個專用工具，只給 AI 一個 Bash\nhttps://www.threads.com/@datasciocean/post/Dgco7SYgYCS\n同系列：在 Bash 上再加工具，看不出分數好處（尚未發布）",
       "link": "https://datasciocean.com/paper-intro/is-bash-all-you-need/",
       "refs": [
         "c1",

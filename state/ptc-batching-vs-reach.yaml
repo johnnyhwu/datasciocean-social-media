@@ -1,0 +1,9 @@
+concept: ptc-batching-vs-reach
+formats:
+  ig_carousel:
+    status: published
+    merged_into: intermediate-results-out-of-context
+  threads_thread:
+    status: published
+    merged_into: intermediate-results-out-of-context
+posts: []
