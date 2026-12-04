@@ -95,6 +95,17 @@ check("抓得到：貼文宣告 also_concepts，系列檔成員卻沒有 also", 
 no_also = mut(lambda s: s.pop("also_concepts"))
 code, out = run_a(no_also, SERIES_ALSO)
 check("抓得到：系列檔成員有 also，貼文卻沒有宣告 also_concepts", code == 1 and "不一致" in out, out)
+# cite_concepts（跨卡綜述，2026-12-04）：只借主張、不併入狀態，不必出現在系列檔的 also
+cite = mut(lambda s: (s.pop("also_concepts"), s.update(cite_concepts=[A]),
+                      s["slides"][2].update(refs=s["slides"][2]["refs"] + [f"{A}:c1"])))
+code, out = run_a(cite, SERIES_PLAIN)
+check("check_a：cite_concepts 引用別卡主張（卡id:c1），系列檔沒有 also 也通過", code == 0, out)
+code, out = run_a(mut(lambda s: s["slides"][2].update(refs=s["slides"][2]["refs"] + [f"{A}:c4"]), cite), SERIES_PLAIN)
+check("抓得到：cite_concepts 卡的 pending 主張照樣不能用", code == 1 and "不得使用" in out, out)
+code, out = run_a(mut(lambda s: s["slides"][2].update(refs=s["slides"][2]["refs"] + [f"{A}:c3"]), cite), SERIES_PLAIN)
+check("抓得到：cite_concepts 卡的限定條件沒有帶出", code == 1 and f"限定條件未帶出：{A}:c3#1" in out, out)
+code, out = run_a(mut(lambda s: s["slides"][2].update(refs=s["slides"][2]["refs"] + [f"{A}:c1"]), no_also), SERIES_PLAIN)
+check("抓得到：沒宣告 also／cite 就引用別卡主張", code == 1 and "不存在的主張" in out, out)
 
 
 def text_slide(s):

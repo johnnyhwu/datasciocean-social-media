@@ -43,6 +43,13 @@ LLM 只產出這份 JSON；外觀完全由模板決定。範例：`out/skillopt/
 - state：主卡 `ready`／`published` 時，併入卡自動同步並標 `merged_into`，不計入存量、不另記貼文（回補清單不重複）。
 - 忠實者驗證：`verify_faithful.py 主卡.md,併入卡.md <faithful.json>`；提示詞的 `{CARD_PATH}` 填兩張卡。
 
+## 跨卡綜述貼文（`cite_concepts`，2026-12-04，`discard-history-relevance-at-the-time` 起）
+
+從 `concept-wiki/wiki/clusters.md` 跨多篇文章組一個痛點大題目時（AGENTS.md 規則 1），被借用的卡多半已經隨別的系列 `ready`／`published`。這時**不要**用 `also_concepts`（它會讓 `state.py ready` 把那些卡改標成 `merged_into` 這一則，蓋掉它們在原系列的狀態；獨立貼文也不允許 `also`）：
+- spec 頂層寫 `"cite_concepts": [卡 id, …]`：引用寫法同雙卡（`卡id:cN`、`卡id:cN#1`），pending 不能用、限定條件要帶出，程式 A 照常檢查。
+- `state.py` 只記主卡；被引用的卡狀態不變。主卡挑這次綜述的核心論點、而且還沒做過的卡。
+- 忠實者驗證：`verify_faithful.py 主卡.md,卡2.md,… <faithful.json>`（全部的卡都列）。
+
 ## LaTeX 數學式（2026-10-22，Bradley-Terry 起）
 
 圖上的數學符號與算式用 `$...$` 寫 LaTeX，頂層加 `"math": true` 才啟用（沒開的貼文，`$` 原樣當文字；已發布的貼文不受影響）。`render.py` 用 KaTeX 排版（`assets/katex/`，MIT，內嵌在 repo、不連網；只處理 class `t` 的文字區塊）。規則：
