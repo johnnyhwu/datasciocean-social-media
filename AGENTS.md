@@ -49,8 +49,8 @@ datasciocean-concept-wiki（Stage 1，submodule：concept-wiki/）
 
 - 帳號設定、頭像、簡介、發文時段：不在本專案範圍（不做、不提醒）。
 - 英文版：目前只做繁體中文，語言是參數（`lang: zh-TW`）。
-- Reels、Shorts、長影片：目前只保留插件介面。
 - 限時動態、精選集、置頂、IG 回補：不做（API 不支援，人也不手動做）。
+- **Reels / Threads Video 外掛發布**：本 repo 不新增 `datasciocean-video` submodule，但提供 `publish_reel.py --handoff <handoff.json>` 外掛介面，供根目錄主控代理（`distribute` skill）將外部製作好的 Short MP4 透過 `johnnyhwu/datasciocean-video-staging` 暫存中轉發布至 IG Reels 與 Threads（沿用本 repo 憑證、dry-run / `--confirm` 規則與 `state/*-publish-log.jsonl`）。
 
 ## 目錄
 
