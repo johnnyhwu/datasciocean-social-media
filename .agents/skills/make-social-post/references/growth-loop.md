@@ -27,7 +27,7 @@
 ## 3. 改（開始做新的一則時，在寫 spec 之前）
 
 1. 讀 `growth/plan.md`，挑 1～2 個 action：`trying` 但還不滿 3 則的優先（才判讀得了），其次證據最強、成本最低的 `todo`。`decide` 的不挑（要人決定）。
-2. 不能為了 action 違反 `AGENTS.md` 規則：卡仍是內容上限，hook 仍不欺騙，改了的文字照常審查。
+2. 不能為了 action 違反 `AGENTS.md` 規則：事實主張與數字須忠於卡（Fact Anchor），hook 仍不欺騙，改了的文字照常審查。
 3. 把挑的 action 寫進這則的 `_build/progress.md`（為什麼挑、怎麼做）。
 
 ## 4. 記

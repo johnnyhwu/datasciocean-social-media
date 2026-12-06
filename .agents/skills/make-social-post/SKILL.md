@@ -5,7 +5,7 @@ description: 把 concept-wiki 的觀念卡做成 IG 輪播與 Threads 串文的�
 
 # make-social-post：觀念卡 → 發布包 → 發布到 IG 與 Threads
 
-輸入 `concept-wiki/` submodule 裡的觀念卡，輸出 `out/<series>/<concept>/` 發布包，經人確認後用官方 API 發布，並寫回狀態。**規則（只讀卡、卡是內容上限、發布要經人確認、憑證只放 `.env`…）全部在 `AGENTS.md`，這裡不重複；違反任何一條就是做錯。**
+輸入 `concept-wiki/` submodule 裡的觀念卡，輸出 `out/<series>/<concept>/` 發布包，經人確認後用官方 API 發布，並寫回狀態。**規則（只讀卡、卡是事實錨點 Fact Anchor、發布要經人確認、憑證只放 `.env`…）全部在 `AGENTS.md`，這裡不重複；違反任何一條就是做錯。**
 
 ## 開始前（新 session 從這裡起手，每次都做）
 
