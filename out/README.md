@@ -11,6 +11,13 @@
 - 該不該拆 Subagent？ 第 2 則：[多切一個 agent 之前，先問它是不是組織圖](subagent-fold/conway-law-agent-org-chart/README.md)
 - 該不該拆 Subagent？ 第 3 則：[規則寫在 prompt 是拜託，寫進 tool 才擋得住](subagent-fold/judgment-skill-hard-rules-tool-code/README.md)
 
+## AI Coding Agent 帳單拆解（`agent-cost`）
+
+| 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
+|---|---|---|---|---|---|
+| 1 | `agent-cost-cache-read-dominates` | AI 寫 code 的帳單，大頭不是寫 code | 未做 | 未做 | [README](agent-cost-cache-read-dominates/README.md) |
+| 2 | `agent-cost-high-spend-failure-signal`＋`agent-cost-upfront-quote-unreliable` | 同一題重跑，AI 帳單可以差 30 倍 | 未做 | 未做 | [README](agent-cost-high-spend-failure-signal/README.md) |
+
 ## 給 Agent 一個 Bash 就夠了？（`bash-agent`）
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |

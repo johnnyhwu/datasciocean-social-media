@@ -1,0 +1,557 @@
+{
+  "renderer": "series/agent-cost/render_slides.py",
+  "template_hash": "0019f0f72a81f30d",
+  "pass": true,
+  "slides": [
+    {
+      "slide": 1,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "checks": [
+        {
+          "name": "尺寸 1080×1350、無捲動溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "字型已內嵌載入",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字在安全邊界內",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不超出所在卡片",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "文字不重疊",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "元素不溢出",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "最小字級 20px",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "零孤字斷行（末行 ≥ 2 字）",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "數字、英文詞與算式不拆行",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "name": "對比度 ≥ 4.5",
+          "ok": true,
+          "detail": []
+        }
+      ]
+    }
+  ]
+}

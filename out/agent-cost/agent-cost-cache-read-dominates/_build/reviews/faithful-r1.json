@@ -1,0 +1,91 @@
+{
+  "post": "agent-cost-cache-read-dominates",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "AI 幫你寫 code，最貴的卻不是寫 code（帳單最大塊不是 output）", "verdict": "完全支持", "card_quote": "**帳單的主角是 cache read，不是 output**。", "note": "「最貴」指帳單佔比而非單價，副標已用 16,000 條 SWE-bench 軌跡限定範圍；屬呈現層框景。"},
+      {"text": "16,000 條 SWE-bench 軌跡拆帳", "verdict": "完全支持", "card_quote": "500 × 8 × 4 就是 16,000 條軌跡。", "note": "數字與資料集一致。"},
+      {"text": "帳單主角是每一輪都重讀一次的歷史", "verdict": "完全支持", "card_quote": "cache read（每一輪重新讀取已快取的歷史，單價最便宜的一種）", "note": "cache read 的白話定義與卡一致。"},
+      {"text": "它是單價最便宜的那種 token", "verdict": "完全支持", "card_quote": "cache read（每一輪重新讀取已快取的歷史，單價最便宜的一種）", "note": "c4 原文。"},
+      {"text": "output 單價約是 cache read 的 80 倍", "verdict": "完全支持", "card_quote": "單價上 output token 大約是 cache read 的 **80 倍**", "note": "比較對象明確。"},
+      {"text": "cache read 單價最便宜，卻被重讀太多次（所以成為主角）", "verdict": "完全支持", "card_quote": "單價最便宜的那一項，因為被重複太多次，變成帳單上最大的一塊。", "note": "與 c7 說法一致。"},
+      {"text": "左卡「直覺以為的大頭」、右卡「實際的帳單主角」", "verdict": "完全支持", "card_quote": "**帳單的主角是 cache read，不是 output**。", "note": "放行項 3：呈現層反差框景，未捏造數據。"}
+    ], "errors": []},
+    {"block": "第 2 張", "atoms": [
+      {"text": "agent 寫 code 吃的 token 約是一問一答（單輪程式推理）的 3500 倍", "verdict": "完全支持", "card_quote": "Agentic coding 的 token 消耗，是單輪程式推理（丟一題、回一個答案）的約 **3500 倍**", "note": "「一問一答」是單輪程式推理的白話，比較對象寫明。"},
+      {"text": "約是多輪程式對話（來回討論但不實際執行）的 1200 倍", "verdict": "完全支持", "card_quote": "是多輪程式對話（來回討論但不實際執行）的約 **1200 倍**", "note": "逐字對應。"},
+      {"text": "8 款前沿模型用 OpenHands 框架跑 SWE-bench Verified 的 500 個 GitHub 任務，每題 4 次，共 16,000 條軌跡", "verdict": "完全支持", "card_quote": "這項研究讓 8 款前沿模型（Claude Sonnet 3.7 / 4 / 4.5、GPT-5、GPT-5.2、Qwen3-Coder、Kimi-K2、Gemini-3-Pro）在 SWE-bench Verified 的 500 個人類專家篩過的開源 GitHub 任務上，用 OpenHands 框架執行；每個模型每題跑 4 次，共 16,000 條軌跡", "note": "省略「人類專家篩過」不改變意思。"},
+      {"text": "逐回合把 token 換算成美元", "verdict": "完全支持", "card_quote": "**逐回合換算成美元**", "note": "c2/c4。"},
+      {"text": "agentic coding 的 input 對 output token 比例 153.85 : 1", "verdict": "完全支持", "card_quote": "agentic 任務的 input 與 output 比例是 153.85 比 1。", "note": "比較對象明確；OpenHands/SWE-bench 範圍由補充交代，第 6 張有限定條件。"},
+      {"text": "成本幾乎完全由 input 驅動：模型讀進去的遠多於它寫出來的", "verdict": "完全支持", "card_quote": "成本幾乎完全由 input token 驅動。", "note": "後半是白話重述比例。"},
+      {"text": "格子圖：1 格綠色 output 對約 154 格紅色 input（圖註已標示意）", "verdict": "完全支持", "card_quote": "agentic 任務的 input 與 output 比例是 153.85 比 1。", "note": "放行項 1；153.85 四捨五入為 154，自洽。"}
+    ], "errors": []},
+    {"block": "第 3 張", "atoms": [
+      {"text": "最便宜的 token，因為每輪重讀變成最大塊", "verdict": "完全支持", "card_quote": "單價最便宜的那一項，因為被重複太多次，變成帳單上最大的一塊。", "note": "與 c7 一致。"},
+      {"text": "OpenHands 把所有歷史對話與環境回饋每一回合原封不動往後傳（append-only）", "verdict": "完全支持", "card_quote": "所有歷史對話與環境回饋，每一回合都原封不動往後傳。這個「只增不減」（append-only）的設計", "note": "c3 原文。"},
+      {"text": "cache read＝每一輪重新讀取已快取的歷史，四類 token 裡單價最便宜的一種", "verdict": "完全支持", "card_quote": "**Token 分四類**：output、non-cached input、cache creation（新內容寫進快取），以及 cache read（每一輪重新讀取已快取的歷史，單價最便宜的一種）。", "note": "c4 原文。"},
+      {"text": "假設的例子：回顧一個字 1 元、寫一個字 80 元；重看 15 萬字歷史 15 萬元，只寫 500 字程式碼 4 萬元", "verdict": "完全支持", "card_quote": "假設「回顧一個字」1 元、「寫一個字」80 元。模型每一輪都要重看前面累積的 15 萬字歷史，回顧就花 15 萬元；這一輪只寫了 500 字程式碼，寫作成本 4 萬元。", "note": "部落格舉例已標「假設的例子」；數字重算一致。"},
+      {"text": "滾雪球：回合數線性成長、每回合重讀歷史也線性成長，累積 input 二次方成長", "verdict": "完全支持", "card_quote": "回合數線性成長，每回合要重讀的歷史也線性成長，所以累積的 input 是二次方成長。", "note": "部落格推論以作者口吻直述，無驗證語氣，強度與卡同。"}
+    ], "errors": []},
+    {"block": "第 4 張", "atoms": [
+      {"text": "單一軌跡（astropy-7336）逐回合成本不是平順上升", "verdict": "完全支持", "card_quote": "把單一軌跡（astropy-7336）的成本畫成逐回合時間序列（原論文 Figure 9），它不是平順上升的曲線", "note": "單一軌跡範圍已寫明。"},
+      {"text": "一條基線加幾根尖峰；基線＝cache read，隨 context 累積穩定變大", "verdict": "完全支持", "card_quote": "而是一條穩定上升的基線加上幾根很高的尖峰。基線是 cache read，隨 context 累積而穩定變大", "note": "逐字對應。"},
+      {"text": "尖峰＝引入全新內容的動作：讀進大檔案、建立新檔、跑測試噴出大量 error log、最後的總結", "verdict": "完全支持", "card_quote": "尖峰則對應到**引入全新內容**的動作：讀進一個大檔案、建立新檔、跑測試噴出一大坨 error log、最後的總結。", "note": "四項皆在卡上。"},
+      {"text": "input 吃重的回合來自工具回傳的新內容；output 吃重的回合來自 agent 自己的推理與產生腳本", "verdict": "完全支持", "card_quote": "input 吃重的回合來自工具回傳的新內容（查看新檔案、跑測試、清理），output 吃重的回合來自 agent 自己的推理與產生腳本。", "note": "c9 原文。"},
+      {"text": "尖峰綁定在特定動作類型上，所以成本尖峰可以預測，也可以主動迴避（主標「可預測的尖峰」）", "verdict": "完全支持", "card_quote": "也因為尖峰綁定在特定動作類型上，**成本尖峰是可以預測、也可以主動迴避的**。", "note": "部落格推論直述，無驗證語氣。"},
+      {"text": "示意柱狀圖（圖註標明非實測）", "verdict": "完全支持", "card_quote": "它不是平順上升的曲線，而是一條穩定上升的基線加上幾根很高的尖峰。", "note": "放行項 2，圖註已標示意，形狀與文字描述一致。"}
+    ], "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "把 prompt 當記憶體管，別當只能往後寫的日誌", "verdict": "完全支持", "card_quote": "把 prompt 當成需要管理的記憶體，而不是只能往後寫的日誌。", "note": "部落格判斷以作者口吻寫，與卡同強度。"},
+      {"text": "Context 垃圾回收：階段轉換時主動刪掉 Explore 階段 cat、grep 吐出、之後大多沒用的中介回饋", "verdict": "完全支持", "card_quote": "Explore 階段跑的那些 `cat`、`grep` 吐出來的長程式碼與目錄樹，進入 Fix 與 Validate 之後大多沒用了。在階段轉換時主動把這些中介回饋從歷史裡刪掉。", "note": "保留「大多」。"},
+      {"text": "準備動手改 code 時把探勘對話壓成低成本 summary", "verdict": "完全支持", "card_quote": "agent 分析完、準備動手改 code 時，對前面的探勘對話做一次低成本 summary", "note": "省略保留內容的細節，不改變意思。"},
+      {"text": "探索階段：系統提示詞＋問題描述＋10 次 grep 結果＋2 個檔案完整程式碼，約 150k", "verdict": "完全支持", "card_quote": "(系統提示詞) + (問題描述) + (10 次 grep 結果) + (2 個檔案的完整程式碼)", "note": "c12，部落格舉例，圖註標明是設計示意。"},
+      {"text": "轉到修復階段觸發 Context GC 後：系統提示詞＋目標問題總結＋鎖定檔案目標程式碼區段，約 15k", "verdict": "完全支持", "card_quote": "(系統提示詞) + (目標問題總結) + (僅鎖定檔案的目標程式碼區段)", "note": "c12；15k 對 150k 比較對象明確。"},
+      {"text": "省下的是後面每一回合都要再付一次的 cache read", "verdict": "完全支持", "card_quote": "省下來的，就是後面每一回合都要再付一次的 cache read。", "note": "逐字對應。"},
+      {"text": "代價：summary 可能漏掉之後才發現重要的細節，壓縮前最好保留可用工具重新讀回的退路", "verdict": "完全支持", "card_quote": "代價是 summary 可能漏掉之後才發現重要的細節，所以壓縮前最好保留「被丟掉的內容可以用工具重新讀回」的退路。", "note": "c13 原文。"},
+      {"text": "圖註：做法與 150k、15k 是從論文發現推導出的設計示意，不是論文實測", "verdict": "完全支持", "card_quote": "下面三個做法是我從這些發現推導出來的，不是論文提出的方法", "note": "c11#1、c12#1 限定條件已帶出。"}
+    ], "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "16,000 條軌跡全建立在 OpenHands 單線、只增不減框架；樹狀搜尋、RAG 式記憶檢索或多代理協作的 token 累積與快取命中率會完全不同，數字不能直接搬", "verdict": "完全支持", "card_quote": "16,000 條軌跡全部建立在 OpenHands 上，那是單線、append-only 記憶的框架。如果你的系統是樹狀搜尋、RAG 式記憶檢索或多代理協作，token 的累積動態與快取命中率會完全不同，這裡的數字不能直接搬。", "note": "c1#1。"},
+      {"text": "依階段拆成本只以 Claude Sonnet 4.5 為對象", "verdict": "完全支持", "card_quote": "依階段的成本拆解只以 Claude Sonnet 4.5 為對象", "note": "c1#2。"},
+      {"text": "SWE-bench 是純 Python；換成 Java、C++ 或需瀏覽器渲染的前端任務，工具回饋與 error log 更大，成本動態只會比論文呈現的更極端", "verdict": "完全支持", "card_quote": "**SWE-bench 是純 Python**。Python 的單元測試跑得快、環境也輕。換成 Java、C++ 這種編譯繁重的語言，或需要瀏覽器渲染的前端任務，工具回饋的時間與 error log 的體積都會更大，成本動態只會比論文呈現的更極端。", "note": "部落格推論直述，強度與卡同。"}
+    ], "errors": []},
+    {"block": "第 7 張", "atoms": [
+      {"text": "AI 寫 code 的錢花在每一輪重讀的歷史上", "verdict": "完全支持", "card_quote": "**帳單的主角是 cache read，不是 output**。", "note": "第 6 張已有範圍限定。"},
+      {"text": "大頭是 input 不是 output；在 OpenHands 上跑 SWE-bench，input 對 output 是 153.85 比 1", "verdict": "完全支持", "card_quote": "在 OpenHands 上跑 SWE-bench 的 coding agent，成本幾乎完全由 input token 驅動，input 與 output 比例是 153.85 比 1", "note": "範圍已寫明。"},
+      {"text": "最便宜的 cache read 變最大塊；append-only 歷史每回合被重讀，累積 input 二次方成長", "verdict": "完全支持", "card_quote": "單價最便宜的那一項，因為被重複太多次，變成帳單上最大的一塊。", "note": "二次方成長見 c6「所以累積的 input 是二次方成長」。"},
+      {"text": "把 context 當記憶體管：階段轉換時刪掉用完的 cat、grep 輸出，探勘對話壓成 summary，並留好讀回的退路", "verdict": "完全支持", "card_quote": "在階段轉換時主動把這些中介回饋從歷史裡刪掉。", "note": "「用完的」對應「之後大多沒用了」，略簡化；推導設計的限定條件在第 5 張。"}
+    ], "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "AI coding agent 的帳單大頭不是它寫的 code，而是每一輪重讀的歷史", "verdict": "完全支持", "card_quote": "**帳單的主角是 cache read，不是 output**。", "note": "hook，下一行即以研究範圍限定。"},
+      {"text": "一份研究拆了 16,000 條 SWE-bench 軌跡（8 款模型、OpenHands 框架）", "verdict": "完全支持", "card_quote": "500 × 8 × 4 就是 16,000 條軌跡。", "note": "c2。"},
+      {"text": "input 對 output token 比例 153.85 比 1", "verdict": "完全支持", "card_quote": "agentic 任務的 input 與 output 比例是 153.85 比 1。", "note": "比較對象明確。"},
+      {"text": "output 單價約是 cache read 的 80 倍，帳單主角卻是 cache read", "verdict": "完全支持", "card_quote": "單價上 output token 大約是 cache read 的 **80 倍**", "note": "c1。"},
+      {"text": "原因是滾雪球；OpenHands 每回合原封不動往後傳歷史；回合數與重讀歷史線性成長，累積 input 二次方成長", "verdict": "完全支持", "card_quote": "每一回合的工具回饋、每一次程式碼變更，都疊進下一輪的 prompt。回合數線性成長，每回合要重讀的歷史也線性成長，所以累積的 input 是二次方成長。", "note": "c3＋c6，部落格推論直述無驗證語氣。"},
+      {"text": "逐回合看帳單，是一條穩定上升的基線加上幾根尖峰（未寫明是單一軌跡 astropy-7336）", "verdict": "部分支持", "card_quote": "把單一軌跡（astropy-7336）的成本畫成逐回合時間序列（原論文 Figure 9），它不是平順上升的曲線，而是一條穩定上升的基線加上幾根很高的尖峰。", "note": "卡上這是單一軌跡的觀察，Threads 正文接在 16,000 條軌跡之後未標單一軌跡，讀起來像全體軌跡的普遍型態。"},
+      {"text": "尖峰：讀進大檔案、建立新檔、跑測試噴出一大坨 error log、最後的總結", "verdict": "完全支持", "card_quote": "讀進一個大檔案、建立新檔、跑測試噴出一大坨 error log、最後的總結。", "note": "逐字對應。"},
+      {"text": "尖峰綁在特定動作上，所以可以預測，也可以主動迴避", "verdict": "完全支持", "card_quote": "也因為尖峰綁定在特定動作類型上，**成本尖峰是可以預測、也可以主動迴避的**。", "note": "c10。"},
+      {"text": "對應的防禦是 Context 垃圾回收：把 prompt 當記憶體管，不當只能往後寫的日誌", "verdict": "完全支持", "card_quote": "把 prompt 當成需要管理的記憶體，而不是只能往後寫的日誌。", "note": "推導設計的限定條件在最後一則回覆。"},
+      {"text": "結尾提問：你的 agent 現在會清 context 嗎？", "verdict": "完全支持", "card_quote": "", "note": "反差提問屬呈現層，無事實主張。"}
+    ], "errors": ["範圍被放大"]},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "在 OpenHands 上跑 SWE-bench，coding agent 帳單主角是每一輪重讀的歷史（cache read），不是 output", "verdict": "完全支持", "card_quote": "**帳單的主角是 cache read，不是 output**。", "note": "範圍已寫明。"},
+      {"text": "16,000 條軌跡全在 OpenHands 單線 append-only 框架；樹狀搜尋、RAG 式記憶檢索或多代理協作數字不能直接搬", "verdict": "完全支持", "card_quote": "16,000 條軌跡全部建立在 OpenHands 上，那是單線、append-only 記憶的框架。", "note": "c1#1。"},
+      {"text": "依階段的成本拆解只以 Claude Sonnet 4.5 為對象", "verdict": "完全支持", "card_quote": "依階段的成本拆解只以 Claude Sonnet 4.5 為對象", "note": "c1#2。"},
+      {"text": "Context 垃圾回收是從論文發現推導的設計，不是論文提出或實測的方法；代價是 summary 可能漏掉之後才發現重要的細節", "verdict": "完全支持", "card_quote": "這是 blog 作者從論文發現推導出的設計，不是論文提出或實測的方法", "note": "c11#1 與 c13。"}
+    ], "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "Coding agent 的 token 花在哪？最便宜的 cache read 竟是帳單最大塊", "verdict": "完全支持", "card_quote": "單價最便宜的那一項，因為被重複太多次，變成帳單上最大的一塊。", "note": "限定條件在輪播第 6 張。"},
+      {"text": "各張標題列表（為什麼、尖峰、防禦、冷靜濾鏡）", "verdict": "完全支持", "card_quote": "也因為尖峰綁定在特定動作類型上，**成本尖峰是可以預測、也可以主動迴避的**。", "note": "與輪播主標相同，已逐張核對。"},
+      {"text": "收藏 CTA 與留言提問", "verdict": "完全支持", "card_quote": "", "note": "結構與呈現層提問，非事實主張。"}
+    ], "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 2 張", "expression": "round(153.85)", "result": "154（格子示意 1 對約 154 自洽）"},
+    {"block": "第 3 張", "expression": "500*80 ; 150000*1", "result": "40000 ; 150000（4 萬元與 15 萬元自洽）"},
+    {"block": "第 3 張", "expression": "150000/40000", "result": "3.75（回顧成本較大，與「最大塊」方向一致）"},
+    {"block": "第 5 張", "expression": "15/150", "result": "0.1（15k 為 150k 的十分之一）"}
+  ],
+  "gaps": [
+    {"description": "Threads 正文描述「一條穩定上升的基線加上幾根尖峰」時，沒有交代這是單一軌跡（astropy-7336）的觀察；輪播第 4 張有寫，但 Threads 正文文字本身未限定。", "card_quote": "把單一軌跡（astropy-7336）的成本畫成逐回合時間序列（原論文 Figure 9）"}
+  ]
+}

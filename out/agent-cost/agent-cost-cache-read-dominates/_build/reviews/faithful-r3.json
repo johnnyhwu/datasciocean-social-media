@@ -1,0 +1,21 @@
+{
+  "post": "agent-cost-cache-read-dominates",
+  "blocks": [
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {"text": "主標：搬回你的系統前，先看 3 個前提", "verdict": "完全支持", "card_quote": "16,000 條軌跡全部建立在 OpenHands 上…這裡的數字不能直接搬。", "note": "框架句，三個前提分別對應 c1#1、c1#2、c14，未新增事實。"},
+        {"text": "濾鏡一標題：只測了單線、只增不減的 agent", "verdict": "完全支持", "card_quote": "16,000 條軌跡全建立在 OpenHands 這種單線、append-only 記憶的框架上", "note": "「只增不減」即 c3 對 append-only 的譯名。"},
+        {"text": "16,000 條軌跡全建立在 OpenHands 上；換成樹狀搜尋、RAG 式記憶檢索或多代理協作，token 怎麼累積、快取命中多少都會完全不同，數字不能直接搬。", "verdict": "完全支持", "card_quote": "16,000 條軌跡全建立在 OpenHands 這種單線、append-only 記憶的框架上；樹狀搜尋、RAG 式記憶檢索或多代理協作的 token 累積與快取命中率會完全不同，數字不能直接搬", "note": "c1#1 限定條件完整帶出。"},
+        {"text": "濾鏡二標題：依階段拆成本，只看了一個模型", "verdict": "完全支持", "card_quote": "依階段的成本拆解只以 Claude Sonnet 4.5 為對象", "note": ""},
+        {"text": "把軌跡切成階段看成本的部分，只以 Claude Sonnet 4.5 為對象。", "verdict": "完全支持", "card_quote": "研究團隊以 Claude Sonnet 4.5 為對象，把軌跡切成五個階段", "note": "c1#2 限定條件。"},
+        {"text": "濾鏡三標題：SWE-bench 是純 Python", "verdict": "完全支持", "card_quote": "SWE-bench 是純 Python，單元測試跑得快、環境也輕", "note": "c14 為部落格推論，以作者口吻寫屬允許範圍。"},
+        {"text": "換成 Java、C++ 這種編譯繁重的語言，或要瀏覽器渲染的前端任務，工具回饋與 error log 都會更大", "verdict": "部分支持", "card_quote": "換成 Java、C++ 這種編譯繁重的語言或需要瀏覽器渲染的前端任務，工具回饋的時間與 error log 體積都會更大", "note": "卡上說變大的是「工具回饋的時間」與「error log 體積」；貼文刪掉「的時間」「體積」，「工具回饋…更大」讀起來成了工具回饋的量變大，與卡的「時間」意思不同。"},
+        {"text": "成本動態只會比論文呈現的更極端。", "verdict": "完全支持", "card_quote": "成本動態只會比論文呈現的更極端", "note": ""}
+      ],
+      "errors": ["措辭與卡不同"]
+    }
+  ],
+  "recalculations": [],
+  "gaps": []
+}

@@ -1,0 +1,125 @@
+{
+  "post": "agent-cost-cache-read-dominates",
+  "skim": {
+    "conclusion": "AI coding agent 的帳單大頭不是它寫出來的 code（output），而是每一輪都重讀一次的歷史（cache read）；它單價最便宜，但因為每輪重讀而變成最大塊。對策是把 prompt／context 當記憶體管理，不要一路往後寫。",
+    "citations": [
+      {"quote": "AI 幫你寫 code，最貴的卻不是寫 code"},
+      {"quote": "16,000 條 SWE-bench 軌跡拆帳：帳單主角是每一輪都重讀一次的歷史，而且它是單價最便宜的那種 token。"},
+      {"quote": "最便宜的 token，因為每輪重讀變成最大塊"},
+      {"quote": "把 prompt 當記憶體管，別當只能往後寫的日誌"},
+      {"quote": "花在每一輪重讀的歷史上"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "AI coding agent 的 token 成本主角是每一輪重讀的歷史（cache read），不是它寫出的 code（output）；成本幾乎完全由 input 驅動。",
+      "citations": [
+        {"quote": "帳單主角是每一輪都重讀一次的歷史，而且它是單價最便宜的那種 token。"},
+        {"quote": "成本幾乎完全由 input 驅動：模型讀進去的，遠多於它寫出來的。"},
+        {"quote": "花在每一輪重讀的歷史上"}
+      ]
+    },
+    "mechanism": {
+      "answer": "OpenHands 把所有歷史對話與環境回饋每回合原封不動往後傳（append-only），模型每輪都要重看累積的歷史；回合數與每回合要重讀的歷史都線性成長，累積 input 變成二次方成長。所以單價雖便宜（output 約是它的 80 倍），量大到成為最大塊。",
+      "citations": [
+        {"quote": "OpenHands 把所有歷史對話與環境回饋，每一回合原封不動往後傳（只增不減，append-only），模型每一輪都要重看一次累積的歷史。"},
+        {"quote": "滾雪球：回合數線性成長，每回合要重讀的歷史也線性成長，累積的 input 是二次方成長。"},
+        {"quote": "單價高：約是 cache read 的 80 倍"}
+      ]
+    },
+    "evidence": {
+      "answer": "研究讓 8 款前沿模型用 OpenHands 跑 SWE-bench Verified 500 個任務、每題 4 次，共 16,000 條軌跡，逐回合換算美元；agentic coding 的 token 約是單輪程式推理的 3500 倍、多輪程式對話的 1200 倍；input 對 output 比例 153.85:1；單一軌跡 astropy-7336 的逐回合成本是基線加尖峰（圖為示意）。",
+      "citations": [
+        {"quote": "研究讓 8 款前沿模型用 OpenHands 框架，跑 SWE-bench Verified 的 500 個 GitHub 任務，每題 4 次，共 16,000 條軌跡，逐回合把 token 換算成美元。"},
+        {"quote": "153.85 : 1"},
+        {"quote": "約 3500 倍｜單輪程式推理：丟一題、回一個答案"},
+        {"quote": "把單一軌跡（astropy-7336）的成本逐回合畫出來，不是平順上升的曲線。"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "cache read", "blocks_core": false, "note": "第 1 張以括號附在「每一輪重讀的歷史（cache read）」後，第 3 張有正式定義；但「為什麼重讀的歷史會被快取、所以便宜」沒解釋，讀者只能接受它便宜。"},
+    {"term": "軌跡（SWE-bench 軌跡）", "blocks_core": false, "note": "第 1 張副標首次出現，沒說是「agent 跑一題的完整過程紀錄」；第 2 張補充可推敲出是一次執行。"},
+    {"term": "SWE-bench / SWE-bench Verified", "blocks_core": false, "note": "第 2 張說是「500 個 GitHub 任務」，第 6 張說是純 Python，夠用。"},
+    {"term": "OpenHands", "blocks_core": false, "note": "只稱為「框架」，沒說是開源 coding agent 框架；不影響主軸。"},
+    {"term": "agentic coding", "blocks_core": false, "note": "第 2 張比例標題，未定義，但與主標的「agent 寫 code」可對上。"},
+    {"term": "研究分的四類 token", "blocks_core": false, "note": "第 3 張提到四類，但沒列出是哪四類。"},
+    {"term": "astropy-7336", "blocks_core": false, "note": "第 4 張補充，未說明是 SWE-bench 裡的一個任務編號。"},
+    {"term": "Explore 階段 / 探索階段 / 修復階段", "blocks_core": false, "note": "第 5 張首次出現「階段」，前面沒說 agent 的軌跡會分成探索、修復等階段；第 6 張又提「依階段拆成本」。"},
+    {"term": "Context GC", "blocks_core": false, "note": "第 5 張圖上縮寫，副標有「Context 垃圾回收」可對上，但 GC 縮寫沒直接對應說明。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "第 3 張的假設例子裡，這一輪「回顧」和「寫作」各花多少錢？",
+      "answer": "回顧（重看 15 萬字歷史）15 萬元；寫作（寫 500 字程式碼）4 萬元。",
+      "citations": [
+        {"quote": "這一輪重看前面累積的 15 萬字歷史｜15 萬元"},
+        {"quote": "這一輪只寫了 500 字程式碼｜4 萬元"}
+      ]
+    },
+    {
+      "q": "貼文提出的 Context 垃圾回收，先在什麼時候做什麼、再在什麼時候做什麼？",
+      "answer": "先在階段轉換時，主動刪掉 Explore 階段 cat、grep 吐出、之後大多沒用的中介回饋；再在準備動手改 code 時，把探勘對話壓成低成本 summary。（註：兩個時間點是否同一時刻，讀起來有點模糊。）",
+      "citations": [
+        {"quote": "Context 垃圾回收：階段轉換時，主動刪掉 Explore 階段 cat、grep 吐出、之後大多沒用的中介回饋；準備動手改 code 時，把探勘對話壓成低成本 summary。"}
+      ]
+    },
+    {
+      "q": "第 4 張圖上的黃色柱、紅色部分、紅色編號 1～4 各代表什麼？",
+      "answer": "黃色柱＝基線 cache read，隨 context 累積穩定變大；紅色部分＝尖峰，引入全新內容的動作；編號 1～4 分別是讀進大檔案、建立新檔、跑測試噴出大量 error log、最後的總結。",
+      "citations": [
+        {"quote": "基線＝cache read，隨 context 累積穩定變大"},
+        {"quote": "尖峰＝引入全新內容的動作"},
+        {"quote": "讀進大檔案"},
+        {"quote": "建立新檔"},
+        {"quote": "跑測試噴出大量 error log"},
+        {"quote": "最後的總結"}
+      ]
+    },
+    {
+      "q": "第 2 張的格子圖裡，一格綠色和一格紅色各代表什麼？",
+      "answer": "綠色 1 格代表 output，紅色格代表 input；1 格綠色對上約 154 格紅色，即 input 對 output 的 153.85:1 比例（示意）。",
+      "citations": [
+        {"quote": "格子是示意：1 格綠色 output，對上約 154 格紅色 input"}
+      ]
+    },
+    {
+      "q": "這項研究是哪一所大學或哪一家公司做的？",
+      "answer": "貼文沒寫",
+      "citations": [
+        {"quote": "研究讓 8 款前沿模型用 OpenHands 框架，跑 SWE-bench Verified 的 500 個 GitHub 任務"},
+        {"quote": "來源：AI Coding Agent 把錢花在哪？16,000 條 SWE-bench 軌跡的 Token 成本拆解"}
+      ]
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有。封面說最貴的不是寫 code，第 2～3 張用 input:output 比例和假設例子兌現，第 7 張收尾一致。",
+    "unclear_slides": [
+      "第 4 張：input 吃重／output 吃重兩行沒有對到圖上 1～4 哪幾根尖峰；尖峰柱子底部的橘色和其他黃色柱色差也沒說明。",
+      "第 5 張：「探索階段／修復階段」前面沒鋪墊；150k、15k 沒寫單位（token？）。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "以為貴在 output，實際帳單主角是單價只有 output 八十分之一、卻被重讀太多次的 cache read。", "quote": "單價最便宜，卻被重讀太多次", "no_takeaway": false},
+    {"slide": 2, "takeaway": "agent 寫 code 的 token 用量比一問一答大三個數量級，而且幾乎全是 input，所以省錢要從 input 下手。", "quote": "成本幾乎完全由 input 驅動：模型讀進去的，遠多於它寫出來的。", "no_takeaway": false},
+    {"slide": 3, "takeaway": "就算重讀單價只有寫作的 1/80，重讀量夠大時一輪的重讀費（15 萬）仍遠超寫作費（4 萬），而且會隨回合二次方滾大。", "quote": "滾雪球：回合數線性成長，每回合要重讀的歷史也線性成長，累積的 input 是二次方成長。", "no_takeaway": false},
+    {"slide": 4, "takeaway": "成本尖峰出在讀大檔、建檔、跑測試、總結這些特定動作上，所以能預測、能事先避開。", "quote": "尖峰綁定在特定動作類型上，所以成本尖峰可以預測，也可以主動迴避。", "no_takeaway": false},
+    {"slide": 5, "takeaway": "換階段時把用完的探索結果清掉、壓成 summary，context 可從約 150k 降到約 15k，後面每回合重讀都更省（設計示意，非論文實測）。", "quote": "省下的，是後面每一回合都要再付一次的 cache read", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 2, "quote": "agent 寫 code 吃的 token，約是一問一答的 3500 倍", "why": "主標講用量倍數，結論框卻講 input 驅動，兩件事在同一張；讀者要自己把 3500 倍與 153.85:1 連起來。可接受但稍跳。"},
+    {"slide": 3, "quote": "cache read＝每一輪重新讀取已快取的歷史，研究分的四類 token 裡單價最便宜的一種", "why": "「已快取」為什麼就便宜沒解釋；「四類 token」是哪四類前面沒有講。不影響主軸。"},
+    {"slide": 4, "quote": "input 吃重的回合｜工具回傳的新內容 / output 吃重的回合｜agent 自己的推理與產生腳本", "why": "沒對應到圖上 1～4 哪一根尖峰；讀者不知道哪個尖峰屬於 input 吃重、哪個屬於 output 吃重。"},
+    {"slide": 4, "quote": "把單一軌跡（astropy-7336）的成本逐回合畫出來", "why": "第 4 張的 astropy-7336，前面沒有講是什麼（任務編號）。"},
+    {"slide": 5, "quote": "轉到修復階段、觸發 Context GC 後", "why": "第 5 張的「探索階段／修復階段」，前面沒有講 agent 的工作會分階段。"},
+    {"slide": 5, "quote": "約 150k", "why": "150k、15k 沒有單位，讀者猜是 token。"},
+    {"slide": 5, "quote": "把 prompt 當記憶體管", "why": "第 5 張主標用 prompt，第 7 張帶走句用 context，同一件事兩種說法，可能讓人以為是不同東西。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "左右卡的橫條是裝飾示意，沒有刻度；但對照很清楚：左一短條 vs 右多條堆疊，一眼看得出右邊是主角。"},
+    {"slide": 2, "can_state_claim": true, "issue": "格子圖清楚：1 綠格 vs 大片紅格，數得出約 154 格，主標的 3500 倍則由上方兩張數字卡支撐。小問題：主標說 3500 倍，但頁面最大的圖畫的是 153.85:1，圖支撐的是結論框而不是主標。"},
+    {"slide": 3, "can_state_claim": true, "issue": "成對橫條比例正確（15 萬 vs 4 萬，軸從 0 起），一眼看得出重讀那條比較長。圖只畫單一回合，主標「每輪重讀變成最大塊」的『滾雪球』要靠結論框文字。"},
+    {"slide": 4, "can_state_claim": true, "issue": "基線＋4 根尖峰的形狀清楚，標了示意圖。無 Y 軸與單位（已聲明示意）。尖峰柱子底部是較亮的橘色，和一般黃色柱看起來不同色，圖例沒說明；input／output 吃重兩行沒對到具體尖峰。"},
+    {"slide": 5, "can_state_claim": true, "issue": "150k vs 15k 兩條長度差距明顯，看得出壓縮效果；缺單位（token？），且是設計示意非實測（頁尾有標）。"}
+  ]
+}

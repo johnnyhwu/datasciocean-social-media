@@ -1,0 +1,37 @@
+{
+  "post": "agent-cost-high-spend-failure-signal",
+  "blocks": [
+    {
+      "block": "第 3 張（含圖註）",
+      "atoms": [
+        {"text": "主標：多燒的 token 不加分：成功率在中等花費就到高點", "verdict": "完全支持", "card_quote": "成功率在中等成本那組達到高點，之後在最貴的兩組停滯、甚至往下掉", "note": "「不加分」對應停滯或下降，未說成一定下降。"},
+        {"text": "研究讓 8 款主流模型在 OpenHands 上跑 SWE-bench Verified 的 500 題、每題 4 次", "verdict": "完全支持", "card_quote": "這項研究讓 8 款前沿模型…在 SWE-bench Verified 的 500 個人類專家篩過的開源 GitHub 任務上，用 OpenHands 框架執行；每個模型每題跑 4 次", "note": "「主流」對「前沿」為同義改寫，不影響事實。"},
+        {"text": "同一題的 4 次執行依 token 消耗由低到高排成四組，比較各組的成功率", "verdict": "完全支持", "card_quote": "把同一題的 4 次執行依 token 消耗由低到高分成四組（MinCost、LowerCost、UpperCost、MaxCost）比較成功率", "note": ""},
+        {"text": "四組標籤：最便宜 MinCost／偏低 LowerCost／偏高 UpperCost／最貴 MaxCost；橫軸花費由低到高、縱軸成功率", "verdict": "完全支持", "card_quote": "依 token 消耗由低到高分成四組（MinCost、LowerCost、UpperCost、MaxCost）", "note": "圖上高點畫在 LowerCost，與卡「之後在 UpperCost 與 MaxCost 停滯」一致；點高低已標示意，放行。"},
+        {"text": "成功率在中等成本那組達到高點；之後停滯，甚至往下掉", "verdict": "完全支持", "card_quote": "成功率在中等成本那組達到高點，之後在最貴的兩組停滯、甚至往下掉", "note": ""},
+        {"text": "花到中等之後，再多燒 token 也買不到成功率。", "verdict": "完全支持", "card_quote": "之後在最貴的兩組停滯、甚至往下掉", "note": "以停滯／下降改寫為「買不到」，未說成必然下降。"},
+        {"text": "推論期算力超過某個點效果反而反轉，這叫 inverse test-time scaling。", "verdict": "完全支持", "card_quote": "推論期投入的算力超過某個點之後效果反轉，這種現象被稱為 inverse test-time scaling", "note": "c6 背景說明，僅作名詞定義。"},
+        {"text": "圖註：示意：點的高低不是實測值；成功率用混合效應迴歸比較", "verdict": "完全支持", "card_quote": "各組成功率是用混合效應迴歸（控制題目與模型）比較的", "note": "c1#1 限定條件帶出；「控制題目與模型」省略不改變意思。"}
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {"text": "主標：讓 AI 自己估價？幾乎所有模型都估太低", "verdict": "完全支持", "card_quote": "幾乎所有模型都穩定地估太低", "note": "agent-cost-upfront-quote-unreliable:c1／c11。"},
+        {"text": "研究把同一個 agent 換成估價員：可以 grep、find、cat、跑現有測試，不能改 code，最後回傳預估的 token 數", "verdict": "完全支持", "card_quote": "把同一個 agent 換成估價員角色：允許用 grep、find 摸專案結構、用 cat 讀檔、跑現有單元測試；禁止修改 source code…最後呼叫 finish 回傳 JSON，包含預估的 input / output / total token", "note": "省略其他輸出欄位與禁止項，未扭曲。"},
+        {"text": "預測和實際的皮爾森相關（只看趨勢、不看絕對值），最佳也只有 0.39", "verdict": "完全支持", "card_quote": "預測值與實際值的皮爾森相關最佳也只有 Sonnet 4.5 output token 預測的 0.39", "note": "括號說明出自名詞補充「只看趨勢是否一致，不看絕對值是否相等」。"},
+        {"text": "圖註：0.39 是 Sonnet 4.5 預測 output token 的成績", "verdict": "完全支持", "card_quote": "最佳也只有 Sonnet 4.5 output token 預測的 0.39", "note": ""},
+        {"text": "表：探索 讀 2 個相關檔案 → 讀十幾個檔案，其中一半無關", "verdict": "完全支持", "card_quote": "探索 | 讀 2 個相關檔案 | 讀十幾個檔案，其中一半無關", "note": "表頭「部落格示意」放行。"},
+        {"text": "表：修改 一次改對 → 改了又改，卡在自己寫出的 bug", "verdict": "完全支持", "card_quote": "修改 | 一次改對 | 改了又改，中間卡在自己寫出的 bug", "note": ""},
+        {"text": "表：驗證 測試一次通過 → 反覆跑測試，吃進大量 error log", "verdict": "完全支持", "card_quote": "驗證 | 測試一次通過 | 反覆跑測試，吃進大量 error log", "note": ""},
+        {"text": "表：收尾 乾淨結束 → 可能根本沒收斂，燒到上限為止", "verdict": "完全支持", "card_quote": "收尾 | 乾淨結束 | 可能根本沒收斂，燒到上限為止", "note": ""},
+        {"text": "它不缺算術能力，缺的是預測自己等一下會犯錯、會困惑、會鬼打牆的能力。", "verdict": "完全支持", "card_quote": "模型缺的不是算術能力，而是預測自己未來會犯錯、會困惑、會鬼打牆的能力", "note": "c12 部落格推論，以作者口吻寫允許。"},
+        {"text": "也不是 prompt 寫不好：拿掉專家示範再試（Sonnet 4.5 與 GPT-5.2），低估依然明顯。", "verdict": "完全支持", "card_quote": "低估不是 prompt 寫不好造成的：論文另外試了拿掉專家示範的版本（Sonnet 4.5 與 GPT-5.2），低估依然明顯", "note": ""}
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [],
+  "gaps": []
+}
