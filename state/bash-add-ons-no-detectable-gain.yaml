@@ -1,0 +1,23 @@
+concept: bash-add-ons-no-detectable-gain
+formats:
+  ig_carousel:
+    status: published
+  threads_thread:
+    status: published
+posts:
+- post_id: bash-add-ons-no-detectable-gain:ig_carousel
+  format: ig_carousel
+  series_id: bash-agent
+  url: https://www.instagram.com/p/Dgllr6jEwFB/
+  published_at: 2026-12-06T00:41:57+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []
+- post_id: bash-add-ons-no-detectable-gain:threads_thread
+  format: threads_thread
+  series_id: bash-agent
+  url: https://www.threads.com/@datasciocean/post/Dgll80TE5_J
+  published_at: 2026-12-06T00:43:23+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []

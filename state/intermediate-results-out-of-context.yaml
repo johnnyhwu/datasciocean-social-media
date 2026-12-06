@@ -20,4 +20,5 @@ posts:
   published_at: 2026-12-04T00:23:45+0000
   hook_type: 代價與取捨
   mentions: []
-  backfilled: []
+  backfilled:
+  - bash-add-ons-no-detectable-gain

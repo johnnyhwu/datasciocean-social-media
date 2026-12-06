@@ -34,15 +34,16 @@
 ## 回覆：連結與系列
 
 ```text
-帶走一句：Is Bash All You Need? 在 Bash 上加 typed tools 或自造工具都看不出分數好處；但能排除的只是大於約 2 到 3 pp 的好處。
+Is Bash All You Need? 在 Bash 上加 typed tools 或自造工具都看不出分數好處；但能排除的只是大於約 2 到 3 pp 的好處。
 
 要注意三件事：
 1. token 變多有一個例外：TheAgentCompany／Opus-4.8 的 Bash+Synthesis 比純 Bash 便宜。
 2. 似乎每個任務乘模型只跑一次（blog 的推論），單次執行的隨機性沒有被單獨量化。
 3. 論文沒有報告重複執行同一任務的變異；有做輸出整理的 typed tool 能不能帶來穩定度，論文既沒有支持也沒有反駁。
 
-論文：Is Bash All You Need?（Microsoft、CMU）
 完整拆解：datasciocean.com/paper-intro/is-bash-all-you-need
-同系列：拿掉 60 個專用工具，只給 AI 一個 Bash（尚未發布）
-同系列：讓 500 筆資料進上下文，之後每一輪都在付錢（尚未發布）
+同系列：拿掉 60 個專用工具，只給 AI 一個 Bash
+https://www.threads.com/@datasciocean/post/Dgco7SYgYCS
+同系列：讓 500 筆資料進上下文，之後每一輪都在付錢
+https://www.threads.com/@datasciocean/post/DggaHUTH50G
 ```

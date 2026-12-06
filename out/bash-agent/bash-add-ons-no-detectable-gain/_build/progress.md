@@ -6,6 +6,7 @@
 - 成長實驗：A1、A3、A4、A6（Threads 結尾提問），見 growth/experiments.md。
 
 ## 歷史
+- 2026-12-06 發布（IG Dgllr6jEwFB／Threads Dgll80TE5_J）。發布前 series_links 補兩個網址後 Threads 最後一則 538 字超過 500：只刪不加（刪論文行與「帶走一句：」），程式 A 通過，免重審。
 - 2026-12-01 系列規劃與合併理由見 series/bash-agent/series.md；版型在 series/bash-agent/render_slides.py（共用核心 bento.py，圖上所有字讀 spec rows、file:// 字型、內建程式 B）。
 - 2026-12-01 審查修改：r1：「沒幫上忙」→「分數沒看到好處」；「就不是權限邊界」→「不能單獨當」；卡三補 benchmark 與比較對象；pp 改百分點並定義信賴區間。r2：+24.6 標明是 Bash 對 Tool-only、作者自製工具；圖上拿掉卡上沒有的 95%；Bash+Synthesis 改成「加自造腳本那一格」。
 - 未採用：讀者「348＝174×2 沒鋪墊」「八格沒說哪八格」：小問題、保留；編輯「標題句型太像模板」：部分保留（系列一致）。
