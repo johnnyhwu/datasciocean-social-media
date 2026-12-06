@@ -50,7 +50,13 @@ datasciocean-concept-wiki（Stage 1，submodule：concept-wiki/）
 - 帳號設定、頭像、簡介、發文時段：不在本專案範圍（不做、不提醒）。
 - 英文版：目前只做繁體中文，語言是參數（`lang: zh-TW`）。
 - 限時動態、精選集、置頂、IG 回補：不做（API 不支援，人也不手動做）。
-- **Reels / Threads Video 外掛發布**：本 repo 不新增 `datasciocean-video` submodule，但提供 `publish_reel.py --handoff <handoff.json>` 外掛介面，供根目錄主控代理（`distribute` skill）將外部製作好的 Short MP4 透過 `johnnyhwu/datasciocean-video-staging` 暫存中轉發布至 IG Reels 與 Threads（沿用本 repo 憑證、dry-run / `--confirm` 規則與 `state/*-publish-log.jsonl`）。
+
+## 跨 Repo 外掛介面與 Worktree 環境
+
+- **Reels / Threads Video 外掛發布**：本 repo 不新增 `datasciocean-video` submodule，但正式維護 `.agents/skills/make-social-post/scripts/publish_reel.py --handoff <handoff.json>` 外掛介面，供根目錄主控代理（`distribute` skill）將外部製作好的 Short MP4 透過 `johnnyhwu/datasciocean-video-staging` 暫存中轉發布至 IG Reels 與 Threads（沿用本 repo 憑證、dry-run / `--confirm` 規則與 `state/*-publish-log.jsonl`；契約見根目錄 `docs/contracts.md`）。
+- **Worktree 並發環境**：在 `.worktrees/<task-slug>` 開工時，須先初始化 `concept-wiki/` submodule（`git submodule update --init --remote`），並軟連結主 clone 的 `.env` 與 `.playwright-browsers`（避免重下載 Chromium）；commit 前務必 `rm -f .env .playwright-browsers`。
+- **流量追蹤權責**：本 repo 保留 `insights.py`（憑證不外移）與單平台貼文微調閉環（`growth/`）；跨平台總成效分析與選題決策由根目錄 `analytics` skill 唯讀彙整 `growth/snapshots/`。
+- **文件同步檢查點**：若本 PR 修改 skill、腳本或跨 repo 介面，須於同 PR 同步更新本檔 `AGENTS.md`。
 
 ## 目錄
 
@@ -83,11 +89,9 @@ tests/                                  回歸測試 `test_*.py`（`test_bento.p
 
 為什麼 `config/`、`series/`、`state/` 在根目錄而不在 skill 裡：這些是人會改、會審、會長期累積的資料與設定；`.agents/` 放的是「Agent 怎麼做事」的流程與腳本。
 
-## 目前狀態（各系列進度、網址、待決事項：`docs/status.md`）
+## 目前狀態
 
-- 已發布：系列 `skillopt`、`persona-aware-d2s`、`jev-cascade`、`sag`、`claude-code`、`cerebras-rag`、`llm-as-a-verifier`、`universal-rag`、`prompt-repetition`、`cer`、`ragu`（2026-12-01 完結）、`bash-agent`（2026-12-06 完結），獨立貼文 `decision-transformer-reward-conditioning`、`bradley-terry-pairwise-preference`。模板 hash 與已發布貼文不一致是預期的（已發布的不重渲）。
-- 審查全過、待人 review（2026-12-01，Dark Editorial × Bento，共用渲染核心 `bento.py`）：系列 `tasteful-agent`「AI 的決策品味」3 則（原獨立貼文 `pairwise-eval-swap-order-twice` 併入為第 1 則）；見各 `series/<id>/series.md`、`docs/status.md`。
-- 獨立貼文（沒有系列）：spec 寫 `series: null`，視覺在 `standalone/<觀念 id>/`，發布包在 `out/standalone/`。
+各系列進度、發布網址與待決事項統一記錄於 [`docs/status.md`](docs/status.md) 與 `state.py status`（本檔不重複維護動態進度，避免同步漂移）。獨立貼文（沒有系列）spec 寫 `series: null`，視覺在 `standalone/<觀念 id>/`，發布包在 `out/standalone/`。
 
 ## 工作方式
 
