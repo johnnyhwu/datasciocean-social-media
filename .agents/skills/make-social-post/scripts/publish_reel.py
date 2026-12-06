@@ -123,16 +123,28 @@ def validate_handoff(handoff_path: Path, platforms: set[str]) -> tuple[dict, Pat
     if "ig" in platforms:
         if not data.get("ig_caption"):
             problems.append("缺少 ig_caption")
+        elif vid:
+            import utm as UTM
+            data["ig_caption"] = UTM.tag_text_urls(
+                data["ig_caption"], source="instagram", medium="reel_caption", campaign=vid
+            )
         prev = already_published(IG_LOG, vid)
         if prev:
             problems.append(f"IG Reels 已發布過 {vid}：{prev.get('permalink')}")
     if "threads" in platforms:
+        import utm as UTM
         t_text = data.get("threads_text", "")
+        if t_text and vid:
+            t_text = UTM.tag_text_urls(t_text, source="threads", medium="post", campaign=vid)
+            data["threads_text"] = t_text
         if not t_text:
             problems.append("缺少 threads_text")
         elif len(t_text) > threads_api.TEXT_MAX:
             problems.append(f"threads_text 超過 {threads_api.TEXT_MAX} 字（目前 {len(t_text)}）")
         r_text = data.get("threads_reply_text", "")
+        if r_text and vid:
+            r_text = UTM.tag_text_urls(r_text, source="threads", medium="video_reply", campaign=vid)
+            data["threads_reply_text"] = r_text
         if r_text and len(r_text) > threads_api.TEXT_MAX:
             problems.append(f"threads_reply_text 超過 {threads_api.TEXT_MAX} 字（目前 {len(r_text)}）")
         prev = already_published(THREADS_LOG, vid)
@@ -159,6 +171,13 @@ def main() -> None:
     if "threads" in platforms and not env.get("THREADS_ACCESS_TOKEN"):
         problems.append("缺少 THREADS_ACCESS_TOKEN（請檢查 .env）")
 
+    import utm as UTM
+    utm_urls = sorted(set(
+        UTM.URL_RE.findall(
+            "\n".join(filter(None, [data.get("ig_caption"), data.get("threads_text"), data.get("threads_reply_text")]))
+        )
+    ))
+
     summary = {
         "mode": "CONFIRM" if a.confirm else "DRY-RUN",
         "video_id": data.get("video_id"),
@@ -168,7 +187,8 @@ def main() -> None:
         "staging_repo": a.staging_repo,
         "ig_caption_preview": (data.get("ig_caption") or "")[:160],
         "threads_text_preview": (data.get("threads_text") or "")[:160],
-        "threads_reply_preview": (data.get("threads_reply_text") or "")[:160],
+        "threads_reply_preview": data.get("threads_reply_text") or "",
+        "utm_urls": utm_urls,
         "warnings": warnings,
         "problems": problems,
     }

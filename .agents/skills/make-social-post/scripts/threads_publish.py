@@ -86,6 +86,13 @@ def plan_thread(pack: Path, host: hosting.Host) -> dict:
 
 
 def _finish_plan(d: dict, posts: list[dict], problems: list[str]) -> dict:
+    import utm as UTM
+    campaign = f"{d.get('series') or 'standalone'}-{d['concept']}"
+    for p in posts:
+        medium = "post" if p["kind"].startswith("root") else "reply"
+        p["text"] = UTM.tag_text_urls(p["text"], source="threads", medium=medium, campaign=campaign)
+        if p.get("link_attachment"):
+            p["link_attachment"] = UTM.append_utm(p["link_attachment"], source="threads", medium=medium, campaign=campaign)
     for i, p in enumerate(posts, 1):
         n = threads_len(p["text"])
         if n > TA.TEXT_MAX:

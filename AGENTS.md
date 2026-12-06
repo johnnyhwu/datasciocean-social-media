@@ -53,7 +53,7 @@ datasciocean-concept-wiki（Stage 1，submodule：concept-wiki/）
 
 ## 跨 Repo 外掛介面與 Worktree 環境
 
-- **Reels / Threads Video 外掛發布**：本 repo 不新增 `datasciocean-video` submodule，但正式維護 `.agents/skills/make-social-post/scripts/publish_reel.py --handoff <handoff.json>` 外掛介面，供根目錄主控代理（`distribute` skill）將外部製作好的 Short MP4 透過 `johnnyhwu/datasciocean-video-staging` 暫存中轉發布至 IG Reels 與 Threads（沿用本 repo 憑證、dry-run / `--confirm` 規則與 `state/*-publish-log.jsonl`；契約見根目錄 `docs/contracts.md`）。
+- **Reels / Threads Video 外掛發布與 UTM 歸因**：本 repo 不新增 `datasciocean-video` submodule，但正式維護 `.agents/skills/make-social-post/scripts/publish_reel.py --handoff <handoff.json>` 外掛介面，供根目錄主控代理（`distribute` skill）將外部製作好的 Short MP4 透過 `johnnyhwu/datasciocean-video-staging` 暫存中轉發布至 IG Reels 與 Threads（沿用本 repo 憑證、dry-run / `--confirm` 規則與 `state/*-publish-log.jsonl`；契約見根目錄 `docs/contracts.md`）。`threads_publish.py` 與 `publish_reel.py` 會依根目錄契約 6 自動為文案與連結內的 `datasciocean.com` 網址冪等附加標準 UTM 參數。
 - **Worktree 並發環境**：在 `.worktrees/<task-slug>` 開工時，須先初始化 `concept-wiki/` submodule（`git submodule update --init --remote`），並軟連結主 clone 的 `.env` 與 `.playwright-browsers`（避免重下載 Chromium）；commit 前務必 `rm -f .env .playwright-browsers`。
 - **流量追蹤權責**：本 repo 保留 `insights.py`（憑證不外移）與單平台貼文微調閉環（`growth/`）；跨平台總成效分析與選題決策由根目錄 `analytics` skill 唯讀彙整 `growth/snapshots/`。
 - **文件同步檢查點**：若本 PR 修改 skill、腳本或跨 repo 介面，須於同 PR 同步更新本檔 `AGENTS.md`。
