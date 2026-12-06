@@ -107,9 +107,11 @@ CLAUDE.md 只留「進行中的系列」；已發布完的系列與歷史細節�
 - 貼文不特別寫「blog 認為」「官方文件說」（人，2026-10-29）。
 - **待人決定**：`config/params.yaml` 的 `structure_text_max_chars` 與 `ai_tone_blacklist` 仍是初稿；Threads token 是否補 `threads_delete` 權限（沒有則刪除只能手動）；系列名與標題的取名偏好（memory `feedback_series_naming`）。
 
-## bash-agent「給 Agent 一個 Bash 就夠了？」（審查全過，待人 review）
+## bash-agent「給 Agent 一個 Bash 就夠了？」（2026-12-06 完結）
 
-2026-12-01，3 則（`is-bash-all-you-need` 5 張卡合併成 3 則）：① `bash-vs-typed-tools-results`（7 張；原 2026-11-30 獨立貼文標竿，舊 spec 程式 A 29 個 ERROR、`set_content` 字型沒載入，改為 spec 驅動重做，state 重置待人 review）② `intermediate-results-out-of-context`＋`ptc-batching-vs-reach`（8 張）③ `bash-add-ons-no-detectable-gain`＋`baseline-who-built-it`（8 張；系列讀者測試封面 2 分後重做封面、刪掉與第 1 則重複的基準線頁）。四類審查全過、系列讀者測試存 `out/bash-agent/_series-reader-test.json`，等人 review 後才 `state.py ready`／`members_locked`。版型 `series/bash-agent/render_slides.py`（共用 `bento.py`）。合併理由：`series/bash-agent/series.md`。
+2026-12-01，3 則（`is-bash-all-you-need` 5 張卡合併成 3 則）：① `bash-vs-typed-tools-results`（7 張；原 2026-11-30 獨立貼文標竿，舊 spec 程式 A 29 個 ERROR、`set_content` 字型沒載入，改為 spec 驅動重做，state 重置待人 review）② `intermediate-results-out-of-context`＋`ptc-batching-vs-reach`（8 張）③ `bash-add-ons-no-detectable-gain`＋`baseline-who-built-it`（8 張；系列讀者測試封面 2 分後重做封面、刪掉與第 1 則重複的基準線頁）。四類審查全過、系列讀者測試存 `out/bash-agent/_series-reader-test.json`，人要求發布即接受，`members_locked: true`。版型 `series/bash-agent/render_slides.py`（共用 `bento.py`）。合併理由：`series/bash-agent/series.md`。
+
+已發布：① 2026-12-02 IG https://www.instagram.com/p/DgcopYcgUQp/ ／ Threads https://www.threads.com/@datasciocean/post/Dgco7SYgYCS　② 2026-12-04 IG https://www.instagram.com/p/DggZyMvH9lQ/ ／ Threads https://www.threads.com/@datasciocean/post/DggaHUTH50G　③ 2026-12-06 IG https://www.instagram.com/p/Dgllr6jEwFB/ ／ Threads https://www.threads.com/@datasciocean/post/Dgll80TE5_J。Threads 回補已做。第 3 則發布前 Threads 最後一則補同系列網址後超過 500 字，只刪不加（刪「論文：…（Microsoft、CMU）」行與「帶走一句：」），依 review-loop 免重審。
 
 ## tasteful-agent「AI 的決策品味」（審查全過，待人 review）
 

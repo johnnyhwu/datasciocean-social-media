@@ -4,7 +4,7 @@
 
 ## 第 3 張
 
-- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/worktrees/datasciocean-social-media-bash-and-tasteful-series/out/bash-agent/bash-add-ons-no-detectable-gain/ig/03.png
+- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-bash-3/out/bash-agent/bash-add-ons-no-detectable-gain/ig/03.png
 - 重製圖上的文字（貼文最終文字）：
   - 版型：context
   - 小標籤：成績單
@@ -19,7 +19,7 @@
   - 表列：所以呢｜自造腳本是 shell 加一個持久資料夾，prompt 鼓勵 agent 把常用步驟寫成可重用腳本；這個介面額外加了專屬的 prompt 指示。
 
 ### 原圖 is-bash-all-you-need/table9.png
-- 檔案：/Users/johnnyhwu/Desktop/datasciocean/worktrees/datasciocean-social-media-bash-and-tasteful-series/concept-wiki/wiki/figures/is-bash-all-you-need/table9.png
+- 檔案：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-bash-3/concept-wiki/wiki/figures/is-bash-all-you-need/table9.png
 - blog 圖說原文（不是主張）：表 9 — 各介面兩兩比較的配對分數差，正數代表前者較好，括號內為 95% bootstrap 信賴區間（來源：原始論文 Table 9。）
 - 附這張圖的主張：c6, c7
 
@@ -35,7 +35,7 @@
 
 ## 第 5 張
 
-- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/worktrees/datasciocean-social-media-bash-and-tasteful-series/out/bash-agent/bash-add-ons-no-detectable-gain/ig/05.png
+- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-bash-3/out/bash-agent/bash-add-ons-no-detectable-gain/ig/05.png
 - 重製圖上的文字（貼文最終文字）：
   - 版型：table
   - 小標籤：代價
@@ -49,7 +49,7 @@ token 卻多半變多
   - 表列：卡三內文｜TheAgentCompany 上 Opus-4.8 造了 21 個工具，12 個被再用到；有呼叫自造工具的任務，相對純 Bash 的平均分數差是 −0.6（TheAgentCompany）與 +0.1 個百分點（APEX-Agents），兩個模型合併計算。
 
 ### 原圖 is-bash-all-you-need/table5.png
-- 檔案：/Users/johnnyhwu/Desktop/datasciocean/worktrees/datasciocean-social-media-bash-and-tasteful-series/concept-wiki/wiki/figures/is-bash-all-you-need/table5.png
+- 檔案：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-bash-3/concept-wiki/wiki/figures/is-bash-all-you-need/table5.png
 - blog 圖說原文（不是主張）：表 5 — Bash+Synthesis 相對 Bash 的配對差，依該任務有沒有呼叫自造工具分組，兩個模型合併計算（來源：原始論文 Table 5。）
 - 附這張圖的主張：c11
 

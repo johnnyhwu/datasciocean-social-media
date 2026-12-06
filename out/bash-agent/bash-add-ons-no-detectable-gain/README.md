@@ -5,8 +5,8 @@
 | 系列 | 給 Agent 一個 Bash 就夠了？ |
 | 觀念 | `bash-add-ons-no-detectable-gain`（卡：`concept-wiki/wiki/concepts/bash-add-ons-no-detectable-gain.md`）；併入 `baseline-who-built-it` |
 | hook 樣態 | 反直覺斷言 |
-| IG 輪播 | 未做（8 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 已發布（8 張） |
+| Threads 串文 | 已發布（2 則） |
 
 ## 要看／要發的檔案
 
@@ -23,11 +23,10 @@
 - 程式 B：8/8 張通過（模板版本 `dd251681095a4df1`）
 - 程式 A、批次檢查、忠實者與讀者審查的結果不存在發布包裡（審查產出放暫存，不進 repo）；最後確認時由 Claude 在報告中說明
 
-## 發布前
+## 已發布
 
-- [ ] 人最後確認圖、文字、caption
-- [ ] IG（API）：`ig_publish.py prepare` → push `ig/jpg/` → `preflight` → `publish`（dry-run）→ 人說「發」後 `--confirm`（見 references/publish-flow.md）
-- [ ] Threads（API）：`threads_publish.py publish`（dry-run）→ 人說「發」後 `--confirm`（見 references/publish-flow.md）
+- IG：https://www.instagram.com/p/Dgllr6jEwFB/
+- Threads：https://www.threads.com/@datasciocean/post/Dgll80TE5_J
 
 ## 發布後
 
