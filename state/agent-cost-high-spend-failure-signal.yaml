@@ -1,0 +1,9 @@
+concept: agent-cost-high-spend-failure-signal
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/agent-cost/agent-cost-high-spend-failure-signal
+  threads_thread:
+    status: ready
+    pack: out/agent-cost/agent-cost-high-spend-failure-signal
+posts: []
