@@ -14,7 +14,8 @@ members:
     planned_title: 同一題重跑，AI 帳單可以差 30 倍
     summary: 多花的 token 沒換到更高成功率，人和 AI 也估不準價；改用熔斷與風險分級管預算
 hashtag: CodingAgent
-status: planning
+status: locked
+members_locked: true   # 2026-12-07 人 review 兩則成品後接受系列名、各則標題與 hook（state.py ready --hook-accepted）
 ---
 
 # AI Coding Agent 帳單拆解

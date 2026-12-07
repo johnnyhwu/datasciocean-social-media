@@ -4,5 +4,5 @@
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
 |---|---|---|---|---|---|
-| 1 | `agent-cost-cache-read-dominates` | AI 寫 code 的帳單，大頭不是寫 code | 未做 | 未做 | [README](agent-cost-cache-read-dominates/README.md) |
-| 2 | `agent-cost-high-spend-failure-signal`＋`agent-cost-upfront-quote-unreliable` | 同一題重跑，AI 帳單可以差 30 倍 | 未做 | 未做 | [README](agent-cost-high-spend-failure-signal/README.md) |
+| 1 | `agent-cost-cache-read-dominates` | AI 寫 code 的帳單，大頭不是寫 code | 待發布 | 待發布 | [README](agent-cost-cache-read-dominates/README.md) |
+| 2 | `agent-cost-high-spend-failure-signal`＋`agent-cost-upfront-quote-unreliable` | 同一題重跑，AI 帳單可以差 30 倍 | 待發布 | 待發布 | [README](agent-cost-high-spend-failure-signal/README.md) |

@@ -5,8 +5,8 @@
 | 系列 | AI Coding Agent 帳單拆解 |
 | 觀念 | `agent-cost-high-spend-failure-signal`（卡：`concept-wiki/wiki/concepts/agent-cost-high-spend-failure-signal.md`）；併入 `agent-cost-upfront-quote-unreliable` |
 | hook 樣態 | 數字落差 |
-| IG 輪播 | 未做（10 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 待發布（10 張） |
+| Threads 串文 | 待發布（2 則） |
 
 ## 要看／要發的檔案
 

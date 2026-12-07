@@ -5,8 +5,8 @@
 | 系列 | AI Coding Agent 帳單拆解 |
 | 觀念 | `agent-cost-cache-read-dominates`（卡：`concept-wiki/wiki/concepts/agent-cost-cache-read-dominates.md`） |
 | hook 樣態 | 反直覺斷言 |
-| IG 輪播 | 未做（7 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 待發布（7 張） |
+| Threads 串文 | 待發布（2 則） |
 
 ## 要看／要發的檔案
 
