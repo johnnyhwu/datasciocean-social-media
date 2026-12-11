@@ -120,3 +120,9 @@ CLAUDE.md 只留「進行中的系列」；已發布完的系列與歷史細節�
 ## subagent-fold「該不該拆 Subagent？」（人已接受，三則 ready，待發布）
 
 2026-12-02，3 則（subagent-fold 5 張卡合併成 3 則），發文順序：① `subagent-boundary-lossy-handoff`＋`single-loop-progressive-disclosure`（8 張）② `conway-law-agent-org-chart`＋`subagent-fold-eval-gated-migration`（8 張）③ `judgment-skill-hard-rules-tool-code`（8 張）。版型 `series/subagent-fold/render_slides.py`（Dark Org-Chart Editorial × Bento）。忠實者、讀者、編輯審查全過；系列讀者測試（封面 4／3／4，原順序）後把組織圖那則提前到第 2 則，存 `out/subagent-fold/_series-reader-test.json`。2026-12-02 人 review 成品接受，三則 `state.py ready --hook-accepted`、`members_locked: true`。合併理由：`series/subagent-fold/series.md`。
+
+## agent-cost「AI Coding Agent 帳單拆解」（2026-12-11 起，進行中）
+
+2026-12-06，2 則（`coding-agents-spend-your-money` 3 張卡合併成 2 則）：① `agent-cost-cache-read-dominates`（7 張）② `agent-cost-high-spend-failure-signal`＋`agent-cost-upfront-quote-unreliable`（10 張）。版型 `series/agent-cost/render_slides.py`（Dark Ledger Editorial × Bento）。2026-12-07 人 review 接受，`members_locked: true`。合併理由：`series/agent-cost/series.md`。
+
+已發布：① 2026-12-11 IG https://www.instagram.com/p/DgypKlQgVex/ ／ Threads https://www.threads.com/@datasciocean/post/DgypUwHAYAL。② 待發（系列內一天一則）；發完要跑 Threads 回補，把第 1 則連到第 2 則。
