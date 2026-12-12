@@ -174,6 +174,16 @@ class IGClient:
     def media_info(self, media_id: str) -> dict:
         return self._call("GET", media_id, {"fields": "permalink,timestamp"})
 
+    # ---- 留言（需要 instagram_business_manage_comments；IG 留言裡的網址不能點，只是文字） ----
+    def create_comment(self, media_id: str, message: str) -> str:
+        """在自己的 media 下留一則留言，回傳 comment id。不重試（避免重複留言）。"""
+        return self._call("POST", f"{media_id}/comments", {"message": message}, retry=False)["id"]
+
+    def list_comments(self, media_id: str, limit: int = 50) -> list[dict]:
+        """唯讀：列出 media 底下的留言（id、text、username），給補留言前查重用。"""
+        body = self._call("GET", f"{media_id}/comments", {"fields": "id,text,username", "limit": limit})
+        return list(body.get("data", []))
+
     # ---- token ----
     def refresh_token(self) -> dict:
         """官方：GET graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token。token 需存在滿 24 小時、未過期。"""

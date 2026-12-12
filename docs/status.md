@@ -1,10 +1,10 @@
 # Stage 2 目前狀態（各系列的進度、發布網址、待辦）
 
-CLAUDE.md 只留「進行中的系列」；已發布完的系列與歷史細節放在這裡。
+各系列進度、發布網址與待決事項的唯一記錄處（`AGENTS.md` 不重複維護動態進度）。即時狀態以 `state.py status` 與 `out/README.md` 為準；Reels／Threads Video 的發布紀錄在 `state/*-publish-log.jsonl`（`kind: reel`／`short_video`），成效在 `growth/snapshots/` 的 `videos`。
 
 ## skillopt（已發完）
 
-視覺「等深線」，Threads 用輪播；規劃與決定在 memory `project_skillopt_series_plan`。
+視覺「等深線」，Threads 用輪播；規劃與決定見 `series/skillopt/series.md`。
 1. `skillopt-overview`（19 張，2026-10-12）：IG https://www.instagram.com/p/DeYn1j2oCAP/ 、Threads https://www.threads.com/@datasciocean/post/DeYo4JSIGcl
 2. `skillopt-batch-evidence-minibatch`＋`skillopt-bounded-edit-budget`（雙卡，17 張，2026-10-13）：IG https://www.instagram.com/p/Dea5IgXIBKS/ 、Threads https://www.threads.com/@datasciocean/post/Dea6HxFICya
 3. `skillopt-blind-acceptance-gate`＋`skillopt-epoch-level-control`（雙卡，17 張，2026-10-14）：IG https://www.instagram.com/p/DedaYcgk8zR/ 、Threads https://www.threads.com/@datasciocean/post/Dedbc--IMBp

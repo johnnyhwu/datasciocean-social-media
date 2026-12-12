@@ -59,8 +59,11 @@ def main():
         (d / "state" / "demo-concept.yaml").write_text(
             "concept: demo-concept\nposts:\n- format: ig_carousel\n  series_id: demo\n  url: https://ig/p/1\n  published_at: 2026-11-01T00:00:00+0000\n  hook_type: 讀者疑問\n"
             "- format: threads_thread\n  series_id: demo\n  url: https://th/p/1\n  published_at: 2026-11-01T00:05:00+0000\n  hook_type: 讀者疑問\n", encoding="utf-8")
-        (d / "state" / "ig-publish-log.jsonl").write_text(json.dumps({"concept": "demo-concept", "media_id": "m1"}) + "\n{bad json\n", encoding="utf-8")
-        (d / "state" / "threads-publish-log.jsonl").write_text(json.dumps({"concept": "demo-concept", "root_id": "r1"}) + "\n" + json.dumps({"root_id": "test-no-concept"}) + "\n", encoding="utf-8")
+        (d / "state" / "ig-publish-log.jsonl").write_text(json.dumps({"concept": "demo-concept", "media_id": "m1"}) + "\n{bad json\n"
+            + json.dumps({"kind": "reel", "video_id": "v001-demo", "media_id": "rm1", "permalink": "https://ig/reel/1", "timestamp": "2026-11-05T00:00:00+0000"}) + "\n"
+            + json.dumps({"kind": "reel_comment", "video_id": "v001-demo", "media_id": "rm1", "comment_id": "c9"}) + "\n", encoding="utf-8")
+        (d / "state" / "threads-publish-log.jsonl").write_text(json.dumps({"concept": "demo-concept", "root_id": "r1"}) + "\n" + json.dumps({"root_id": "test-no-concept"}) + "\n"
+            + json.dumps({"kind": "short_video", "video_id": "v001-demo", "media_id": "tv1", "reply_id": "r2", "permalink": "https://th/v/1", "timestamp": "2026-11-05T00:01:00+0000"}) + "\n", encoding="utf-8")
         (d / "growth").mkdir()
         (d / "growth" / "experiments.md").write_text("# x\n\n## 套用紀錄\n\n| 觀念 | 發布日 | actions | 做了什麼 |\n|---|---|---|---|\n| `demo-concept` | 2026-11-01 | A1, A3 | 測試 |\n\n## 判讀紀錄\n\n| 2026-11-21 | x | A9 | 1 | y | z |\n", encoding="utf-8")
         I.ROOT, I.STATE, I.GROWTH, I.SNAP, I.EXPERIMENTS = d, d / "state", d / "growth", d / "growth" / "snapshots", d / "growth" / "experiments.md"
@@ -77,7 +80,17 @@ def main():
         check("發布天數", p["ig_age_days"] == 10.0)
         check("action id 帶進快照（判讀紀錄的 A9 不算）", p["experiments"] == ["A1", "A3"])
         check("沒有觀念的測試發文不列入", I.media_ids()[1] == {"demo-concept": "r1"})
+        # 契約 5：publish_reel.py 發的 Reels＋Threads Video 以 video_id 為 key 進快照
+        vids = snap.get("videos") or []
+        check("Reels＋Threads Video 進快照（以 video_id 為 key、一支一筆）", [v["video_id"] for v in vids] == ["v001-demo"])
+        v = vids[0] if vids else {}
+        check("影片的 IG／Threads 指標與網址", v.get("ig") == {"views": 99, "follows": 1} and v.get("th") == {"views": 1234, "shares": 7}
+              and v.get("ig_url") == "https://ig/reel/1" and v.get("th_url") == "https://th/v/1")
+        check("影片的補留言紀錄帶進快照", v.get("ig_comment_id") == "c9")
+        check("影片不混進 posts（觀念 id）", [p["concept"] for p in snap["posts"]] == ["demo-concept"])
+        check("快照不輸出內部 media id", "rm1" not in json.dumps(vids) and "tv1" not in json.dumps(vids))
         tbl = I.table(json.loads(text))
+        check("表格列出影片", "v001-demo" in tbl)
         check("表格列出貼文與 action", "demo-concept" in tbl and "A1,A3" in tbl)
         # 故意做壞：有 token 樣式但不是已知 token
         bad = {"x": "THAA" + "z" * 30}

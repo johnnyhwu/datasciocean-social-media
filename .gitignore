@@ -1,8 +1,9 @@
 __pycache__/
 .DS_Store
-.venv/
+# 不加結尾斜線：worktree 裡這兩個是指向主 clone 的軟連結（檔案），有斜線就只比對目錄、擋不住軟連結
+.venv
 .uv-cache/
-.playwright-browsers/
+.playwright-browsers
 
 # 憑證：只放在本機，絕不 commit
 .env
