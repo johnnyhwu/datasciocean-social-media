@@ -14,7 +14,7 @@
 4. 複製 `.env.example` 成 `.env`，把 token 貼進 `IG_ACCESS_TOKEN=`。**不要把 token 貼進聊天。** 若 token 取得當下你記得時間，也可填 `IG_TOKEN_REFRESHED_AT`。
 5. 驗證：`uv run python .agents/skills/make-social-post/scripts/ig_publish.py whoami`。成功會印出 username，並把 `IG_USER_ID` 寫進 `.env`。
 
-權限（Instagram Login）：`instagram_business_basic`、`instagram_business_content_publish`。自己的帳號、自己的 App：官方寫 **App Review 不需要，Standard Access 即可**。
+權限（Instagram Login）：`instagram_business_basic`、`instagram_business_content_publish`；Reels 第一則留言（`publish_reel.py`）另需 `instagram_business_manage_comments`（舊名 `instagram_manage_comments`；2026-12-12 以唯讀 `GET /{media-id}/comments` 確認目前 token 有）。自己的帳號、自己的 App：官方寫 **App Review 不需要，Standard Access 即可**。
 
 **還沒驗證**：App 在 Development 模式時，帳號是否要先被加進 App 角色／測試人員，官方沒有講；若 `whoami` 失敗，先查這個。
 

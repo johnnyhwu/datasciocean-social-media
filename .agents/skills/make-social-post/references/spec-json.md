@@ -31,7 +31,7 @@ LLM 只產出這份 JSON；外觀完全由模板決定。範例：`out/skillopt/
 - **視覺**：每則獨立貼文各有自己的一套，放 `standalone/<觀念 id>/`（`standalone.md` front matter 的 `style`、`color`；`philosophy.md`；`templates/`；`sketches/`），不共用（人決定，2026-10-18：Bradley-Terry 要獨立重做、不沿用 Decision Transformer 的「地平線」）。`render.py`、`check_a.py`、`batch_check.py` 在 `series` 為 null 時讀這裡。
 - **沒有系列標籤**：`caption.hashtags` 不放系列專屬標籤；封面沒有系列色帶；Threads 最後一則沒有「同系列」。
 - **最後一張**：可以是帶走張（人決定不連回別則時）；要放「延伸閱讀」就用 `series_map`，寫 `items`（觀念 id 清單，必須是某系列成員且**已發布**，標題由系列檔的 `planned_title` 自動填）、不寫 `current`。
-- 導流行（`caption.nav`）與 Threads 最後一則可省略。**規劃時把「轉折張、延伸閱讀、導流連結、Threads 回覆」打包成一個問題問人，每個選項附發出去的樣子**（2026-10-23：只問「連結要不要放」，人發布後才發現 Threads 輪播下沒有回覆而覺得怪）。沒有文章連結時，**`threads.last` 整個不寫**（只發輪播，人的決定 2026-10-23；`check_a`、`build_package`、`threads_publish` 都支援），不要用只有一句話的回覆湊數。
+- 導流行（`caption.nav`）與 Threads 最後一則可省略。**規劃時把「轉折張、延伸閱讀、導流連結、Threads 回覆」一起決定**（2026-11-10 起由 Claude 決定、不中途問人，`AGENTS.md` 規則 12），**交成品時逐項列出選擇與發出去的樣子**（2026-10-23：只想了「連結要不要放」，人發布後才發現 Threads 輪播下沒有回覆而覺得怪）。沒有文章連結時，**`threads.last` 整個不寫**（只發輪播，人的決定 2026-10-23；`check_a`、`build_package`、`threads_publish` 都支援），不要用只有一句話的回覆湊數。
 
 ## 雙卡貼文（一則 post 併入兩張卡）
 

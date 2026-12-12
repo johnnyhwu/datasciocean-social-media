@@ -13,7 +13,7 @@
 
 `uv run python .agents/skills/make-social-post/scripts/insights.py pull`
 
-寫出 `growth/snapshots/<今天>.json` 並印表（每則的 IG 與 Threads 指標、發布天數、套用的 action；帳號追蹤數）。同一天發兩次就覆寫當天的快照。抓不到（token 過期、網路）就說一聲、跳過，不擋發布。
+寫出 `growth/snapshots/<今天>.json` 並印表（`posts`：每則輪播／串文的 IG 與 Threads 指標、發布天數、套用的 action；`videos`：`publish_reel.py` 發的 IG Reels＋Threads Video，以 `video_id` 為 key，根目錄契約 5；帳號追蹤數）。同一天發兩次就覆寫當天的快照。抓不到（token 過期、網路）就說一聲、跳過，不擋發布。
 
 ## 2. 想（同一次，接著做；約 10 分鐘）
 

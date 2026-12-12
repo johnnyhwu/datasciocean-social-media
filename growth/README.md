@@ -15,7 +15,7 @@
 | `plan.md` | 活的行動清單：每個 action 的假設、證據、狀態、怎麼判斷有效 |
 | `experiments.md` | 每則貼文套用了哪些 action（一行一則）＋每次判讀的結果 |
 | `reports/YYYY-MM-DD-<主題>.md` | 有日期、不改的分析快照；要更新就寫新的一份 |
-| `snapshots/YYYY-MM-DD.json` | `insights.py pull` 抓的原始數字（每則貼文的 IG／Threads 指標、帳號追蹤數），不含任何 token |
+| `snapshots/YYYY-MM-DD.json` | `insights.py pull` 抓的原始數字（`posts` 每則貼文、`videos` 每支 Reels／Threads Video 的指標，帳號追蹤數），不含任何 token |
 
 ## 規則
 
