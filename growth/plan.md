@@ -17,6 +17,6 @@
 | A3 | **IG 最後一張（帶走張）加一行追蹤邀請**（例：「每天拆一篇 AI 論文，追蹤 @datasciocean」），把看完的人變成追蹤者 | IG follows 29 則全 0、profile_visits 0～5（觀察 1） | 模板在帶走張底部加固定一行（結構文字，不涉及卡） | IG follows／profile_visits 連續 3 則 > 0，且追蹤數變化比前 3 則多 | trying（RAGU） |
 | A4 | **IG 縮短到 7～9 張**，讓更多人看完、願意收藏 | 系列讀者測試三次都說 11～15 張太長；IG 看不到完讀率，只能看 saved | 規劃時以 8 張為目標，多的移到 Threads 或砍掉 | IG saved／shares 中位數高於基準 | trying（RAGU） |
 | A5 | **IG 第 2 張（第二封面）放一個讓人想收藏的「可以帶走的做法」**，而不是論文數字 | 收藏多半 0；收藏是 IG 推給非追蹤者的訊號（推論） | 第 2 張改成具體招式或檢查清單 | IG saved、reach | trying（discard-history-relevance-at-the-time） |
-| A6 | **Threads 結尾問一個工程師會想回答的問題**（例：你們的 RAG 也遇過嗎？），多一些回覆 | 回覆多半 1～3 | Threads 正文最後一句 | replies 中位數 > 基準 | todo |
+| A6 | **Threads 結尾問一個工程師會想回答的問題**（例：你們的 RAG 也遇過嗎？），多一些回覆 | 回覆多半 1～3 | Threads 正文最後一句 | replies 中位數 > 基準 | trying（bash-agent 起；agent-cost 兩則都套用） |
 | A7 | **讀者審查的讀者設定改成「懂一點技術的工程師」**（至少 Threads），不再把架構細節砍掉 | 觀察 6 | 改 reader 提示詞或分平台 | 間接：A1、A2 的貼文表現 | decide（人 2026-11-22 照 Claude 建議：先不改；同時改讀者標準會和 A1 混在一起分不出效果。RAGU 前 3 則（A1）判讀完再提一次） |
 | A8 | 發文時段 | 無資料 | — | — | dropped（人 2026-11-22 照 Claude 建議：維持 `CLAUDE.md` 範圍外，不試） |

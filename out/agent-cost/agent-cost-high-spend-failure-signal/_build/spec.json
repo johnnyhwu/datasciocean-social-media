@@ -427,7 +427,7 @@
       ]
     },
     "last": {
-      "text": "帶走一句：coding agent 的成本，同一題重跑可差 30 倍，事前也估不準；與其做精準報價，不如開工前做風險分級、執行中設熔斷。\n\n冷靜看三點：\n・16,000 條軌跡全在 OpenHands 這種單線、append-only 的框架上，數字不能直接搬；各組成功率是用混合效應迴歸（控制題目與模型）比的。\n・熔斷器與兩階段分級是從論文發現推導出的設計，不是論文提出的方法；門檻是起點，要用自己的軌跡校準。\n・估價實驗附了專家示範、每個模型只做 3 次預測，也沒量延遲。\n\n完整拆解：datasciocean.com/paper-intro/coding-agents-spend-your-money\n同系列：AI 寫 code 的帳單，大頭不是寫 code（尚未發布）",
+      "text": "帶走一句：coding agent 的成本，同一題重跑可差 30 倍，事前也估不準；與其做精準報價，不如開工前做風險分級、執行中設熔斷。\n\n冷靜看三點：\n・16,000 條軌跡全在 OpenHands 這種單線、append-only 的框架上，數字不能直接搬；各組成功率是用混合效應迴歸（控制題目與模型）比的。\n・熔斷器與兩階段分級是從論文發現推導出的設計，不是論文提出的方法；門檻是起點，要用自己的軌跡校準。\n・估價實驗附了專家示範、每個模型只做 3 次預測，也沒量延遲。\n\n完整拆解：datasciocean.com/paper-intro/coding-agents-spend-your-money\n同系列：AI 寫 code 的帳單，大頭不是寫 code\nhttps://www.threads.com/@datasciocean/post/DgypUwHAYAL",
       "link": "https://datasciocean.com/paper-intro/coding-agents-spend-your-money/",
       "refs": [
         "c1",
