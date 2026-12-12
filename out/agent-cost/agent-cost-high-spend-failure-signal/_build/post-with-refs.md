@@ -172,7 +172,8 @@
 ・估價實驗附了專家示範、每個模型只做 3 次預測，也沒量延遲。
 
 完整拆解：datasciocean.com/paper-intro/coding-agents-spend-your-money
-同系列：AI 寫 code 的帳單，大頭不是寫 code（尚未發布）
+同系列：AI 寫 code 的帳單，大頭不是寫 code
+https://www.threads.com/@datasciocean/post/DgypUwHAYAL
 引用：c1, c3, c13, agent-cost-upfront-quote-unreliable:c1, agent-cost-upfront-quote-unreliable:c3, agent-cost-upfront-quote-unreliable:c15, agent-cost-upfront-quote-unreliable:c18
 
 ## IG caption

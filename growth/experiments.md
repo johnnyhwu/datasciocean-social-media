@@ -26,7 +26,7 @@
 | `clm-results-tight-budget-not-across-the-board` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 3 則：論文數字怎麼讀（相對值、best-of-three、dev 對 test）、什麼時候該放手給模型；可收藏「讀論文數字先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會換成絕對值 |
 | `discard-history-relevance-at-the-time` | （未發布） | A2, A3, A4, A5, A6 | 跨卡綜述獨立貼文（5 個來源、7 張卡）：Context 爆了怎麼辦；第 2 張放可收藏的五格決策表（A5 首次試）；9 張；Threads 開場「不是全部壓成摘要，而是每一塊各自決定」、結尾問踩過丟錯資料的坑嗎 |
 | `agent-cost-cache-read-dominates` | 2026-12-11 | A2, A3, A4, A6 | 系列 agent-cost 第 1 則：帳單主角是 cache read；7 張；Threads 開場「大頭不是它寫的 code，而是每一輪重讀的歷史」、結尾問會不會清 context |
-| `agent-cost-high-spend-failure-signal` | （未發布） | A2, A3, A6 | 系列 agent-cost 第 2 則（併入 upfront-quote）：同題重跑差 30 倍、估價不準；10 張（超出 A4 目標 1 張）；Threads 開場 30 倍、結尾問預算上限怎麼定 |
+| `agent-cost-high-spend-failure-signal` | 2026-12-12 | A2, A3, A6 | 系列 agent-cost 第 2 則（併入 upfront-quote）：同題重跑差 30 倍、估價不準；10 張（超出 A4 目標 1 張）；Threads 開場 30 倍、結尾問預算上限怎麼定 |
 
 ## 判讀紀錄
 
