@@ -16,6 +16,12 @@
       寫回發布紀錄；狀態改為 published，並重算回補清單。API 發佈（--confirm）成功後會自動呼叫，只有人手動發布時才需要手動執行
   uv run python .agents/skills/make-social-post/scripts/state.py backfill
       重新產生 state/backfill.md（程式產生，不手改；只列 Threads，回補由 threads_publish.py backfill 做）
+  uv run python .agents/skills/make-social-post/scripts/state.py schedule list
+      列出發文排程 state/schedule.yaml（每天 1 則），標出各則現在是 ready、published 還是缺狀態
+  uv run python .agents/skills/make-social-post/scripts/state.py schedule due [--date YYYY-MM-DD]
+      列出到期（日期 ≤ 今天，Asia/Taipei）還沒發布的貼文；沒有就印「今天沒有到期的貼文」
+  uv run python .agents/skills/make-social-post/scripts/state.py schedule add <concept> [--date YYYY-MM-DD]
+      把一則 ready 的貼文排進去；沒給日期就接在最後一天的隔天。併入別則的副卡、已發布、已排過、同一天已有貼文都會拒絕
 
 狀態值：not_tried | ready | published | unsuitable。
 posts[] 必須記錄的識別碼（成效分析系統事後很難補）：觀念 id、系列 id、格式、網址、發布時間、hook 樣態、提及的觀念。
@@ -203,6 +209,172 @@ def backfill() -> None:
 USAGE = {"ready": 4, "unsuitable": 4, "record": 3}   # 指令名 + 必填位置參數的個數
 
 
+# ---------------------------------------------------------------- 發文排程（state/schedule.yaml）
+# 格式刻意固定成幾種行，讓根目錄的 SessionStart hook 不必裝 YAML 套件也能解析（parse_schedule 只用標準函式庫）：
+#   cadence: daily / timezone: Asia/Taipei / queue: / 每則三行 `  - date: "YYYY-MM-DD"`、`    concept: <id>`、`    series: <id>`
+# 排程只決定「哪天發哪一則」；發不發照樣要人確認（AGENTS.md 規則 9），排程不會自動發文。
+SCHEDULE_TZ = "Asia/Taipei"
+_SCHED_KEY = re.compile(r'^(\s*)(-\s+)?(\w+):\s*"?([^"#]*?)"?\s*(#.*)?$')
+
+
+def schedule_path() -> Path:
+    return STATE / "schedule.yaml"
+
+
+def parse_schedule(text: str) -> dict:
+    """只用標準函式庫解析 schedule.yaml（給 hook 用的同一套格式）。"""
+    out: dict = {"cadence": "daily", "timezone": SCHEDULE_TZ, "queue": []}
+    in_queue = False
+    for ln, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        m = _SCHED_KEY.match(raw)
+        if not m:
+            raise ValueError(f"schedule.yaml 第 {ln} 行看不懂：{raw!r}")
+        indent, dash, key, val = m.group(1), m.group(2), m.group(3), m.group(4).strip()
+        if not indent and not dash:
+            if key == "queue":
+                in_queue = True
+            else:
+                out[key] = val
+                in_queue = False
+            continue
+        if not in_queue:
+            raise ValueError(f"schedule.yaml 第 {ln} 行不在 queue 底下：{raw!r}")
+        if dash:
+            out["queue"].append({})
+        if not out["queue"]:
+            raise ValueError(f"schedule.yaml 第 {ln} 行前面沒有「- date:」開頭的項目")
+        out["queue"][-1][key] = val
+    for i, it in enumerate(out["queue"], 1):
+        for k in ("date", "concept"):
+            if not it.get(k):
+                raise ValueError(f"schedule.yaml 第 {i} 項缺 {k}")
+        _date(it["date"])
+    return out
+
+
+def dump_schedule(s: dict) -> str:
+    lines = ["# 發文排程：每天 1 則（state.py schedule list／due／add 維護；SessionStart hook 會讀這份提醒）。",
+             "# 排程不會自動發文：到期那天照 publish-flow.md 跑 dry-run，人說「發」才 --confirm。",
+             f"cadence: {s.get('cadence', 'daily')}", f"timezone: {s.get('timezone', SCHEDULE_TZ)}", "queue:"]
+    for it in sorted(s["queue"], key=lambda x: x["date"]):
+        lines += [f'  - date: "{it["date"]}"', f"    concept: {it['concept']}", f"    series: {it.get('series') or 'standalone'}"]
+    return "\n".join(lines) + "\n"
+
+
+def load_schedule() -> dict:
+    p = schedule_path()
+    return parse_schedule(p.read_text(encoding="utf-8")) if p.exists() else {"cadence": "daily", "timezone": SCHEDULE_TZ, "queue": []}
+
+
+def _date(s: str):
+    import datetime as dt
+    try:
+        return dt.date.fromisoformat(s)
+    except ValueError:
+        raise ValueError(f"日期格式要是 YYYY-MM-DD：{s!r}") from None
+
+
+def _today(tz: str):
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    return dt.datetime.now(ZoneInfo(tz)).date()
+
+
+def _post_status(concept: str) -> str:
+    """排程用：兩個格式都 published → published；有 ready → ready；否則照第一個格式的狀態（沒有就是 not_tried）。"""
+    fm = load(concept)["formats"]
+    sts = [(fm.get(f) or {}).get("status", "not_tried") for f in FORMATS]
+    if all(x == "published" for x in sts):
+        return "published"
+    if any(x == "published" for x in sts):
+        return "partly_published"
+    return "ready" if "ready" in sts else sts[0]
+
+
+def series_of(concept: str) -> str:
+    members, _ = series_info()
+    return next((sid for sid, ms in members.items() if concept in ms), "standalone")
+
+
+def schedule_list() -> None:
+    s = load_schedule()
+    if not s["queue"]:
+        print("排程是空的（state/schedule.yaml 沒有項目）")
+        return
+    print(f"排程：{s['cadence']}，時區 {s['timezone']}，共 {len(s['queue'])} 則")
+    for it in sorted(s["queue"], key=lambda x: x["date"]):
+        print(f"  {it['date']}  {it['concept']}（{it.get('series', 'standalone')}）  [{_post_status(it['concept'])}]")
+
+
+def schedule_due(on: str | None = None) -> list[dict]:
+    s = load_schedule()
+    today = _date(on) if on else _today(s.get("timezone") or SCHEDULE_TZ)
+    due = [it for it in sorted(s["queue"], key=lambda x: x["date"])
+           if _date(it["date"]) <= today and _post_status(it["concept"]) != "published"]
+    if not due:
+        print(f"今天（{today}）沒有到期的貼文")
+    for it in due:
+        late = "（逾期）" if _date(it["date"]) < today else ""
+        print(f"到期{late}：{it['date']}  {it['concept']}（{it.get('series', 'standalone')}）  [{_post_status(it['concept'])}]  "
+              f"發布包 {(load(it['concept'])['formats'].get('ig_carousel') or {}).get('pack', '?')}")
+    return due
+
+
+def schedule_add(concept: str, on: str | None = None) -> int:
+    import datetime as dt
+    s = load_schedule()
+    day = _date(on) if on else None     # 日期格式先驗，錯了直接報錯
+    fm = load(concept)["formats"]
+    if any((v or {}).get("merged_into") for v in fm.values()):
+        print(f"拒絕：{concept} 已併入 {next(v['merged_into'] for v in fm.values() if v and v.get('merged_into'))}，排主卡那一則")
+        return 1
+    st = _post_status(concept)
+    if st != "ready":
+        print(f"拒絕：{concept} 的狀態是 {st}，只有 ready 的貼文能排進去")
+        return 1
+    if any(it["concept"] == concept for it in s["queue"]):
+        print(f"拒絕：{concept} 已經在排程裡")
+        return 1
+    if day:
+        pass
+    elif s["queue"]:
+        day = max(_date(it["date"]) for it in s["queue"]) + dt.timedelta(days=1)
+    else:
+        day = _today(s.get("timezone") or SCHEDULE_TZ) + dt.timedelta(days=1)
+    if any(_date(it["date"]) == day for it in s["queue"]):
+        print(f"拒絕：{day} 已經排了別則（每天 1 則）")
+        return 1
+    s["queue"].append({"date": day.isoformat(), "concept": concept, "series": series_of(concept)})
+    STATE.mkdir(exist_ok=True)
+    schedule_path().write_text(dump_schedule(s), encoding="utf-8")
+    print(f"已排程：{day}  {concept}")
+    return 0
+
+
+def schedule(a: list[str]) -> int:
+    sub = a[0] if a else "list"
+    opt = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None
+    try:
+        if sub == "list":
+            schedule_list()
+        elif sub == "due":
+            schedule_due(opt("--date"))
+        elif sub == "add":
+            if len(a) < 2 or a[1].startswith("--"):
+                print("用法：state.py schedule add <concept> [--date YYYY-MM-DD]")
+                return 1
+            return schedule_add(a[1], opt("--date"))
+        else:
+            print("用法：state.py schedule list | due [--date YYYY-MM-DD] | add <concept> [--date YYYY-MM-DD]")
+            return 1
+    except ValueError as e:
+        print(f"錯誤：{e}")
+        return 1
+    return 0
+
+
 def main(a: list[str]) -> int:
     cmd = a[0] if a else "status"
     if cmd in USAGE and len(a) < USAGE[cmd]:
@@ -227,6 +399,8 @@ def main(a: list[str]) -> int:
                (opt("--mentions") or "").split(",") if opt("--mentions") else [])
     elif cmd == "backfill":
         backfill()
+    elif cmd == "schedule":
+        return schedule(a[1:])
     else:
         print(__doc__)
         return 1

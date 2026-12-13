@@ -22,6 +22,7 @@ datasciocean-video 的 handoff.json ──[根目錄 distribute 呼叫 publish_r
 | 流量追蹤與改進（目標：讀者與追蹤人數變多） | `make-social-post/references/growth-loop.md`；狀態在 `growth/`（先讀 `growth/README.md`） |
 | 參數（張數、字數、詞表、輪數、存量）與用語對照 | `config/params.yaml`、`config/terms.yaml` |
 | 各系列進度、發布網址、待決事項 | `docs/status.md`、`state.py status` |
+| 哪天發哪一則（每天 1 則的發文排程，根目錄 SessionStart hook 讀它提醒） | `state/schedule.yaml`；`state.py schedule list`／`due [--date D]`／`add <觀念> [--date D]`（沒給日期就接在最後一天隔天；只收 ready、有獨立發布包的主卡）。排程只提醒、不發文：到期照 `publish-flow.md` 跑 dry-run，人說「發」才 `--confirm`。格式固定（`cadence`、`timezone`、`queue` 每項 `date`／`concept`／`series` 三行），不用 YAML 套件也能解析，不要手改成別的寫法 |
 
 環境全在 repo 內（`.venv/`、`.uv-cache/`、`.playwright-browsers/`），**不要裝任何東西到全域**；腳本一律 `uv run python <script>`（`references/setup.md`）。
 
@@ -66,7 +67,7 @@ concept-wiki/                         submodule：觀念卡（唯讀）
 config/                               人會改的設定：params.yaml、terms.yaml
 series/<系列 id>/、standalone/<觀念 id>/  系列或獨立貼文的 series.md／standalone.md、philosophy.md、templates/
 growth/                               流量追蹤：plan.md、experiments.md、reports/、snapshots/
-state/                                <觀念 id>.yaml、backfill.md、*-publish-log.jsonl（真實發文紀錄，含測試與 Reels，不要刪）
+state/                                <觀念 id>.yaml、backfill.md、schedule.yaml（發文排程）、*-publish-log.jsonl（真實發文紀錄，含測試與 Reels，不要刪）
 out/                                  發布包（程式產生）；入口 out/README.md → 各貼文 README.md；真相來源是 _build/spec.json
 docs/                                 status.md（進度與網址）、stage2-token-usage.md
 tests/                                回歸測試 test_*.py ＋ fixtures/（只給測試用）
