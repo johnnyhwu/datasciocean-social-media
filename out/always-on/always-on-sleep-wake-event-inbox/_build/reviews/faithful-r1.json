@@ -1,0 +1,419 @@
+{
+  "post": "always-on-sleep-wake-event-inbox",
+  "blocks": [
+    {
+      "block": "第 1 張",
+      "atoms": [
+        {
+          "text": "24 小時幫你跑任務的 AI，為什麼不會整天燒錢？（封面提問）",
+          "verdict": "完全支持",
+          "card_quote": "Always-on 是使用者的體感，休眠才是系統的常態",
+          "note": "封面反差提問，答案由內文 c1 支撐，沒有捏造數據"
+        },
+        {
+          "text": "它大部分時間都在睡，沒事時 Token 消耗是零",
+          "verdict": "完全支持",
+          "card_quote": "常駐代理絕大部分時間都在休眠、Token 消耗是零",
+          "note": "c1 部落格判斷，以作者口吻直述，強度未超過卡"
+        },
+        {
+          "text": "Slack 訊息、GitHub 事件或它自己設的鬧鐘到了，才醒來做一輪",
+          "verdict": "完全支持",
+          "card_quote": "只有事件抵達或計時器到期時才醒來執行一個回合（Run）",
+          "note": "事件例子取自 c4；自己設鬧鐘對應 c2「會自己設鬧鐘叫醒自己」"
+        },
+        {
+          "text": "天真寫法：while 迴圈整天掛著、一直空燒 Token，成本和 context 視窗立刻失控",
+          "verdict": "完全支持",
+          "card_quote": "如果代理真的整天掛著一個 while 迴圈空燒 Token，成本和上下文視窗都會立刻失控",
+          "note": "c3 部落格推論，直述且未加強語氣"
+        },
+        {
+          "text": "24 小時待命的 AI Agent：睡著 Token 消耗是零、事件到了醒來做一輪、做完馬上睡",
+          "verdict": "完全支持",
+          "card_quote": "結束後馬上沉睡",
+          "note": "對應 c1 與 c2「體感上 24/7 在線、底層卻「長休眠、短喚醒」」"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 2 張",
+      "atoms": [
+        {
+          "text": "AI 待命不空燒 Token，先做好這五件事；整理各家常駐 Agent 的工程做法",
+          "verdict": "完全支持",
+          "card_quote": "六家做法收斂起來的第一件事",
+          "note": "懶人清單是做法濃縮，屬放行的呈現層；各項內容逐一對證如下"
+        },
+        {
+          "text": "所有事件先寫進一張收件匣；Handler 去重、寫一列，立刻回 200 OK；解掉逾時重試、當機掉單",
+          "verdict": "完全支持",
+          "card_quote": "Handler 只依來源端的 event_id 去重、寫入一列、立刻回傳 200 OK，解掉逾時重試與當機掉單",
+          "note": "c5 設計參數"
+        },
+        {
+          "text": "一張收件匣只准一個 Worker；使用者連發好幾句，合併成一輪處理；解掉競態條件",
+          "verdict": "完全支持",
+          "card_quote": "一張收件匣同一時間只允許一個活躍 Worker",
+          "note": "c7：使用者短時間內連發好幾句話，Worker 會把它們批次合併成一個 Run…解掉競態條件"
+        },
+        {
+          "text": "通知先給便宜的小模型分流；只有 important 的事件才叫醒主模型；解掉雜訊燒光 Token",
+          "verdict": "部分支持",
+          "card_quote": "只有 important 的事件才立刻喚醒 Worker",
+          "note": "卡上是「立刻喚醒」，unimportant 是「留給之後的批次掃描」而非永不處理；此處省略「立刻」，但第 5 張已完整交代，整則貼文有交代"
+        },
+        {
+          "text": "自己設的鬧鐘也寫進同一張表；計時器和外部事件共用同一套鎖定與重試",
+          "verdict": "完全支持",
+          "card_quote": "往 Event Inbox 寫入一筆新事件再喚醒 Worker，這樣一來所有來源都共用同一套鎖定與重試管線",
+          "note": "c8"
+        },
+        {
+          "text": "每一步做完就存檢查點；跑到一半被中斷，重播接著做，不重做外部動作",
+          "verdict": "完全支持",
+          "card_quote": "把每一次 LLM 呼叫和工具呼叫都封裝成可持久化的 Step 並即時寫入檢查點",
+          "note": "c15：重啟後透過重播…不重新送出外部 API，所以動作不會重做；「被中斷」是「容器中途被回收」的白話"
+        },
+        {
+          "text": "做完就讓它睡：Cloudflare 的做法裡，休眠時算力計費歸零",
+          "verdict": "完全支持",
+          "card_quote": "Run 結束後進入休眠，算力計費歸零",
+          "note": "c16，主詞標明 Cloudflare"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "最天真的寫法：Slack Webhook、GitHub 事件和使用者訊息各自直接呼叫 Agent 迴圈，會撞上四個事故",
+          "verdict": "完全支持",
+          "card_quote": "讓 Slack Webhook、GitHub 事件和使用者訊息各自直接呼叫代理迴圈的天真寫法，會撞上四個經典事故",
+          "note": "c4 部落格推論，直述未加強"
+        },
+        {
+          "text": "逾時狂重試：Agent 一跑就是幾十秒，對方等不到回應，就不斷重送",
+          "verdict": "完全支持",
+          "card_quote": "代理一跑就是幾十秒，對方等不到 `200 OK`，於是不斷重送。",
+          "note": "c4 source_quote"
+        },
+        {
+          "text": "當機就掉單：事件只存在記憶體裡的呼叫中，Process 一掛就消失",
+          "verdict": "完全支持",
+          "card_quote": "事件只存在於記憶體裡的呼叫中，Process 一掛就消失。",
+          "note": "c4 source_quote"
+        },
+        {
+          "text": "競態條件：兩筆事件同時進來，開出兩個迴圈，互相覆寫記憶或重複寄信",
+          "verdict": "完全支持",
+          "card_quote": "兩筆事件同時進來，開出兩個迴圈，互相覆寫記憶或重複寄信。",
+          "note": "c4 source_quote"
+        },
+        {
+          "text": "雜訊燒光 Token：每則無關通知都叫醒昂貴的主模型",
+          "verdict": "完全支持",
+          "card_quote": "每則無關通知都叫醒昂貴的主模型。",
+          "note": "c4 source_quote"
+        },
+        {
+          "text": "解法一 Handler 立刻回應、解法二 先寫進資料表 分別解逾時重試與當機掉單",
+          "verdict": "完全支持",
+          "card_quote": "這一步解掉**逾時重試**（Handler 馬上回應）與**當機掉單**（事件先寫進資料表才回覆）。",
+          "note": "c5"
+        },
+        {
+          "text": "解法三 只准一個 Worker 解競態條件",
+          "verdict": "完全支持",
+          "card_quote": "一張收件匣同一時間只允許一個活躍 Worker",
+          "note": "c7：…解掉競態條件"
+        },
+        {
+          "text": "解法四 小模型先分流 解雜訊燒光 Token",
+          "verdict": "完全支持",
+          "card_quote": "這一步解掉**雜訊燒光 Token**。",
+          "note": "c6"
+        },
+        {
+          "text": "前三個事故靠同一張表解：Event Inbox；第四個靠便宜的小模型先分流",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 的事件收件匣（Event Inbox）由一張持久化資料表、一個 HTTP 處理器（Handler）和一個背景工作者（Worker）組成",
+          "note": "c5、c7 皆屬 Event Inbox 設計，c6 是小模型分流，歸屬正確"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 4 張",
+      "atoms": [
+        {
+          "text": "Anthropic 的 Event Inbox 由三個部分組成：持久化資料表、HTTP Handler、背景 Worker",
+          "verdict": "完全支持",
+          "card_quote": "收件匣由三個部分組成：一張持久化資料表（建議從每人一張收件匣起步）、一個 HTTP 處理器（Handler），以及一個背景工作者（Worker）。",
+          "note": "c5 設計參數，主詞為方法名"
+        },
+        {
+          "text": "Handler 只做最輕的事：依 event_id 去重 → 寫入一列 → 立刻回 200 OK",
+          "verdict": "完全支持",
+          "card_quote": "Handler 只做最輕的事：依來源端的 `event_id` 去重、寫入新的一列，然後立刻回傳 `200 OK`。",
+          "note": "c5"
+        },
+        {
+          "text": "來源：Slack 訊息、GitHub 事件、使用者訊息",
+          "verdict": "完全支持",
+          "card_quote": "Slack Webhook、GitHub 事件和使用者訊息",
+          "note": "c4 列出的來源"
+        },
+        {
+          "text": "evt_101 重送時去重、不再寫（假設的例子）",
+          "verdict": "完全支持",
+          "card_quote": "依來源端的 event_id 去重",
+          "note": "已標明假設的例子，與去重機制自洽"
+        },
+        {
+          "text": "Handler 只寫一列就回應，對方不會等到逾時；Process 掛了，事件也還在表裡；解掉逾時重試、當機掉單",
+          "verdict": "完全支持",
+          "card_quote": "這一步解掉**逾時重試**（Handler 馬上回應）與**當機掉單**（事件先寫進資料表才回覆）。",
+          "note": "c5 機制白話解釋，未加新因果"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "所有事件以這張表為準；Worker 醒來先撈出所有 pending 的事件；中途當機，新的 Worker 可以重新撈取、重試",
+          "verdict": "完全支持",
+          "card_quote": "收件匣是唯一的真相來源（Source of Truth）。Worker 醒來後，先撈出所有 `pending` 的事件；如果中途當機，新的 Worker 可以重新撈取、重試。",
+          "note": "c7"
+        },
+        {
+          "text": "一張收件匣同一時間只准一個 Worker：Worker A 處理中，Worker B 同一時間進不來",
+          "verdict": "完全支持",
+          "card_quote": "一張收件匣同一時間只允許一個活躍 Worker",
+          "note": "A／B 是白話示意，未加新事實"
+        },
+        {
+          "text": "使用者短時間連發三句話，合併成一個 Run，再決定接回原本那段對話（Session）還是開一段新的",
+          "verdict": "完全支持",
+          "card_quote": "如果使用者 5 秒內連發三句話，Worker 會把它們批次合併（Batching）成一個 Run，再決定要路由回舊的**會話（Session）**，還是開一個新 Session。",
+          "note": "c7；三筆事件已標明假設的例子"
+        },
+        {
+          "text": "計時器到期：排程器不直接啟動 Agent，而是往 Inbox 寫一筆新事件，共用同一套鎖定與重試",
+          "verdict": "完全支持",
+          "card_quote": "排程器輪詢到期的計時器時不直接啟動代理，而是往 Event Inbox 寫入一筆新事件再喚醒 Worker，這樣一來所有來源都共用同一套鎖定與重試管線",
+          "note": "c8"
+        },
+        {
+          "text": "Rubric Labs 先讓便宜的小模型分流：促銷廣告、無關群組標成 unimportant 留給之後批次掃描；只有 important 才立刻喚醒 Worker",
+          "verdict": "完全支持",
+          "card_quote": "Rubric Labs 在叫醒主模型之前，先讓便宜的輕量小模型（System 1）對通知做二元分類：促銷廣告或無關群組的訊息標為 unimportant、留給之後的批次掃描，只有 important 的事件才立刻喚醒 Worker",
+          "note": "c6，歸因正確"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "Vercel／Inngest 的 Durable Execution：每一步做完就寫入檢查點",
+          "verdict": "完全支持",
+          "card_quote": "Vercel／Inngest 的持久化執行（Durable Execution）把每一次 LLM 呼叫和工具呼叫都封裝成可持久化的 Step 並即時寫入檢查點",
+          "note": "c15 設計參數，主詞為方法名"
+        },
+        {
+          "text": "LLM 呼叫、取消會議各寫入檢查點；容器中途被回收（取消會議為假設的例子）",
+          "verdict": "完全支持",
+          "card_quote": "容器中途被回收，重啟後透過重播（Replay）直接讀取前面步驟的快取結果",
+          "note": "已標明假設的例子，與卡上 source_quote「會議不會被取消兩次」一致"
+        },
+        {
+          "text": "重啟後重播：直接讀前面步驟的快取結果，不重新呼叫模型，也不重新送出外部 API，會議不會被取消兩次",
+          "verdict": "完全支持",
+          "card_quote": "不重新呼叫模型，也不重新送出外部 API，所以會議不會被取消兩次",
+          "note": "c15 source_quote"
+        },
+        {
+          "text": "Cloudflare：每個 Agent 對應一顆 Durable Object；天生單執行緒、自帶專屬的嵌入式 SQLite",
+          "verdict": "完全支持",
+          "card_quote": "Cloudflare 讓每個代理對應一顆 Durable Object（Actor Model 的實作）：天生單執行緒、自帶專屬的嵌入式 SQLite",
+          "note": "c16"
+        },
+        {
+          "text": "Run 結束就休眠，算力計費歸零；喚醒延遲只有毫秒級",
+          "verdict": "完全支持",
+          "card_quote": "Run 結束後進入休眠，算力計費歸零，喚醒延遲只有毫秒級",
+          "note": "c16"
+        },
+        {
+          "text": "休眠時算力計費歸零，「大量常駐 Agent、同時只有少數在活動」這種規模，在商業成本上才成立",
+          "verdict": "部分支持",
+          "card_quote": "讓大量常駐代理、同時只有少數在活動的規模在商業成本上成立",
+          "note": "卡上是「讓…成立」；貼文用「才成立」語氣略強，但屬口語語氣詞，且主詞仍限定在 Cloudflare 的做法，不列 blocker"
+        },
+        {
+          "text": "兩家各解一題：斷點續跑與休眠",
+          "verdict": "完全支持",
+          "card_quote": "Vercel／Inngest 的持久化執行（Durable Execution）",
+          "note": "Vercel／Inngest 解重做、Cloudflare 解休眠，歸屬與卡一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "一切都變成 Inbox 事件：外部事件、自己設的計時器都先寫進表，可以去重、可以重播",
+          "verdict": "完全支持",
+          "card_quote": "把外部事件、計時器、心跳、審批結果一切都變成可以去重、可以重播的 Inbox 事件",
+          "note": "c18 部落格判斷；省略心跳與審批結果不改變意思"
+        },
+        {
+          "text": "一張收件匣只准一個 Worker；競態、當機與重做，交給單一 Worker 與步驟級的檢查點",
+          "verdict": "完全支持",
+          "card_quote": "讓單一 Worker 和步驟級 Checkpoint 去處理競態、當機與重做",
+          "note": "c18 + c7"
+        },
+        {
+          "text": "別留一個空燒 Token 的 while 迴圈，Run 結束就休眠",
+          "verdict": "完全支持",
+          "card_quote": "如果代理真的整天掛著一個 while 迴圈空燒 Token，成本和上下文視窗都會立刻失控",
+          "note": "c3 + c1「結束後馬上沉睡」"
+        },
+        {
+          "text": "來源：整合 Anthropic、Rubric Labs、Vercel／Inngest、Cloudflare 等六家的常駐 Agent 工程做法",
+          "verdict": "完全支持",
+          "card_quote": "六家做法收斂起來的第一件事",
+          "note": "列出的四家在卡上各有歸因（c5、c6、c15、c16），「等六家」對應 c18"
+        },
+        {
+          "text": "想讓 AI 24 小時待命又不整天燒錢？先做一張事件收件匣，沒事就讓它睡",
+          "verdict": "完全支持",
+          "card_quote": "Always-on 是使用者的體感，休眠才是系統的常態",
+          "note": "takeaway 主標，c1 + c18 濃縮；導流與收藏行屬結構"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 正文",
+      "atoms": [
+        {
+          "text": "24 小時幫你跑任務的 AI，為什麼不會整天燒錢？因為它大部分時間都在睡",
+          "verdict": "完全支持",
+          "card_quote": "常駐代理絕大部分時間都在休眠、Token 消耗是零",
+          "note": "hook 與封面一致，內文有交代"
+        },
+        {
+          "text": "沒事時 Token 消耗是零；Slack 訊息、GitHub 事件或它自己設的鬧鐘到了才醒來做一輪，做完馬上睡",
+          "verdict": "完全支持",
+          "card_quote": "只有事件抵達或計時器到期時才醒來執行一個回合（Run），結束後馬上沉睡",
+          "note": "c1 + c2"
+        },
+        {
+          "text": "掛一個 while 迴圈整天跑，成本和 context 視窗都會立刻失控",
+          "verdict": "完全支持",
+          "card_quote": "如果代理真的整天掛著一個 while 迴圈空燒 Token，成本和上下文視窗都會立刻失控",
+          "note": "c3"
+        },
+        {
+          "text": "所有事件先寫進一張收件匣，寫完立刻回應",
+          "verdict": "完全支持",
+          "card_quote": "Handler 只依來源端的 event_id 去重、寫入一列、立刻回傳 200 OK",
+          "note": "c5"
+        },
+        {
+          "text": "一張收件匣同一時間只准一個 Worker",
+          "verdict": "完全支持",
+          "card_quote": "一張收件匣同一時間只允許一個活躍 Worker",
+          "note": "c7"
+        },
+        {
+          "text": "通知先給便宜的小模型分流，別每則都叫醒主模型",
+          "verdict": "完全支持",
+          "card_quote": "Rubric Labs 在叫醒主模型之前，先讓便宜的輕量小模型（System 1）對通知做二元分類",
+          "note": "c6"
+        },
+        {
+          "text": "你的 AI 現在是固定排程跑，還是有事才醒？",
+          "verdict": "完全支持",
+          "card_quote": "",
+          "note": "互動提問，屬呈現層框景，非事實主張"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 最後一則",
+      "atoms": [
+        {
+          "text": "24 小時待命，不是 24 小時醒著",
+          "verdict": "完全支持",
+          "card_quote": "Always-on 是使用者的體感，休眠才是系統的常態",
+          "note": "c1 的白話改寫"
+        },
+        {
+          "text": "外部事件、自己設的鬧鐘，都先寫進同一張收件匣，交給單一 Worker 處理，做完就睡",
+          "verdict": "完全支持",
+          "card_quote": "把外部事件、計時器、心跳、審批結果一切都變成可以去重、可以重播的 Inbox 事件，讓單一 Worker 和步驟級 Checkpoint 去處理競態、當機與重做",
+          "note": "c18 + c1"
+        },
+        {
+          "text": "冷靜看：整理 Anthropic、Rubric Labs、Vercel／Inngest、Cloudflare 等各家公開的工程做法；休眠時算力計費歸零講的是 Cloudflare Durable Object",
+          "verdict": "完全支持",
+          "card_quote": "Run 結束後進入休眠，算力計費歸零",
+          "note": "c16，正確把計費歸零限定在 Cloudflare；導流與同系列為結構"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "24 小時幫你跑任務的 AI 為什麼不會整天燒錢？答案是它大部分時間都在睡",
+          "verdict": "完全支持",
+          "card_quote": "常駐代理絕大部分時間都在休眠、Token 消耗是零",
+          "note": "c1"
+        },
+        {
+          "text": "各張摘要：懶人清單、進門（所有事件先寫進一張表，Handler 立刻回 200 OK）、叫醒（只准一個 Worker，所有事件以這張表為準）、斷點續跑與休眠",
+          "verdict": "完全支持",
+          "card_quote": "收件匣是唯一的真相來源（Source of Truth）。",
+          "note": "重述各張主標，與第 2、4、5、6 張一致"
+        },
+        {
+          "text": "收藏、留言提問、導流行、hashtag",
+          "verdict": "完全支持",
+          "card_quote": "",
+          "note": "結構與互動行，不需對證"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 2 張",
+      "expression": "len(清單一..清單五)",
+      "result": "5，與主標「五件事」一致"
+    },
+    {
+      "block": "第 3 張",
+      "expression": "len(事故一..事故四)",
+      "result": "4，與主標「四個事故」及 c4「四個經典事故」一致"
+    },
+    {
+      "block": "第 7 張",
+      "expression": "len([Anthropic, Rubric Labs, Vercel／Inngest, Cloudflare])",
+      "result": "4 家具名，接「等六家」，未宣稱只有四家，自洽"
+    }
+  ],
+  "gaps": []
+}

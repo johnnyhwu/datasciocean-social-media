@@ -1,0 +1,90 @@
+{
+  "post": "always-on-sleep-wake-event-inbox",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "說好 24 小時在線的 AI Agent，其實大部分時間都在睡", "verdict": "完全支持", "card_quote": "常駐代理絕大部分時間都在休眠、Token 消耗是零", "note": "「說好 24 小時在線」對應卡上「體感上 24/7 在線」，屬框景"},
+      {"text": "沒事件時 Token 消耗是零；Slack 訊息、GitHub 事件或自己設的鬧鐘到了，才醒來做一輪，做完馬上睡", "verdict": "完全支持", "card_quote": "只有事件抵達或計時器到期時才醒來執行一個回合（Run），結束後馬上沉睡", "note": "Slack／GitHub 事件是 c4 列的事件來源，鬧鐘對應 c2「會自己設鬧鐘叫醒自己」"},
+      {"text": "while 迴圈整天掛著、一直空燒 Token，成本和 context 視窗立刻失控", "verdict": "完全支持", "card_quote": "如果代理真的整天掛著一個 while 迴圈空燒 Token，成本和上下文視窗都會立刻失控", "note": "部落格推論照卡直述，語氣未加強"},
+      {"text": "左卡把 while 迴圈標為「天真寫法」", "verdict": "部分支持", "card_quote": "讓 Slack Webhook、GitHub 事件和使用者訊息各自直接呼叫代理迴圈的天真寫法", "note": "卡上「天真寫法」指的是 c4 的 Webhook 直接呼叫，c3 的 while 迴圈卡上沒有這個標籤；第 3 張又用同一詞指另一件事，屬呈現層對比，未扭曲事實，不列錯誤"}
+    ], "errors": []},
+    {"block": "第 2 張", "atoms": [
+      {"text": "和環境觸發的 Agent 差在：它會自己設鬧鐘", "verdict": "完全支持", "card_quote": "它和環境觸發代理（Ambient Agent）最大的差別，是會自己設鬧鐘叫醒自己", "note": "內容忠實；但 c2 的 anchor_type 是部落格考證，貼文直接寫成定義性事實，沒有標明這是本站的解讀／區分"},
+      {"text": "Always-on Agent 體感上 24/7 在線，底層長休眠、短喚醒，平常不消耗 Token，只在外部事件或自己設的計時器到期時醒來做一輪（Run），做完立刻休眠", "verdict": "完全支持", "card_quote": "Always-on Agent（常駐型代理）是一種體感上 24/7 在線、底層卻「長休眠、短喚醒」的 AI 代理", "note": "與 c1、c2 source_quotes 一致"},
+      {"text": "環境觸發 Agent：Webhook／開發者寫死的 Cron，只會被動等，不會自己排程", "verdict": "完全支持", "card_quote": "被動等 Webhook 或開發者寫死的 Cron 才醒來，不會自己排程", "note": "逐字對應"},
+      {"text": "Always-on 是使用者的體感，休眠才是系統的常態", "verdict": "完全支持", "card_quote": "Always-on 是使用者的體感，休眠才是系統的常態", "note": "部落格判斷，作者口吻直述"}
+    ], "errors": ["錨點寫法不符"]},
+    {"block": "第 3 張", "atoms": [
+      {"text": "讓 Webhook 直接叫醒 Agent 會撞上四個事故；最天真的寫法是 Slack Webhook、GitHub 事件和使用者訊息各自直接呼叫 Agent 迴圈", "verdict": "完全支持", "card_quote": "讓 Slack Webhook、GitHub 事件和使用者訊息各自直接呼叫代理迴圈的天真寫法，會撞上四個經典事故", "note": "部落格推論直述可"},
+      {"text": "逾時狂重試：Agent 一跑就是幾十秒，對方等不到回應，就不斷重送", "verdict": "完全支持", "card_quote": "代理一跑就是幾十秒，對方等不到 `200 OK`，於是不斷重送。", "note": "逐字對應"},
+      {"text": "當機就掉單：事件只存在記憶體裡的呼叫中，Process 一掛就消失", "verdict": "完全支持", "card_quote": "事件只存在於記憶體裡的呼叫中，Process 一掛就消失。", "note": "逐字對應"},
+      {"text": "競態條件：兩筆事件同時進來，開出兩個迴圈，互相覆寫記憶或重複寄信", "verdict": "完全支持", "card_quote": "兩筆事件同時進來，開出兩個迴圈，互相覆寫記憶或重複寄信。", "note": "逐字對應"},
+      {"text": "雜訊燒光 Token：每則無關通知都叫醒昂貴的主模型", "verdict": "完全支持", "card_quote": "每則無關通知都叫醒昂貴的主模型。", "note": "逐字對應"},
+      {"text": "解法對應：Handler 立刻回應／先寫進資料表／只准一個 Worker／小模型先分流", "verdict": "完全支持", "card_quote": "這一步解掉**逾時重試**（Handler 馬上回應）與**當機掉單**（事件先寫進資料表才回覆）", "note": "前兩項對應 c5；第三項對應 c7「一張收件匣同一時間只允許一個活躍 Worker…解掉競態條件」；第四項對應 c6「解掉雜訊燒光 Token」，對應關係正確"},
+      {"text": "前三個事故靠同一張表（Event Inbox）解；第四個靠便宜的小模型先分流", "verdict": "完全支持", "card_quote": "收件匣是唯一的真相來源，一張收件匣同一時間只允許一個活躍 Worker", "note": "競態是靠收件匣的單一 Worker 規則解，與本張解法三一致；Event Inbox 在卡上本就包含 Worker"}
+    ], "errors": []},
+    {"block": "第 4 張", "atoms": [
+      {"text": "Anthropic 的 Event Inbox 由持久化資料表、HTTP Handler、背景 Worker 三部分組成", "verdict": "完全支持", "card_quote": "收件匣由三個部分組成：一張持久化資料表（建議從每人一張收件匣起步）、一個 HTTP 處理器（Handler），以及一個背景工作者（Worker）。", "note": "設計參數，主詞為方法名"},
+      {"text": "Handler 只做最輕的事：依 event_id 去重 → 寫入一列 → 立刻回 200 OK", "verdict": "完全支持", "card_quote": "Handler 只做最輕的事：依來源端的 `event_id` 去重、寫入新的一列，然後立刻回傳 `200 OK`。", "note": "逐字對應"},
+      {"text": "表格例子：evt_101、evt_102 寫入為 pending；evt_101 重送時去重不再寫", "verdict": "完全支持", "card_quote": "依來源端的 event_id 去重、寫入一列、立刻回傳 200 OK", "note": "放行項：圖註已標明是假設的例子，內部自洽（重複 id 才去重），pending 狀態與 c7 一致"},
+      {"text": "解掉逾時重試、當機掉單", "verdict": "完全支持", "card_quote": "解掉逾時重試與當機掉單", "note": "對應 c5"},
+      {"text": "Prompt Injection 檢查這種耗時驗證不卡在 Handler，留到 Agent 真正執行時再做", "verdict": "完全支持", "card_quote": "像 Prompt Injection 檢查這種耗時驗證不卡在 Handler，留到代理真正執行時再做", "note": "逐字對應"}
+    ], "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "一張收件匣，同一時間只准一個 Worker", "verdict": "完全支持", "card_quote": "一張收件匣同一時間只允許一個活躍 Worker", "note": "逐字對應"},
+      {"text": "收件匣是唯一的真相來源；Worker 醒來先撈出所有 pending 事件，中途當機新的 Worker 可重新撈取、重試", "verdict": "完全支持", "card_quote": "Worker 醒來後，先撈出所有 `pending` 的事件；如果中途當機，新的 Worker 可以重新撈取、重試。", "note": "逐字對應"},
+      {"text": "Rubric Labs：叫醒主模型之前先讓便宜的小模型分流；important 立刻喚醒 Worker，unimportant（促銷廣告、無關群組）留給之後批次掃描", "verdict": "完全支持", "card_quote": "促銷廣告或無關群組的訊息標為 unimportant、留給之後的批次掃描，只有 important 的事件才立刻喚醒 Worker", "note": "歸因 Rubric Labs 正確"},
+      {"text": "計時器到期，排程器不直接啟動 Agent，而是往 Inbox 寫一筆新事件", "verdict": "完全支持", "card_quote": "排程器輪詢到期的計時器時不直接啟動代理，而是往 Event Inbox 寫入一筆新事件再喚醒 Worker", "note": "逐字對應"},
+      {"text": "使用者短時間連發三句話，Worker 合併成一個 Run，再決定路由回舊 Session 還是開新 Session", "verdict": "完全支持", "card_quote": "如果使用者 5 秒內連發三句話，Worker 會把它們批次合併（Batching）成一個 Run，再決定要路由回舊的**會話（Session）**，還是開一個新 Session。", "note": "「短時間」對應「5 秒內」，未放大"},
+      {"text": "單一 Worker 解掉競態條件，小模型分流擋下雜訊；計時器走同一入口，共用同一套鎖定與重試", "verdict": "完全支持", "card_quote": "這樣一來所有來源都共用同一套鎖定與重試管線", "note": "c6、c7、c8 合述，無加強"}
+    ], "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "小標籤「不重做、不花錢」與主標「休眠不計費」", "verdict": "部分支持", "card_quote": "Run 結束後進入休眠，算力計費歸零", "note": "卡上只說「算力計費」歸零，標籤與主標寫成泛稱的「不計費」「不花錢」，範圍比卡大；內文表列有寫「算力計費歸零」"},
+      {"text": "跑到一半被回收？重播不重做", "verdict": "完全支持", "card_quote": "容器中途被回收，重啟後透過重播（Replay）直接讀取前面步驟的快取結果，不重新呼叫模型、也不重新送出外部 API，所以動作不會重做", "note": "對應 c15"},
+      {"text": "Vercel／Inngest Durable Execution：LLM 呼叫、取消會議各自寫入檢查點", "verdict": "完全支持", "card_quote": "把每一次 LLM 呼叫和工具呼叫都封裝成可持久化的 Step 並即時寫入檢查點", "note": "放行項：取消會議圖註標明是假設例子，內部自洽，且與卡上「會議不會被取消兩次」一致"},
+      {"text": "重啟後重播直接讀前面步驟的快取結果，不重新呼叫模型、不重新送出外部 API，會議不會被取消兩次", "verdict": "完全支持", "card_quote": "重啟之後，系統透過重播（Replay）直接讀取前兩步的快取結果，不重新呼叫模型，也不重新送出外部 API，所以會議不會被取消兩次", "note": "逐字對應"},
+      {"text": "Cloudflare 每個 Agent 一顆 Durable Object，天生單執行緒、自帶專屬嵌入式 SQLite", "verdict": "完全支持", "card_quote": "Cloudflare 讓每個代理對應一顆 Durable Object（Actor Model 的實作）：天生單執行緒、自帶專屬的嵌入式 SQLite", "note": "對應 c16"},
+      {"text": "Run 結束就休眠、算力計費歸零、喚醒延遲只有毫秒級", "verdict": "完全支持", "card_quote": "Run 結束後進入休眠，算力計費歸零，喚醒延遲只有毫秒級", "note": "逐字對應"},
+      {"text": "大量常駐 Agent、同一時間只有少數在活動的規模，在商業成本上才成立", "verdict": "完全支持", "card_quote": "讓大量常駐代理、同時只有少數在活動的規模在商業成本上成立", "note": "「才」是語氣"}
+    ], "errors": ["範圍被放大"]},
+    {"block": "第 7 張", "atoms": [
+      {"text": "Rubric Labs 不讓外部程式半路硬壓縮 context，因為會切斷 Agent 正在進行的思考；每輪告訴它 Token 水位，給 foldContext 與 dropContext 自己整理", "verdict": "完全支持", "card_quote": "Rubric Labs 不讓外部程式在半路硬壓縮上下文（那會切斷代理正在進行的思考），而是每一輪告訴代理目前的 Token 水位，並提供 foldContext", "note": "對應 c10"},
+      {"text": "Prompt Cache 是前綴快取：從被改動的位置開始，後面所有內容的快取都會失效、必須重寫；折尾巴便宜，挖中間很貴", "verdict": "完全支持", "card_quote": "Prompt Cache 是「前綴」快取，從被改動的位置開始，後面所有內容的快取都會失效、必須重寫；所以代理折疊上下文的尾巴很便宜，挖掉中間很貴", "note": "部落格推論直述，語氣未加強"},
+      {"text": "情境 A：尾巴 40K 工具輸出折成 2K 摘要再跑 20 輪，不折疊 100K、折尾巴 26.5K，省 73.5K", "verdict": "完全支持", "card_quote": "代理把這 40K 折成 2K 摘要後再續跑 20 輪，等效成本從不折疊的 100K 降到 26.5K，省下 73.5K", "note": "比較對象（不折疊 100K）已寫明；數字重算吻合"},
+      {"text": "情境 B：60K 對話用 dropContext 丟掉中間 5K 舊任務，後面 45K 失去前綴快取，下一輪多付 56.25K 重寫費；每輪只省 0.5K 讀取費，要再跑 112 輪以上才補得回來", "verdict": "完全支持", "card_quote": "60K 的對話裡把中間 5K 舊任務 dropContext 丟掉，後面 45K 全部失去前綴快取，下一輪要多付 56.25K 的重寫費，而每輪只省 0.5K 讀取費；要再跑 112 輪以上才補得回來", "note": "數字重算吻合"},
+      {"text": "濾鏡：本站示意計算，假設固定前綴 10K 穩定命中快取、讀取 0.1 倍、寫入 1.25 倍原價；數字不是任何一家的實測，Rubric Labs 原文沒有分析快取成本", "verdict": "完全支持", "card_quote": "Rubric Labs 原文沒有分析快取失效的成本；後面的帳本是本站為說明取捨設計的示意計算，數字不是任何一家的實測", "note": "c11#1、c12#1、c13#1 都已帶出"}
+    ], "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "想做 24 小時待命的 Agent，先做一張 Event Inbox，再讓它睡", "verdict": "完全支持", "card_quote": "六家做法收斂起來的第一件事，是把外部事件、計時器、心跳、審批結果一切都變成可以去重、可以重播的 Inbox 事件", "note": "部落格判斷，作者口吻"},
+      {"text": "一切都變成 Inbox 事件：外部事件、計時器、心跳、審批結果先寫進表，可以去重、可以重播", "verdict": "完全支持", "card_quote": "把外部事件、計時器、心跳、審批結果一切都變成可以去重、可以重播的 Inbox 事件", "note": "逐字對應"},
+      {"text": "一張收件匣只准一個 Worker；競態、當機與重做交給單一 Worker 與步驟級 Checkpoint", "verdict": "完全支持", "card_quote": "讓單一 Worker 和步驟級 Checkpoint 去處理競態、當機與重做", "note": "對應 c7、c18"},
+      {"text": "做完就睡：沒事件時 Token 消耗是零，只有事件或計時器到期才醒來做一輪", "verdict": "完全支持", "card_quote": "只有事件抵達或計時器到期時才醒來執行一個回合（Run），結束後馬上沉睡", "note": "對應 c1"}
+    ], "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "說好 24 小時在線的 AI Agent，其實大部分時間都在睡", "verdict": "完全支持", "card_quote": "常駐代理絕大部分時間都在休眠", "note": "與封面同"},
+      {"text": "掛 while 迴圈整天空燒 Token，成本和 context 視窗都會立刻失控", "verdict": "完全支持", "card_quote": "如果代理真的整天掛著一個 while 迴圈空燒 Token，成本和上下文視窗都會立刻失控", "note": "對應 c3"},
+      {"text": "長休眠、短喚醒；沒事件時 Token 消耗是零，事件抵達或自己設的計時器到期才醒來做一輪（Run），做完馬上睡", "verdict": "完全支持", "card_quote": "只有事件抵達或計時器到期時才醒來執行一個回合（Run），結束後馬上沉睡", "note": "對應 c1、c2"},
+      {"text": "Slack、GitHub、使用者訊息、計時器先寫進同一張表；Handler 依 event_id 去重、寫一列、立刻回 200 OK", "verdict": "完全支持", "card_quote": "Handler 只依來源端的 event_id 去重、寫入一列、立刻回傳 200 OK", "note": "計時器走同一漏斗對應 c8"},
+      {"text": "一張收件匣同一時間只准一個 Worker，使用者短時間連發三句話就合併成一個 Run", "verdict": "完全支持", "card_quote": "使用者短時間內連發好幾句話，Worker 會把它們批次合併成一個 Run", "note": "對應 c7"},
+      {"text": "逾時重試、當機掉單、競態條件靠這張表解；無關通知叫醒主模型燒光 Token 靠便宜小模型分流", "verdict": "完全支持", "card_quote": "只有 important 的事件才立刻喚醒 Worker，解掉雜訊燒光 Token", "note": "與第 3 張一致"},
+      {"text": "結尾提問：Webhook、寫死的 Cron，還是會自己設鬧鐘？", "verdict": "完全支持", "card_quote": "會自己設鬧鐘叫醒自己，而環境觸發代理只會被動等 Webhook 或開發者寫死的 Cron", "note": "提問框景，選項來自卡"}
+    ], "errors": []},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "Always-on 是使用者的體感，休眠才是系統的常態；外部事件、計時器、審批結果都變成可去重、可重播的 Inbox 事件，交給單一 Worker", "verdict": "完全支持", "card_quote": "把外部事件、計時器、心跳、審批結果一切都變成可以去重、可以重播的 Inbox 事件，讓單一 Worker", "note": "對應 c1、c18"},
+      {"text": "foldContext 帳本（折尾巴省 73.5K、挖中間要 112 輪以上才回本）是本站示意計算，假設讀取 0.1 倍、寫入 1.25 倍原價，數字不是任何一家的實測", "verdict": "完全支持", "card_quote": "後面的帳本是本站為說明取捨設計的示意計算，數字不是任何一家的實測", "note": "限定條件已帶出；固定前綴 10K 假設在第 7 張"}
+    ], "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "Always-on Agent 不是整天跑 while 迴圈，而是長休眠、短喚醒", "verdict": "完全支持", "card_quote": "底層卻「長休眠、短喚醒」的 AI 代理", "note": "對應 c2、c3"},
+      {"text": "各張標題摘要（天真寫法、進門、叫醒、工程深挖）", "verdict": "完全支持", "card_quote": "一張收件匣同一時間只允許一個活躍 Worker", "note": "與各張內容一致"},
+      {"text": "不重做、不花錢：跑到一半被回收？重播不重做，休眠不計費", "verdict": "部分支持", "card_quote": "Run 結束後進入休眠，算力計費歸零", "note": "與第 6 張同樣問題：卡上是「算力計費歸零」，caption 寫成泛稱「不計費」「不花錢」，且 caption 內未見算力限定"}
+    ], "errors": ["範圍被放大"]}
+  ],
+  "recalculations": [
+    {"block": "第 7 張", "expression": "不折疊：20 輪 × 50K × 0.1", "result": "100.0K"},
+    {"block": "第 7 張", "expression": "折尾巴：2K × 1.25 + 20 輪 × 12K × 0.1", "result": "26.5K"},
+    {"block": "第 7 張", "expression": "100 - 26.5", "result": "73.5K"},
+    {"block": "第 7 張", "expression": "45K × 1.25", "result": "56.25K"},
+    {"block": "第 7 張", "expression": "5K × 0.1", "result": "0.5K"},
+    {"block": "第 7 張", "expression": "56.25 / 0.5", "result": "112.5（貼文「112 輪以上」吻合）"}
+  ],
+  "gaps": []
+}

@@ -63,14 +63,19 @@ def figure_credit(d: dict) -> str:
     if not any(sl.get("fig_refs") for sl in d["slides"]):
         return ""
     claims = W.spec_claims(d)
-    parts = []
+    parts, own = [], []
     for i, sl in enumerate(d["slides"], 1):
         if not sl.get("fig_refs"):
             continue
         figs = W.slide_figures(claims, sl.get("refs") or [])
         labels = [figure_label(figs[f]["fig"]) for f in sl["fig_refs"] if f in figs]
         parts.append(f"第 {i} 張" + (f"（{'、'.join(l for l in labels if l)}）" if any(labels) else ""))
-    return ("圖片來源：" + "、".join(parts) + "改繪自原始論文的圖表") if parts else ""
+        # 圖說標明是 blog 自己畫的概念圖（「本站…繪製」）時，不能說成改繪自論文（2026-12-13 always-on 第 2 則）
+        own.append(all("本站" in figs[f]["fig"].get("caption", "") for f in sl["fig_refs"] if f in figs))
+    if not parts:
+        return ""
+    src = "改繪自原文章的概念圖" if all(own) else "改繪自原始論文的圖表"
+    return "圖片來源：" + "、".join(parts) + src
 
 
 def one_line(t: str) -> str:

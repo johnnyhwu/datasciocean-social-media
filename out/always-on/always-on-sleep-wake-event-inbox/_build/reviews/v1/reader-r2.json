@@ -1,0 +1,87 @@
+{
+  "post": "always-on-sleep-wake-event-inbox（第 2 輪，只審第 5～8 張）",
+  "skim": {
+    "conclusion": "常駐 AI Agent 其實大部分時間在睡；要做 24 小時待命的 Agent，先把所有事件寫進一張 Event Inbox、一張收件匣只准一個 Worker 處理，跑到一半被中斷就靠重播接著做，context 要整理就折尾巴不要挖中間，沒事就讓它睡。",
+    "citations": [
+      {"quote": "說好 24 小時在線的 AI Agent，其實大部分時間都在睡"},
+      {"quote": "所有事件先寫進一張表，Handler 立刻回 200 OK"},
+      {"quote": "一張收件匣，同一時間只准一個 Worker"},
+      {"quote": "跑到一半被回收？靠重播接著做，不重做"},
+      {"quote": "Agent 自己整理 context：折尾巴便宜，挖中間很貴"},
+      {"quote": "先做一張 Event Inbox，再讓它睡"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "（第 5～8 張）事件寫進 Event Inbox 後，同一張收件匣同時只准一個 Worker 處理並合併成一個 Run；中斷靠檢查點重播、閒置就休眠；整理 context 要折尾巴而不是挖中間。總結是：先做 Event Inbox，再讓它睡。",
+      "citations": [
+        {"quote": "一張收件匣，同一時間只准一個 Worker"},
+        {"quote": "跑到一半被回收？靠重播接著做，不重做"},
+        {"quote": "折尾巴便宜，挖中間很貴"},
+        {"quote": "先做一張 Event Inbox，再讓它睡"}
+      ]
+    },
+    "mechanism": {
+      "answer": "單一 Worker 鎖住收件匣，避免同時開兩個迴圈；Worker 醒來撈出所有 pending 事件合併成一個 Run；計時器也走同一張 Inbox 共用鎖與重試；每步寫檢查點，重啟後讀快取結果不重做外部動作；Run 結束休眠、算力計費歸零；Prompt Cache 是前綴快取，改中間會讓後面全部快取失效、要重寫，所以挖中間很貴。",
+      "citations": [
+        {"quote": "Worker A｜正在處理這張收件匣"},
+        {"quote": "Worker B｜同一時間進不來"},
+        {"quote": "Worker 醒來先撈出所有 pending 的事件；中途當機，新的 Worker 可以重新撈取、重試。"},
+        {"quote": "排程器不直接啟動 Agent，而是往 Inbox 寫一筆新事件，共用同一套鎖定與重試"},
+        {"quote": "重啟後重播：直接讀前面步驟的快取結果｜不重新呼叫模型，也不重新送出外部 API，會議不會被取消兩次"},
+        {"quote": "Run 結束就休眠，算力計費歸零"},
+        {"quote": "Prompt Cache 是前綴快取：從被改動的位置開始，後面所有內容的快取都失效、要重寫"}
+      ]
+    },
+    "evidence": {
+      "answer": "第 5、6 張是各家做法（Rubric Labs、Vercel／Inngest、Cloudflare）的描述與假設例子，沒有量化證據；第 7 張是本站示意計算：情境 A 不折疊 100K vs 折尾巴 26.5K（省 73.5K），情境 B 挖中間多付 56.25K、每輪只省 0.5K，要 112 輪以上才回本，並明說不是實測。",
+      "citations": [
+        {"quote": "不折疊｜100K"},
+        {"quote": "折尾巴｜26.5K"},
+        {"quote": "後面 45K 失去前綴快取，下一輪多付的重寫費｜56.25K"},
+        {"quote": "要再跑 112 輪以上才補得回來"},
+        {"quote": "本站的示意計算｜…不是任何一家的實測，Rubric Labs 原文也沒有分析快取成本"},
+        {"quote": "收件匣裡的三筆事件是假設的例子"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "Rubric Labs", "blocks_core": false, "note": "第 5 張第一次出現，沒說是誰（公司？框架？），只看得出是一家的做法；不影響主軸。"},
+    {"term": "Durable Object", "blocks_core": false, "note": "第 6 張只說『每個 Agent 對應一顆 Durable Object』，沒白話解釋是什麼；但下面『Run 結束就休眠，算力計費歸零』已足夠讓人懂重點。"},
+    {"term": "Durable Execution", "blocks_core": false, "note": "第 6 張有緊接說明『每一步做完就寫入檢查點』，算有定義。"},
+    {"term": "foldContext、dropContext", "blocks_core": false, "note": "第 7 張補充裡直接丟出函式名，沒有分別定義；要從情境 A『折成 2K 摘要』與情境 B『丟掉中間 5K』自己推出 fold＝摘要、drop＝刪除。主標用『折／挖』仍看得懂。"},
+    {"term": "等效成本（原價 Token 數）", "blocks_core": false, "note": "第 7 張圖上 100K、26.5K、56.25K 旁的單位，要讀到下方濾鏡才知道是『換算成原價 Token 數』；數字怎麼算出來沒有交代，但比大小看得懂。"},
+    {"term": "折尾巴／尾巴", "blocks_core": false, "note": "第 7 張主標用『尾巴』，情境 A 寫『尾巴 40K 的工具輸出』、結論寫『剛結束的尾巴』，可推出是 context 最新的那一段；沒正式定義但可懂。"}
+  ],
+  "post_only_questions": [
+    {"q": "（順序題）使用者短時間內連發三句話，Worker 醒來後依序做了什麼？", "answer": "先撈出收件匣裡所有 pending 的事件（三筆），合併成一個 Run，再決定接回原本那段對話（Session）還是開一段新的；這期間只有 Worker A 處理，Worker B 進不來。", "citations": [{"quote": "Worker 醒來先撈出所有 pending 的事件"}, {"quote": "合併成一個 Run｜再決定接回原本那段對話（Session），還是開一段新的"}, {"quote": "使用者短時間連發三句話"}]},
+    {"q": "（圖的編碼題）第 5 張右邊帶鎖頭的 Worker A 與打叉的 Worker B 各代表什麼？", "answer": "Worker A（鎖頭）是正在處理這張收件匣、持有鎖的 Worker；Worker B（打叉）是同一時間想進來卻被擋下的另一個 Worker。", "citations": [{"quote": "鎖｜Worker A｜正在處理這張收件匣"}, {"quote": "擋下｜Worker B｜同一時間進不來"}]},
+    {"q": "第 7 張情境 A 的 100K、26.5K 是在比什麼？", "answer": "比尾巴 40K 工具輸出『不折疊』與『折成 2K 摘要』之後再跑 20 輪的等效成本（換算成原價 Token 數，本站示意計算）；折尾巴省下 73.5K。", "citations": [{"quote": "尾巴 40K 的工具輸出折成 2K 摘要，再跑 20 輪；數字是 20 輪的等效成本"}, {"quote": "省下 73.5K"}, {"quote": "成本換算成原價 Token 數"}]},
+    {"q": "（陷阱題）Cloudflare 的 Durable Object 喚醒一次要收多少錢？", "answer": "貼文沒寫。只寫休眠時算力計費歸零、喚醒延遲毫秒級，沒有喚醒單次價格。", "citations": [{"quote": "Run 結束就休眠，算力計費歸零｜喚醒延遲只有毫秒級"}]}
+  ],
+  "feel": {
+    "felt_misled": "沒有。第 5～8 張都在講封面『大部分時間在睡』的實作方式，第 8 張回到『再讓它睡』收尾。第 7 張 context 整理稍偏離『睡／醒』主線，但有『醒來一輪輪做下去，context 越堆越長』銜接，不算被騙。",
+    "unclear_slides": [
+      "第 6 張：主標只講『重播』，但半張在講 Cloudflare 休眠，主標沒涵蓋這一半。",
+      "第 7 張：情境 B 的 56.25K 與 0.5K 怎麼算出來的沒交代，112 輪要自己除。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 6, "takeaway": "每步寫檢查點，被中斷就讀快取重播，不會重複做外部動作；閒置就休眠讓計費歸零，大量常駐 Agent 才養得起。", "quote": "休眠時算力計費歸零，「大量常駐 Agent、同時只有少數在活動」這種規模，在商業成本上才成立。", "no_takeaway": false},
+    {"slide": 7, "takeaway": "整理 context 時折掉剛產生的尾巴省很多，回頭刪中間反而因快取失效要付大筆重寫費、很久才回本。", "quote": "要整理，就折剛結束的尾巴，不回頭挖前半段。", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 5, "quote": "Rubric Labs 先讓便宜的小模型分流", "why": "第 5 張的 Rubric Labs，前面沒有講是誰；不影響理解，但讀者會疑惑為什麼這裡換成另一家。"},
+    {"slide": 5, "quote": "中途當機，新的 Worker 可以重新撈取、重試。", "why": "和主標『只准一個 Worker』並列，讀者可能一時以為矛盾；要想一下才懂是『同一時間』一個，掛了才換下一個。"},
+    {"slide": 6, "quote": "每個 Agent 對應一顆 Durable Object", "why": "第 6 張的 Durable Object，前面沒有講是什麼；『天生單執行緒』和前一張單一 Worker 的關聯也沒點破。"},
+    {"slide": 6, "quote": "跑到一半被回收？靠重播接著做，不重做", "why": "主標只涵蓋上半（Vercel／Inngest 重播），下半 Cloudflare 休眠沒反映在主標，快滑的人會漏掉『休眠計費歸零』這個重點。"},
+    {"slide": 7, "quote": "後面 45K 失去前綴快取，下一輪多付的重寫費｜56.25K", "why": "第 7 張的 56.25K 與 0.5K 的推導，前面沒有講：要自己從濾鏡的『寫入 1.25 倍、讀取 0.1 倍』算出 45K×1.25、5K×0.1，一般讀者不會算。"},
+    {"slide": 7, "quote": "不折疊｜100K　折尾巴｜26.5K", "why": "第 7 張情境 A 的 100K、26.5K 怎麼算的，前面沒有講（假設的前綴 10K、20 輪如何累加都沒列），只能信。"},
+    {"slide": 7, "quote": "讓它用 foldContext、dropContext 自己整理", "why": "兩個函式名沒有分別解釋，要從情境 A、B 反推 fold＝折成摘要、drop＝丟掉。"}
+  ],
+  "charts": [
+    {"slide": 5, "can_state_claim": true, "issue": "非數字圖。鎖頭／打叉編碼清楚，三筆 pending 合併成一個 Run 的箭頭看得懂；主標看得到。無問題。"},
+    {"slide": 6, "can_state_claim": true, "issue": "非數字圖。上半流程（檢查點→回收→重播）清楚支撐主標；下半 Cloudflare 休眠區塊與主標無關，主標沒涵蓋。"},
+    {"slide": 7, "can_state_claim": true, "issue": "情境 A 長短條對比明顯（100K vs 26.5K），支撐『折尾巴便宜』；情境 B 56.25K 長條 vs 0.5K 細線，差距一眼看得出，支撐『挖中間很貴』。小問題：情境 B 兩條一個是一次性重寫費、一個是每輪省下的費用，畫在同一尺度上，讀者可能誤以為是同類比較，靠『112 輪』紅標補救；單位 K 要看下方濾鏡才知道是原價 Token 數。字級可讀，不擠。"}
+  ]
+}

@@ -294,8 +294,10 @@ def main(spec_path: str) -> int:
                     if old_ in m["summary"]:
                         err.append(f"系列檔 summary {m['concept']}: 用語 {old_!r} 應寫成 {new_!r}（config/terms.yaml）")
     # 系列第 2 則以後：第 2 頁要有回顧頁（人的規定，2026-10-25）；系列檔沒有 summary 的舊系列不要求
+    # 系列檔 front matter 寫 `recap: false` 時不要求（人 2026-12-13 always-on 決定：每則零前情提要、第 2 張直接給懶人清單）
     mids_ = [m["concept"] for m in series.get("members", [])]
-    if doc["concept"] in mids_ and mids_.index(doc["concept"]) > 0 and all(m.get("summary") for m in series["members"]):
+    if (series.get("recap", True) is not False and doc["concept"] in mids_ and mids_.index(doc["concept"]) > 0
+            and all(m.get("summary") for m in series["members"])):
         if not any(s["layout"] == "recap" for s in doc["slides"][1:3]):
             err.append("系列第 2 則以後，第 2 或第 3 頁要是回顧頁（layout: recap）：前面介紹過什麼、這一則要講什麼")
     # 系列標籤與標題一致（由渲染引擎從 wiki 填入；這裡確認 series_map 的 current 存在）

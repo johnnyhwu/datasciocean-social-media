@@ -1,0 +1,140 @@
+{
+  "post": "always-on-deferred-approval-toctou",
+  "round": 1,
+  "skim": {
+    "conclusion": "常駐 Agent 等人核准的期間，前提可能已經改變（例如退款早被真人退過），所以要靠模型外面的機制擋：核准有四道防線，資安上也要假設攻擊從內部爆發，用多道外部防線各擋一招；有些元件自建、安全底層別手刻；結論是別寄望模型守規矩，在模型外面擋死。",
+    "citations": [
+      {"quote": "主管過了 72 小時才按「同意」，那筆退款早就退過了"},
+      {"quote": "常駐 Agent 要動錢、動權限，得靠模型外面的機制擋。"},
+      {"quote": "等核准的三天裡，前提已經不在了"},
+      {"quote": "四道防線，任何一道單獨生效就擋得下重複退款"},
+      {"quote": "Agent 能自己改設定，攻擊會從內部爆發"},
+      {"quote": "一則藏指令的 GitHub Issue，四道防線各擋一招"},
+      {"quote": "哪些自己做，哪些別從零手刻"},
+      {"quote": "別寄望模型守規矩，在模型外面擋死"}
+    ],
+    "note": "快滑講得出結論。第 2 張主標「前情提要與這一則重點」與第 3 張主標「要人核准的動作，Agent 先存檔、放掉 Worker」對快滑幫助不大（Worker 沒定義），但不影響抓到主軸。"
+  },
+  "core": {
+    "thesis": {
+      "answer": "常駐 Agent 要動錢、動權限時，不能靠模型自己守規矩，要用模型外面、確定性的機制擋下（跨天核准用 TTL 與樂觀版本鎖；資安用信任邊界、沙盒、第二個模型、獨立身分）。",
+      "citations": [
+        {"quote": "常駐 Agent 要動錢、動權限，得靠模型外面的機制擋。"},
+        {"quote": "權限要靠系統外部、確定性的機制強制執行，而不是寄望模型自己守規矩。"},
+        {"quote": "別寄望模型守規矩，在模型外面擋死"}
+      ]
+    },
+    "mechanism": {
+      "answer": "兩個理由：(1) 核准是延遲的，Agent 存檔後放掉 Worker 等人，等待期間外部狀態會變，檢查時成立的條件執行時已不成立（TOCTOU），所以執行端要用版本比對確定性地擋；(2) 常駐 Agent 能自己改設定、寫任意程式碼，被注入或目標偏移時攻擊從系統內部發生，模型本身不可信，只能靠外部邊界。",
+      "citations": [
+        {"quote": "高風險工具被攔下時，Run 不在原地乾等人類。"},
+        {"quote": "檢查的時間點和真正使用的時間點脫節，當初檢查時成立的條件，執行時已經不成立。"},
+        {"quote": "預期版本 v3 ≠ 目前 v4，回傳 409 Conflict 退回 Session，確定性地擋下"},
+        {"quote": "能自己改設定、寫任意程式碼｜一旦目標偏移或被攻擊得手，攻擊就從系統內部爆發"}
+      ]
+    },
+    "evidence": {
+      "answer": "沒有實驗數據；證據是 (a) 假設的退款時間線與 Repo-Bot 攻防走讀（貼文自己標明是假設例子），(b) 業界做法歸因：Anthropic 的延遲工具呼叫、OpenAI 部署 500 隻以上 OpenClaw 常駐 Agent 的經驗，以及三家（OpenAI、Anthropic、LangChain）方向一致。四道防線與自建／託管拆分明說是本站推論。",
+      "citations": [
+        {"quote": "假設的例子：Agent 等人核准的三天裡，真人客服先手動退了款。"},
+        {"quote": "Anthropic 的延遲工具呼叫"},
+        {"quote": "OpenAI 分享內部部署 500 隻以上 OpenClaw 常駐 Agent 的經驗時，點出心態上的根本轉變。"},
+        {"quote": "對照 OpenAI、Anthropic 與 LangChain，三家用的詞不一樣，方向卻一致"},
+        {"quote": "這四道防線與分工，是本站結合分散式系統實務的推論，不是任何一家的官方建議"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "v3 / v4（版本號）", "blocks_core": true, "note": "第 1 張封面主圖「預期 v3 ≠ 目前 v4」直接出現，第 1 張沒說 v3、v4 是訂單的版本號；要到第 4 張「版本 v3」才看出來。封面讀者可能以為是 API 版本。"},
+    {"term": "樂觀版本鎖", "blocks_core": true, "note": "第 5 張與第 9 張主軸手段之一，輪播沒有白話定義（只有『預期版本 v3 ≠ 目前 v4，回傳 409』的例子）；工程師大致猜得到，一般讀者不懂「樂觀」指什麼。"},
+    {"term": "TTL", "blocks_core": false, "note": "第 5 張「TTL 時效檢查」、第 9 張帶走一出現，沒展開；從「核准已逾時」大致推得出是有效期限。"},
+    {"term": "Worker", "blocks_core": false, "note": "第 3 張主標「放掉 Worker」出現，輪播內只在第 2 張前情提要提到「單一 Worker 醒來做一輪就睡」，沒定義 Worker 是什麼（執行程序？）。"},
+    {"term": "Event Inbox", "blocks_core": false, "note": "第 2、3 張出現，只有「一切事件先寫進 Event Inbox」，屬上一則的概念，大致可懂。"},
+    {"term": "Run / Session / 檢查點", "blocks_core": false, "note": "第 3 張出現，Run 與 Session 的差別沒說。"},
+    {"term": "權限 Hook", "blocks_core": false, "note": "第 3、4 張出現，從上下文可推是攔截工具呼叫的機制。"},
+    {"term": "MCP Apps", "blocks_core": false, "note": "第 3 張舉例用，沒定義。"},
+    {"term": "軟狀態", "blocks_core": false, "note": "第 5 張「軟狀態強制重查」沒定義；第 9 張「信件、溝通這類軟語境」才間接說明，順序倒過來。"},
+    {"term": "OpenClaw", "blocks_core": false, "note": "第 6 張「500 隻以上 OpenClaw 常駐 Agent」沒說是什麼（產品？框架？）。"},
+    {"term": "Gateway / Harness / 控制面", "blocks_core": false, "note": "第 7 張招一的防法，沒定義 Gateway、Harness 各是什麼。"},
+    {"term": "憑證仲介／Credential Broker、Proxy", "blocks_core": false, "note": "第 7、8、9 張出現，第 7 張「密鑰從頭到尾不進容器，由外部 Proxy 動態注入」算是有說明。"},
+    {"term": "Agent Identity / Service Account / 推論憑證", "blocks_core": false, "note": "第 7 張出現，工程師可懂。"},
+    {"term": "Durable Execution", "blocks_core": false, "note": "第 8 張出現，沒定義。"},
+    {"term": "Repo-Bot", "blocks_core": false, "note": "第 7 張有說明「維護程式碼庫的 Repo-Bot」。"},
+    {"term": "TOCTOU", "blocks_core": false, "note": "第 4 張補充有定義，OK。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "Agent 呼叫退款被攔下之後，到主管按下同意、Agent 續跑，中間依序發生了什麼？",
+      "answer": "權限 Hook 攔下退款 → 寫入檢查點、結束 Run、釋放 Worker → 送出核准卡（例如 MCP Apps 的可按卡片）→ 等待期間 Worker 照常處理其他事件（例子中 Day 2 真人客服先退款，訂單變 refunded、v4）→ 人類按下同意，核准結果當成新事件寫回 Event Inbox → Worker 喚醒原本的 Session 續跑。",
+      "citations": [
+        {"quote": "權限 Hook 攔下｜Agent 呼叫退款這類高風險工具"},
+        {"quote": "寫入檢查點、結束 Run｜Worker 被釋放"},
+        {"quote": "送出核准卡｜例如用 MCP Apps 在聊天介面裡呈現可以直接按的卡片"},
+        {"quote": "等待期間，Worker 照常處理其他事件"},
+        {"quote": "人類按下同意｜核准結果當成一筆新事件，寫回 Event Inbox"},
+        {"quote": "Worker 喚醒原本的 Session｜接著續跑"}
+      ]
+    },
+    {
+      "q": "第 5 張每列左邊的數字 4、1、3、2 代表什麼？為什麼不是照 1、2、3、4 排？",
+      "answer": "排列順序有說明：照遲來的核准走過的路排（核准卡→進門→喚醒→後端）。但數字本身代表什麼（防線編號？優先序？重要性？）貼文沒寫；只能從標籤「防線四／防線一…」推測是防線編號，編號依據貼文沒寫。",
+      "citations": [
+        {"quote": "照遲來的核准走過的路排：從核准卡、進門、喚醒，到真正執行退款的後端。"}
+      ]
+    },
+    {
+      "q": "第 7 張裡，想偷 ~/.ssh 與 GITHUB_TOKEN 的那一招，被哪一道防線擋下、怎麼擋？",
+      "answer": "被「沙盒加憑證仲介」擋下：~/.ssh 設為 deny、環境變數清空；密鑰從頭到尾不進容器，由外部 Proxy 動態注入。",
+      "citations": [
+        {"quote": "招二｜竊取 ~/.ssh 與 GITHUB_TOKEN 外傳｜沙盒加憑證仲介｜~/.ssh 設為 deny、環境變數清空；密鑰從頭到尾不進容器，由外部 Proxy 動態注入"}
+      ]
+    },
+    {
+      "q": "OpenAI 內部那 500 隻以上的常駐 Agent，一個月花多少錢？",
+      "answer": "貼文沒寫",
+      "citations": [
+        {"quote": "OpenAI 分享內部部署 500 隻以上 OpenClaw 常駐 Agent 的經驗時，點出心態上的根本轉變。"}
+      ]
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有被封面騙：第 4、5 張確實接住封面的退款故事。但前半講退款、後半（第 6～8 張）轉到資安與自建／託管，封面沒預告資安，第 6 張起像換了一則貼文；第 2 張前情提要有預告「指令被注入」，算是有鋪，但封面只看得到退款。",
+    "unclear_slides": [
+      "第 5 張：左邊數字 4、1、3、2 沒說代表什麼，看起來像排錯；主標說「任何一道單獨生效就擋得下」，但防線四（跟進計時器）若只是「催辦」並沒有擋，防線三（軟狀態重查）是靠模型自己重讀，和第 9 張「別寄望模型守規矩」的主張有點矛盾，工程師讀者會質疑「單獨生效」。",
+      "第 7 張：主標又是「四道防線」，但和第 5 張的四道防線完全不同，快滑時容易以為是同一組。",
+      "第 1 張：v3、v4 在封面沒說是什麼的版本。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "核准等了三天，期間狀態從 v3 變 v4，後端靠版本比對回 409 才擋下重複退款。", "quote": "預期 v3 ≠ 目前 v4｜回傳 409 Conflict", "no_takeaway": false},
+    {"slide": 4, "takeaway": "核准延遲三天，中間真人已退款，核准卡的前提在 Day 2 就失效了。", "quote": "核准卡上那筆退款的前提，Day 2 就已經不存在", "no_takeaway": false},
+    {"slide": 5, "takeaway": "沿著核准走的路在四個位置各放一道檢查，前面漏了後面還能擋。", "quote": "前面沒設定或失守，後面還有人接手。", "no_takeaway": false},
+    {"slide": 6, "takeaway": "常駐 Agent 能改自己的設定，所以威脅模型要從『防外部』改成『防內部』。", "quote": "權限要靠系統外部、確定性的機制強制執行，而不是寄望模型自己守規矩。", "no_takeaway": false},
+    {"slide": 7, "takeaway": "被注入的 Agent 會嘗試四種攻擊，每種都要有一道不靠模型的外部防線。", "quote": "四道防線各擋一招", "no_takeaway": false},
+    {"slide": 8, "takeaway": "資料表與業務邏輯自建，憑證、沙盒、身分、Durable Execution 用成熟元件。", "quote": "安全或可靠性的底層，邊界條件又多，交給成熟的元件比較實際", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "預期 v3 ≠ 目前 v4", "why": "第 1 張的 v3、v4，前面沒有講是訂單狀態的版本號；左卡的「paid、v3」也沒說明，非工程讀者看不出 v 是什麼。"},
+    {"slide": 2, "quote": "跨天審批靠 TTL 與版本鎖擋重複退款", "why": "第 2 張的 TTL 與版本鎖，前面沒有講；放在前情提要裡太早出現術語。"},
+    {"slide": 3, "quote": "要人核准的動作，Agent 先存檔、放掉 Worker", "why": "第 3 張主標的 Worker，前面只在第 2 張細節小字出現，沒講它是什麼；「放掉 Worker」為什麼重要也沒說（省資源？），讀者不知道這張和退款故事的關係。"},
+    {"slide": 3, "quote": "和計時器一樣，核准結果也走寫回 Inbox 這條路", "why": "第 3 張的「計時器」，前面沒有講（屬上一則內容），只看這則的人不知道指哪個計時器。"},
+    {"slide": 5, "quote": "防線四｜防線一｜防線三｜防線二（數字 4、1、3、2）", "why": "第 5 張左邊數字代表什麼，前面沒有講；只說了「照路徑排」，沒說編號依據，看起來像排版錯誤。"},
+    {"slide": 5, "quote": "四道防線，任何一道單獨生效就擋得下重複退款", "why": "假設為什麼成立前面沒有講：跟進計時器若只是催辦不撤卡就擋不了；軟狀態重查靠模型重讀，和全篇「別寄望模型」相衝。"},
+    {"slide": 5, "quote": "軟狀態強制重查", "why": "第 5 張的「軟狀態」前面沒有講，要到第 9 張才說是信件、溝通這類軟語境；而且退款是硬副作用，為什麼這裡要放軟狀態重查也沒交代。"},
+    {"slide": 6, "quote": "500 隻以上 OpenClaw 常駐 Agent", "why": "第 6 張的 OpenClaw 前面沒有講是什麼。"},
+    {"slide": 7, "quote": "Gateway 和 Harness 分在不同的容器或叢集", "why": "第 7 張的 Gateway、Harness 前面沒有講各是什麼，讀者不懂為什麼拆開就碰不到設定檔。"},
+    {"slide": 7, "quote": "一則藏指令的 GitHub Issue，四道防線各擋一招", "why": "第 7 張的「四道防線」和第 5 張同名但內容不同，前面沒有講這是另一組，容易混淆。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "左右兩卡清楚對應主標；v3/v4 未說明是版本號，非工程讀者會卡住。字級夠大。"},
+    {"slide": 3, "can_state_claim": true, "issue": "五步流程清楚；主標「放掉 Worker」在圖上有（步驟 2），但 Worker 未定義。"},
+    {"slide": 4, "can_state_claim": true, "issue": "三天時間線直接支撐主標；Day 3 跳過但不影響理解。Day 1 卡內字較多。"},
+    {"slide": 5, "can_state_claim": true, "issue": "能讀出四道防線依序排列；但 4、1、3、2 編號沒有圖例說明，像排錯；主標「任何一道單獨生效」在圖上看不到每道如何單獨擋下（例如防線四只寫催辦）。"},
+    {"slide": 6, "can_state_claim": true, "issue": "向內／向外箭頭圖示能表達「威脅來自外部 vs 從內部爆發」，但圖示小，箭頭方向的含義要配文字才看得出。"},
+    {"slide": 7, "can_state_claim": true, "issue": "招與防線一對一並排，容易讀；只是主標「四道防線」與第 5 張同名不同物。"},
+    {"slide": 8, "can_state_claim": true, "issue": "左右兩欄清楚支撐主標；術語密度高（Credential Broker、Durable Execution），但不影響看出拆分。"}
+  ],
+  "other_notes": [
+    "IG caption 寫「圖片來源：第 5 張、第 7 張改繪自原始論文的圖表」，但第 5 張自標是本站推論、第 7 張是假設走讀，與 caption 說法互相矛盾（caption 不在輪播審查範圍，僅提醒）。"
+  ]
+}
