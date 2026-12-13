@@ -1,0 +1,9 @@
+concept: always-on-deferred-approval-toctou
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/always-on/always-on-deferred-approval-toctou
+  threads_thread:
+    status: ready
+    pack: out/always-on/always-on-deferred-approval-toctou
+posts: []

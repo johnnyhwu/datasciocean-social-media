@@ -1,0 +1,134 @@
+{
+  "post": "always-on-sleep-wake-event-inbox",
+  "skim": {
+    "conclusion": "所謂 24 小時在線的 AI Agent 其實大部分時間在睡，沒事件時不燒 Token；它和一般被動觸發的 Agent 差在會自己設鬧鐘。讓 Webhook 直接叫醒 Agent 會出四種事故，正解是所有事件先寫進一張表（Event Inbox）、Handler 立刻回 200 OK、同一時間只准一個 Worker 處理；被回收時重播不重做、休眠時不計費；整理 context 時折尾巴便宜、挖中間貴。所以想做常駐 Agent，先做 Event Inbox 再讓它睡。",
+    "citations": [
+      {"quote": "說好 24 小時在線的 AI Agent，其實大部分時間都在睡"},
+      {"quote": "沒事件時 Token 消耗是零；Slack 訊息、GitHub 事件或自己設的鬧鐘到了，才醒來做一輪，做完馬上睡。"},
+      {"quote": "和環境觸發的 Agent 差在：它會自己設鬧鐘"},
+      {"quote": "讓 Webhook 直接叫醒 Agent？會撞上四個事故"},
+      {"quote": "所有事件先寫進一張表，Handler 立刻回 200 OK"},
+      {"quote": "一張收件匣，同一時間只准一個 Worker"},
+      {"quote": "跑到一半被回收？重播不重做，休眠不計費"},
+      {"quote": "Agent 自己整理 context：折尾巴便宜，挖中間很貴"},
+      {"quote": "先做一張 Event Inbox，再讓它睡"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "常駐（Always-on）Agent 不是整天跑迴圈，而是長休眠、短喚醒；要做好它，先建一張 Event Inbox 把所有事件收進同一張表，交給單一 Worker 處理，做完就睡。",
+      "citations": [
+        {"quote": "Always-on Agent 體感上 24/7 在線，底層卻是長休眠、短喚醒"},
+        {"quote": "Always-on 是使用者的體感，休眠才是系統的常態。"},
+        {"quote": "先做一張 Event Inbox，再讓它睡"}
+      ]
+    },
+    "mechanism": {
+      "answer": "直接讓 Webhook 呼叫 Agent 會造成逾時重試、當機掉單、競態條件、雜訊燒 Token。先寫表並立刻回 200 OK 解決逾時與掉單；依 event_id 去重；單一 Worker 解決競態；小模型分流擋雜訊；計時器也寫進同一張表共用鎖定與重試；步驟檢查點讓重啟後重播不重做；Run 結束就休眠使計費歸零。",
+      "citations": [
+        {"quote": "前三個事故，靠同一張表解：Event Inbox；第四個，靠便宜的小模型先分流。"},
+        {"quote": "依 event_id 去重 → 寫入一列 → 立刻回 200 OK"},
+        {"quote": "解掉：逾時重試、當機掉單"},
+        {"quote": "單一 Worker 解掉競態條件，小模型分流擋下雜訊；計時器也走同一個入口，共用同一套鎖定與重試。"},
+        {"quote": "重啟後重播：直接讀前面步驟的快取結果"},
+        {"quote": "Run 結束就休眠，算力計費歸零"}
+      ]
+    },
+    "evidence": {
+      "answer": "主要是業界做法的整合（Anthropic、Rubric Labs、Vercel／Inngest、Cloudflare），沒有實測數據；唯一的數字（第 7 張）是本站的示意計算，明說不是實測。",
+      "citations": [
+        {"quote": "Anthropic 的 Event Inbox 由三個部分組成：一張持久化資料表、一個 HTTP Handler，以及一個背景 Worker。"},
+        {"quote": "Rubric Labs：叫醒主模型之前，先讓便宜的小模型分流"},
+        {"quote": "來源：整合 Anthropic、Rubric Labs、Vercel／Inngest、Cloudflare 等六家的常駐 Agent 工程做法"},
+        {"quote": "數字不是任何一家的實測，Rubric Labs 原文也沒有分析快取成本"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "Event Inbox", "blocks_core": false, "note": "第 3 張首次出現時只說『同一張表』，第 4 張補充說明三部分組成，算有定義。"},
+    {"term": "Handler", "blocks_core": false, "note": "第 3 張『Handler 立刻回應』首次出現沒定義；第 4 張補充寫『HTTP Handler』並用流程圖示範它做什麼，可推得是接收請求的程式。"},
+    {"term": "Worker", "blocks_core": false, "note": "第 3 張首次出現沒定義；第 4 張補充『背景 Worker』、第 5 張說它撈 pending 事件，可推出意思。"},
+    {"term": "Webhook", "blocks_core": false, "note": "不在背景詞清單，第 2、3 張主標直接使用，輪播內沒有白話定義；工程師多半知道，一般讀者可能不懂，但不影響主軸。"},
+    {"term": "Cron", "blocks_core": false, "note": "第 2 張『開發者寫死的 Cron』沒定義，看上下文可猜是排程。"},
+    {"term": "競態條件", "blocks_core": false, "note": "第 3 張有用白話描述（兩筆事件同時進來、開出兩個迴圈、互相覆寫）。"},
+    {"term": "pending", "blocks_core": false, "note": "第 4 張表格狀態，沒白話定義；第 5 張補充『Worker 醒來先撈出所有 pending 的事件』可推得是待處理。"},
+    {"term": "200 OK", "blocks_core": false, "note": "第 4 張主標，未定義；工程師懂，一般讀者從第 3 張『立刻回應』可推。"},
+    {"term": "Process", "blocks_core": false, "note": "第 3 張『Process 一掛就消失』，未定義。"},
+    {"term": "Session", "blocks_core": false, "note": "第 5 張『路由回舊 Session，還是開新 Session』，未定義，不知道 Session 和 Run 的關係。"},
+    {"term": "鎖定（同一套鎖定與重試）", "blocks_core": false, "note": "第 5 張結論句才第一次出現『鎖定』，前面沒講單一 Worker 是靠鎖實現的。"},
+    {"term": "Durable Execution", "blocks_core": false, "note": "第 6 張標籤，未白話定義；下方流程圖示範檢查點與重播，可大致理解。"},
+    {"term": "Durable Object", "blocks_core": false, "note": "第 6 張 Cloudflare 的專有名詞，未定義是什麼（一個有狀態的執行單位？）。"},
+    {"term": "檢查點／步驟級 Checkpoint", "blocks_core": false, "note": "第 6 張用流程圖示意，第 8 張改稱 Checkpoint，中英混用但可對應。"},
+    {"term": "Token 水位", "blocks_core": false, "note": "第 7 張補充，沒定義，可猜是目前 context 用量。"},
+    {"term": "foldContext／dropContext", "blocks_core": false, "note": "第 7 張補充有說是兩個工具，情境 A、B 示範了折與丟，算勉強有定義。"},
+    {"term": "Prompt Cache／前綴快取", "blocks_core": false, "note": "第 7 張主標旁的原理框有白話定義。"},
+    {"term": "心跳、審批結果", "blocks_core": false, "note": "第 8 張首次出現，前面 7 張都沒提過，不知道心跳是什麼、審批結果從哪來。"},
+    {"term": "Ambient Agent（環境觸發 Agent）", "blocks_core": false, "note": "第 2 張主標使用，下方卡片說明『Webhook、開發者寫死的 Cron，只會被動等』，算有定義。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "使用者短時間內連發三句話，從訊息抵達到 Agent 開始做事，Handler、Event Inbox、Worker 依序各做了什麼？",
+      "answer": "Handler 依 event_id 去重、寫入一列、立刻回 200 OK；Event Inbox 把事件存成 pending，是唯一的真相來源；Worker 醒來撈出所有 pending 的事件，把三句話合併成一個 Run，再決定路由回舊 Session 還是開新 Session。",
+      "citations": [
+        {"quote": "依 event_id 去重 → 寫入一列 → 立刻回 200 OK"},
+        {"quote": "收件匣是唯一的真相來源。Worker 醒來先撈出所有 pending 的事件"},
+        {"quote": "使用者短時間連發三句話"},
+        {"quote": "Worker 合併成一個 Run｜再決定路由回舊 Session，還是開新 Session"}
+      ]
+    },
+    {
+      "q": "第 4 張的表格裡，被刪除線劃掉、右邊是紅色標籤的那一列代表什麼？右邊藍框的 pending 代表什麼？",
+      "answer": "劃掉那列是 evt_101 同一筆事件又被送來一次，Handler 依 event_id 去重，不再寫入。pending 是已寫進表、等待 Worker 處理的事件狀態（第 4 張本身沒白話解釋，要看第 5 張補充才知道）。",
+      "citations": [
+        {"quote": "evt_101｜同一筆又送來｜去重，不再寫"},
+        {"quote": "Worker 醒來先撈出所有 pending 的事件"}
+      ]
+    },
+    {
+      "q": "第 7 張的情境 B，為什麼要再跑 112 輪以上才補得回來？那些數字是誰量出來的？",
+      "answer": "因為丟掉中間 5K 後，後面 45K 失去前綴快取，下一輪要多付 56.25K 重寫費，而每輪只省 0.5K 讀取費，所以要 112 輪以上才回本。這些數字不是任何人量出來的，是本站的示意計算（假設讀 0.1 倍、寫 1.25 倍原價）。",
+      "citations": [
+        {"quote": "後面 45K 失去前綴快取｜下一輪多付 56.25K 重寫費"},
+        {"quote": "每輪只省 0.5K 讀取費｜要再跑 112 輪以上才補得回來"},
+        {"quote": "本站的示意計算｜假設固定前綴 10K 穩定命中快取，讀取 0.1 倍、寫入 1.25 倍原價，成本換算成原價 Token 數；數字不是任何一家的實測"}
+      ]
+    },
+    {
+      "q": "Rubric Labs 用來做通知分流的小模型，是哪一個模型（型號）？",
+      "answer": "貼文沒寫",
+      "citations": [
+        {"quote": "Rubric Labs：叫醒主模型之前，先讓便宜的小模型分流"}
+      ]
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有被封面騙。封面說『大部分時間都在睡』，第 2、6、8 張都有兌現（休眠、Run 結束就休眠、做完就睡）。唯一的落差是第 7 張（context 整理的快取成本）和『睡／醒』主軸關係較遠，像是插進來的另一個主題。",
+    "unclear_slides": [
+      "第 5 張：小模型分流畫在 Event Inbox 上方、箭頭指向 Inbox，看起來是『先分流再寫入』，但 important 又寫『立刻喚醒 Worker』，不確定分流是在進表前還是進表後；主標是『只准一個 Worker』，圖上卻看不到『怎麼做到只有一個』（結論句才冒出『鎖定』）。",
+      "第 7 張：100K／26.5K 是什麼的總和（20 輪累計成本？單位是原價 Token）要讀到最下面濾鏡才知道；0.5K、56.25K 怎麼算出來的沒有寫，只能自己猜 5K×0.1、45K×1.25。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 3, "takeaway": "讓事件直接叫醒 Agent 會有四種事故，前三種用一張表解、第四種用小模型分流。", "quote": "前三個事故，靠同一張表解：Event Inbox；第四個，靠便宜的小模型先分流。", "no_takeaway": false},
+    {"slide": 4, "takeaway": "Handler 只做去重、寫入、回 200 OK，重複送來的事件會被擋掉，這樣就不會逾時重試或當機掉單。", "quote": "解掉：逾時重試、當機掉單", "no_takeaway": false},
+    {"slide": 6, "takeaway": "有檢查點就能在容器被回收後重播而不重做副作用；休眠不計費讓大量常駐 Agent 的成本可行。", "quote": "大量常駐 Agent、同一時間只有少數在活動的規模，在商業成本上才成立。", "no_takeaway": false},
+    {"slide": 7, "takeaway": "因為快取是前綴式的，只改尾巴（折疊）能大省成本，挖掉中間會讓後面全部重寫，要跑很多輪才回本，所以整理 context 應該折尾巴、別挖中間。", "quote": "折尾巴便宜，挖中間很貴", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 5, "quote": "共用同一套鎖定與重試", "why": "第 5 張的『鎖定』，前面沒有講：前面只說『只准一個 Worker』，沒說是用鎖來保證，讀者不知道鎖是什麼、鎖在哪裡。"},
+    {"slide": 5, "quote": "Rubric Labs：叫醒主模型之前，先讓便宜的小模型分流", "why": "第 5 張的分流框箭頭指向 Event Inbox，但 important 寫『立刻喚醒 Worker』，分流發生在寫表前還是寫表後，圖上看不出來；也沒說 unimportant 的事件有沒有寫進表。"},
+    {"slide": 5, "quote": "再決定路由回舊 Session，還是開新 Session", "why": "第 5 張的 Session，前面沒有講，和 Run 的差別不清楚。"},
+    {"slide": 6, "quote": "大量常駐 Agent、同一時間只有少數在活動的規模，在商業成本上才成立。", "why": "主詞不清楚：是什麼『才成立』？是說這種休眠計費模式讓這種規模可行，還是這套架構只在這種規模才划算？容易讀反。"},
+    {"slide": 6, "quote": "每個 Agent 一顆 Durable Object", "why": "第 6 張的 Durable Object，前面沒有講，不知道它是什麼（容器？資料庫？），只能從『單執行緒、嵌入式 SQLite』猜。"},
+    {"slide": 7, "quote": "不折疊｜100K／折尾巴｜26.5K", "why": "第 7 張這兩個數字的意義（20 輪累計的成本、以原價 Token 計）前面沒有講，要讀到最下面濾鏡才知道單位；26.5K 怎麼算出來的也沒交代。"},
+    {"slide": 7, "quote": "每輪只省 0.5K 讀取費", "why": "推導的那一步前面沒有講：0.5K 是 5K × 讀取 0.1 倍，56.25K 是 45K × 1.25 倍，都要讀者自己湊出來；『讀取費／重寫費』的倍率只在最底下小字。"},
+    {"slide": 7, "quote": "改成每輪告訴它 Token 水位", "why": "第 7 張的 Token 水位，前面沒有講，可猜是 context 目前用量。"},
+    {"slide": 8, "quote": "外部事件、計時器、心跳、審批結果，都先寫進表", "why": "第 8 張的『心跳』『審批結果』，前面 7 張都沒有講，第一次出現就在總結頁。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "左右對比清楚（while 迴圈空燒 vs 睡著、事件到了才醒），波形圖直觀支撐『大部分時間都在睡』。"},
+    {"slide": 4, "can_state_claim": true, "issue": "流程與表格看得懂，刪除線＋紅標清楚表達去重；pending 沒有在本頁解釋。"},
+    {"slide": 5, "can_state_claim": false, "issue": "主標是『只准一個 Worker』，圖上卻沒有畫出『只有一個』的機制（沒有鎖、沒有第二個 Worker 被擋下的對照）；分流框到 Inbox 的箭頭順序與 important『立刻喚醒 Worker』矛盾感。三句話用三條灰色長條表示，辨識度低但可懂。"},
+    {"slide": 7, "can_state_claim": true, "issue": "情境 A 長條對比明顯；但 100K／26.5K 的單位與意義（20 輪累計成本、原價 Token）圖上沒標，要看底部濾鏡。情境 B 沒有圖，只有兩個文字框，『挖中間很貴』的對比不如情境 A 直觀，建議也畫成 56.25K vs 0.5K／輪 的對照或回本曲線。"}
+  ]
+}

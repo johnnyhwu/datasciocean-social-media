@@ -154,6 +154,12 @@ text = rev.read_text(encoding="utf-8") if rev.exists() else ""
 check("組包：產生 figure-review.md，含原圖路徑、圖說、主張與重製圖路徑", code == 0 and str(FIG_DIR / "figure1.png") in text and "不是主張" in text and "c5" in text and "03.png" in text, out + text)
 cap = (d / "ig" / "post.md").read_text(encoding="utf-8") if (d / "ig" / "post.md").exists() else ""
 check("組包：caption 自動註明圖片出處（改繪自原始論文，含圖號）", "圖片來源：第 3 張（圖一）改繪自原始論文的圖表" in cap, cap[-400:])
+write_card(FIG_YAML.replace("（來源：原始論文）", "（本站繪製的概念圖）").format(sha=SHA))
+d3 = TMP / "pack-own"
+code, out = run("build_package.py", spec_in(d3, mut(with_fig)))
+cap3 = (d3 / "ig" / "post.md").read_text(encoding="utf-8") if (d3 / "ig" / "post.md").exists() else ""
+check("組包：圖說標明「本站」繪製的概念圖 → caption 寫改繪自原文章的概念圖，不說成原始論文", "圖片來源：第 3 張（圖一）改繪自原文章的概念圖" in cap3 and "原始論文" not in cap3, cap3[-400:])
+write_card(FIG_YAML.format(sha=SHA))
 d2 = TMP / "pack2"
 code, out = run("build_package.py", spec_in(d2, GOOD_A))
 check("組包：沒有 fig_refs 的貼文不產生 figure-review.md、caption 沒有出處行", code == 0 and not (d2 / "figure-review.md").exists() and "圖片來源" not in (d2 / "ig" / "post.md").read_text(encoding="utf-8"), out)

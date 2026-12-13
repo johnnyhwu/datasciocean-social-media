@@ -77,6 +77,7 @@ tests/                                回歸測試 test_*.py ＋ fixtures/（只
 ## 工作方式
 
 - **流程**：`make-social-post/SKILL.md`；寫法（2026-12-01 定案基準：3 秒掃描、5～9 張高濃度弧線、Threads 工程師口吻）在 `references/ig-carousel.md`、`threads-and-caption.md`；多卡彈性合併（貼文不必跟卡 1 對 1）在 `references/batch-and-publish.md` §1–2。
+- **腳本行為補記（2026-12-13，always-on）**：系列檔 `recap: false` → 程式 A 不要求系列第 2 則以後放回顧頁（零前情提要的系列，`ig-carousel.md`「第 2 張」）；caption 的圖片來源行，參考圖圖說都標「本站」時寫「改繪自原文章的概念圖」，否則照舊寫「改繪自原始論文的圖表」（`anchor-writing-rules.md`「參考圖」第 5 點）。
 - **送審前自檢** `references/self-check.md`；**流量追蹤**每次發布後由 Agent 自己做（`growth-loop.md`）。
 - **進度寫進檔案**：每則 `_build/progress.md` 最上面是 10 行內的「現況＋下一步」，對話中斷後才接得上。
 - **要問人時用白話說清楚**（這是什麼、選了會怎樣、代價、建議）；人不做手動事項。

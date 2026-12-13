@@ -37,7 +37,7 @@ def standalone(s):
 
 
 # 有「標題＋細節」（summary）的系列：把 fixtures 的系列檔每個成員補上 summary（回顧頁與系列地圖用；缺一個就要報錯）
-def series_with_summary(drop_one=False, long_one=False):
+def series_with_summary(drop_one=False, long_one=False, no_recap=False):
     d = tempfile.mkdtemp()
     src = FX / "series" / "jev-teardown" / "series.md"
     (Path(d) / "jev-teardown").mkdir()
@@ -46,6 +46,9 @@ def series_with_summary(drop_one=False, long_one=False):
         if drop_one and k == 1:
             continue
         txt = txt.replace(line, line + f"\n    summary: 第 {k + 1} 則的細節" + ("很長" * 40 if long_one and k == 1 else ""), 1)
+    if no_recap:
+        txt = txt.replace("\nid: jev-teardown\n", "\nid: jev-teardown\nrecap: false\n", 1)
+        assert "recap: false" in txt
     (Path(d) / "jev-teardown" / "series.md").write_text(txt, encoding="utf-8")
     return d
 
@@ -130,11 +133,13 @@ def main():
         print(("PASS " if caught else "FAIL ") + f"抓得到：{name}" + ("" if caught else f"  [預期含 {expect!r}]\n{out}"))
     # 回顧頁（系列第 2 則以後的第 2 頁，2026-10-25）
     SS, SS_DROP, SS_LONG = series_with_summary(), series_with_summary(drop_one=True), series_with_summary(long_one=True)
+    SS_NORECAP = series_with_summary(no_recap=True)
     recap_ok = mut(GOOD_B, lambda s: (s["threads"].update(mode="carousel"), s["threads"].pop("items"), s["slides"].insert(1, copy.deepcopy(RECAP))))
     for name, spec, sd, expect in (
             ("正確的貼文：系列第 2 則、第 2 頁是回顧頁、系列檔有 summary（必須通過，測誤殺）", recap_ok, SS, None),
             ("正確的貼文：系列第 1 則不需要回顧頁（必須通過，測誤殺）", GOOD_A, SS, None),
             ("抓得到：系列第 2 則沒有回顧頁", mut(GOOD_B, lambda s: (s["threads"].update(mode="carousel"), s["threads"].pop("items"))), SS, "第 2 或第 3 頁要是回顧頁"),
+            ("正確的貼文：系列檔 recap: false 時，第 2 則不放回顧頁（必須通過，測誤殺；2026-12-13 零前情提要）", mut(GOOD_B, lambda s: (s["threads"].update(mode="carousel"), s["threads"].pop("items"))), SS_NORECAP, None),
             ("抓得到：系列第 1 則放了回顧頁", mut(GOOD_A, lambda s: (s["threads"].update(mode="carousel"), s["threads"].pop("items"), s["slides"].insert(1, {**RECAP, "current": "jev-overview"}))), SS, "沒有「前面介紹過」"),
             ("抓得到：回顧頁不在第 2 頁", mut(GOOD_B, lambda s: (s["threads"].update(mode="carousel"), s["threads"].pop("items"), s["slides"].insert(3, copy.deepcopy(RECAP)))), SS, "回顧頁要放第 2 或第 3 頁"),
             ("抓得到：回顧頁的 current 不是這一則", mut(recap_ok, lambda s: s["slides"][1].update(current="jev-overview")), SS, "current 要是這一則"),

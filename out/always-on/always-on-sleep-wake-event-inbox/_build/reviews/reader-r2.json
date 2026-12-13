@@ -1,0 +1,129 @@
+{
+  "post": "always-on-sleep-wake-event-inbox",
+  "skim": {
+    "conclusion": "24 小時待命的 AI 不會整天燒錢，是因為它大部分時間在睡、沒事 Token 消耗是零；做法是把所有事件先寫進一張事件收件匣、立刻回應再慢慢做，同一時間只准一個 Worker 處理，跑到一半被打斷就接著做，沒事就休眠。直接讓每個通知叫醒 AI 會撞上四個事故。",
+    "citations": [
+      {"quote": "24 小時幫你跑任務的 AI，為什麼不會整天燒錢？"},
+      {"quote": "它大部分時間都在睡：沒事時 Token 消耗是零，有事件或它自己設的鬧鐘到了，才醒來做一輪。"},
+      {"quote": "AI 待命不空燒 Token，先做好這五件事"},
+      {"quote": "讓每個通知直接叫醒 AI？會撞上四個事故"},
+      {"quote": "所有事件先寫進一張表，立刻回應再慢慢做"},
+      {"quote": "一張收件匣同一時間，只准一個 Worker 處理"},
+      {"quote": "跑到一半被打斷，接著做；沒事就休眠"},
+      {"quote": "先做一張事件收件匣，沒事就讓它睡"}
+    ]
+  },
+  "core": {
+    "thesis": {
+      "answer": "想讓 AI 24 小時待命又不整天燒錢，要讓它平時休眠、有事件才醒；而所有外部事件與自己設的鬧鐘都先寫進同一張事件收件匣，一次只派一個 Worker 處理，每一步存檔。",
+      "citations": [
+        {"quote": "先做一張事件收件匣，沒事就讓它睡"},
+        {"quote": "24 小時待命，不是 24 小時醒著"},
+        {"quote": "沒事件時 Token 消耗是零，有事才醒來做一輪"}
+      ]
+    },
+    "mechanism": {
+      "answer": "天真寫法（while 迴圈掛著、或每個通知直接呼叫 Agent 迴圈）會空燒 Token 並撞上逾時重送、當機掉單、兩筆搶著做、雜訊燒光 Token 四個事故。收件匣讓 Handler 只寫一列就回 200 OK，所以對方不會逾時、事件持久化不怕當機；只准一個 Worker 鎖住收件匣，所以同一使用者的訊息不會被兩個迴圈同時處理；小模型先分流擋掉雜訊；每一步寫檢查點，重啟後讀快取結果不重做外部動作；沒事時休眠，Token 與（Cloudflare 的）運算計費歸零。",
+      "citations": [
+        {"quote": "while 迴圈整天掛著｜一直空燒 Token"},
+        {"quote": "三個事故靠同一張表解決：事件收件匣；第四個交給便宜的小模型先擋。"},
+        {"quote": "Handler 只寫一列就回應，對方不會等到逾時；Process 掛了，事件也還在表裡。"},
+        {"quote": "同一位使用者的訊息，不會被兩個迴圈同時處理、互相覆寫記憶或重複寄信。"},
+        {"quote": "重啟後重播：直接讀前面步驟的快取結果"},
+        {"quote": "重播讓它不怕被打斷；Cloudflare 的休眠，讓它閒著時運算計費歸零。"}
+      ]
+    },
+    "evidence": {
+      "answer": "沒有實驗數據或量測數字；證據是各家常駐 Agent 的公開工程做法（Vercel／Inngest 的檢查點重播、Cloudflare Durable Object 的單執行緒與休眠計費歸零、毫秒級喚醒），以及來源標註整合了 Anthropic、Rubric Labs 等六家。各張的 event_id、三筆事件、取消會議都標明是假設的例子。",
+      "citations": [
+        {"quote": "Vercel／Inngest｜每一步做完就寫入檢查點，像遊戲存檔"},
+        {"quote": "Cloudflare｜每個 Agent 對應一顆 Durable Object"},
+        {"quote": "Run 結束就休眠，運算計費歸零｜喚醒延遲只有毫秒級"},
+        {"quote": "來源：整合 Anthropic、Rubric Labs、Vercel／Inngest、Cloudflare 等六家的常駐 Agent 工程做法"}
+      ]
+    }
+  },
+  "terms": [
+    {"term": "Worker", "blocks_core": false, "note": "第 3 張解法標籤「只准一個 Worker」先出現沒定義，第 5 張主標也有，但第 5 張副標立刻定義「Worker 是從收件匣撈出事件、讓 AI 開工的背景程式」，第 2 張也說「背景程式」。理解沒被擋，只是第 3 張先出現。"},
+    {"term": "Handler（HTTP Handler）", "blocks_core": false, "note": "第 3 張「Handler 立刻回應」首次出現沒定義；第 4 張副標「收件的 HTTP Handler」算半個定義。工程師讀者懂，一般讀者靠上下文猜得到是收件程式。"},
+    {"term": "pending", "blocks_core": false, "note": "第 4 張表格首次出現（藍框標籤），沒說是什麼；要到第 5 張副標才寫「pending（待處理）」。"},
+    {"term": "Webhook", "blocks_core": false, "note": "第 3 張副標，沒定義，但「Slack、GitHub 打過來的通知」上下文夠。"},
+    {"term": "Process", "blocks_core": false, "note": "第 3、4 張「Process 一掛就消失」，沒定義；可猜成程式。"},
+    {"term": "event_id / 200 OK", "blocks_core": false, "note": "第 4 張，未定義；副標「同一筆只收一次」「讓對方知道收到了」已給白話對應。"},
+    {"term": "Run", "blocks_core": false, "note": "第 5 張有定義「Run（AI 做的一輪）」。"},
+    {"term": "檢查點／重播", "blocks_core": false, "note": "第 6 張有比喻「像遊戲存檔」與「直接讀前面步驟的快取結果」，可懂。"},
+    {"term": "Durable Object", "blocks_core": false, "note": "第 6 張 Cloudflare 卡，沒有白話定義，只能從下面兩個標籤推它是一個單執行緒、自帶資料庫的東西；不影響主軸但讀者不知道它是什麼。"},
+    {"term": "容器（被回收）", "blocks_core": false, "note": "第 6 張，未定義，一般讀者能猜。"},
+    {"term": "context 視窗", "blocks_core": false, "note": "第 1 張「成本和 context 視窗立刻失控」，沒定義，也沒講 while 迴圈為什麼讓 context 失控。"},
+    {"term": "事件收件匣／Event Inbox／一張表／資料表", "blocks_core": false, "note": "第 2 張以「存進資料庫」定義收件匣，但第 3 張叫「資料表」、第 4 張主標叫「一張表」、第 5 張圖上叫「Event Inbox」，同一個東西四種叫法，讀者要自己對起來。"}
+  ],
+  "post_only_questions": [
+    {
+      "q": "使用者短時間內連發三句話，從訊息抵達到 Agent 開始做事，Handler、事件收件匣、Worker 依序各做了什麼？",
+      "answer": "Handler：每一句依 event_id 去重、寫入一列、立刻回 200 OK；事件收件匣：存著三筆來自同一位使用者的 pending 事件；Worker：醒來先撈出所有 pending 事件，Worker A 鎖住這張收件匣（Worker B 同時間進不來），把三句合併成一個 Run，再決定接回原本那段對話還是開新的。",
+      "citations": [
+        {"quote": "依 event_id 去重 → 寫入一列 → 立刻回 200 OK"},
+        {"quote": "三筆 pending，都來自同一位使用者"},
+        {"quote": "它醒來先撈出所有 pending（待處理）的事件"},
+        {"quote": "Worker A｜正在處理這張收件匣"},
+        {"quote": "合併成一個 Run（AI 做的一輪）｜再決定接回原本那段對話，還是開一段新的"}
+      ]
+    },
+    {
+      "q": "第 4 張的表格裡，被刪除線劃掉、右邊是紅色標籤的那一列代表什麼？右邊藍框的 pending 代表什麼？",
+      "answer": "刪除線那列是同一筆事件 evt_101 又被送來一次，被依 event_id 去重、不再寫入；pending 代表已寫進表、等待處理的事件（「待處理」的意思要到第 5 張才寫出來，第 4 張本身沒說）。",
+      "citations": [
+        {"quote": "evt_101｜同一筆又送來｜去重，不再寫"},
+        {"quote": "它醒來先撈出所有 pending（待處理）的事件"}
+      ]
+    },
+    {
+      "q": "第 6 張裡，容器跑到一半被回收，重啟後為什麼不會把會議取消兩次？",
+      "answer": "因為每一步做完都寫入檢查點（取消會議那步也寫了），重啟後重播時直接讀前面步驟的快取結果，不重新呼叫模型、也不重新送出外部 API。",
+      "citations": [
+        {"quote": "每一步做完就寫入檢查點，像遊戲存檔"},
+        {"quote": "重啟後重播：直接讀前面步驟的快取結果｜不重新呼叫模型，也不重新送出外部 API，會議不會被取消兩次"}
+      ]
+    },
+    {
+      "q": "Rubric Labs 用來做通知分流的小模型，是哪一個模型（型號）？",
+      "answer": "貼文沒寫。貼文只說「通知先給便宜的小模型分流」，Rubric Labs 只出現在來源清單，沒有把分流歸給 Rubric Labs，也沒有任何型號。",
+      "citations": [
+        {"quote": "通知先給便宜的小模型分流｜只有重要的事件，才立刻叫醒主模型"},
+        {"quote": "來源：整合 Anthropic、Rubric Labs、Vercel／Inngest、Cloudflare 等六家的常駐 Agent 工程做法"}
+      ]
+    }
+  ],
+  "feel": {
+    "felt_misled": "沒有被騙，封面問題在第 1、2、7 張都有回答。小建議：封面主打「不會整天燒錢」，但第 3～6 張大半在講可靠性（逾時重送、掉單、重複寄信、斷點續跑），只有「小模型分流」和「休眠」直接關係到省錢；讀者可能感覺中段話題從「省錢」轉到「不出錯」，轉折沒明說。",
+    "unclear_slides": [
+      "第 1 張：「成本和 context 視窗立刻失控」為什麼 context 會失控沒講。",
+      "第 4 張：pending 是什麼沒講（第 5 張才解釋）。",
+      "第 5 張：「一張收件匣」是每位使用者一張，還是全部事件共用一張？第 4 張說所有事件寫進一張表，若全域只准一個 Worker 會讓人擔心卡住；第 5 張只說三筆都來自同一位使用者，沒說清楚。",
+      "第 6 張：Durable Object 是什麼沒講；Cloudflare 的單執行緒和前面「只准一個 Worker」的關係沒點明。"
+    ]
+  },
+  "takeaways": [
+    {"slide": 1, "takeaway": "while 迴圈一直掛著會空燒 Token；待命 Agent 只在事件到了才醒來一輪，其餘時間 Token 是零。", "quote": "睡著：Token 消耗是零", "no_takeaway": false},
+    {"slide": 3, "takeaway": "每個通知直接叫醒 AI 會出四種事故，其中三種靠一張事件收件匣解決，第四種靠小模型分流。", "quote": "三個事故靠同一張表解決：事件收件匣；第四個交給便宜的小模型先擋。", "no_takeaway": false},
+    {"slide": 4, "takeaway": "Handler 先去重、寫一列、立刻回應，重送的同一筆事件不會重複寫，當機也不會掉事件。", "quote": "Handler 只寫一列就回應，對方不會等到逾時；Process 掛了，事件也還在表裡。", "no_takeaway": false},
+    {"slide": 5, "takeaway": "同一時間只有一個 Worker 能處理收件匣，同一使用者連發的訊息合併成一輪，不會重複寄信。", "quote": "同一位使用者的訊息，不會被兩個迴圈同時處理、互相覆寫記憶或重複寄信。", "no_takeaway": false},
+    {"slide": 6, "takeaway": "每步存檢查點讓 Agent 被打斷後不重做外部動作；Cloudflare 的休眠讓閒置時運算計費歸零。", "quote": "重播讓它不怕被打斷；Cloudflare 的休眠，讓它閒著時運算計費歸零。", "no_takeaway": false}
+  ],
+  "hard_to_understand": [
+    {"slide": 1, "quote": "成本和 context 視窗立刻失控", "why": "第 1 張的 context 視窗，前面沒有講；while 迴圈為什麼會讓 context 失控也沒解釋，讀者只能理解「成本」那半句。"},
+    {"slide": 3, "quote": "→ Handler 立刻回應", "why": "第 3 張的 Handler，前面沒有講（第 4 張副標才寫「收件的 HTTP Handler」）。"},
+    {"slide": 3, "quote": "→ 只准一個 Worker", "why": "第 3 張的 Worker，前面只在第 2 張以「背景程式」出現，沒把兩者對起來；第 5 張才定義。"},
+    {"slide": 4, "quote": "pending", "why": "第 4 張表格右側藍框的 pending，前面沒有講是什麼狀態；第 5 張副標才寫「pending（待處理）」。"},
+    {"slide": 5, "quote": "一張收件匣同一時間，只准一個 Worker 處理", "why": "收件匣的範圍前面沒鋪墊：第 4 張說所有事件寫進「一張表」，第 5 張圖寫「三筆 pending，都來自同一位使用者」。讀者不確定是一位使用者／一個 Agent 一張，還是全部共用一張；若是全部共用，只准一個 Worker 會讓人誤以為整個系統只能序列處理。"},
+    {"slide": 5, "quote": "再決定接回原本那段對話，還是開一段新的", "why": "誰決定、依什麼決定，前面沒有講；看起來像突然冒出的一步。"},
+    {"slide": 6, "quote": "每個 Agent 對應一顆 Durable Object", "why": "第 6 張的 Durable Object，前面沒有講是什麼；「天生單執行緒」和第 5 張「只准一個 Worker」其實是同一個目的，但沒點明關聯。"},
+    {"slide": 7, "quote": "外部通知、自己設的鬧鐘，都可以去重、可以重播", "why": "「事件可以重播」前面沒有講過；第 6 張的重播是指步驟從檢查點重播，不是事件重播，讀者可能把兩者混在一起。"}
+  ],
+  "charts": [
+    {"slide": 1, "can_state_claim": true, "issue": "沒有數字。左右對照卡清楚：左邊 while 迴圈空燒、右邊平線加兩個尖峰代表睡／醒。尖峰圖沒有座標軸與時間單位，但作為示意可懂；z 字樣小但可辨識。"},
+    {"slide": 4, "can_state_claim": true, "issue": "流程圖＋表格，只看圖就看得出「先去重、寫一列、回 200 OK」和重送那列被劃掉。小問題：pending 標籤沒說明意思；刪除線那列的 evt_101 文字被劃線後略難讀，但紅標籤「去重，不再寫」補足了。"},
+    {"slide": 5, "can_state_claim": true, "issue": "鎖頭圖示＋Worker A／Worker B（打叉、虛線框）一眼可懂「只准一個」。三筆 pending 只畫灰色長條沒有內容，讀者要靠底下「使用者短時間連發三句話」才知道是三句訊息，可接受。收件匣與使用者的對應範圍沒畫出來（見 hard_to_understand）。"},
+    {"slide": 6, "can_state_claim": true, "issue": "上半 Vercel／Inngest 流程（兩步打勾寫入檢查點 → 容器被回收 → 重播）清楚支撐「被打斷接著做」；下半 Cloudflare 卡支撐「沒事就休眠」。「喚醒延遲只有毫秒級」字較小、沒有比較對象（比什麼快？）。"}
+  ]
+}
