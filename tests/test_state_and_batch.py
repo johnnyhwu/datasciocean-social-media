@@ -165,5 +165,60 @@ with tempfile.TemporaryDirectory() as d:
         rc = S.main(["ready", cid, "threads_thread", str(pack)])
     check("state ready：hook 已定案 → 不需旗標", rc == 0)
 
+# state schedule：每天 1 則的發文排程（2026-12-13 起；state/schedule.yaml，SessionStart hook 會讀）
+import datetime as _dt  # noqa: E402
+import yaml as _yaml  # noqa: E402
+with tempfile.TemporaryDirectory() as d:
+    S.STATE = Path(d) / "state"
+    S.STATE.mkdir()
+    for c in ("jev-overview", "confound-three-questions", "schema-valid-not-correct"):
+        for f in S.FORMATS:
+            S.save({**S.load(c), "formats": {**S.load(c)["formats"], f: {"status": "ready", "pack": f"out/x/{c}"}}})
+    S.save({"concept": "efficiency-accuracy-error-cost", "posts": [],
+            "formats": {f: {"status": "ready", "pack": "out/x/jev-overview", "merged_into": "jev-overview"} for f in S.FORMATS}})
+    S.save({"concept": "honest-probability-training", "posts": [], "formats": {f: {"status": "published"} for f in S.FORMATS}})
+    def sched(*a):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = S.main(["schedule", *a])
+        return rc, buf.getvalue()
+    rc, out = sched("list")
+    check("schedule：沒有排程檔 → list 說是空的", rc == 0 and "空" in out, out)
+    rc, _ = sched("add", "jev-overview")
+    tomorrow = S._today("Asia/Taipei") + _dt.timedelta(days=1)
+    check("schedule add：空排程、沒給日期 → 排在台北時間明天", rc == 0 and S.load_schedule()["queue"][0]["date"] == tomorrow.isoformat())
+    rc, _ = sched("add", "confound-three-questions", "--date", "2030-01-05")
+    rc2, _ = sched("add", "schema-valid-not-correct")
+    dates = [it["date"] for it in S.load_schedule()["queue"]]
+    check("schedule add：指定日期照用；沒給日期接在最後一天隔天", rc == 0 and rc2 == 0 and dates[-1] == "2030-01-06", dates)
+    check("schedule add：series 自動帶系列 id", all(it["series"] == "jev-teardown" for it in S.load_schedule()["queue"]))
+    for name, args, want in (("併入別則的副卡", ("efficiency-accuracy-error-cost",), "已併入"),
+                             ("已發布", ("honest-probability-training",), "published"),
+                             ("沒有 ready 狀態", ("decompose-narrow-and-shallow",), "not_tried"),
+                             ("已經排過", ("jev-overview",), "已經在排程裡"),
+                             ("日期格式錯", ("decompose-narrow-and-shallow", "--date", "2030/1/9"), "YYYY-MM-DD")):
+        rc, out = sched("add", *args)
+        check(f"schedule add：抓得到{name}（拒絕）", rc == 1 and want in out, out)
+    S.save({"concept": "decompose-narrow-and-shallow", "posts": [], "formats": {f: {"status": "ready", "pack": "p"} for f in S.FORMATS}})
+    rc, out = sched("add", "decompose-narrow-and-shallow", "--date", "2030-01-05")
+    check("schedule add：同一天已有貼文（每天 1 則）→ 拒絕", rc == 1 and "已經排了別則" in out, out)
+    text = S.schedule_path().read_text(encoding="utf-8")
+    check("schedule：寫出的檔案不靠 YAML 套件也解析得一樣", S.parse_schedule(text) == {**_yaml.safe_load(text), "queue": _yaml.safe_load(text)["queue"]}
+          and S.parse_schedule(S.dump_schedule(S.parse_schedule(text))) == S.parse_schedule(text))
+    rc, out = sched("due", "--date", "2030-01-05")
+    check("schedule due：列出到期與逾期、照日期排序", rc == 0 and "逾期" in out and out.index("jev-overview") < out.index("confound-three-questions")
+          and "schema-valid-not-correct" not in out, out)
+    S.save({**S.load("jev-overview"), "formats": {f: {"status": "published"} for f in S.FORMATS}})
+    rc, out = sched("due", "--date", "2030-01-05")
+    check("schedule due：已發布的不再列出", "jev-overview" not in out and "confound-three-questions" in out, out)
+    rc, out = sched("due", "--date", "2000-01-01")
+    check("schedule due：沒有到期 → 明講沒有", rc == 0 and "沒有到期" in out, out)
+    S.schedule_path().write_text("cadence: daily\nqueue:\n  - date: \"2030-01-01\"\n    concept: a\n  oops\n", encoding="utf-8")
+    rc, out = sched("list")
+    check("schedule：檔案格式壞掉 → 報錯而不是默默略過（故意做壞）", rc == 1 and "看不懂" in out, out)
+    S.schedule_path().write_text("cadence: daily\nqueue:\n  - date: \"2030-13-01\"\n    concept: a\n", encoding="utf-8")
+    rc, out = sched("list")
+    check("schedule：日期不合法 → 報錯（故意做壞）", rc == 1 and "YYYY-MM-DD" in out, out)
+
 print(f"\n{'全部通過' if not fails else f'{len(fails)} 項失敗：' + '; '.join(fails)}")
 sys.exit(1 if fails else 0)

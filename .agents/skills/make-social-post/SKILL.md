@@ -66,7 +66,7 @@ description: 把 concept-wiki 的觀念卡做成 IG 輪播與 Threads 串文的�
 | `spec_diff.py` | 審查後的改動範圍：目前 spec 與上次審查通過的版本差在哪些區塊（給忠實者的 `{ONLY_BLOCKS}`）；`--mark` 記下通過版本；也記每張 PNG 的雜湊，審查後圖變了會列「圖變了」 |
 | `series_links.py` | Threads 最後一則的「同系列」：把已發布的貼文從「（尚未發布）」補成標題＋網址（dry-run／`--write`）；發布 dry-run 會擋沒補的 |
 | `series_deps.py` | 系列規劃：列出該合併成一則的候選（輔助，不是偵測器；最後由 Claude 判斷） |
-| `state.py` | 各觀念各格式的狀態（`not_tried`／`ready`／`published`／`unsuitable`）、發布紀錄、回補清單（`state/`） |
+| `state.py` | 各觀念各格式的狀態（`not_tried`／`ready`／`published`／`unsuitable`）、發布紀錄、回補清單（`state/`）；`schedule list／due／add` 維護每天 1 則的發文排程（`state/schedule.yaml`） |
 | `insights.py` | 流量追蹤（唯讀）：抓每則已發布貼文（`posts`，觀念 id）與 Reels／Threads Video（`videos`，`video_id`）的指標與帳號追蹤數，寫 `growth/snapshots/`；輸出前拿掉 token |
 | `publish_reel.py` | 外掛介面：吃 `datasciocean-video` 的 `handoff.json`，發 IG Reels（含第一則留言、`--backfill-ig-comment` 補留言）與 Threads Video（dry-run 預設，`--confirm` 才發）；給根目錄 `distribute` 用，流程見 `references/reel-publish.md` |
 | `utm.py` | 根目錄契約 6：對 `datasciocean.com` 連結冪等附加 UTM（`threads_publish.py`、`publish_reel.py` 自動呼叫） |

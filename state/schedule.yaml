@@ -1,0 +1,32 @@
+# 發文排程：每天 1 則（state.py schedule list／due／add 維護；SessionStart hook 會讀這份提醒）。
+# 排程不會自動發文：到期那天照 publish-flow.md 跑 dry-run，人說「發」才 --confirm。
+cadence: daily
+timezone: Asia/Taipei
+queue:
+  - date: "2026-12-14"
+    concept: always-on-deferred-approval-toctou
+    series: always-on
+  - date: "2026-12-15"
+    concept: always-on-discernment-start-quiet
+    series: always-on
+  - date: "2026-12-16"
+    concept: always-on-memory-anti-rot
+    series: always-on
+  - date: "2026-12-17"
+    concept: subagent-boundary-lossy-handoff
+    series: subagent-fold
+  - date: "2026-12-18"
+    concept: conway-law-agent-org-chart
+    series: subagent-fold
+  - date: "2026-12-19"
+    concept: judgment-skill-hard-rules-tool-code
+    series: subagent-fold
+  - date: "2026-12-20"
+    concept: clm-context-as-editable-file
+    series: clm
+  - date: "2026-12-21"
+    concept: context-edit-cost-by-position
+    series: clm
+  - date: "2026-12-22"
+    concept: clm-results-tight-budget-not-across-the-board
+    series: clm
