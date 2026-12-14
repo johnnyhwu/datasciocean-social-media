@@ -1,9 +1,23 @@
 concept: always-on-deferred-approval-toctou
 formats:
   ig_carousel:
-    status: ready
-    pack: out/always-on/always-on-deferred-approval-toctou
+    status: published
   threads_thread:
-    status: ready
-    pack: out/always-on/always-on-deferred-approval-toctou
-posts: []
+    status: published
+posts:
+- post_id: always-on-deferred-approval-toctou:ig_carousel
+  format: ig_carousel
+  series_id: always-on
+  url: https://www.instagram.com/p/Dg7i901AeVJ/
+  published_at: 2026-12-14T13:20:21+0000
+  hook_type: 情境痛點
+  mentions: []
+  backfilled: []
+- post_id: always-on-deferred-approval-toctou:threads_thread
+  format: threads_thread
+  series_id: always-on
+  url: https://www.threads.com/@datasciocean/post/Dg7jHCiAS7P
+  published_at: 2026-12-14T13:21:52+0000
+  hook_type: 情境痛點
+  mentions: []
+  backfilled: []

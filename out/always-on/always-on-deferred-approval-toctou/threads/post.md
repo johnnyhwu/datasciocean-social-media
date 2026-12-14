@@ -36,7 +36,8 @@
 帶走一句：金流、寫入這類動作，交給後端確定性地擋；權限靠系統外部的機制，不寄望模型自己守規矩。
 
 完整拆解：datasciocean.com/ai-concept/always-on-agents
-同系列：24 小時幫你跑任務的 AI，為什麼不會整天燒錢？（尚未發布）
+同系列：24 小時幫你跑任務的 AI，為什麼不會整天燒錢？
+https://www.threads.com/@datasciocean/post/Dg3x5KnAcWG
 同系列：AI 助理太愛插嘴？讓它該閉嘴就閉嘴（尚未發布）
 同系列：AI 助理越用越亂、記一堆過時資料？（尚未發布）
 

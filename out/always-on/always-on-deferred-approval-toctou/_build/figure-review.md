@@ -4,7 +4,7 @@
 
 ## 第 5 張
 
-- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/always-on-agent/out/always-on/always-on-deferred-approval-toctou/ig/05.png
+- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-always-on-p2/out/always-on/always-on-deferred-approval-toctou/ig/05.png
 - 重製圖上的文字（貼文最終文字）：
   - 版型：table
   - 小標籤：四道防線
@@ -18,7 +18,7 @@
   - 表列：濾鏡｜本站推論｜原文沒有說明跨天狀態過期要怎麼處理；這四道防線與分工，是本站結合分散式系統實務的推論，不是任何一家的官方建議
 
 ### 原圖 always-on-agents/diagrams/diagram-02-desktop.svg
-- 檔案：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/always-on-agent/concept-wiki/wiki/figures/always-on-agents/diagrams/diagram-02-desktop.svg
+- 檔案：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-always-on-p2/concept-wiki/wiki/figures/always-on-agents/diagrams/diagram-02-desktop.svg
 - blog 圖說原文（不是主張）：圖 2｜延遲工具呼叫與跨天審批的 TOCTOU 防護：Day 1 凍結待審動作並綁定預期版本，Day 2 真人客服先退了款，Day 4 遲來的核准被層層攔下。（本站繪製的概念圖，四道防線為本站推論）
 - 附這張圖的主張：c6
 
@@ -34,7 +34,7 @@
 
 ## 第 7 張
 
-- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/always-on-agent/out/always-on/always-on-deferred-approval-toctou/ig/07.png
+- 重製後的圖：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-always-on-p2/out/always-on/always-on-deferred-approval-toctou/ig/07.png
 - 重製圖上的文字（貼文最終文字）：
   - 版型：table
   - 小標籤：攻防走讀
@@ -48,7 +48,7 @@
   - 圖註：Repo-Bot 是假設的走讀例子；LangChain 對第三招的防線沒有詳述
 
 ### 原圖 always-on-agents/diagrams/diagram-03-desktop.svg
-- 檔案：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/always-on-agent/concept-wiki/wiki/figures/always-on-agents/diagrams/diagram-03-desktop.svg
+- 檔案：/Users/johnnyhwu/Desktop/datasciocean/repos/datasciocean-social-media/.worktrees/publish-always-on-p2/concept-wiki/wiki/figures/always-on-agents/diagrams/diagram-03-desktop.svg
 - blog 圖說原文（不是主張）：圖 3｜企業級常駐代理的四道資安縱深防線攻防走讀，整合 OpenAI（`requirements.toml`／`config.toml`、Auto-review、Agent Identity）、Anthropic（Proxy、唯讀記憶、延遲工具呼叫）與 LangChain 的治理原則。（本站整合三家文章繪製的概念圖）
 - 附這張圖的主張：always-on-security-insider-threat:c7
 
