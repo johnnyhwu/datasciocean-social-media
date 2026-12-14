@@ -1,11 +1,9 @@
 concept: always-on-security-insider-threat
 formats:
   ig_carousel:
-    status: ready
-    pack: out/always-on/always-on-deferred-approval-toctou
+    status: published
     merged_into: always-on-deferred-approval-toctou
   threads_thread:
-    status: ready
-    pack: out/always-on/always-on-deferred-approval-toctou
+    status: published
     merged_into: always-on-deferred-approval-toctou
 posts: []

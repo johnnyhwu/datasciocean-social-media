@@ -20,4 +20,5 @@ posts:
   published_at: 2026-12-13T02:14:06+0000
   hook_type: 讀者疑問
   mentions: []
-  backfilled: []
+  backfilled:
+  - always-on-deferred-approval-toctou

@@ -361,7 +361,7 @@
       ]
     },
     "last": {
-      "text": "帶走一句：金流、寫入這類動作，交給後端確定性地擋；權限靠系統外部的機制，不寄望模型自己守規矩。\n\n完整拆解：datasciocean.com/ai-concept/always-on-agents\n同系列：24 小時幫你跑任務的 AI，為什麼不會整天燒錢？（尚未發布）\n同系列：AI 助理太愛插嘴？讓它該閉嘴就閉嘴（尚未發布）\n同系列：AI 助理越用越亂、記一堆過時資料？（尚未發布）\n\n冷靜看：退款和 Repo-Bot 都是假設的例子；四道防線是本站結合分散式系統實務的推論，不是任何一家的官方建議。這些文章背後也各有商業產品，例如 Claude Managed Agents、OpenClaw Enterprise、Cloudflare Durable Objects，讀的時候要記得這層立場。",
+      "text": "帶走一句：金流、寫入這類動作，交給後端確定性地擋；權限靠系統外部的機制，不寄望模型自己守規矩。\n\n完整拆解：datasciocean.com/ai-concept/always-on-agents\n同系列：24 小時幫你跑任務的 AI，為什麼不會整天燒錢？\nhttps://www.threads.com/@datasciocean/post/Dg3x5KnAcWG\n同系列：AI 助理太愛插嘴？讓它該閉嘴就閉嘴（尚未發布）\n同系列：AI 助理越用越亂、記一堆過時資料？（尚未發布）\n\n冷靜看：退款和 Repo-Bot 都是假設的例子；四道防線是本站結合分散式系統實務的推論，不是任何一家的官方建議。這些文章背後也各有商業產品，例如 Claude Managed Agents、OpenClaw Enterprise、Cloudflare Durable Objects，讀的時候要記得這層立場。",
       "link": "https://datasciocean.com/ai-concept/always-on-agents/",
       "refs": [
         "c6",
