@@ -4,7 +4,6 @@
 
 ## 待發布
 
-- 24 小時 AI 助理怎麼做 第 3 則：[AI 助理太愛插嘴？讓它該閉嘴就閉嘴](always-on/always-on-discernment-start-quiet/README.md)
 - 24 小時 AI 助理怎麼做 第 4 則：[AI 助理越用越亂、記一堆過時資料？](always-on/always-on-memory-anti-rot/README.md)
 - 讓模型自己改 Context 第 1 則：[把 context 變成一個檔案，讓模型自己改](clm/clm-context-as-editable-file/README.md)
 - 讓模型自己改 Context 第 2 則：[改 context 越前面越貴；只獎勵便宜，模型會直接放棄](clm/context-edit-cost-by-position/README.md)
@@ -26,7 +25,7 @@
 |---|---|---|---|---|---|
 | 1 | `always-on-sleep-wake-event-inbox` | 24 小時幫你跑任務的 AI，為什麼不會整天燒錢？ | 已發布 | 已發布 | [README](always-on-sleep-wake-event-inbox/README.md) |
 | 2 | `always-on-deferred-approval-toctou`＋`always-on-security-insider-threat` | 主管晚 3 天才按「同意」，AI 會不會多退一次款？ | 已發布 | 已發布 | [README](always-on-deferred-approval-toctou/README.md) |
-| 3 | `always-on-discernment-start-quiet` | AI 助理太愛插嘴？讓它該閉嘴就閉嘴 | 待發布 | 待發布 | [README](always-on-discernment-start-quiet/README.md) |
+| 3 | `always-on-discernment-start-quiet` | AI 助理太愛插嘴？讓它該閉嘴就閉嘴 | 已發布 | 已發布 | [README](always-on-discernment-start-quiet/README.md) |
 | 4 | `always-on-memory-anti-rot`＋`persistent-agent-goal-engineering` | AI 助理越用越亂、記一堆過時資料？ | 待發布 | 待發布 | [README](always-on-memory-anti-rot/README.md) |
 
 ## 給 Agent 一個 Bash 就夠了？（`bash-agent`）

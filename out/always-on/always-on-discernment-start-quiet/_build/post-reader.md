@@ -102,8 +102,10 @@ Rubric Labs 分享過自己的翻車現場：AI 訂閱了公司 #engineering 頻
 帶走一句：沉默不是失敗，而是一個被明確允許的結果。讓 AI 從安靜起步，靠人類反應與評估數據慢慢賺取主動權。
 
 完整拆解：datasciocean.com/ai-concept/always-on-agents
-同系列：24 小時幫你跑任務的 AI，為什麼不會整天燒錢？（尚未發布）
-同系列：主管晚 3 天才按「同意」，AI 會不會多退一次款？（尚未發布）
+同系列：24 小時幫你跑任務的 AI，為什麼不會整天燒錢？
+https://www.threads.com/@datasciocean/post/Dg3x5KnAcWG
+同系列：主管晚 3 天才按「同意」，AI 會不會多退一次款？
+https://www.threads.com/@datasciocean/post/Dg7jHCiAS7P
 同系列：AI 助理越用越亂、記一堆過時資料？（尚未發布）
 
 冷靜看：Design Doc 翻車是 Rubric Labs 自己分享的案例；「根本原因在 RL 訓練」是原作者的解讀。
