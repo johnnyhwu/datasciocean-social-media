@@ -1,0 +1,416 @@
+{
+  "series": "harness-tax",
+  "concept": "harness-tax-success-model-cost-harness",
+  "also_concepts": [
+    "harness-tax-three-cost-sinks"
+  ],
+  "lang": "zh-TW",
+  "status": "draft",
+  "style": "dark-invoice-bento",
+  "latin_allow": [
+    "datasciocean",
+    "com",
+    "paper",
+    "intro",
+    "harness",
+    "tax"
+  ],
+  "hook": {
+    "style": "反直覺斷言",
+    "title": "同一個 AI 模型換個外殼，\n帳單差 [[5.1 倍]]",
+    "subtitle": "外殼＝包在模型外面、替它管工具和上下文的程式。同樣用 GPT-5.6 Luna 跑 SWE-bench Lite，成功率相近，帳單卻差 5.1 倍。",
+    "refs": [
+      "c2",
+      "c7"
+    ],
+    "candidate": "H1"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "同一個 AI 模型換個外殼，\n帳單差 [[5.1 倍]]",
+      "body": "外殼＝包在模型外面、替它管工具和上下文的程式。同樣用 GPT-5.6 Luna 跑 SWE-bench Lite，成功率相近，帳單卻差 5.1 倍。",
+      "rows": [
+        [
+          "左標題",
+          "放進 Claude Code"
+        ],
+        [
+          "左大字",
+          "0.152 美元"
+        ],
+        [
+          "左單位",
+          "每次任務"
+        ],
+        [
+          "左說明一",
+          "同一個 GPT-5.6 Luna"
+        ],
+        [
+          "右標題",
+          "放進 Pi"
+        ],
+        [
+          "右大字",
+          "0.030 美元"
+        ],
+        [
+          "右單位",
+          "每次任務"
+        ],
+        [
+          "右說明一",
+          "只有四個工具和一段很短的指令"
+        ],
+        [
+          "底註",
+          "36 組成功率相近的配對裡，5.1 倍是最高的一組；中位數是 1.33 倍。"
+        ]
+      ],
+      "refs": [
+        "c2",
+        "c7",
+        "c11"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "檢查清單",
+      "title": "換 AI 寫程式工具前，\n先查這[[五件事]]",
+      "body": "同一個模型換了外殼，帳單常有可偵測的差異。存起來，選工具或自己搭 Agent 前逐項對一下。",
+      "rows": [
+        [
+          "清單一",
+          "算算工具定義吃掉多少 token｜Fable 5 跑 SWE-bench Lite，Claude Code 宣告 23 個工具、模型只用過 5 個；沒用到的 18 個光定義就佔整筆帳單 31.2%"
+        ],
+        [
+          "清單二",
+          "工具少就全部直接載入｜不超過 10 個、冷門工具定義合計低於 3K tokens 就別折騰延後載入；這是起點，再用自己的任務校準｜本站推論"
+        ],
+        [
+          "清單三",
+          "長任務先管好大 log｜一開始塞進去的超大 log，後面會被反覆收費幾十次"
+        ],
+        [
+          "清單四",
+          "看你的模型愛不愛派子代理｜長任務 TB4 的 63 次執行，同樣在 Claude Code 裡：Claude 系列模型最多開 7 次子代理，GPT-5.6 Sol 63 次全開"
+        ],
+        [
+          "清單五",
+          "別預設綁原廠外殼｜21 組比較裡，原廠外殼從未以可偵測的幅度贏過表現最好的第三方外殼"
+        ]
+      ],
+      "refs": [
+        "harness-tax-three-cost-sinks:c7",
+        "harness-tax-three-cost-sinks:c17",
+        "harness-tax-three-cost-sinks:c11",
+        "harness-tax-three-cost-sinks:c15",
+        "c13",
+        "c1"
+      ],
+      "quals": [
+        "harness-tax-three-cost-sinks:c17#1"
+      ]
+    },
+    {
+      "layout": "context",
+      "label": "實測",
+      "title": "換外殼幾乎動不了成功率，\n卻動得了[[帳單]]",
+      "body": "模型像 agent 的 CPU，外殼像作業系統：給工具、管上下文、收拾卡住的指令、調度 Subagent。HarnessTax 論文把 8 個模型各放進 Claude Code、Codex CLI、Pi，同模型兩兩配對共 72 組。",
+      "rows": [
+        [
+          "條壞一",
+          "帳單有統計可偵測的差異｜門檻收緊後還有 37 組｜51 組"
+        ],
+        [
+          "條灰二",
+          "成功率有統計可偵測的差異｜門檻收緊後 0 組｜2 組"
+        ],
+        [
+          "滿格",
+          "滿格＝72 組同模型對照"
+        ],
+        [
+          "所以呢",
+          "能力幾乎由模型決定，帳單則是模型和外殼都有份。"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c5"
+      ],
+      "note": "門檻收緊＝一次比很多組時，把判定標準調嚴後再算一次。"
+    },
+    {
+      "layout": "table",
+      "label": "換模型 vs 換外殼",
+      "title": "想省錢？換模型[[常要犧牲能力]]，換外殼多半不用",
+      "body": "合併 SWE-bench Lite、TB2、TB4 三組題目：固定外殼換模型、固定模型換外殼，成功率和成本各會晃多大。",
+      "rows": [
+        [
+          "甲標題",
+          "成功率會晃多大｜標準差：數字分散的程度"
+        ],
+        [
+          "甲一",
+          "換模型｜15.9%"
+        ],
+        [
+          "甲二",
+          "換外殼｜1.8%"
+        ],
+        [
+          "乙標題",
+          "成本會晃多大｜一個標準差＝貴或便宜幾倍"
+        ],
+        [
+          "乙一",
+          "換模型｜3.0 倍"
+        ],
+        [
+          "乙二",
+          "換外殼｜1.5 倍"
+        ],
+        [
+          "所以呢",
+          "成功率的晃動，換模型是換外殼的 8.8 倍；成本則是兩邊都會動。"
+        ]
+      ],
+      "refs": [
+        "c9",
+        "c10",
+        "c3"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "外殼稅",
+      "title": "同一題成功率差不多，\nFable 5 帳單[[差 2 倍]]",
+      "body": "外殼稅＝同一個模型、成功率相近時，貴的外殼比便宜的多付幾倍。以 Claude Fable 5 跑 SWE-bench Lite 為例：",
+      "rows": [
+        [
+          "左標題",
+          "Claude Code"
+        ],
+        [
+          "左項一",
+          "通過率｜97.8%"
+        ],
+        [
+          "左項二",
+          "每次任務｜1.33 美元"
+        ],
+        [
+          "右標題",
+          "Pi"
+        ],
+        [
+          "右項一",
+          "通過率｜96.7%"
+        ],
+        [
+          "右項二",
+          "每次任務｜0.666 美元"
+        ],
+        [
+          "所以呢",
+          "這組外殼稅約 2.0 倍；36 組成功率相近的配對，中位數 1.33 倍，最高 5.1 倍。"
+        ]
+      ],
+      "refs": [
+        "c4",
+        "c7",
+        "c8",
+        "harness-tax-three-cost-sinks:c15"
+      ],
+      "note": "長任務 TB4 上的 2.1 倍、6.1 倍，成功率不算相近，不列入外殼稅。",
+      "quals": [
+        "c7#1",
+        "harness-tax-three-cost-sinks:c15#1"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "錢燒在哪",
+      "title": "短任務的錢，\n燒在[[每次重送的工具定義]]",
+      "body": "SWE-bench Lite 這種短任務，歷史還很短，多花的錢通常來自每次呼叫都要重送的指令和工具定義。",
+      "rows": [
+        [
+          "總量",
+          "Claude Code 第一通輸入｜33.5K tokens"
+        ],
+        [
+          "段一",
+          "真正的題目｜約 600"
+        ],
+        [
+          "段二",
+          "行為準則與防呆指令｜約 6K"
+        ],
+        [
+          "段三",
+          "工具的 schema｜其餘幾乎都是"
+        ],
+        [
+          "對照",
+          "Pi 第一通輸入｜約 2.5K tokens"
+        ],
+        [
+          "所以呢",
+          "Fable 5 跑這組題，Claude Code 沒用到的 18 個工具，光定義就佔整筆帳單 31.2%。"
+        ]
+      ],
+      "refs": [
+        "harness-tax-three-cost-sinks:c5",
+        "harness-tax-three-cost-sinks:c6",
+        "harness-tax-three-cost-sinks:c7"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "錢燒在哪",
+      "title": "長任務的錢，\n燒在[[一遍遍重送的歷史]]",
+      "body": "LLM API 不記得上一輪，每次呼叫都得把前面的歷史整包重送，直到觸發壓縮。輪數拉長，重送的歷史跟著輪數的平方長大。",
+      "rows": [
+        [
+          "條灰一",
+          "跑 4 輪｜每輪新增 100 tokens｜600 tokens"
+        ],
+        [
+          "條壞二",
+          "跑 40 輪｜輪數 10 倍｜78,000 tokens"
+        ],
+        [
+          "所以呢",
+          "輪數變 10 倍，重送的歷史變 130 倍；實測中同一筆工具輸出，長任務裡平均會被送進模型 20 到 112 次。"
+        ]
+      ],
+      "note": "上面兩條是假設的例子，算的是 token 量，快取折扣還沒算進去。",
+      "refs": [
+        "harness-tax-three-cost-sinks:c9",
+        "harness-tax-three-cost-sinks:c10",
+        "harness-tax-three-cost-sinks:c11",
+        "c3"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "冷靜濾鏡",
+      "title": "看到 5.1 倍先別急著換，\n記住[[這四點]]",
+      "body": "這些數字來自自動跑分，套到自己團隊前先想清楚前提。",
+      "rows": [
+        [
+          "濾鏡一",
+          "題目是公開的｜論文用到的四組題目都公開，模型訓練時可能看過類似任務，這或許會稀釋外殼之間的差異"
+        ],
+        [
+          "濾鏡二",
+          "無人值守的自動跑分｜權限確認是關的；任務清單、權限防呆與進度回報，對真人使用者可能仍值得它們的成本"
+        ],
+        [
+          "濾鏡三",
+          "重送不等於付全價｜提示快取讓重複的開頭以很低的單價計費，這裡說的重複付費多半打過折"
+        ],
+        [
+          "濾鏡四",
+          "工具定義不是永遠的主因｜SWE-bench Lite 上換成 GPT-5.6，Claude Code 比 Pi 多花的錢只有 25%–41% 來自指令加工具定義；Luna 多花的 72% 來自 Subagent"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "harness-tax-three-cost-sinks:c3",
+        "harness-tax-three-cost-sinks:c8",
+        "c7"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2"
+      ]
+    },
+    {
+      "layout": "takeaway",
+      "question": "只記得三件事的話，記哪三件？",
+      "title": "能力看模型，\n帳單看[[模型＋外殼]]",
+      "rows": [
+        [
+          "帶走一",
+          "換外殼幾乎動不了成功率｜72 組同模型對照：成本差異可偵測 51 組，成功率只有 2 組"
+        ],
+        [
+          "帶走二",
+          "短任務先砍用不到的工具｜Fable 5 跑 SWE-bench Lite，沒用到的 18 個工具光定義就佔整筆帳單 31.2%"
+        ],
+        [
+          "帶走三",
+          "長任務先管歷史｜重送的歷史跟著輪數的平方長大，大 log 會被反覆收費幾十次"
+        ],
+        [
+          "來源",
+          "來源：HarnessTax 論文，8 個模型放進 Claude Code、Codex CLI、Pi，主實驗 7,092 次執行"
+        ],
+        [
+          "連結",
+          "完整拆解：datasciocean.com/paper-intro/harness-tax"
+        ],
+        [
+          "收藏標題",
+          "下次選 AI 寫程式工具，先拿這三點對一下"
+        ],
+        [
+          "收藏內文",
+          "追蹤 @datasciocean，每天拆一篇 AI 技術文章"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "harness-tax-three-cost-sinks:c7",
+        "harness-tax-three-cost-sinks:c9",
+        "harness-tax-three-cost-sinks:c11"
+      ]
+    }
+  ],
+  "threads": {
+    "mode": "carousel",
+    "body": {
+      "text": "同一個 AI 模型，換個外殼，帳單可以差 5.1 倍。\n\n外殼就是 Claude Code、Codex CLI、Pi 這種包在模型外面、替它管工具和上下文的程式。HarnessTax 論文把 8 個模型各放進三套外殼，72 組同模型對照裡，成本差異可偵測的有 51 組，成功率只有 2 組。\n\n錢燒在哪？\n短任務：Fable 5 跑 SWE-bench Lite，Claude Code 宣告 23 個工具、模型只用過 5 個，沒用到的 18 個光定義就佔整筆帳單 31.2%。\n長任務：每一輪都得把歷史整包重送。\n\n你們團隊的 coding agent，算過工具定義吃掉多少 token 嗎？",
+      "refs": [
+        "c1",
+        "c2",
+        "harness-tax-three-cost-sinks:c7",
+        "harness-tax-three-cost-sinks:c9",
+        "c7"
+      ]
+    },
+    "last": {
+      "text": "帶走一句：能力幾乎由模型決定，帳單則是模型和外殼都有份；換外殼省錢，多半不用犧牲能力。\n\n冷靜看：四組題目都公開，又是無人值守的自動跑分；任務清單與權限防呆對真人使用者可能仍值得它們的成本。5.1 倍是 GPT-5.6 Luna 跑 SWE-bench Lite 的最高值，36 組成功率相近的配對中位數是 1.33 倍。\n\n完整拆解：datasciocean.com/paper-intro/harness-tax\n同系列：叫 AI 開 Subagent 分工，成本直接飆 3～24 倍（尚未發布）\n同系列：提早壓縮上下文想省錢，反而更貴更慢？（尚未發布）\n同系列：AI 寫程式卡死 7.5 小時，問題不在模型（尚未發布）",
+      "link": "https://datasciocean.com/paper-intro/harness-tax/",
+      "refs": [
+        "c1",
+        "c7",
+        "c10"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2"
+      ]
+    }
+  },
+  "caption": {
+    "first": "同一個模型只換 coding agent 外殼，帳單最高差 5.1 倍？HarnessTax 實測",
+    "first_refs": [
+      "c1",
+      "c7"
+    ],
+    "nav": "先收藏，下次選 AI 寫程式工具前拿清單對一下 📌\n你們的 coding agent 算過工具定義吃掉多少 token 嗎？留言聊聊 👇\n完整拆解：Harness Tax 是什麼？同一個模型換 Coding Agent 外殼，帳單最高差 5.1 倍",
+    "hashtags": [
+      "AgentHarness",
+      "CodingAgent",
+      "ClaudeCode",
+      "AIAgent",
+      "AI工程師"
+    ]
+  }
+}

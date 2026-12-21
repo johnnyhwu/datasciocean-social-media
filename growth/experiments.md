@@ -30,6 +30,10 @@
 | `always-on-sleep-wake-event-inbox` | 2026-12-13 | A3, A4, A5, A6, A9 | 系列 always-on 第 1 則：封面與 Threads 首句問「為什麼不會整天燒錢」；無前情提要，第 2 張「先做好這五件事」清單；7 張；帶走張追蹤 CTA；Threads 結尾問固定排程還是有事才醒。主題也接近 A1，但規劃時沒有以 A1 選題，看到成效後不補標 |
 | `always-on-deferred-approval-toctou` | 2026-12-14 | A3, A4, A5, A6, A9 | 系列 always-on 第 2 則（併入 security-insider-threat）：痛點「主管晚 3 天才按同意，會不會多退一次款」；無前情提要，第 2 張上線檢查清單（六項）；8 張；帶走張追蹤 CTA；Threads 結尾問核准 API 有沒有檢查訂單版本 |
 | `always-on-discernment-start-quiet` | 2026-12-21 | A3, A4, A5, A6, A9 | 系列 always-on 第 3 則：痛點「AI 助理太愛插嘴」；無前情提要，第 2 張「先做這六件事」清單；6 張（比 A4 目標 7～9 張再少 1 張）；帶走張追蹤 CTA；Threads 結尾問上次多嘴是什麼時候 |
+| `harness-tax-success-model-cost-harness` | （未發布，排程 2026-12-29） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 1 則（併入 harness-tax-three-cost-sinks）：痛點「同一個 AI 模型換個外殼，帳單差 5.1 倍」；無前情提要，第 2 張選工具前的對照清單；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問算過工具定義吃掉多少 token 嗎 |
+| `harness-component-ablations` | （未發布，排程 2026-12-30） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 2 則：痛點「叫 AI 開 Subagent 分工，成本直接飆 3～24 倍」；無前情提要，第 2 張改外殼設定前的五項清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有限制子代理再生子代理 |
+| `compaction-threshold-escape-valve` | （未發布，排程 2026-12-31） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 3 則：讀者疑問「提早壓縮上下文想省錢？反而貴 1.70 倍」；無前情提要，第 2 張調壓縮門檻前的清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮門檻是預設值還是自己調過 |
+| `harness-system-failure-modes` | （未發布，排程 2027-01-01） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 4 則：情境痛點「AI 寫程式卡死 7.5 小時，問題不在模型」；無前情提要，第 2 張「外殼該替 AI 補上的五件事」清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問指令逾時設多久 |
 
 ## 判讀紀錄
 

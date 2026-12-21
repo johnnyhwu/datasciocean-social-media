@@ -1,0 +1,87 @@
+{
+  "post": "harness-tax-success-model-cost-harness",
+  "blocks": [
+    {"block": "第 2 張", "atoms": [
+      {"text": "同一個模型換了外殼，帳單常有可偵測的差異", "verdict": "完全支持", "card_quote": "固定模型、只換執行外殼，成功率幾乎不變，成本卻常有可偵測的差異", "note": "與 c1 一致；「存起來…逐項對一下」是呈現層框景"},
+      {"text": "清單一：Fable 5 跑 SWE-bench Lite，Claude Code 宣告 23 個工具、模型只用過 5 個；沒用到的 18 個光定義就佔整筆帳單 31.2%", "verdict": "完全支持", "card_quote": "Fable 5 在 90 次 SWE-bench Lite 執行裡，Claude Code 宣告了 23 個工具，模型只呼叫過 5 個；其餘 18 個從未被呼叫的工具，光是定義就佔了整筆帳單的 31.2%", "note": "數字、對象、條件都對上（23−5＝18）"},
+      {"text": "清單二：不超過 10 個、冷門工具定義合計低於 3K tokens 就別折騰延後載入；這是起點，再用自己的任務校準（本站推論）", "verdict": "完全支持", "card_quote": "建議工具不超過 10 個且冷門 schema 合計低於 3K tokens 就全部直接載入", "note": "部落格判斷以作者口吻寫並標本站推論；c17 限定條件「門檻與配方都應當成起點，再用自己的任務校準」已帶出"},
+      {"text": "清單三：一開始塞進去的超大 log，後面會被反覆收費幾十次", "verdict": "完全支持", "card_quote": "一開始不小心塞進去的超大 log，後面會被反覆收費幾十次", "note": "標題限定為長任務比卡窄，不算放大"},
+      {"text": "清單四：看你的模型愛不愛派子代理——長任務 TB4 的 63 次執行裡，Claude 系列模型最多開 7 次子代理，GPT-5.6 Sol 63 次全開", "verdict": "部分支持", "card_quote": "Subagent 失控是模型與外殼的交互作用：Claude Code 給所有模型同一個 Subagent 工具，Claude 系列模型在 TB4 的 63 次執行裡最多只有 7 次開子代理，GPT-5.6 Sol 則 63 次全開", "note": "數字對上，但掉了「在 Claude Code、同一個 Subagent 工具下」這個前提，標題又把它寫成只看模型的特性；卡上強調的是模型與外殼的交互作用"},
+      {"text": "清單五：21 組比較裡，原廠外殼從未以可偵測的幅度贏過表現最好的第三方外殼", "verdict": "完全支持", "card_quote": "7 個 Claude 與 GPT 模型在三個基準上共 21 組比較，原廠外殼從未以可偵測的幅度贏過表現最好的第三方外殼", "note": "與 c13 一致；「別預設綁原廠外殼」對應「模型不必綁原廠外殼」"}
+     ],
+     "errors": ["限定條件掉了"]},
+    {"block": "第 3 張", "atoms": [
+      {"text": "換外殼幾乎動不了成功率，卻動得了帳單", "verdict": "完全支持", "card_quote": "固定模型、只換執行外殼，成功率幾乎不變，成本卻常有可偵測的差異", "note": "保留「幾乎」"},
+      {"text": "模型像 agent 的 CPU，外殼像作業系統：給工具、管上下文、收拾卡住的指令、調度 Subagent", "verdict": "完全支持", "card_quote": "模型像 agent 的 CPU，外殼像作業系統，提供工具集、管理上下文、收拾卡住的指令，還要調度 Subagent", "note": "與 c2 一致"},
+      {"text": "HarnessTax 論文把 8 個模型各放進 Claude Code、Codex CLI、Pi，同模型兩兩配對共 72 組", "verdict": "完全支持", "card_quote": "在 SWE-bench Lite、TB2、TB4 上，8 個模型、3 種外殼兩兩配對，共 72 組同模型對照：", "note": "8×3 對×3 基準＝72，省略基準名不改意思"},
+      {"text": "帳單有統計可偵測差異 51 組，門檻收緊後 37 組", "verdict": "完全支持", "card_quote": "成本差異可偵測的有 51 組（Holm 校正後 37 組）", "note": "數字對上"},
+      {"text": "成功率有統計可偵測差異 2 組，門檻收緊後 0 組", "verdict": "完全支持", "card_quote": "成功率只有 2 組（校正後 0 組）", "note": "數字對上；滿格＝72 組比較對象有寫明"},
+      {"text": "門檻收緊＝一次比很多組時，把判定標準調嚴後再算一次", "verdict": "完全支持", "card_quote": "另外用 Holm 校正收緊門檻、分開回報校正後的數字", "note": "名詞白話定義，沒加新用途或範圍"},
+      {"text": "能力幾乎由模型決定，帳單則是模型和外殼都有份", "verdict": "完全支持", "card_quote": "能力幾乎由模型決定，帳單則是模型和外殼都有份", "note": "逐字；c1 的兩條限定條件在第 8 張濾鏡一、二"}
+     ],
+     "errors": []},
+    {"block": "第 4 張", "atoms": [
+      {"text": "想省錢？換模型常要犧牲能力，換外殼多半不用", "verdict": "完全支持", "card_quote": "換模型和換外殼都能動到帳單，差別在於換模型省錢通常要犧牲能力，換外殼多半不用", "note": "部落格判斷，以作者口吻寫，強度相同"},
+      {"text": "合併 SWE-bench Lite、TB2、TB4 三組題目，固定外殼換模型、固定模型換外殼", "verdict": "完全支持", "card_quote": "合併三個基準，換模型帶來的成功率標準差是 15.9 個百分點", "note": "三個基準依 c1 的「在 SWE-bench Lite、TB2、TB4 上」；比較設定與 c9 comparison_target 一致"},
+      {"text": "成功率標準差：換模型 15.9%，換外殼 1.8%", "verdict": "完全支持", "card_quote": "換模型帶來的成功率標準差是 15.9 個百分點，換外殼只有 1.8 個百分點", "note": "pp 寫成 % 是用語規則"},
+      {"text": "成本一個標準差：換模型 3.0 倍，換外殼 1.5 倍", "verdict": "完全支持", "card_quote": "換外殼的一個標準差相當於貴或便宜 1.5 倍，換模型是 3.0 倍", "note": "單位與比較對象有寫"},
+      {"text": "成功率的晃動，換模型是換外殼的 8.8 倍；成本則是兩邊都會動", "verdict": "完全支持", "card_quote": "相差 8.8 倍；成本則不同", "note": "15.9/1.8≈8.83"}
+     ],
+     "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "外殼稅＝同一個模型、成功率相近時，貴的外殼比便宜的多付幾倍", "verdict": "完全支持", "card_quote": "Harness Tax（外殼稅）是同一個模型、成功率相近時，較貴的執行外殼比較便宜的外殼多付的成本倍率", "note": "白話定義不改意思"},
+      {"text": "Claude Fable 5 跑 SWE-bench Lite：Claude Code 通過率 97.8%、每次 1.33 美元；Pi 通過率 96.7%、每次 0.666 美元", "verdict": "完全支持", "card_quote": "以 Claude Fable 5 跑 SWE-bench Lite 為例，Claude Code 通過率 97.8%、每次 1.33 美元，Pi 通過率 96.7%、每次 0.666 美元", "note": "數字全對上"},
+      {"text": "成功率差不多，帳單差 2 倍；這組外殼稅約 2.0 倍", "verdict": "完全支持", "card_quote": "兩者能力相近，外殼稅約 2.0 倍", "note": "1.33/0.666≈2.0；主標由補充限定為這個例子"},
+      {"text": "36 組成功率相近的配對，中位數 1.33 倍，最高 5.1 倍", "verdict": "完全支持", "card_quote": "成功率相近的 36 組配對中，外殼稅的中位數是 1.33 倍；最高的 5.1 倍", "note": "數字對上"},
+      {"text": "長任務 TB4 上的 2.1 倍、6.1 倍，成功率不算相近，不列入外殼稅", "verdict": "完全支持", "card_quote": "TB4 上 Claude Code 對 Pi 的 2.1 倍與 6.1 倍只是單純的成本倍率，那兩組沒有通過「成功率相近」的檢定，不算在 36 組外殼稅裡", "note": "c7#1 與 three-cost-sinks:c15#1 的限定條件都帶出；TB4 是長任務見 c3"}
+     ],
+     "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "主標：短任務的錢，燒在每次重送的工具定義", "verdict": "部分支持", "card_quote": "短任務多付的通常是沒用到的工具定義", "note": "主標省掉「多付的」與「通常」，但同頁補充立刻寫回「多花的錢通常來自」，例外在第 8 張濾鏡四，所以不列錯"},
+      {"text": "SWE-bench Lite 這種短任務歷史還很短，多花的錢通常來自每次呼叫都要重送的指令和工具定義", "verdict": "完全支持", "card_quote": "短任務的累積上下文還小，多花的錢通常來自每次重送的前綴", "note": "前綴＝指令加工具定義（three-cost-sinks:c2）；SWE-bench Lite 是短任務見 c3"},
+      {"text": "Claude Code 第一通輸入 33.5K tokens：題目約 600、行為準則與防呆指令約 6K、其餘幾乎都是工具的 schema", "verdict": "完全支持", "card_quote": "Claude Code 的第一通輸入在 SWE-bench Lite 是 33.5K tokens，其中真正的題目只有約 600 tokens、約 6K 是行為準則與防呆指令，其餘幾乎都是工具的 schema", "note": "逐項對上"},
+      {"text": "對照：Pi 第一通輸入約 2.5K tokens", "verdict": "完全支持", "card_quote": "Pi 的首通輸入只有約 2.5K", "note": "比較對象寫明"},
+      {"text": "Fable 5 跑這組題，Claude Code 沒用到的 18 個工具，光定義就佔整筆帳單 31.2%", "verdict": "完全支持", "card_quote": "其餘 18 個從未被呼叫的工具，光是定義就佔了整筆帳單的 31.2%", "note": "條件（Fable 5、SWE-bench Lite、Claude Code）都有"}
+     ],
+     "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "這些數字來自自動跑分，套到自己團隊前先想清楚前提", "verdict": "完全支持", "card_quote": "所有實驗都是無人值守的自動跑分、關閉了權限確認", "note": "與 c1#2 一致"},
+      {"text": "濾鏡一：四組題目都公開，模型訓練時可能看過類似任務，這或許會稀釋外殼之間的差異", "verdict": "完全支持", "card_quote": "四個基準都是公開題庫，模型訓練時可能接觸過類似任務，這或許會稀釋外殼之間的差異", "note": "c1#1 帶出，語氣保留「可能」「或許」"},
+      {"text": "濾鏡二：無人值守、權限確認關閉；任務清單、權限防呆與進度回報對真人使用者可能仍值得它們的成本", "verdict": "完全支持", "card_quote": "所有實驗都是無人值守的自動跑分、關閉了權限確認；任務清單、權限防呆與進度回報對真人使用者可能仍值得它們的成本", "note": "c1#2 帶出"},
+      {"text": "濾鏡三：提示快取讓重複的開頭以很低的單價計費，這裡說的重複付費多半打過折", "verdict": "完全支持", "card_quote": "提示快取讓和上次請求相同的開頭以很低的單價計費（快取讀取）…所以這裡說的重複付費，多半是單價低、但次數一多仍然可觀的打折重複付費", "note": "背景說明直述，意思一致"},
+      {"text": "濾鏡四：SWE-bench Lite 上換成 GPT-5.6，Claude Code 比 Pi 多花的錢只有 25%–41% 來自指令加工具定義；Luna 多花的 72% 來自 Subagent", "verdict": "完全支持", "card_quote": "換成 GPT-5.6 模型，前綴只佔 Claude Code 在 SWE-bench Lite 多花成本的 25%–41%；以 Luna 為例，多花的成本有 72% 來自 Subagent", "note": "比較對象 Pi 見 comparison_target；前綴＝指令加工具定義"},
+      {"text": "主標：看到 5.1 倍先別急著換", "verdict": "完全支持", "card_quote": "最高的 5.1 倍出現在 GPT-5.6 Luna 跑 SWE-bench Lite", "note": "呈現層框景"}
+     ],
+     "errors": []},
+    {"block": "第 9 張", "atoms": [
+      {"text": "能力看模型，帳單看模型＋外殼", "verdict": "完全支持", "card_quote": "能力幾乎由模型決定，帳單則是模型和外殼都有份", "note": "收斂句省掉「幾乎」，同頁帶走一與第 3 張寫明是「幾乎」，不算被騙"},
+      {"text": "換外殼幾乎動不了成功率：72 組同模型對照，成本差異可偵測 51 組，成功率只有 2 組", "verdict": "完全支持", "card_quote": "在 72 組同模型對照中，成本差異可偵測的有 51 組（Holm 校正後 37 組），成功率只有 2 組（校正後 0 組）", "note": "數字對上"},
+      {"text": "短任務先砍用不到的工具：Fable 5 跑 SWE-bench Lite，沒用到的 18 個工具光定義就佔整筆帳單 31.2%", "verdict": "部分支持", "card_quote": "其餘 18 個從未被呼叫的工具，光是定義就佔了整筆帳單的 31.2%", "note": "數字對上；「先砍」是行動建議，卡上沒直說，但由 31.2% 直接推得、不是事實主張，不列錯"},
+      {"text": "長任務先管歷史：重送的歷史跟著輪數的平方長大，大 log 會被反覆收費幾十次", "verdict": "完全支持", "card_quote": "歷史那一項則隨輪數的平方成長（算的是 token 量，快取折扣還沒算進去）", "note": "快取折扣的限定條件在第 7 張圖註與第 8 張濾鏡三；log 句見 three-cost-sinks:c11"},
+      {"text": "來源：HarnessTax 論文，8 個模型放進 Claude Code、Codex CLI、Pi，主實驗 7,092 次執行", "verdict": "完全支持", "card_quote": "8 個模型各放進 Claude Code、Codex CLI 與 Pi，主實驗共 7,092 次執行", "note": "與 c2 一致"}
+     ],
+     "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "同一個模型只換 coding agent 外殼，帳單最高差 5.1 倍？HarnessTax 實測", "verdict": "完全支持", "card_quote": "最高的 5.1 倍出現在 GPT-5.6 Luna 跑 SWE-bench Lite：Claude Code 每次 0.152 美元，Pi 只要 0.030 美元", "note": "有「最高」；0.152/0.030≈5.07"},
+      {"text": "同一個模型換了外殼，帳單常有可偵測的差異", "verdict": "完全支持", "card_quote": "成本卻常有可偵測的差異", "note": "與 c1 一致"},
+      {"text": "想省錢？換模型常要犧牲能力，換外殼多半不用", "verdict": "完全支持", "card_quote": "換模型省錢通常要犧牲能力，換外殼多半不用", "note": "部落格判斷，強度相同"},
+      {"text": "外殼稅：成功率差不多，帳單差 2 倍", "verdict": "部分支持", "card_quote": "以 Claude Fable 5 跑 SWE-bench Lite 為例，Claude Code 通過率 97.8%、每次 1.33 美元，Pi 通過率 96.7%、每次 0.666 美元；兩者能力相近，外殼稅約 2.0 倍", "note": "2 倍只是 Fable 5 跑 SWE-bench Lite 這一組；caption 沒寫這個例子，讀起來像外殼稅一般是 2 倍，但卡上中位數是 1.33 倍"},
+      {"text": "短任務的錢，燒在每次重送的工具定義", "verdict": "部分支持", "card_quote": "短任務多付的通常是沒用到的工具定義", "note": "caption 裡省掉「多付的」「通常」，也沒有第 6 張補充的限定"},
+      {"text": "長任務的錢，燒在一遍遍重送的歷史", "verdict": "完全支持", "card_quote": "長任務多付的是反覆重送的歷史", "note": "與 three-cost-sinks:c1 一致"},
+      {"text": "這些數字來自自動跑分，套到自己團隊前先想清楚前提", "verdict": "完全支持", "card_quote": "所有實驗都是無人值守的自動跑分、關閉了權限確認", "note": "與 c1#2 一致"}
+     ],
+     "errors": ["限定條件掉了"]}
+  ],
+  "recalculations": [
+    {"block": "第 3 張", "expression": "8 模型 × 3 外殼配對 × 3 基準", "result": "72"},
+    {"block": "第 2 張", "expression": "23 − 5", "result": "18（沒用到的工具數）"},
+    {"block": "第 4 張", "expression": "15.9 / 1.8", "result": "8.83 ≈ 8.8 倍"},
+    {"block": "第 5 張", "expression": "1.33 / 0.666", "result": "2.00 ≈ 2.0 倍"},
+    {"block": "第 5 張", "expression": "0.152 / 0.030", "result": "5.07 ≈ 5.1 倍"},
+    {"block": "IG caption", "expression": "0.152 / 0.030", "result": "5.07 ≈ 5.1 倍"}
+  ],
+  "gaps": [
+    {"description": "第 2 張清單四沒寫出 Subagent 的使用差異是在 Claude Code 這同一個 Subagent 工具下觀察到的（模型與外殼的交互作用），只講成模型的特性", "card_quote": "Subagent 失控是模型與外殼的交互作用：Claude Code 給所有模型同一個 Subagent 工具"},
+    {"description": "IG caption 的「帳單差 2 倍」沒有帶出這是 Claude Fable 5 跑 SWE-bench Lite 這一組的例子", "card_quote": "以 Claude Fable 5 跑 SWE-bench Lite 為例"}
+  ]
+}
