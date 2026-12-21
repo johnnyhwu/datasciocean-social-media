@@ -20,4 +20,5 @@ posts:
   published_at: 2026-12-14T13:21:52+0000
   hook_type: 情境痛點
   mentions: []
-  backfilled: []
+  backfilled:
+  - always-on-discernment-start-quiet
