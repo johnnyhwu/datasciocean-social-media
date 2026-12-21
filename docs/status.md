@@ -126,3 +126,7 @@
 2026-12-06，2 則（`coding-agents-spend-your-money` 3 張卡合併成 2 則）：① `agent-cost-cache-read-dominates`（7 張）② `agent-cost-high-spend-failure-signal`＋`agent-cost-upfront-quote-unreliable`（10 張）。版型 `series/agent-cost/render_slides.py`（Dark Ledger Editorial × Bento）。2026-12-07 人 review 接受，`members_locked: true`。合併理由：`series/agent-cost/series.md`。
 
 已發布：① 2026-12-11 IG https://www.instagram.com/p/DgypKlQgVex/ ／ Threads https://www.threads.com/@datasciocean/post/DgypUwHAYAL。② 2026-12-12 IG https://www.instagram.com/p/Dg2YlItgfjK/ ／ Threads https://www.threads.com/@datasciocean/post/Dg2Y4I-AR9k（Threads 回覆第一次送出遇 HTTP 400 subcode 4279047，重跑同指令從第 2 則續發成功）。第 1 則 Threads 已回補連到第 2 則（2026-12-12）。
+
+## harness-tax「Coding Agent 外殼實測」（審查全過，已排程 2026-12-29～2027-01-01，待人 review）
+
+2026-12-22，4 則（`harness-tax` 5 張卡合併成 4 則；A9 零前情提要，`recap: false`），發文順序：① `harness-tax-success-model-cost-harness`＋`harness-tax-three-cost-sinks`（9 張，「同一個 AI 模型換個外殼，帳單差 5.1 倍」）② `harness-component-ablations`（8 張，「叫 AI 開 Subagent 分工，成本直接飆 3～24 倍」）③ `compaction-threshold-escape-valve`（8 張，「提早壓縮上下文想省錢？反而貴 1.70 倍」）④ `harness-system-failure-modes`（8 張，「AI 寫程式卡死 7.5 小時，問題不在模型」）。版型 `series/harness-tax/render_slides.py`（Dark Invoice Editorial × Bento，`obsidian-lime`）。審查：忠實者 3 輪、讀者與編輯 1 輪，系列讀者測試封面 4/4/3/5（`out/harness-tax/_series-reader-test.json`）；系列名由「外殼省錢實測」改為「外殼實測」，因讀者指出第 4 則講失敗模式、不只省錢。待人 review 後設 `members_locked`；排程到期照 `publish-flow.md` 先 dry-run。

@@ -1,0 +1,9 @@
+concept: harness-system-failure-modes
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/harness-tax/harness-system-failure-modes
+  threads_thread:
+    status: ready
+    pack: out/harness-tax/harness-system-failure-modes
+posts: []

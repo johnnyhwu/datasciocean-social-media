@@ -1,0 +1,101 @@
+{
+  "post": "harness-component-ablations",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "叫 AI 開 Subagent 分工，成本直接飆 3～24 倍", "verdict": "完全支持", "card_quote": "加入鼓勵自動派工 Subagent 的指令讓成本變成原版的 3.0 到 24.1 倍", "note": "封面四捨五入為 3～24 倍，補充有精確值與比較對象（原版）。"},
+      {"text": "Subagent＝主代理派出去、有自己上下文的子代理", "verdict": "完全支持", "card_quote": "Subagent（由主代理派出去、擁有獨立上下文的子代理）", "note": "名詞定義與卡一致。"},
+      {"text": "在 Codex 裡只加一段鼓勵自動派工的指令，成本就變成原版的 3.0 到 24.1 倍", "verdict": "完全支持", "card_quote": "在 Codex 裡一次只改一個外殼元件…加入鼓勵自動派工 Subagent 的指令讓成本變成原版的 3.0 到 24.1 倍", "note": "數字與比較對象相符。"},
+      {"text": "開自動派工：24.1 倍成本，對比原版 Codex；SWE-bench Lite、推理強度 max 的那一組", "verdict": "完全支持", "card_quote": "SWE-bench Lite（max）24.1 倍", "note": "組別與倍率對得上，比較對象寫明。"},
+      {"text": "（該組）成功率沒有可偵測的變化", "verdict": "完全支持", "card_quote": "24 組比較沒有任何一組的成功率出現可偵測的變化", "note": "保留了「可偵測」限定。"},
+      {"text": "把工具輸出截緊：省 26%，GPT-5.6 Luna 的成本，對比原版", "verdict": "部分支持", "card_quote": "Luna 省 26%、Sol 省 14%", "note": "數字與比較對象正確；但卡上從未說明 Luna 是「GPT-5.6 Luna」，卡只說「Codex 搭 GPT-5.6 預設走 Code Mode」並提到 Sol／Luna，模型名稱的配對是撰寫者推定。"},
+      {"text": "每筆工具輸出只留頭尾共 2,000 tokens", "verdict": "完全支持", "card_quote": "每筆輸出只留頭尾共 2,000 tokens，中間直接丟棄", "note": "Cap 的定義相符；成功率代價（c12 qualifier）在第 6 張與 Threads 最後一則交代。"},
+      {"text": "Codex 裡一次只改一個開關：24 組比較，沒有任何一組的成功率出現可偵測的變化", "verdict": "完全支持", "card_quote": "在 Codex 裡一次只改一個外殼元件，24 組比較沒有任何一組的成功率出現可偵測的變化", "note": "逐字對應。"}],
+     "errors": ["其他"]},
+    {"block": "第 2 張", "atoms": [
+      {"text": "同一個模型，開關一動帳單就變", "verdict": "部分支持", "card_quote": "但其中一部分改動大幅影響成本", "note": "卡上說的是「一部分」改動影響成本；同一張的清單五（精簡工具描述成本 +2%、沒有可偵測差異）就是開關動了帳單沒變的反例，此句把範圍放大成所有開關。"},
+      {"text": "Subagent 預設關閉，三個條件同時成立才開", "verdict": "完全支持", "card_quote": "blog 建議 Subagent 預設關閉，三個條件同時成立才開", "note": "標「本站推論」，與部落格判斷錨點相容。"},
+      {"text": "條件：回傳的比讀進去的少得多", "verdict": "完全支持", "card_quote": "資訊壓縮比極高（例如消化 50K tokens 的探索雜訊只回傳 5 行結論）", "note": "白話解釋，未改變意思。"},
+      {"text": "條件：和主任務讀的資料幾乎不重疊", "verdict": "完全支持", "card_quote": "重複探索率極低（子任務和主任務讀的資料幾乎不重疊）", "note": "相符。"},
+      {"text": "條件：有硬性的系統邊界", "verdict": "完全支持", "card_quote": "有硬性的系統邊界，不能靠 Prompt 拜託", "note": "相符。"},
+      {"text": "邊界寫在外殼，不靠 Prompt 拜託；限制深度、併發數與呼叫預算，例如禁止子代理再生子代理", "verdict": "完全支持", "card_quote": "不能靠 Prompt 拜託，要限制深度（例如禁止子代理再生子代理）、併發數與呼叫預算，全域禁令由外殼強制下發", "note": "相符。"},
+      {"text": "工具輸出設 2,000 tokens 門檻；超過就留頭留尾合計約 1,000–1,500 tokens，完整內容存檔並回傳行數與路徑", "verdict": "完全支持", "card_quote": "觸發門檻 2,000 tokens；預覽留頭留尾合計約 1,000–1,500 tokens（Shell 類重尾、讀檔類重頭）；完整內容存檔並回傳行數與路徑", "note": "相符，標本站推論；c15 qualifier 在第 7 張濾鏡一出現。"},
+      {"text": "預覽別只留開頭：終端機與測試輸出的關鍵訊息幾乎都在尾巴；Shell 類重尾、讀檔類重頭", "verdict": "完全支持", "card_quote": "預覽不能太短：終端機與測試輸出的關鍵訊息幾乎都在尾巴", "note": "部落格判斷，以作者口吻寫可接受。"},
+      {"text": "別指望刪工具描述省錢：刪掉 492 tokens 的描述，成本變化 +2%，沒有可偵測的差異", "verdict": "完全支持", "card_quote": "把 Codex 的工具文字描述刪掉 492 tokens（約佔首通輸入的 5%–6%），並先確認模型的理解力測試維持 100%，結果成本變化是 +2%，和成功率一樣沒有可偵測的差異", "note": "數字相符；「別指望省錢」的判斷實際由 c11「真正的價值…而不是省錢」支持，但引用未標 c11。"}],
+     "errors": ["範圍被放大"]},
+    {"block": "第 3 張", "atoms": [
+      {"text": "主標：一次只改一個開關，成功率一組都沒動", "verdict": "部分支持", "card_quote": "24 組比較沒有任何一組的成功率出現可偵測的變化", "note": "卡上限定是「可偵測的」變化；第 4 張自己寫 SWE-bench Lite 與 TB2 合計跌 7.3%、第 6 張 Sol 跌 5.6%，主標「一組都沒動」把「未達可偵測門檻」寫成數值完全沒動，比卡強且與內文自相矛盾（同張「所以呢」雖有正確寫法）。"},
+      {"text": "整套外殼比起來，好幾個元件同時在變，很難說誰造成什麼；論文於是在 Codex 裡一次只改一個元件，共 7 種變體、24 組比較", "verdict": "完全支持", "card_quote": "好幾個元件同時在變，很難說哪個設計造成哪個結果；作者因此做控制實驗，在 Codex 裡一次只改一個元件…共 7 種變體、24 組比較", "note": "相符。"},
+      {"text": "Subagent：加一段鼓勵自動派工的指令", "verdict": "完全支持", "card_quote": "加入鼓勵自動派工的指令後", "note": "相符。"},
+      {"text": "工具集：原本模型寫一段 JavaScript 去批次呼叫工具，換成 4 個直接呼叫的工具", "verdict": "完全支持", "card_quote": "模型不直接呼叫工具，而是寫一段 JavaScript 去批次呼叫）；換成 4 個直接呼叫的工具", "note": "相符。"},
+      {"text": "工具描述：刪掉 492 tokens 的文字說明", "verdict": "完全支持", "card_quote": "把 Codex 的工具文字描述刪掉 492 tokens", "note": "相符。"},
+      {"text": "工具輸出：每筆輸出留得比預設的約 10K tokens 更少", "verdict": "部分支持", "card_quote": "Codex 預設每筆輸出保留約 10K tokens，作者在 30 題 TB2 上測三種更積極的做法", "note": "卡只說「更積極的做法」；Lowfat 是依指令種類過濾、Preview 以 2,000 行或 50 KiB 為門檻，卡上沒說三者都是「留得比 10K tokens 更少」，白話略有延伸，但不影響結論。"},
+      {"text": "24 組比較，沒有任何一組的成功率出現可偵測的變化；但其中一部分改動大幅影響成本", "verdict": "完全支持", "card_quote": "24 組比較沒有任何一組的成功率出現可偵測的變化，但其中一部分改動大幅影響成本", "note": "逐字相符。"}],
+     "errors": ["範圍被放大", "限定條件掉了"]},
+    {"block": "第 4 張", "atoms": [
+      {"text": "開自動派工，成本變原版的 3～24 倍", "verdict": "完全支持", "card_quote": "加入鼓勵自動派工 Subagent 的指令讓成本變成原版的 3.0 到 24.1 倍", "note": "四捨五入合理。"},
+      {"text": "high、max 是模型的推理強度設定", "verdict": "完全支持", "card_quote": "TB2（high 推理強度）", "note": "相符。"},
+      {"text": "TB2 high 3.0 倍、TB2 max 10.0 倍、TB-Science max 14.2 倍、SWE-bench Lite max 24.1 倍", "verdict": "完全支持", "card_quote": "成本倍率在 TB2（high 推理強度）是 3.0 倍、TB2（max）10.0 倍、TB-Science（max）14.2 倍、SWE-bench Lite（max）24.1 倍", "note": "四個數字全對。"},
+      {"text": "成功率也沒換到：SWE-bench Lite 與 TB2 合計反而跌 7.3%，只是沒達可偵測門檻", "verdict": "完全支持", "card_quote": "SWE-bench Lite 與 TB2 的成功率合計下跌 7.3 個百分點但未達可偵測門檻", "note": "pp 寫成 % 屬人定用語規則；限定條件保留。"},
+      {"text": "倍率＝開自動派工的 Codex 成本 ÷ 原版 Codex 成本", "verdict": "完全支持", "card_quote": "開啟鼓勵自動派工 Subagent 的 Codex 對原版 Codex 的成本與成功率", "note": "比較對象明確。"}],
+     "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "子代理沒分擔工作，還會再生子代理；一般期待子代理替主代理分擔工作、保持上下文乾淨，TB-Science 的紀錄卻相反", "verdict": "完全支持", "card_quote": "一般期待 Subagent 能替主代理分擔工作、保持上下文乾淨，TB-Science 的紀錄卻相反", "note": "範圍（TB-Science）在補充寫明。"},
+      {"text": "主代理的呼叫數 279 次，開之前 135 次", "verdict": "完全支持", "card_quote": "主代理的呼叫數從 135 次增加到 279 次", "note": "相符。"},
+      {"text": "發生壓縮的執行 31／45，開之前 45 次裡只有 8 次", "verdict": "完全支持", "card_quote": "發生壓縮的執行從 45 次裡的 8 次變成 31 次", "note": "相符。"},
+      {"text": "2,736 個子代理裡 78% 由其他子代理啟動；43% 的啟動請求撞到上限被拒", "verdict": "完全支持", "card_quote": "2,736 個子代理中有 78% 由其他子代理啟動，43% 的啟動請求因撞到併發或深度上限而被拒", "note": "「上限」省略併發／深度，不改意思。"},
+      {"text": "SWE-bench Lite 與 TB2 上總耗時 +24%～54%，平行化沒換到速度", "verdict": "完全支持", "card_quote": "平行化也沒有換到速度：在 SWE-bench Lite 與 TB2，開啟子代理後的總耗時（wall-clock time）反而拉長 24% 到 54%", "note": "基準範圍寫在該列說明。"},
+      {"text": "成本暴增，時間也沒省到", "verdict": "完全支持", "card_quote": "開啟子代理後的總耗時（wall-clock time）反而拉長 24% 到 54%", "note": "成本部分由 c3 支持（未列於本張引用）。"}],
+     "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "真正省到錢的，是把工具輸出截緊", "verdict": "完全支持", "card_quote": "把工具輸出截緊則省到了錢", "note": "與卡標題「把工具輸出截緊才真的省錢」一致；直呼工具的省錢與證據強度在第 7 張交代。"},
+      {"text": "Codex 預設每筆輸出保留約 10K tokens；Cap 改成每筆只留頭尾共 2,000 tokens，中間丟掉；在 30 題 TB2 上", "verdict": "完全支持", "card_quote": "Codex 預設每筆輸出保留約 10K tokens，作者在 30 題 TB2 上測三種更積極的做法，其中 Cap（每筆輸出只留頭尾共 2,000 tokens，中間直接丟棄）", "note": "相符。"},
+      {"text": "GPT-5.6 Luna：Cap 對比原版省 26%；GPT-5.6 Sol：省 14%", "verdict": "部分支持", "card_quote": "Luna 省 26%、Sol 省 14%", "note": "數字與比較對象正確；「GPT-5.6 Luna／GPT-5.6 Sol」的模型歸屬卡上沒寫明。"},
+      {"text": "Cap 在 180 次執行中觸發 107 次，確實常常觸發，節省比較可信", "verdict": "完全支持", "card_quote": "在 180 次執行中的 107 次觸發、共截斷 576 筆，Luna 省 26%、Sol 省 14%，因為確實常常觸發，節省比較可信", "note": "相符。"},
+      {"text": "另一種依指令種類過濾的做法，3,451 次檢查只觸發 3 次", "verdict": "完全支持", "card_quote": "Lowfat 依指令種類套用專用過濾器，3,451 次檢查只觸發 3 次", "note": "相符。"},
+      {"text": "代價：Sol 成功率跌 5.6%，區間橫跨 0，說不上有害也證明不了無損", "verdict": "完全支持", "card_quote": "代價是 Sol 的成功率下降 5.6 個百分點，95% 信賴區間 [-14.4, +2.2] 橫跨 0，既不能說它有害，也不能證明它無損", "note": "c12 qualifier 完整帶出；pp 寫 % 屬用語規則。"}],
+     "errors": ["其他"]},
+    {"block": "第 7 張", "atoms": [
+      {"text": "省錢的開關不只一個，但證據強度不一樣", "verdict": "完全支持", "card_quote": "直呼工具的證據強度有限", "note": "Cap 與直呼工具都省錢、強度不同，卡支持。"},
+      {"text": "門檻與配方是本站推論：2,000 tokens 門檻、留頭留尾、Subagent 三條件都不是論文測過的設定，當起點，再用自己的任務校準", "verdict": "完全支持", "card_quote": "這是 blog 推薦的起點，不是論文測過的設定", "note": "c15#1 與 c14#1（「門檻與配方都應當成起點，再用自己的任務校準」）都帶出。"},
+      {"text": "換成直接呼叫的工具：12 組有 10 組更省，但只有 4 組的差異可偵測，門檻收緊後只剩 1 組", "verdict": "完全支持", "card_quote": "更省的 10 組裡只有 4 組成本差異可偵測，Holm 校正後只剩 Sol 在 TB4 用 Pi4 這 1 組", "note": "「Holm 校正」白話為「門檻收緊」，未改變意思。"},
+      {"text": "那一組省 63%，主要是便宜的失敗：在一道難題上沒花多少錢就失敗，拉低了平均；扣掉這題，省幅約 23%", "verdict": "完全支持", "card_quote": "那組帳面省 63%，主要來自 Pi4 在 takens-embedding-lean 這道難題上沒花多少錢就失敗（便宜的失敗，不是效率變好），扣掉這題省幅約 23%", "note": "相符。"},
+      {"text": "工具集和呼叫方式是一起換的，論文把節省歸功於兩者的組合，不能單獨歸功於拿掉「寫 JavaScript 批次呼叫」", "verdict": "完全支持", "card_quote": "工具集和呼叫方式是一起換的，論文把節省歸功於兩者的組合，不能單獨歸因於拔掉 Code Mode", "note": "Code Mode 以白話替換，意思相同；原作者解讀錨點，主詞為論文。"}],
+     "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "Subagent 預設關，工具輸出截緊", "verdict": "完全支持", "card_quote": "blog 建議 Subagent 預設關閉", "note": "結論性主標，與卡標題一致。"},
+      {"text": "自動派工先別開：Codex 裡加一段鼓勵派工的指令，成本變原版的 3.0 到 24.1 倍", "verdict": "完全支持", "card_quote": "加入鼓勵自動派工 Subagent 的指令讓成本變成原版的 3.0 到 24.1 倍", "note": "相符。"},
+      {"text": "邊界交給外殼：深度、併發數、呼叫預算由外殼硬性限制，不靠 Prompt 拜託", "verdict": "完全支持", "card_quote": "有硬性的系統邊界，不能靠 Prompt 拜託，要限制深度（例如禁止子代理再生子代理）、併發數與呼叫預算，全域禁令由外殼強制下發", "note": "部落格判斷，相符。"},
+      {"text": "截緊工具輸出才真的省：每筆只留頭尾共 2,000 tokens，Luna 省 26%、Sol 省 14%", "verdict": "完全支持", "card_quote": "Cap（每筆輸出只留頭尾共 2,000 tokens，中間直接丟棄）…Luna 省 26%、Sol 省 14%", "note": "比較對象（原版）與成功率代價見第 6 張。"},
+      {"text": "來源：HarnessTax 論文，在 Codex 裡一次只改一個元件的控制實驗", "verdict": "完全支持", "card_quote": "作者因此做控制實驗，在 Codex 裡一次只改一個元件", "note": "相符。"}],
+     "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "叫 AI 多開幾個 Subagent 分工，聽起來又快又省？", "verdict": "完全支持", "card_quote": "一般期待 Subagent 能替主代理分擔工作、保持上下文乾淨", "note": "反差提問框景，未捏造數據。"},
+      {"text": "論文在 Codex 裡只加一段鼓勵自動派工的指令，成本變成原版的 3.0 到 24.1 倍，成功率沒有可偵測的變化", "verdict": "完全支持", "card_quote": "加入鼓勵自動派工 Subagent 的指令讓成本變成原版的 3.0 到 24.1 倍", "note": "相符，保留「可偵測」。"},
+      {"text": "SWE-bench Lite 與 TB2 上，總耗時還拉長 24% 到 54%", "verdict": "完全支持", "card_quote": "在 SWE-bench Lite 與 TB2，開啟子代理後的總耗時（wall-clock time）反而拉長 24% 到 54%", "note": "相符。"},
+      {"text": "TB-Science：2,736 個子代理裡，78% 是其他子代理生出來的", "verdict": "完全支持", "card_quote": "2,736 個子代理中有 78% 由其他子代理啟動", "note": "相符。"},
+      {"text": "真正省到錢的開關：每筆工具輸出只留頭尾共 2,000 tokens，Luna 省 26%、Sol 省 14%", "verdict": "完全支持", "card_quote": "Cap（每筆輸出只留頭尾共 2,000 tokens，中間直接丟棄）…Luna 省 26%、Sol 省 14%", "note": "qualifier 在最後一則交代。"}],
+     "errors": []},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "Subagent 預設關閉，三個條件都成立再開；深度、併發數與呼叫預算由外殼硬性限制，不靠 Prompt 拜託", "verdict": "完全支持", "card_quote": "blog 建議 Subagent 預設關閉，三個條件同時成立才開", "note": "相符。"},
+      {"text": "門檻與配方是本站的工程推論，當起點再用自己的任務校準", "verdict": "完全支持", "card_quote": "這是 blog 的工程推論：除了明確引用的論文數字，門檻與配方都應當成起點，再用自己的任務校準", "note": "c14#1 相符。"},
+      {"text": "Cap 讓 Sol 成功率跌 5.6%，信賴區間橫跨 0，既不能說它有害，也不能證明它無損", "verdict": "完全支持", "card_quote": "代價是 Sol 的成功率下降 5.6 個百分點，95% 信賴區間 [-14.4, +2.2] 橫跨 0，既不能說它有害，也不能證明它無損", "note": "c12#1 相符。"}],
+     "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "叫 AI 開 Subagent 分工，成本變 3～24 倍、時間也沒省？HarnessTax 實測", "verdict": "完全支持", "card_quote": "加入鼓勵自動派工 Subagent 的指令讓成本變成原版的 3.0 到 24.1 倍", "note": "時間部分由 c5 支持。"},
+      {"text": "（同一個模型，開關一動帳單就變）", "verdict": "部分支持", "card_quote": "但其中一部分改動大幅影響成本", "note": "與第 2 張同一問題：卡只說一部分改動影響成本，精簡工具描述就是例外。"},
+      {"text": "其他條列沿用各張主標與補充", "verdict": "完全支持", "card_quote": "把工具輸出截緊則省到了錢", "note": "與對應投影片判定相同。"}],
+     "errors": ["範圍被放大"]}
+  ],
+  "recalculations": [
+    {"block": "第 1 張", "expression": "24.1 / 3.0", "result": "8.03（倍率範圍上下限相差約 8 倍；3～24 倍為 3.0 與 24.1 的四捨五入）"},
+    {"block": "第 5 張", "expression": "279 / 135", "result": "2.07 倍"},
+    {"block": "第 5 張", "expression": "8/45 → 31/45", "result": "17.8% → 68.9%"},
+    {"block": "第 6 張", "expression": "107 / 180", "result": "59.4% 的執行觸發 Cap"},
+    {"block": "第 2 張", "expression": "預覽 Shell 頭 300+尾 1,000；讀檔頭 1,000+尾 300", "result": "1,300 tokens，落在 1,000–1,500 範圍內"},
+    {"block": "（卡 c13，未用）", "expression": "2092 / 3451", "result": "60.6% ≈ 61%"}
+  ],
+  "gaps": [
+    {"description": "第 1、6 張把 Luna／Sol 寫成「GPT-5.6 Luna／GPT-5.6 Sol」，卡上只說 Codex 搭 GPT-5.6 預設走 Code Mode，沒有寫 Luna、Sol 與 GPT-5.6 的對應關係。", "card_quote": "Codex 搭 GPT-5.6 預設走 Code Mode"},
+    {"description": "第 2 張「別指望刪工具描述省錢」的判斷依據是 c11，卡上綁有量級與快取命中率前提（刪的是幾百 tokens、命中率 90% 以上），貼文沒交代這個前提，引用也沒列 c11。", "card_quote": "重複的前綴有快取折扣，命中率 90% 以上時，修剪幾百到 1K tokens 對帳單幾乎沒有影響"}
+  ]
+}

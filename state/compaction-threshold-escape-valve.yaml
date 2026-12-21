@@ -1,0 +1,9 @@
+concept: compaction-threshold-escape-valve
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/harness-tax/compaction-threshold-escape-valve
+  threads_thread:
+    status: ready
+    pack: out/harness-tax/compaction-threshold-escape-valve
+posts: []

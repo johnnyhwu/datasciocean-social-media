@@ -1,0 +1,9 @@
+concept: harness-component-ablations
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/harness-tax/harness-component-ablations
+  threads_thread:
+    status: ready
+    pack: out/harness-tax/harness-component-ablations
+posts: []

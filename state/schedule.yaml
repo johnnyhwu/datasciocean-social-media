@@ -30,3 +30,15 @@ queue:
   - date: "2026-12-28"
     concept: clm-results-tight-budget-not-across-the-board
     series: clm
+  - date: "2026-12-29"
+    concept: harness-tax-success-model-cost-harness
+    series: harness-tax
+  - date: "2026-12-30"
+    concept: harness-component-ablations
+    series: harness-tax
+  - date: "2026-12-31"
+    concept: compaction-threshold-escape-valve
+    series: harness-tax
+  - date: "2027-01-01"
+    concept: harness-system-failure-modes
+    series: harness-tax
