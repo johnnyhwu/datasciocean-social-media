@@ -1,0 +1,9 @@
+concept: toolset-vs-bash-capability-crossover
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/harness-design/toolset-vs-bash-capability-crossover
+  threads_thread:
+    status: ready
+    pack: out/harness-design/toolset-vs-bash-capability-crossover
+posts: []

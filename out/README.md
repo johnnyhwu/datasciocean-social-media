@@ -8,6 +8,14 @@
 - 讓模型自己改 Context 第 1 則：[把 context 變成一個檔案，讓模型自己改](clm/clm-context-as-editable-file/README.md)
 - 讓模型自己改 Context 第 2 則：[改 context 越前面越貴；只獎勵便宜，模型會直接放棄](clm/context-edit-cost-by-position/README.md)
 - 讓模型自己改 Context 第 3 則：[論文說高 11.4%，換成絕對值約 6 點](clm/clm-results-tight-budget-not-across-the-board/README.md)
+- Coding Agent 外殼怎麼設計 第 1 則：[強模型只給一個 Bash，成本砍 53%、成功率不降反升](harness-design/toolset-vs-bash-capability-crossover/README.md)
+- Coding Agent 外殼怎麼設計 第 2 則：[32k 視窗不做上下文管理，550B 強模型只剩 6.4%](harness-design/context-mgmt-survival-staged-elision/README.md)
+- Coding Agent 外殼怎麼設計 第 3 則：[要不要叫 AI 先列計畫？弱模型救命、強模型省 30%](harness-design/planning-scaffold-vs-brake/README.md)
+- Coding Agent 外殼怎麼設計 第 4 則：[跑了 176 組實驗，Agent 外殼沒有標準答案](harness-design/harness-design-conditional-system/README.md)
+- Coding Agent 外殼實測 第 1 則：[同一個 AI 模型換個外殼，帳單差 5.1 倍](harness-tax/harness-tax-success-model-cost-harness/README.md)
+- Coding Agent 外殼實測 第 2 則：[叫 AI 開 Subagent 分工，成本直接飆 3～24 倍](harness-tax/harness-component-ablations/README.md)
+- Coding Agent 外殼實測 第 3 則：[提早壓縮上下文想省錢，反而更貴更慢？](harness-tax/compaction-threshold-escape-valve/README.md)
+- Coding Agent 外殼實測 第 4 則：[AI 寫程式卡死 7.5 小時，問題不在模型](harness-tax/harness-system-failure-modes/README.md)
 - 該不該拆 Subagent？ 第 1 則：[每拆一個 subagent，就多一次會掉細節的傳話](subagent-fold/subagent-boundary-lossy-handoff/README.md)
 - 該不該拆 Subagent？ 第 2 則：[多切一個 agent 之前，先問它是不是組織圖](subagent-fold/conway-law-agent-org-chart/README.md)
 - 該不該拆 Subagent？ 第 3 則：[規則寫在 prompt 是拜託，寫進 tool 才擋得住](subagent-fold/judgment-skill-hard-rules-tool-code/README.md)
@@ -67,14 +75,23 @@
 | 2 | `context-edit-cost-by-position`＋`success-gated-efficiency-advantage` | 改 context 越前面越貴；只獎勵便宜，模型會直接放棄 | 待發布 | 待發布 | [README](context-edit-cost-by-position/README.md) |
 | 3 | `clm-results-tight-budget-not-across-the-board`＋`clm-text-steering-and-skill-evolution` | 論文說高 11.4%，換成絕對值約 6 點 | 待發布 | 待發布 | [README](clm-results-tight-budget-not-across-the-board/README.md) |
 
+## Coding Agent 外殼怎麼設計（`harness-design`）
+
+| 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
+|---|---|---|---|---|---|
+| 1 | `toolset-vs-bash-capability-crossover` | 強模型只給一個 Bash，成本砍 53%、成功率不降反升 | 待發布 | 待發布 | [README](toolset-vs-bash-capability-crossover/README.md) |
+| 2 | `context-mgmt-survival-staged-elision` | 32k 視窗不做上下文管理，550B 強模型只剩 6.4% | 待發布 | 待發布 | [README](context-mgmt-survival-staged-elision/README.md) |
+| 3 | `planning-scaffold-vs-brake` | 要不要叫 AI 先列計畫？弱模型救命、強模型省 30% | 待發布 | 待發布 | [README](planning-scaffold-vs-brake/README.md) |
+| 4 | `harness-design-conditional-system` | 跑了 176 組實驗，Agent 外殼沒有標準答案 | 待發布 | 待發布 | [README](harness-design-conditional-system/README.md) |
+
 ## Coding Agent 外殼實測（`harness-tax`）
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
 |---|---|---|---|---|---|
-| 1 | `harness-tax-success-model-cost-harness`＋`harness-tax-three-cost-sinks` | 同一個 AI 模型換個外殼，帳單差 5.1 倍 | 未做 | 未做 | [README](harness-tax-success-model-cost-harness/README.md) |
-| 2 | `harness-component-ablations` | 叫 AI 開 Subagent 分工，成本直接飆 3～24 倍 | 未做 | 未做 | [README](harness-component-ablations/README.md) |
-| 3 | `compaction-threshold-escape-valve` | 提早壓縮上下文想省錢，反而更貴更慢？ | 未做 | 未做 | [README](compaction-threshold-escape-valve/README.md) |
-| 4 | `harness-system-failure-modes` | AI 寫程式卡死 7.5 小時，問題不在模型 | 未做 | 未做 | [README](harness-system-failure-modes/README.md) |
+| 1 | `harness-tax-success-model-cost-harness`＋`harness-tax-three-cost-sinks` | 同一個 AI 模型換個外殼，帳單差 5.1 倍 | 待發布 | 待發布 | [README](harness-tax-success-model-cost-harness/README.md) |
+| 2 | `harness-component-ablations` | 叫 AI 開 Subagent 分工，成本直接飆 3～24 倍 | 待發布 | 待發布 | [README](harness-component-ablations/README.md) |
+| 3 | `compaction-threshold-escape-valve` | 提早壓縮上下文想省錢，反而更貴更慢？ | 待發布 | 待發布 | [README](compaction-threshold-escape-valve/README.md) |
+| 4 | `harness-system-failure-modes` | AI 寫程式卡死 7.5 小時，問題不在模型 | 待發布 | 待發布 | [README](harness-system-failure-modes/README.md) |
 
 ## JEV 串接 Judge 系列（`jev-cascade`）
 

@@ -1,0 +1,9 @@
+concept: planning-scaffold-vs-brake
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/harness-design/planning-scaffold-vs-brake
+  threads_thread:
+    status: ready
+    pack: out/harness-design/planning-scaffold-vs-brake
+posts: []

@@ -42,3 +42,15 @@ queue:
   - date: "2027-01-01"
     concept: harness-system-failure-modes
     series: harness-tax
+  - date: "2027-01-02"
+    concept: toolset-vs-bash-capability-crossover
+    series: harness-design
+  - date: "2027-01-03"
+    concept: context-mgmt-survival-staged-elision
+    series: harness-design
+  - date: "2027-01-04"
+    concept: planning-scaffold-vs-brake
+    series: harness-design
+  - date: "2027-01-05"
+    concept: harness-design-conditional-system
+    series: harness-design

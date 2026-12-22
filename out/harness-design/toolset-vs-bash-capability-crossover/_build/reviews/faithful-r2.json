@@ -1,0 +1,101 @@
+{
+  "post": "toolset-vs-bash-capability-crossover",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "強模型只給一個 Bash，成本砍 53%、成功率不降反升（SWE-Bench、550B）", "verdict": "完全支持", "card_quote": "到了 Nemotron-3 550B 情況翻轉，純 Bash 在 SWE-Bench 成功率提升 3.6 個百分點、Terminal-Bench 提升 5.6 個百分點，成本分別下降 53% 與 30%", "note": "副標已限定 SWE-Bench 與 550B，53% 是卡上 SWE-Bench 的成本降幅。"},
+      {"text": "拿掉 8 個預定義工具、只留一個 Bash", "verdict": "部分支持", "card_quote": "動作空間（給模型 8 個結構化工具，還是只給一個 Bash）", "note": "harness-design-conditional-system:c3 有「只給一個 Bash」的說法；但 bash 本身是 8 個工具之一，且 c2 說純 Bash 還保留當下開啟的輔助工具，封面可省略細節，內文第 3 張需交代（見第 3 張）。"},
+      {"text": "成功率 65.8% → 69.4%、每題成本 2.33 → 1.11 美元", "verdict": "完全支持", "card_quote": "Nemotron-3 550B 則是全工具 65.8%（每題 2.33 美元）對純 Bash 69.4%（1.11 美元）", "note": "數字與比較對象相符。"},
+      {"text": "同一招換到弱模型 30B：成功率從 25.2% 掉到 10.2%", "verdict": "完全支持", "card_quote": "SWE-Bench 上 Nemotron-3 30B 全工具 25.2% 對純 Bash 10.2%", "note": "封面副標已設定 SWE-Bench 情境。"}
+    ], "errors": []},
+    {"block": "第 2 張", "atoms": [
+      {"text": "模型不熟 Shell 就保留預定義工具和它附帶的護欄（本站建議）", "verdict": "完全支持", "card_quote": "對 Shell 不熟的模型，或需要在大型專案中精準定位的任務，保留結構化工具集與它附帶的護欄", "note": "部落格判斷，以本站建議標示。"},
+      {"text": "弱模型 30B 拿掉工具，SWE-Bench 成功率從 25.2% 掉到 10.2%", "verdict": "完全支持", "card_quote": "SWE-Bench 上 Nemotron-3 30B 全工具 25.2% 對純 Bash 10.2%", "note": "相符。"},
+      {"text": "精通複合 Shell 指令的強模型跑命令列密集的任務，精簡工具能放大動作粒度；要在大專案裡精準找檔，就留著讀檔、搜尋、編輯工具", "verdict": "完全支持", "card_quote": "面對精通複合 Shell 指令的強模型與命令列密集的任務，精簡工具能放大動作粒度", "note": "後半句對應 c13「需要在大型專案中精準定位的任務，保留結構化工具集」與 c12「SWE-Bench 上預定義的讀檔、搜尋、編輯仍然很重要」，「精準定位」寫成「精準找檔」略窄，不算扭曲。"},
+      {"text": "要盯著兩個警訊：模型呼叫根本不存在的工具、沒改任何檔案就結束", "verdict": "部分支持", "card_quote": "可以額外追蹤未改檔就結束的比例、同檔 re-patch 次數、改檔後驗證的回合數", "note": "追蹤未改檔就結束的比例有 harness-design-conditional-system:c10 的部落格判斷支持（未被引用）；把「呼叫不存在的工具」列成要監控的警訊，卡上只有現象描述（c4），沒有這個建議；而且這一項沒有像其他三項一樣標成本站建議。"},
+      {"text": "30B 純 Bash 在 SWE-Bench 有 75.4% 沒改檔就收工", "verdict": "完全支持", "card_quote": "SWE-Bench 上 30B 純 Bash 未改檔就結束的比例高達 75.4%", "note": "相符。"},
+      {"text": "換模型前在自己的任務上先跑一輪全工具 vs 純 Bash 對照，比照抄任何框架的預設值更可靠", "verdict": "完全支持", "card_quote": "換模型前先在自己的任務上跑一輪「全工具 vs 純 Bash」對照，比照抄任何框架的預設值更可靠", "note": "部落格判斷，以本站建議標示。"}
+    ], "errors": ["夾帶卡上沒有的判斷"]},
+    {"block": "第 3 張", "atoms": [
+      {"text": "外殼的白話定義：包在模型外面、組裝輸入、執行工具、整理對話歷史的程式", "verdict": "完全支持", "card_quote": "Coding Agent Harness 是包在語言模型外面、讓它能連續行動的那層執行軟體：組裝每回合的輸入、解析並執行工具呼叫、把結果寫回對話歷史", "note": "放行項，與卡一致。"},
+      {"text": "研究把外殼其他部分固定，只換給模型的動作介面", "verdict": "完全支持", "card_quote": "這組實驗固定在 T4（預設的上下文管理等級：先免費省略，仍超標再呼叫摘要）、128k 視窗、開規劃，只比較全工具集與純 Bash", "note": "「動作介面」連帶改變 System Prompt 與護欄，第 8 張濾鏡一已交代。"},
+      {"text": "全工具集有 8 個工具：讀檔、寫檔、改檔、列檔、找檔名、搜尋文字、抓網頁、bash", "verdict": "完全支持", "card_quote": "預定義工具集有 8 個工具（read_file、write_file、edit_file、list_files、glob_files、grep_text、web_fetch、bash）", "note": "工具名的白話翻譯對得上。"},
+      {"text": "全工具集的改檔受先讀後寫追蹤與改檔後自動診斷保護", "verdict": "完全支持", "card_quote": "並受 file_state 追蹤與改檔後自動診斷保護", "note": "file_state 白話成先讀後寫追蹤，與 c2「繞過先讀後寫檢查」一致。"},
+      {"text": "純 Bash 只留 bash", "verdict": "部分支持", "card_quote": "純 Bash 介面只保留 bash 與當下有開啟的輔助工具（update_plan、recall_event）", "note": "實驗固定開規劃，所以 update_plan 這類輔助工具還在；這張是詳細規格，寫「只留 bash」漏掉了卡上的輔助工具。"},
+      {"text": "純 Bash 繞過先讀後寫檢查與自動診斷；Prompt 改成要求模型改檔後自己讀回確認", "verdict": "完全支持", "card_quote": "繞過先讀後寫檢查與自動靜態診斷，Prompt 改為要求模型改檔後自己讀回確認", "note": "相符。"},
+      {"text": "4 個模型：Nemotron-3 30B、120B、550B，加上 Mistral-Medium-3.5-128B；SWE-Bench 500 題真實 GitHub issue、全是 Python 專案，Terminal-Bench 89 題命令列任務", "verdict": "完全支持", "card_quote": "能力軸用同一家族三種規模的 Nemotron-3（30B、120B、550B），再加入另一家族的 Mistral-Medium-3.5-128B 檢查能不能跨家族成立；基準是 SWE-Bench Verified（500 題、全為 Python 專案）與 Terminal-Bench 2.1（89 題命令列任務）", "note": "「真實 GitHub issue」見該卡 source_quote。"}
+    ], "errors": ["其他"]},
+    {"block": "第 4 張", "atoms": [
+      {"text": "SWE-Bench：30B +15.0%、120B +1.6%、550B −3.6%（全工具集成功率減純 Bash）", "verdict": "完全支持", "card_quote": "對 Nemotron-3 30B，預定義工具集讓成功率在 SWE-Bench 提升 15.0 個百分點", "note": "120B 的 1.6 見 c6「工具集的準確率增益縮小到 SWE-Bench 1.6 個百分點」，550B 的 3.6 見 c1；寫成 % 是用語規則。"},
+      {"text": "Terminal-Bench：30B +10.1%、120B +4.5%、550B −5.6%", "verdict": "完全支持", "card_quote": "Terminal-Bench 提升 10.1 個百分點；到了 Nemotron-3 550B 情況翻轉，純 Bash 在 SWE-Bench 成功率提升 3.6 個百分點、Terminal-Bench 提升 5.6 個百分點", "note": "120B 的 4.5 見 c6。"},
+      {"text": "模型越大，工具集優勢越小，到 550B 翻轉", "verdict": "完全支持", "card_quote": "工具集與 Bash 之間有交叉點", "note": "三個 Nemotron-3 規模在兩套基準都單調遞減、550B 轉負；規模只是粗略代理的限定見第 8 張濾鏡三。"},
+      {"text": "圖上的比較對象：全工具集成功率減純 Bash 成功率", "verdict": "完全支持", "card_quote": "全工具集對純 Bash（T4、128k、開規劃）", "note": "單位與比較對象都寫明了。"}
+    ], "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "30B 沒把操作翻成 Bash 指令，照訓練時的習慣呼叫純 Bash 模式下不存在的工具，外殼執行不了", "verdict": "完全支持", "card_quote": "拿掉預定義工具之後，30B 並沒有把想做的操作翻譯成 Bash 指令，而是退回訓練時學到的工具呼叫模式，去呼叫那些在純 Bash 模式下根本不存在的工具。Harness 無法執行這些呼叫", "note": "相符。"},
+      {"text": "Terminal-Bench 上 66% 的純 Bash 軌跡在越界呼叫後中斷", "verdict": "完全支持", "card_quote": "Terminal-Bench 上有 66% 的純 Bash 軌跡在這種越界呼叫之後中斷", "note": "相符。"},
+      {"text": "Terminal-Bench 平均軌跡回合數從 71 變 15（全工具集 → 純 Bash），回合變少不代表變快", "verdict": "完全支持", "card_quote": "平均軌跡長度從 71 回合縮到 15 回合", "note": "比較對象依 c4 的 comparison_target；「不代表變快」是對中斷造成回合變短的白話說明，沒有加新事實。"},
+      {"text": "SWE-Bench 上 30B 純 Bash 有 75.4% 沒改任何檔案就結束", "verdict": "完全支持", "card_quote": "SWE-Bench 上 30B 純 Bash 未改檔就結束的比例高達 75.4%", "note": "相符。"},
+      {"text": "論文的解釋：模型學到的動作詞彙要和外殼給的介面對得上", "verdict": "完全支持", "card_quote": "論文的解釋是「模型學到的動作詞彙」要和 Harness 介面對得上", "note": "原作者解讀，主詞是論文。"},
+      {"text": "30B 學到的是工具呼叫，不是 Bash", "verdict": "完全支持", "card_quote": "退回訓練時學到的工具呼叫模式", "note": "是 c4 加上 c1「工具集保護 Shell 能力不足的模型」的白話說法，沒有超出卡的意思。"}
+    ], "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "拿到 Shell 的 550B，一條指令做完好幾步（標題）", "verdict": "完全支持", "card_quote": "Bash 讓強模型把多個操作打包成一條指令", "note": "c1 source_quote 是直述句；補充文已標明是論文的推斷（c10）。"},
+      {"text": "論文的推斷：有能力的模型拿到 Shell，會把好幾個低階操作打包成一條複合指令或一支腳本", "verdict": "完全支持", "card_quote": "論文的推斷是，Shell 讓有能力的模型把好幾個低階操作打包成一條複合指令或一支腳本", "note": "原作者解讀，錨點寫法正確。"},
+      {"text": "工具呼叫次數 SWE-Bench −32%、Terminal-Bench −24%（純 Bash 對全工具集）", "verdict": "完全支持", "card_quote": "550B 改用純 Bash 後，工具呼叫次數在 SWE-Bench 與 Terminal-Bench 分別少了 32% 與 24%", "note": "相符。"},
+      {"text": "SWE-Bench 同一檔案反覆修補次數 4.6 → 1.5", "verdict": "完全支持", "card_quote": "550B 在 SWE-Bench 從 4.6 次降到 1.5 次", "note": "相符。"},
+      {"text": "最大單次編輯的中位數 18 → 54 行，這項變化依模型而異", "verdict": "完全支持", "card_quote": "最大單次編輯的變化依模型而異（550B 中位數從 18 行變 54 行）", "note": "限定條件有寫出來。"},
+      {"text": "Terminal-Bench 中位軌跡動作數 47 → 31，寫程式動作佔比 16% → 27%", "verdict": "完全支持", "card_quote": "550B 在 Terminal-Bench 上換成純 Bash 後，中位軌跡從 47 個動作縮到 31 個，「寫程式」動作的佔比從 16% 升到 27%", "note": "相符。"},
+      {"text": "對 550B 來說，工具集不是鷹架，而是多了選工具與來回互動的開銷", "verdict": "完全支持", "card_quote": "對它來說預定義工具集不是鷹架，而是增加了「選工具」與來回互動的開銷", "note": "相符。"}
+    ], "errors": []},
+    {"block": "第 7 張", "atoms": [
+      {"text": "Mistral-Medium-3.5-128B 同一個模型換個任務就翻轉，兩套題目偏好相反的介面", "verdict": "完全支持", "card_quote": "同一個模型也會依任務翻轉", "note": "c14 也說 Mistral 依基準反轉的介面偏好。"},
+      {"text": "SWE-Bench 上全工具集勝 +23.2%（全工具集減純 Bash 的成功率差）", "verdict": "完全支持", "card_quote": "Mistral-Medium-3.5-128B 在 SWE-Bench 上全工具集領先 23.2 個百分點", "note": "相符，用 % 是用語規則。"},
+      {"text": "沒改任何檔案就結束：全工具 1.2%，純 Bash 32.8%", "verdict": "完全支持", "card_quote": "Mistral 有 32.8% 的純 Bash 執行沒改任何檔案就結束（全工具時只有 1.2%）", "note": "相符（SWE-Bench）。"},
+      {"text": "SWE-Bench 沒解出來的純 Bash 執行有 41.4% 第一個出錯點是找錯檔案；全工具集時 16.0%", "verdict": "完全支持", "card_quote": "沒解出來的執行中最早失敗於「找不到正確檔案」的比例從 16.0% 升到 41.4%", "note": "「找錯檔案」是「找不到正確檔案」的白話說法，意思一樣。"},
+      {"text": "Terminal-Bench 上純 Bash 勝 +6.7%；工具全給時 71.9% 的工作區動作走 Bash，SWE-Bench 只有 40.4%", "verdict": "完全支持", "card_quote": "純 Bash 卻在 Terminal-Bench 上多拿 6.7 個百分點；即使所有工具都可用，Mistral 在 Terminal-Bench 上有 71.9% 的工作區動作透過 Bash 發出，在 SWE-Bench 上只有 40.4%", "note": "相符。"},
+      {"text": "命令列任務本來就以 Shell 為中心；要在專案裡找對檔案，讀檔、搜尋、編輯工具仍然很重要", "verdict": "完全支持", "card_quote": "Terminal-Bench 本來就以 Shell 為中心，拿掉互相競爭的工作區工具反而更貼近模型自己偏好的動作；SWE-Bench 上預定義的讀檔、搜尋、編輯仍然很重要", "note": "把基準名寫成任務型態，和 c13「需要在大型專案中精準定位的任務」的推廣一致。"}
+    ], "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "換的是整套介面：切到純 Bash 時工具數量、System Prompt、先讀後寫追蹤與改檔後診斷一起改變，測到的是總和效應", "verdict": "完全支持", "card_quote": "切到純 Bash 時，工具數量、System Prompt、file_state 追蹤與改檔後診斷一起改變，測到的是整套介面的總和效應", "note": "c1 qualifier 1 有帶出來（後半「不能解讀成動作粒度單獨的效應」沒寫，見 gaps）。"},
+      {"text": "只在預設的上下文管理、視窗 128k、開著計畫功能這組設定下測，不是全因子設計", "verdict": "完全支持", "card_quote": "動作空間只在 T4 上下文管理、128k 視窗下消融，不是全因子設計", "note": "c1 qualifier 2 加上 c3 的開規劃。"},
+      {"text": "參數量只是能力的粗略代理，訓練過程、接觸工具介面的程度與 Shell 熟練度都可能影響趨勢，Mistral 依任務翻轉就是一例", "verdict": "完全支持", "card_quote": "模型規模只是能力的粗略代理，訓練過程、先前對工具介面的接觸程度與 Shell 熟練度都可能影響趨勢，Mistral 依基準反轉的介面偏好就是一例", "note": "相符。"},
+      {"text": "每題只跑一次；Terminal-Bench 只有 89 題，許多單格對照沒有達到顯著水準；SWE-Bench 全是 Python 專案，換語言要先在自己的場景驗證", "verdict": "完全支持", "card_quote": "每題只跑一次、Terminal-Bench 2.1 只有 89 題，許多 Terminal-Bench 的單格對照沒有達到顯著水準", "note": "SWE-Bench 那句見 harness-design-conditional-system:c11「SWE-Bench Verified 全是 Python 專案，換到其他語言要先在自己的場景驗證」。"}
+    ], "errors": []},
+    {"block": "第 9 張", "atoms": [
+      {"text": "先看模型熟不熟 Shell；不熟 Shell 的模型留著工具集", "verdict": "完全支持", "card_quote": "對 Shell 不熟的模型，或需要在大型專案中精準定位的任務，保留結構化工具集與它附帶的護欄", "note": "部落格判斷；任務型態這個維度由帶走三補上。"},
+      {"text": "30B 拿掉工具，SWE-Bench 成功率從 25.2% 掉到 10.2%", "verdict": "完全支持", "card_quote": "SWE-Bench 上 Nemotron-3 30B 全工具 25.2% 對純 Bash 10.2%", "note": "相符。"},
+      {"text": "精通 Shell 的強模型試試只給 Bash；550B 工具呼叫少 32%，每題成本 2.33 → 1.11 美元", "verdict": "完全支持", "card_quote": "550B 改用純 Bash 後，工具呼叫次數在 SWE-Bench 與 Terminal-Bench 分別少了 32% 與 24%，SWE-Bench 每題成本從 2.33 美元降到 1.11 美元", "note": "這頁沒寫 32% 與成本是 SWE-Bench，第 6 張有寫；「試試」語氣比 c13 弱，c13 的「命令列密集的任務」條件在第 2 張與帶走三有交代。"},
+      {"text": "換模型前自己跑一輪對照；同一個 Mistral，SWE-Bench 要工具集、Terminal-Bench 要 Bash", "verdict": "完全支持", "card_quote": "Mistral-Medium-3.5-128B 在 SWE-Bench 上全工具集領先 23.2 個百分點，純 Bash 卻在 Terminal-Bench 上多拿 6.7 個百分點", "note": "相符。"},
+      {"text": "來源：固定外殼其他部分、只換動作介面的對照實驗", "verdict": "完全支持", "card_quote": "只比較全工具集與純 Bash", "note": "結構行，與 c3 一致。"}
+    ], "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "給 Coding Agent 配一堆工具還是只給一個 Bash？答案看模型", "verdict": "完全支持", "card_quote": "工具集保護 Shell 能力不足的模型；Bash 讓強模型把多個操作打包成一條指令", "note": "開場框景；任務型態翻轉在同則的 Mistral 段有交代。"},
+      {"text": "研究把外殼其他部分固定，只換動作介面", "verdict": "完全支持", "card_quote": "只比較全工具集與純 Bash", "note": "總和效應的限定在最後一則有交代。"},
+      {"text": "SWE-Bench 上 550B 只給 Bash，每題成本 2.33 → 1.11 美元，成功率 65.8% → 69.4%", "verdict": "完全支持", "card_quote": "Nemotron-3 550B 則是全工具 65.8%（每題 2.33 美元）對純 Bash 69.4%（1.11 美元）", "note": "相符。"},
+      {"text": "30B 成功率從 25.2% 掉到 10.2%", "verdict": "完全支持", "card_quote": "SWE-Bench 上 Nemotron-3 30B 全工具 25.2% 對純 Bash 10.2%", "note": "上一句已設定 SWE-Bench。"},
+      {"text": "30B 沒有把想做的事翻成 Bash 指令，而是呼叫不存在的工具；Terminal-Bench 上 66% 的純 Bash 軌跡就這樣中斷", "verdict": "完全支持", "card_quote": "拿掉預定義工具後，30B 沒有把想做的操作翻譯成 Bash 指令，而是退回訓練時學到的工具呼叫模式，去呼叫根本不存在的工具；Terminal-Bench 上有 66% 的純 Bash 軌跡在這種越界呼叫之後中斷", "note": "相符。"},
+      {"text": "Mistral：SWE-Bench 全工具集領先 23.2%，Terminal-Bench 純 Bash 多拿 6.7%", "verdict": "完全支持", "card_quote": "全工具集在 SWE-Bench 上領先 23.2 個百分點，純 Bash 卻在 Terminal-Bench 上多拿 6.7 個百分點。", "note": "相符。"}
+    ], "errors": []},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "不熟 Shell 的模型留著工具集，精通 Shell 的強模型可以試試只給 Bash；換模型前在自己的任務上跑一輪全工具 vs 純 Bash 對照", "verdict": "完全支持", "card_quote": "換模型前先在自己的任務上跑一輪「全工具 vs 純 Bash」對照，比照抄任何框架的預設值更可靠", "note": "部落格判斷；這一則沒帶「命令列密集的任務」條件，但「試試」加上在自己的任務上對照，語氣沒有比卡強。"},
+      {"text": "切到純 Bash 時 System Prompt、先讀後寫追蹤和改檔後診斷一起換，測到的是整套介面的總和效應", "verdict": "完全支持", "card_quote": "切到純 Bash 時，工具數量、System Prompt、file_state 追蹤與改檔後診斷一起改變，測到的是整套介面的總和效應", "note": "c1 qualifier 1。"},
+      {"text": "只在預設的上下文管理、128k 視窗、開計畫功能這組設定下測，不是全因子設計", "verdict": "完全支持", "card_quote": "動作空間只在 T4 上下文管理、128k 視窗下消融，不是全因子設計", "note": "c1 qualifier 2。"}
+    ], "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "Coding Agent 只給 Bash？550B 成本 −53%，30B 成功率跌到 10.2%", "verdict": "完全支持", "card_quote": "成本分別下降 53% 與 30%", "note": "53% 是 SWE-Bench；30B 的 10.2% 見 harness-design-conditional-system:c8；caption 沒寫基準，輪播第 1 張有寫。"},
+      {"text": "各張主標重述（交叉點、弱模型呼叫不存在的工具、550B 一條指令做完好幾步、依任務翻轉、四個前提）", "verdict": "完全支持", "card_quote": "工具集與 Bash 之間有交叉點", "note": "和各張主標一致，各張的判定見上。"}
+    ], "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 1 張", "expression": "69.4 - 65.8", "result": "3.6（和 c1 的 3.6 個百分點相符）"},
+    {"block": "第 1 張", "expression": "25.2 - 10.2", "result": "15.0（和 c1 的 15.0 個百分點相符）"},
+    {"block": "第 1 張", "expression": "(2.33 - 1.11) / 2.33 * 100", "result": "52.36%：用每題成本直接算是 52%，卡上 c1 寫 53%；貼文照卡寫 53%，不判錯，只記下差異"},
+    {"block": "第 7 張", "expression": "41.4 - 16.0；32.8 - 1.2", "result": "25.4；31.6（貼文沒寫衍生差距，只列原值）"},
+    {"block": "第 6 張", "expression": "4.6 / 1.5；54 / 18", "result": "3.07；3.0（貼文沒寫倍數，只列原值）"}
+  ],
+  "gaps": [
+    {"description": "第 3 張的純 Bash 規格寫「只留 bash」，漏掉卡上說純 Bash 介面還保留當下有開啟的輔助工具（這組實驗固定開規劃）", "card_quote": "純 Bash 介面只保留 bash 與當下有開啟的輔助工具（update_plan、recall_event）"},
+    {"description": "c1 qualifier 1 的後半沒有出現：總和效應不能解讀成工具數量或動作粒度單獨的效應；第 6 張把 550B 的節省歸到打包指令（動作粒度），讀者可能讀成粒度單獨造成的效果", "card_quote": "測到的是整套互動介面的總和效應，不能解讀成「工具數量」或「動作粒度」單獨的效應。"},
+    {"description": "濾鏡四沒有說明 Terminal-Bench 的結論靠的是跨模型、跨預算的方向一致性（次要）", "card_quote": "那裡的結論靠的是跨模型、跨預算的方向一致性"}
+  ]
+}

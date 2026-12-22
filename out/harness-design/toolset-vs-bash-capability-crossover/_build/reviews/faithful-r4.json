@@ -1,0 +1,31 @@
+{
+  "post": "toolset-vs-bash-capability-crossover",
+  "blocks": [
+    {"block": "第 7 張", "atoms": [
+      {"text": "主標：同一個模型，換個任務就翻轉", "verdict": "完全支持",
+       "card_quote": "同一個模型也會依任務翻轉：Mistral-Medium-3.5-128B 在 SWE-Bench 上全工具集領先 23.2 個百分點，純 Bash 卻在 Terminal-Bench 上多拿 6.7 個百分點", "note": "主標與 c11 主張同義，內文立即以 Mistral 兩套基準限定範圍。"},
+      {"text": "補充：Mistral-Medium-3.5-128B 在兩套題目上，偏好相反的介面", "verdict": "完全支持",
+       "card_quote": "Mistral 依基準反轉的介面偏好就是一例", "note": "c14 原文即以「介面偏好」「依基準反轉」描述，與 c11 的兩組成功率差一致。"},
+      {"text": "藍一：+23.2%，SWE-Bench 上全工具集勝，成功率差＝全工具集減純 Bash", "verdict": "完全支持",
+       "card_quote": "全工具集在 SWE-Bench 上領先 23.2 個百分點", "note": "數字、方向、比較對象皆對；pp 寫成 % 為放行用語規則。"},
+      {"text": "藍一說明：SWE-Bench 上沒改任何檔案就結束，全工具 1.2%，純 Bash 32.8%", "verdict": "完全支持",
+       "card_quote": "Mistral 有 32.8% 的純 Bash 執行沒改任何檔案就結束（全工具時只有 1.2%）", "note": "兩個數字與所屬介面對得上，同列標明 SWE-Bench。"},
+      {"text": "藍二：41.4% 最早卡在找不到正確檔案（SWE-Bench 沒解出來的純 Bash 執行），全工具集時是 16.0%", "verdict": "完全支持",
+       "card_quote": "純 Bash 在 SWE-Bench 上的失敗大多發生在修補之前：Mistral 有 32.8% 的純 Bash 執行沒改任何檔案就結束（全工具時只有 1.2%），沒解出來的執行中最早失敗於「找不到正確檔案」的比例從 16.0% 升到 41.4%", "note": "卡上脈絡（comparison_target 為純 Bash 對全工具集、句子在講純 Bash 的失敗）支持 16.0%＝全工具、41.4%＝純 Bash；分母「沒解出來的執行」有寫明。"},
+      {"text": "好一：6.7%，Terminal-Bench 上純 Bash 勝，成功率差＝純 Bash 減全工具集", "verdict": "完全支持",
+       "card_quote": "純 Bash 卻在 Terminal-Bench 上多拿 6.7 個百分點", "note": "數字、方向與比較對象皆對。"},
+      {"text": "好一說明：工具全給時，它也有 71.9% 的工作區動作走 Bash", "verdict": "完全支持",
+       "card_quote": "即使所有工具都可用，Mistral 在 Terminal-Bench 上有 71.9% 的工作區動作透過 Bash 發出", "note": "條件「工具全給時」與分母「工作區動作」都保留；同列已標 Terminal-Bench。"},
+      {"text": "所以呢：命令列任務本來就以 Shell 為中心", "verdict": "完全支持",
+       "card_quote": "Terminal-Bench 本來就以 Shell 為中心", "note": "本張與第 4 張皆把 Terminal-Bench 標為命令列任務，此處是對該基準的白話稱呼，未加新因果或數字。"},
+      {"text": "所以呢：要在專案裡找對檔案，讀檔、搜尋、編輯工具仍然很重要", "verdict": "完全支持",
+       "card_quote": "SWE-Bench 上，預定義的讀檔、搜尋、編輯仍然很重要", "note": "卡上原句綁 SWE-Bench，貼文改寫成「在專案裡找對檔案」，與同張 41.4% 找不到正確檔案的證據及 c13「需要在大型專案中精準定位的任務，保留結構化工具集」一致，未放大成普遍事實。"}
+    ],
+     "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 7 張", "expression": "32.8 / 1.2（純 Bash 對全工具的未改檔就結束比例，貼文未寫倍數，僅核對方向）", "result": "27.33（純 Bash 較高，方向正確）"},
+    {"block": "第 7 張", "expression": "41.4 - 16.0（找不到正確檔案占比變化，貼文未寫差值，僅核對方向）", "result": "25.4（純 Bash 較高，方向正確）"}
+  ],
+  "gaps": []
+}
