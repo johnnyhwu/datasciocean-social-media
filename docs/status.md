@@ -130,3 +130,7 @@
 ## harness-tax「Coding Agent 外殼實測」（審查全過，已排程 2026-12-29～2027-01-01，待人 review）
 
 2026-12-22，4 則（`harness-tax` 5 張卡合併成 4 則；A9 零前情提要，`recap: false`），發文順序：① `harness-tax-success-model-cost-harness`＋`harness-tax-three-cost-sinks`（9 張，「同一個 AI 模型換個外殼，帳單差 5.1 倍」）② `harness-component-ablations`（8 張，「叫 AI 開 Subagent 分工，成本直接飆 3～24 倍」）③ `compaction-threshold-escape-valve`（8 張，「提早壓縮上下文想省錢？反而貴 1.70 倍」）④ `harness-system-failure-modes`（8 張，「AI 寫程式卡死 7.5 小時，問題不在模型」）。版型 `series/harness-tax/render_slides.py`（Dark Invoice Editorial × Bento，`obsidian-lime`）。審查：忠實者 3 輪、讀者與編輯 1 輪，系列讀者測試封面 4/4/3/5（`out/harness-tax/_series-reader-test.json`）；系列名由「外殼省錢實測」改為「外殼實測」，因讀者指出第 4 則講失敗模式、不只省錢。待人 review 後設 `members_locked`；排程到期照 `publish-flow.md` 先 dry-run。
+
+## harness-design「Coding Agent 外殼怎麼設計」（審查全過，已排程 2027-01-02～2027-01-05，待人 review）
+
+2026-12-22，4 則（`harness-design-coding-agents` 4 張卡，一卡一則；A9 零前情提要，`recap: false`），發文順序：① `toolset-vs-bash-capability-crossover`（9 張，「強模型只給一個 Bash，成本砍 53%、成功率不降反升」）② `context-mgmt-survival-staged-elision`（9 張，「32k 視窗不做上下文管理，550B 強模型只剩 6.4%」）③ `planning-scaffold-vs-brake`（9 張，「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」）④ `harness-design-conditional-system`（9 張，「跑了 176 組實驗，Agent 外殼沒有標準答案」）。前三則以 `cite_concepts` 引用第 4 張卡的實驗設定。版型 `series/harness-design/render_slides.py`（Dark Switchboard Editorial × Bento，`obsidian-sky`；新圖型翻轉條 diverge、開關矩陣 matrix、三段條 segbar、Prefix Cache 序列條 prefix，回歸測試 `tests/test_switchboard_style.py`）。審查：忠實者 3～5 輪（第 3 輪起只審改過的區塊）、讀者 2～4 輪、編輯 2 輪。待人 review 後設 `members_locked`；排程到期照 `publish-flow.md` 先 dry-run。

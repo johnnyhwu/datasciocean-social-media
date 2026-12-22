@@ -1,0 +1,404 @@
+{
+  "series": "harness-design",
+  "concept": "toolset-vs-bash-capability-crossover",
+  "also_concepts": [],
+  "cite_concepts": [
+    "harness-design-conditional-system"
+  ],
+  "lang": "zh-TW",
+  "status": "draft",
+  "style": "dark-switchboard-bento",
+  "latin_allow": [
+    "datasciocean",
+    "com",
+    "paper",
+    "intro",
+    "harness",
+    "design",
+    "coding",
+    "agents"
+  ],
+  "hook": {
+    "style": "反直覺斷言",
+    "title": "強模型只給一個 Bash，\n成本砍 [[53%]]、成功率不降反升",
+    "subtitle": "SWE-Bench 上，同一個 550B 模型拿掉 8 個預定義工具、只留一個 Bash：每題成本少 53%，成功率從 65.8% 升到 69.4%。",
+    "refs": [
+      "c1",
+      "c2",
+      "c7"
+    ],
+    "candidate": "H1"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "強模型只給一個 Bash，\n成本砍 [[53%]]、成功率不降反升",
+      "body": "SWE-Bench 上，同一個 550B 模型拿掉 8 個預定義工具、只留一個 Bash：每題成本少 53%，成功率從 65.8% 升到 69.4%。",
+      "rows": [
+        [
+          "左標題",
+          "8 個預定義工具"
+        ],
+        [
+          "左大字",
+          "2.33 美元"
+        ],
+        [
+          "左單位",
+          "每題成本，成功率 65.8%"
+        ],
+        [
+          "左說明一",
+          "Nemotron-3 550B，SWE-Bench 上"
+        ],
+        [
+          "右標題",
+          "只給一個 Bash"
+        ],
+        [
+          "右大字",
+          "1.11 美元"
+        ],
+        [
+          "右單位",
+          "每題成本，成功率 69.4%"
+        ],
+        [
+          "右說明一",
+          "同一個模型、同一套題目"
+        ],
+        [
+          "底註",
+          "同一招換到弱模型 30B：成功率從 25.2% 掉到 10.2%。"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c7",
+        "harness-design-conditional-system:c8"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "配工具清單",
+      "title": "給 Coding Agent 配工具前，\n先問這[[四題]]",
+      "body": "存起來，換模型或拆工具之前逐項對一下。",
+      "rows": [
+        [
+          "清單一",
+          "你的模型熟 Shell 嗎？｜不熟就保留 8 個預定義工具和它附帶的護欄；弱模型 30B 拿掉工具，SWE-Bench 成功率從 25.2% 掉到 10.2%｜本站建議"
+        ],
+        [
+          "清單二",
+          "強模型、命令列密集的任務？｜精通複合 Shell 指令的強模型跑命令列密集的任務，精簡工具能放大動作粒度；要在大專案裡精準找檔，就留著讀檔、搜尋、編輯工具｜本站建議"
+        ],
+        [
+          "清單三",
+          "盯著兩個警訊｜模型去呼叫根本不存在的工具、沒改任何檔案就結束：30B 純 Bash 在 SWE-Bench 有 75.4% 沒改檔就收工｜本站建議"
+        ],
+        [
+          "清單四",
+          "換模型前，先跑一輪對照｜在自己的任務上比「全工具 vs 純 Bash」，比照抄任何框架的預設值更可靠｜本站建議"
+        ]
+      ],
+      "refs": [
+        "c13",
+        "c1",
+        "c4",
+        "c12",
+        "harness-design-conditional-system:c8"
+      ]
+    },
+    {
+      "layout": "context",
+      "label": "怎麼測",
+      "title": "只換一處：[[8 個工具]]，\n還是一個 Bash",
+      "body": "外殼＝包在模型外面、替它組裝輸入、執行工具、整理對話歷史的程式。這篇 Harness 設計研究把外殼其他部分固定，只換給模型的動作介面；下文把 30B 叫弱模型、550B 叫強模型。",
+      "rows": [
+        [
+          "藍一",
+          "全工具集｜8 個工具：讀檔、寫檔、改檔、列檔、找檔名、搜尋文字、抓網頁、bash；改檔受先讀後寫追蹤與改檔後自動診斷這類護欄保護"
+        ],
+        [
+          "好一",
+          "純 Bash｜只留 bash 與當下開著的輔助工具（如 update_plan），繞過先讀後寫檢查與自動診斷；Prompt 改成要求模型改檔後自己讀回確認"
+        ],
+        [
+          "紫一",
+          "4 個模型、2 套題目｜同一家族三種規模的 Nemotron-3 30B、120B、550B，加上 Mistral-Medium-3.5-128B；SWE-Bench 是 500 題真實 GitHub issue、全是 Python 專案，Terminal-Bench 是 89 題命令列任務"
+        ]
+      ],
+      "refs": [
+        "c2",
+        "c3",
+        "c13",
+        "harness-design-conditional-system:c2",
+        "harness-design-conditional-system:c4"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "交叉點",
+      "title": "模型越大，工具集優勢越小，\n到 550B [[翻轉]]",
+      "body": "每條＝全工具集成功率減純 Bash 成功率：往右是工具集勝，往左是純 Bash 勝。",
+      "rows": [
+        [
+          "軸",
+          "← 純 Bash 勝｜工具集勝 →"
+        ],
+        [
+          "組一",
+          "SWE-Bench（修真實 GitHub issue）"
+        ],
+        [
+          "條右一",
+          "30B｜+15.0%"
+        ],
+        [
+          "條右二",
+          "120B｜+1.6%"
+        ],
+        [
+          "條左一",
+          "550B｜−3.6%"
+        ],
+        [
+          "組二",
+          "Terminal-Bench（命令列任務）"
+        ],
+        [
+          "條右三",
+          "30B｜+10.1%"
+        ],
+        [
+          "條右四",
+          "120B｜+4.5%"
+        ],
+        [
+          "條左二",
+          "550B｜−5.6%"
+        ],
+        [
+          "所以呢",
+          "30B、120B 是工具集勝；到 550B，SWE-Bench 與 Terminal-Bench 皆翻成純 Bash 勝。"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c6"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "弱模型",
+      "title": "弱模型拿掉工具，\n開始呼叫[[不存在的工具]]",
+      "body": "30B 沒把想做的操作翻成 Bash 指令，而是照訓練時的習慣，去呼叫純 Bash 模式下根本不存在的工具。這種「越界呼叫」，外殼執行不了。",
+      "rows": [
+        [
+          "壞一",
+          "66%｜軌跡就此中斷｜軌跡＝一次解題從頭到尾的動作紀錄；Terminal-Bench 上，純 Bash 軌跡在越界呼叫後中斷的比例"
+        ],
+        [
+          "壞二",
+          "71 → 15｜平均軌跡回合數｜Terminal-Bench，全工具集 → 純 Bash；回合變少不代表變快"
+        ],
+        [
+          "壞三",
+          "75.4%｜沒改任何檔案就結束｜SWE-Bench 上，30B 純 Bash 的比例"
+        ],
+        [
+          "所以呢",
+          "論文的解釋：模型學到的動作詞彙，要和外殼給的介面對得上；30B 學到的是工具呼叫，不是 Bash。"
+        ]
+      ],
+      "refs": [
+        "c4",
+        "c5",
+        "c3"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "強模型",
+      "title": "拿到 Shell 的 550B，\n[[一條指令做完好幾步]]",
+      "body": "論文的推斷是：有能力的模型拿到 Shell，會把好幾個低階操作打包成一條複合指令或一支腳本。550B 的紀錄如下。",
+      "rows": [
+        [
+          "好一",
+          "−32%｜工具呼叫次數｜SWE-Bench，純 Bash 對比全工具集；Terminal-Bench 少 24%"
+        ],
+        [
+          "好二",
+          "4.6 → 1.5｜同一檔案反覆修補的次數｜SWE-Bench，全工具集 → 純 Bash"
+        ],
+        [
+          "好三",
+          "18 → 54 行｜最大單次編輯的中位數｜SWE-Bench，全工具集 → 純 Bash；這項變化依模型而異"
+        ],
+        [
+          "好四",
+          "47 → 31｜Terminal-Bench 的中位軌跡動作數｜「寫程式」動作佔比從 16% 升到 27%"
+        ],
+        [
+          "所以呢",
+          "對 550B 來說，工具集不是鷹架，而是多了「選工具」與來回互動的開銷。"
+        ]
+      ],
+      "refs": [
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c3"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "依任務翻轉",
+      "title": "同一個模型，\n[[換個任務就翻轉]]",
+      "body": "Mistral-Medium-3.5-128B 在兩套題目上，偏好相反的介面。",
+      "rows": [
+        [
+          "藍一",
+          "+23.2%｜SWE-Bench 上全工具集勝｜成功率差，全工具集減純 Bash；沒改任何檔案就結束：全工具 1.2%，純 Bash 32.8%"
+        ],
+        [
+          "藍二",
+          "41.4%｜最早卡在找不到正確檔案｜SWE-Bench 沒解出來的純 Bash 執行；全工具集時是 16.0%"
+        ],
+        [
+          "好一",
+          "6.7%｜Terminal-Bench 上純 Bash 勝｜成功率差，純 Bash 減全工具集；工具全給時，它也有 71.9% 的工作區動作走 Bash"
+        ],
+        [
+          "所以呢",
+          "命令列任務本來就以 Shell 為中心；要在專案裡找對檔案，讀檔、搜尋、編輯工具仍然很重要。"
+        ]
+      ],
+      "refs": [
+        "c11",
+        "c12"
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "冷靜濾鏡",
+      "title": "這個交叉點，\n有[[四個前提]]",
+      "body": "結果有實驗支撐，但先看清楚在什麼條件下測的。",
+      "rows": [
+        [
+          "濾鏡一",
+          "換的是整套介面，不只工具數量｜切到純 Bash 時，工具數量、System Prompt、先讀後寫追蹤與改檔後診斷一起改變，測到的是總和效應"
+        ],
+        [
+          "濾鏡二",
+          "沒有把所有組合都測過｜只在預設的上下文管理、視窗 128k、開著計畫功能這組設定下測，不是全因子設計"
+        ],
+        [
+          "濾鏡三",
+          "參數量只是能力的粗略代理｜訓練過程、接觸工具介面的程度與 Shell 熟練度都可能影響趨勢，Mistral 依任務翻轉就是一例"
+        ],
+        [
+          "濾鏡四",
+          "每題只跑一次｜Terminal-Bench 只有 89 題，許多單格對照沒有達到顯著水準；SWE-Bench 全是 Python 專案，換到其他語言要先在自己的場景驗證"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c3",
+        "c14",
+        "harness-design-conditional-system:c11"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2"
+      ]
+    },
+    {
+      "layout": "takeaway",
+      "question": "給 Coding Agent 工具，該多給還是只給 Bash？",
+      "title": "先看模型[[熟不熟 Shell]]",
+      "rows": [
+        [
+          "帶走一",
+          "不熟 Shell 的模型，留著工具集｜30B 拿掉工具，SWE-Bench 成功率從 25.2% 掉到 10.2%"
+        ],
+        [
+          "帶走二",
+          "精通 Shell 的強模型，試試只給 Bash｜550B 工具呼叫少 32%，每題成本 2.33 → 1.11 美元"
+        ],
+        [
+          "帶走三",
+          "換模型前，自己跑一輪對照｜同一個 Mistral，SWE-Bench 要工具集、Terminal-Bench 要 Bash"
+        ],
+        [
+          "來源",
+          "來源：Harness 設計研究，固定外殼其他部分、只換動作介面的對照實驗"
+        ],
+        [
+          "連結",
+          "完整拆解：datasciocean.com/paper-intro/harness-design-coding-agents"
+        ],
+        [
+          "收藏標題",
+          "收藏起來，換模型前照第 2 張問一輪"
+        ],
+        [
+          "收藏內文",
+          "追蹤 @datasciocean，每天拆一篇 AI 技術文章"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c7",
+        "c11",
+        "c13",
+        "harness-design-conditional-system:c8"
+      ]
+    }
+  ],
+  "threads": {
+    "mode": "carousel",
+    "body": {
+      "text": "給 Coding Agent 配一堆工具，還是只給一個 Bash？\n\n答案看模型。一篇 Harness 設計研究把外殼其他部分固定，只換動作介面：\n\nSWE-Bench 上，強模型 Nemotron-3 550B 只給 Bash，每題成本 2.33 → 1.11 美元，成功率 65.8% → 69.4%。\n\n同一招換到 30B，成功率從 25.2% 掉到 10.2%。拿掉工具後，它沒有把想做的事翻成 Bash 指令，而是去呼叫根本不存在的工具；Terminal-Bench 上 66% 的純 Bash 軌跡就這樣中斷。\n\n還有 Mistral：同一個模型，SWE-Bench 上全工具集領先 23.2%，Terminal-Bench 上反而是純 Bash 多拿 6.7%。\n\n你們的 agent 換模型時，有重測過工具配置嗎？",
+      "refs": [
+        "c1",
+        "c2",
+        "c4",
+        "c7",
+        "c11",
+        "harness-design-conditional-system:c8"
+      ]
+    },
+    "last": {
+      "text": "帶走一句：不熟 Shell 的模型留著工具集，精通 Shell 的強模型可以試試只給 Bash；換模型前，在自己的任務上跑一輪「全工具 vs 純 Bash」對照。\n\n冷靜看：切到純 Bash 時，System Prompt、先讀後寫追蹤和改檔後診斷是一起換的，測到的是整套介面的總和效應。\n\n而且只在預設的上下文管理、128k 視窗、開計畫功能這組設定下測，不是全因子設計。\n\n完整拆解：datasciocean.com/paper-intro/harness-design-coding-agents\n同系列：32k 視窗不做上下文管理，550B 強模型只剩 6.4%（尚未發布）\n同系列：要不要叫 AI 先列計畫？弱模型救命、強模型省 30%（尚未發布）\n同系列：跑了 176 組實驗，Agent 外殼沒有標準答案（尚未發布）",
+      "link": "https://datasciocean.com/paper-intro/harness-design-coding-agents/",
+      "refs": [
+        "c13",
+        "c1",
+        "c3"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2"
+      ]
+    }
+  },
+  "caption": {
+    "first": "Coding Agent 只給 Bash？550B 成本 −53%，30B 成功率跌到 10.2%",
+    "first_refs": [
+      "c1",
+      "c2",
+      "harness-design-conditional-system:c8"
+    ],
+    "nav": "先收藏，下次換模型前照第 2 張的四個問題對一下 📌\n你們的 agent 換模型時，有重測工具配置嗎？留言聊聊 👇\n完整拆解：Coding Agent Harness 怎麼設計？176 組實驗拆解上下文管理、規劃與 Bash vs 工具集",
+    "hashtags": [
+      "AgentHarness",
+      "CodingAgent",
+      "Bash",
+      "AIAgent",
+      "AI工程師"
+    ]
+  }
+}
