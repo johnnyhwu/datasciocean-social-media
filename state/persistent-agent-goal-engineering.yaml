@@ -1,11 +1,9 @@
 concept: persistent-agent-goal-engineering
 formats:
   ig_carousel:
-    status: ready
-    pack: out/always-on/always-on-memory-anti-rot
+    status: published
     merged_into: always-on-memory-anti-rot
   threads_thread:
-    status: ready
-    pack: out/always-on/always-on-memory-anti-rot
+    status: published
     merged_into: always-on-memory-anti-rot
 posts: []
