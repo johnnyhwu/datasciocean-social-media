@@ -127,9 +127,12 @@ AI 助理用越久越亂、記一堆過時資料？
 帶走一句：記憶只存查不回來的東西，再靠覆寫鏈和離線整理維護；職責切在回饋真正適用的範圍上，糾正才不會被困在某隻 AI 裡。
 
 完整拆解：datasciocean.com/ai-concept/always-on-agents
-同系列：24 小時幫你跑任務的 AI，為什麼不會整天燒錢？（尚未發布）
-同系列：主管晚 3 天才按「同意」，AI 會不會多退一次款？（尚未發布）
-同系列：AI 助理太愛插嘴？讓它該閉嘴就閉嘴（尚未發布）
+同系列：24 小時幫你跑任務的 AI，為什麼不會整天燒錢？
+https://www.threads.com/@datasciocean/post/Dg3x5KnAcWG
+同系列：主管晚 3 天才按「同意」，AI 會不會多退一次款？
+https://www.threads.com/@datasciocean/post/Dg7jHCiAS7P
+同系列：AI 助理太愛插嘴？讓它該閉嘴就閉嘴
+https://www.threads.com/@datasciocean/post/DhNiZFMGKeS
 
 冷靜看：Actively、Motion 的銷售 Agent 是原作者分享的案例；覆寫鏈出自 Cloudflare，離線整理出自 Anthropic。
 

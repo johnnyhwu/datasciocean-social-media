@@ -30,14 +30,15 @@
 | `always-on-sleep-wake-event-inbox` | 2026-12-13 | A3, A4, A5, A6, A9 | 系列 always-on 第 1 則：封面與 Threads 首句問「為什麼不會整天燒錢」；無前情提要，第 2 張「先做好這五件事」清單；7 張；帶走張追蹤 CTA；Threads 結尾問固定排程還是有事才醒。主題也接近 A1，但規劃時沒有以 A1 選題，看到成效後不補標 |
 | `always-on-deferred-approval-toctou` | 2026-12-14 | A3, A4, A5, A6, A9 | 系列 always-on 第 2 則（併入 security-insider-threat）：痛點「主管晚 3 天才按同意，會不會多退一次款」；無前情提要，第 2 張上線檢查清單（六項）；8 張；帶走張追蹤 CTA；Threads 結尾問核准 API 有沒有檢查訂單版本 |
 | `always-on-discernment-start-quiet` | 2026-12-21 | A3, A4, A5, A6, A9 | 系列 always-on 第 3 則：痛點「AI 助理太愛插嘴」；無前情提要，第 2 張「先做這六件事」清單；6 張（比 A4 目標 7～9 張再少 1 張）；帶走張追蹤 CTA；Threads 結尾問上次多嘴是什麼時候 |
-| `harness-tax-success-model-cost-harness` | （未發布，排程 2026-12-29） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 1 則（併入 harness-tax-three-cost-sinks）：痛點「同一個 AI 模型換個外殼，帳單差 5.1 倍」；無前情提要，第 2 張選工具前的對照清單；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問算過工具定義吃掉多少 token 嗎 |
-| `harness-component-ablations` | （未發布，排程 2026-12-30） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 2 則：痛點「叫 AI 開 Subagent 分工，成本直接飆 3～24 倍」；無前情提要，第 2 張改外殼設定前的五項清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有限制子代理再生子代理 |
-| `compaction-threshold-escape-valve` | （未發布，排程 2026-12-31） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 3 則：讀者疑問「提早壓縮上下文想省錢？反而貴 1.70 倍」；無前情提要，第 2 張調壓縮門檻前的清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮門檻是預設值還是自己調過 |
-| `harness-system-failure-modes` | （未發布，排程 2027-01-01） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 4 則：情境痛點「AI 寫程式卡死 7.5 小時，問題不在模型」；無前情提要，第 2 張「外殼該替 AI 補上的五件事」清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問指令逾時設多久 |
-| `toolset-vs-bash-capability-crossover` | （未發布，排程 2027-01-02） | A3, A4, A5, A6, A9 | 系列 harness-design 第 1 則：反直覺斷言「強模型只給一個 Bash，成本砍 53%、成功率不降反升」；無前情提要，第 2 張配工具前的四個問題；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型時有沒有重測工具配置 |
-| `context-mgmt-survival-staged-elision` | （未發布，排程 2027-01-03） | A3, A4, A5, A6, A9 | 系列 harness-design 第 2 則：數字落差「32k 視窗不做上下文管理，550B 強模型只剩 6.4%」；無前情提要，第 2 張管對話歷史的五步；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮上下文是刪還是摘要 |
-| `planning-scaffold-vs-brake` | （未發布，排程 2027-01-04） | A3, A4, A5, A6, A9 | 系列 harness-design 第 3 則：讀者疑問「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」；無前情提要，第 2 張加計畫功能前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有用待辦清單 |
-| `harness-design-conditional-system` | （未發布，排程 2027-01-05） | A3, A4, A5, A6, A9 | 系列 harness-design 第 4 則：反直覺斷言「跑了 176 組實驗，Agent 外殼沒有標準答案」；無前情提要，第 2 張換模型前重測的五項；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型會不會重測外殼設定 |
+| `always-on-memory-anti-rot` | 2026-12-24 | A3, A4, A5, A6, A9 | 系列 always-on 第 4 則（原排程 12-22，延到 12-24 17:01 台北時間發布）：痛點「AI 助理越用越亂、記一堆過時資料」；無前情提要，第 2 張「照這六件事整理」清單；7 張；帶走張收藏＋追蹤 CTA；Threads 結尾問記錯過什麼過時的事 |
+| `harness-tax-success-model-cost-harness` | （未發布，排程 2026-12-31） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 1 則（併入 harness-tax-three-cost-sinks）：痛點「同一個 AI 模型換個外殼，帳單差 5.1 倍」；無前情提要，第 2 張選工具前的對照清單；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問算過工具定義吃掉多少 token 嗎 |
+| `harness-component-ablations` | （未發布，排程 2027-01-01） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 2 則：痛點「叫 AI 開 Subagent 分工，成本直接飆 3～24 倍」；無前情提要，第 2 張改外殼設定前的五項清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有限制子代理再生子代理 |
+| `compaction-threshold-escape-valve` | （未發布，排程 2027-01-02） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 3 則：讀者疑問「提早壓縮上下文想省錢？反而貴 1.70 倍」；無前情提要，第 2 張調壓縮門檻前的清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮門檻是預設值還是自己調過 |
+| `harness-system-failure-modes` | （未發布，排程 2027-01-03） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 4 則：情境痛點「AI 寫程式卡死 7.5 小時，問題不在模型」；無前情提要，第 2 張「外殼該替 AI 補上的五件事」清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問指令逾時設多久 |
+| `toolset-vs-bash-capability-crossover` | （未發布，排程 2027-01-04） | A3, A4, A5, A6, A9 | 系列 harness-design 第 1 則：反直覺斷言「強模型只給一個 Bash，成本砍 53%、成功率不降反升」；無前情提要，第 2 張配工具前的四個問題；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型時有沒有重測工具配置 |
+| `context-mgmt-survival-staged-elision` | （未發布，排程 2027-01-05） | A3, A4, A5, A6, A9 | 系列 harness-design 第 2 則：數字落差「32k 視窗不做上下文管理，550B 強模型只剩 6.4%」；無前情提要，第 2 張管對話歷史的五步；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮上下文是刪還是摘要 |
+| `planning-scaffold-vs-brake` | （未發布，排程 2027-01-06） | A3, A4, A5, A6, A9 | 系列 harness-design 第 3 則：讀者疑問「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」；無前情提要，第 2 張加計畫功能前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有用待辦清單 |
+| `harness-design-conditional-system` | （未發布，排程 2027-01-07） | A3, A4, A5, A6, A9 | 系列 harness-design 第 4 則：反直覺斷言「跑了 176 組實驗，Agent 外殼沒有標準答案」；無前情提要，第 2 張換模型前重測的五項；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型會不會重測外殼設定 |
 
 ## 判讀紀錄
 
@@ -45,6 +46,7 @@
 
 | 日期 | 快照 | action | 則數 | 結果 | 狀態變化 |
 |---|---|---|---|---|---|
+| 2026-12-24 | 2026-12-24（對照 2026-12-21） | A3, A4, A5, A6, A9 | always-on 第 4 則剛發（不計）；第 3 則 2.8 天、未滿 7 天 | 發布日快照，只記錄不判讀。always-on 第 1 則 11.3 天：IG 看 335、觸及 114、收藏 3；Threads 348 看、4 分享，和 12-21 幾乎持平。第 2 則 9.8 天：IG 128、Threads 153。第 3 則 2.8 天：IG 110、觸及 41、收藏 1；Threads 108 看。這份快照的 always-on-memory-anti-rot 還沒帶 `experiments`（套用紀錄是發布後才補），下次 pull 才會帶入 | 無；A5、A9 等第 3 則滿 7 天（12-28）再判讀 |
 | 2026-12-21 | 2026-12-21（對照 2026-12-14 與基準 2026-11-21） | A3, A4, A5, A6, A9 | always-on 3 則：第 1 則 8.5 天、第 2 則 7.0 天、第 3 則剛發（不計）。滿 7 天的累計：A3 13、A4 10、A5 4（第 2 張真的放清單的只有 always-on 2 則）、A6 7、A9 2 | **追蹤數**：IG 1,680→1,679、Threads 586→582（7 天；期間沒有發新輪播，到 12-21 才發第 3 則）；比基準報告 IG 1,688、Threads 583 少 9 與 1。**第 1 則**：IG 看 323、觸及 109、收藏 3、點進個人檔案 2、追蹤 0；Threads 348 看、4 分享。前 11 則套用 action 的貼文在 6.5～10.5 天時中位數是 IG 看 160、觸及 51、收藏 0，Threads 159 看、0 分享，第 1 則約 2 倍；比基準中位數（IG 約 190、Threads 約 250，貼文較老）約 1.7 與 1.4 倍。12-14（1.5 天）到 12-21，IG 202→323 還在長，Threads 330→348 幾乎停了。**第 2 則**：IG 看 112、觸及 38、收藏 0；Threads 153 看、0 分享，低於基準，和前 11 則比 IG 較低、Threads 相當。**方向**：同一套寫法一高一低，A5、A9 還看不出穩定效果，未滿 3 則不判；差別可能在主題（第 1 則講成本與系統怎麼搭，第 2 則講核准與資安；推論）。A3：13 則 IG 追蹤全 0，點進個人檔案 > 0 有 5 則（基準 29 則有 14 則），看不到效果。A4：收藏中位數 0，和基準相同。A6：`replies` 含自己的連結回覆與回補回覆，扣掉後（估計）always-on 第 1 則 2、第 2 則 0，7 則中位數約 1。限制：這份快照抓取時表裡還沒有 always-on，所以它們的 `experiments` 是空的，下次 pull 才會帶入 | 新增 A9（trying）；A3～A6 維持 trying。第 3 則滿 7 天後再判讀 A5、A9 |
 | 2026-12-01 | 2026-12-01 | A1, A3, A4 | A1：3（RAGU 1～3）；A4：4（RAGU 1～4）；A3：6（CER 2、3、RAGU 1～4）；RAGU 3、4 剛發 | 追蹤數 IG 1,685（持平）、Threads 582→583。RAGU 1（1.0 天）IG 看 108、收藏 2、追蹤 0；Threads 152 看、1 分享。RAGU 2（0.6 天）IG 看 64、點進個人檔案 1（A3 以來第一次 > 0）；Threads 223 看、4 分享（CER 三則 9～12 天 126～190 看、0～2 分享）。方向：Threads 看與分享起步明顯比 CER 好（A1 方向正面）；IG 追蹤仍 0。RAGU 系列完結，3～7 天後的快照再正式判讀 A1、A3、A4，並依 plan.md 再提 A7 | — |
 | 2026-12-01 | 2026-11-30（UTC 23:35，覆寫同日稍早那份；稍早版本在 git 1a8e324） | A1, A3, A4 | A1、A4：2（RAGU 1 0.4 天、RAGU 2 剛發）；A3：4 | 追蹤數 IG 1,685、Threads 581→582。RAGU 1 0.4 天：IG 看 73、觸及 25、收藏 2、因這則追蹤 0、點進個人檔案 0；Threads 141 看、4 讚、1 分享（CER 三則 8～12 天才 125～189）。方向：Threads 起步比 CER 快，IG 追蹤仍 0；樣本太小，RAGU 前 3 則發完再判讀 A1、A4 | — |

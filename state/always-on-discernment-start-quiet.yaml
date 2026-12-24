@@ -20,4 +20,5 @@ posts:
   published_at: 2026-12-21T13:01:55+0000
   hook_type: 讀者疑問
   mentions: []
-  backfilled: []
+  backfilled:
+  - always-on-memory-anti-rot
