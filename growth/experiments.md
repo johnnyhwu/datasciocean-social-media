@@ -39,6 +39,9 @@
 | `context-mgmt-survival-staged-elision` | （未發布，排程 2027-01-05） | A3, A4, A5, A6, A9 | 系列 harness-design 第 2 則：數字落差「32k 視窗不做上下文管理，550B 強模型只剩 6.4%」；無前情提要，第 2 張管對話歷史的五步；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮上下文是刪還是摘要 |
 | `planning-scaffold-vs-brake` | （未發布，排程 2027-01-06） | A3, A4, A5, A6, A9 | 系列 harness-design 第 3 則：讀者疑問「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」；無前情提要，第 2 張加計畫功能前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有用待辦清單 |
 | `harness-design-conditional-system` | （未發布，排程 2027-01-07） | A3, A4, A5, A6, A9 | 系列 harness-design 第 4 則：反直覺斷言「跑了 176 組實驗，Agent 外殼沒有標準答案」；無前情提要，第 2 張換模型前重測的五項；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型會不會重測外殼設定 |
+| `activesaddler-curriculum-overview-results` | （未發布，排程 2027-01-08） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 1 則（併入 cost-per-patch 卡）：數字落差「同樣練到 58.5%，題目隨機排要多花 4.6 倍的錢」；無前情提要，第 2 張自動修外殼前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問題目順序是不是寫死的 |
+| `activesaddler-llm-arm-scoring` | （未發布，排程 2027-01-09） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 2 則（併入 failure-pattern-arms 卡）：反直覺斷言「Agent 重跑過關，不代表弱點修好了」；無前情提要，第 2 張追蹤弱點前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問怎麼判斷 bug 真的修好 |
+| `activesaddler-explore-pull-draw` | （未發布，排程 2027-01-10） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 3 則：讀者疑問「該回頭修舊 bug，還是去找新 bug？」；無前情提要，第 2 張維護評測集的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問評測集多久全量重跑 |
 
 ## 判讀紀錄
 

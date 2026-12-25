@@ -1,0 +1,9 @@
+concept: activesaddler-llm-arm-scoring
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/active-saddler/activesaddler-llm-arm-scoring
+  threads_thread:
+    status: ready
+    pack: out/active-saddler/activesaddler-llm-arm-scoring
+posts: []

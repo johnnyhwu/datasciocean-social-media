@@ -1,0 +1,21 @@
+{
+  "post": "activesaddler-curriculum-overview-results",
+  "blocks": [
+    {"block": "第 7 張", "atoms": [
+      {"text": "ActiveSaddler 每個補丁變貴（優化器費用比原版 AutoSaddler 貴）", "verdict": "完全支持", "card_quote": "課程調度確實讓每個補丁變貴", "note": "activesaddler-cost-per-patch-vs-accuracy:c10；原版＝AutoSaddler 為放行用語"},
+      {"text": "每個補丁的優化器費用 GAIA2 11.44 對 7.87 美元、TB2 11.37 對 6.77 美元", "verdict": "完全支持", "card_quote": "每個補丁的費用，GAIA2 是 11.44 美元對 AutoSaddler 的 7.87 美元（貴約 45%），TB2 是 11.37 美元對 6.77 美元（貴約 68%）", "note": "activesaddler-cost-per-patch-vs-accuracy:c4；數字與比較對象一致"},
+      {"text": "GAIA2 練到 58.5% 驗證集準確率卻少花很多，費用是兩端加總", "verdict": "完全支持", "card_quote": "計入優化器端與任務端的累計美元成本後，GAIA2 上 ActiveSaddler 花 298 美元達到 58.5%", "note": "activesaddler-cost-per-patch-vs-accuracy:c8；範圍限定在達到 58.5%"},
+      {"text": "ActiveSaddler（動態選題）298 美元、AutoSaddler（固定隨機順序）1,360 美元達到 58.5%", "verdict": "完全支持", "card_quote": "GAIA2 58.5% 只要 298 美元，AutoSaddler 要 1,360 美元", "note": "activesaddler-cost-per-patch-vs-accuracy:c1"},
+      {"text": "先易後難・按類別排序（事先量好難度）673 美元到 58.5%", "verdict": "完全支持", "card_quote": "類別排序要 673 美元才到 58.5%", "note": "activesaddler-cost-per-patch-vs-accuracy:c8；「事先量好難度」見第一張卡 c1 source_quote「事先量好難度的先易後難課程」"},
+      {"text": "貴在調度、省在執行：多出來的調度費把昂貴的任務執行導向更有用的題目", "verdict": "完全支持", "card_quote": "貴在調度，省在執行。", "note": "activesaddler-cost-per-patch-vs-accuracy:c1 與 c10「把昂貴的任務 rollout 導向更有用的優化目標」；部落格判斷以作者口吻直述可"},
+      {"text": "另一種先易後難（按題目排序）花 1,698 美元也沒超過 56.9%", "verdict": "完全支持", "card_quote": "題目排序花了 1,698 美元也沒超過 56.9%", "note": "activesaddler-cost-per-patch-vs-accuracy:c8"},
+      {"text": "限定條件：只證明達到同樣準確率花得少、沒有整場總花費比較", "verdict": "完全支持", "card_quote": "論文證明的是「達到同樣準確率花得更少」，並沒有報告整場跑完的總花費比較，也沒有宣稱整體支出一定下降。", "note": "c1#1／c10#1 在第 8 張濾鏡二與 Threads 最後一則交代；本張主標也限定「練到 58.5%」"}
+    ],
+     "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 7 張", "expression": "11.44/7.87-1; 11.37/6.77-1", "result": "0.454、0.679（與卡上 45%、68% 一致，貼文未寫百分比）"},
+    {"block": "第 7 張", "expression": "1360/298", "result": "4.56（卡上約 4.6 倍，貼文未寫倍數）"}
+  ],
+  "gaps": []
+}

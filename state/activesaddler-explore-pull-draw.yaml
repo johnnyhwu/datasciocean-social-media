@@ -1,0 +1,9 @@
+concept: activesaddler-explore-pull-draw
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/active-saddler/activesaddler-explore-pull-draw
+  threads_thread:
+    status: ready
+    pack: out/active-saddler/activesaddler-explore-pull-draw
+posts: []
