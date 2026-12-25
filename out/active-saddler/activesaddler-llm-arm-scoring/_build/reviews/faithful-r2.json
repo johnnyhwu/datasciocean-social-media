@@ -1,0 +1,95 @@
+{
+  "post": "activesaddler-llm-arm-scoring",
+  "blocks": [
+    {"block": "第 1 張", "atoms": [
+      {"text": "Agent 重跑過關，不代表弱點修好了；過關可能只是運氣好", "verdict": "完全支持", "card_quote": "某個臂的題目重跑剛好過關，但根本沒下過針對它的補丁。這只是運氣好，弱點還在。", "note": "c3 原句支持，封面省略「沒下補丁」機制，內文有交代"},
+      {"text": "或補丁早被回滾", "verdict": "完全支持", "card_quote": "某個補丁修好了 mini-batch，卻因為讓驗證集退化而被回滾，外殼裡其實沒有這個修復", "note": "c3 text"},
+      {"text": "ActiveSaddler 套在自動修外殼的 AutoSaddler 外面", "verdict": "完全支持", "card_quote": "ActiveSaddler 完全不動這個修殼引擎，只在最外層換掉課程策略", "note": "overview c3"},
+      {"text": "讓 LLM 讀完整證據，替每種失敗排修補優先", "verdict": "完全支持", "card_quote": "所以 ActiveSaddler 讓 LLM 讀完整的證據自己判斷。", "note": "c1"},
+      {"text": "GAIA2 修成功比例：原版 AutoSaddler（固定隨機順序）21.7%、ActiveSaddler 50.0%；TB2 33.3%、75.0%", "verdict": "完全支持", "card_quote": "ActiveSaddler | 50.0% | 75.0%", "note": "c13；AutoSaddler（固定順序） | 21.7% | 33.3% 亦在卡上；原版＝固定隨機順序為放行項"},
+      {"text": "修成功＝訓練中觀察到失敗的題目，最後被優化後的外殼轉為成功", "verdict": "完全支持", "card_quote": "訓練中觀察到失敗的題目，最終被優化後外殼轉為成功的比例", "note": "c13 定義"},
+      {"text": "GAIA2、TB2 是兩個 Agent 評測基準", "verdict": "完全支持", "card_quote": "GAIA2：在模擬手機環境裡評估通用助理能力", "note": "overview c13"}
+    ], "errors": []},
+    {"block": "第 2 張", "atoms": [
+      {"text": "按失敗症狀分組，不按任務類別；按類別太粗，第一批同類題目過關整組嚴重度驟降，組裡沒修的題目被冷落", "verdict": "完全支持", "card_quote": "第一批被抽到的時間類題目過關之後，這個類別臂的嚴重度", "note": "fpa c5，並有「這個臂雖然被選中過 3 次，tnxtee 本身卻一次都沒被抽到。」"},
+      {"text": "也不一題一組；分得太碎，修好又弄丟的弱點被判成最近修好、之後沒再被選中", "verdict": "完全支持", "card_quote": "單題臂太細，會把同一個弱點切碎在好幾個孤立的臂裡。", "note": "fpa c6，「直到優化結束都沒有再被選中」亦在卡上"},
+      {"text": "歸類前先不看舊清單，先寫症狀與根因，再對照：同一種、組合、全新", "verdict": "完全支持", "card_quote": "這個階段禁止查看既有臂清單。每筆失敗以「抽象的候選症狀標籤」配上「具體的根因證據」成對寫進", "note": "fpa c13、c14；琥珀標籤為放行項並對應 c17"},
+      {"text": "過關先看有沒有補丁；沒下補丁的隨機過關、被回滾的修復都不算修好", "verdict": "完全支持", "card_quote": "被回滾的修復不算修好。", "note": "c7、c3"},
+      {"text": "修好的不壓成零分，留一點機率抽回來檢查有沒有被後續補丁改壞", "verdict": "完全支持", "card_quote": "不准把已過關的臂硬壓成 0 分。這保留了 Softmax 的低機率尾巴，讓修好的臂偶爾還會被抽回來檢查有沒有被後續補丁改壞。", "note": "c7"}
+    ], "errors": []},
+    {"block": "第 3 張", "atoms": [
+      {"text": "ActiveSaddler 套在優化器 AutoSaddler 外面，只換掉每輪挑哪幾題", "verdict": "完全支持", "card_quote": "ActiveSaddler 完全不動這個修殼引擎，只在最外層換掉課程策略", "note": "fpa c2 / overview c3；課程策略＝決定每一輪該跑哪一批訓練題"},
+      {"text": "失敗模式是一種失敗症狀，可以橫跨多道題；P8 例子橫跨 4 道題", "verdict": "完全支持", "card_quote": "GAIA2 的 P8「跨 App 彙整前沒有把來源列舉完整，導致數字答案錯誤」", "note": "fpa c4 text：橫跨 4 道題"},
+      {"text": "GAIA2 長出 35 個、TB2 15 個；一道複雜題可同時掛在好幾個模式下", "verdict": "完全支持", "card_quote": "都各自橫跨 4 道題；一道複雜的題目也可以同時掛在好幾個模式下。整場優化下來，GAIA2 長出 35 個失敗模式臂、TB2 長出 15 個", "note": "fpa c4"},
+      {"text": "像拉霸機的一支臂：拉一次＝挑一批題目，拉下去才知道修掉多少弱點；外殼一直變，報酬也跟著變", "verdict": "完全支持", "card_quote": "對應到這裡，拉一支臂就是挑一批題目來跑，報酬就是這批題目能幫外殼修掉多少弱點；外殼一直在變，報酬也就一直在變。", "note": "fpa c3"},
+      {"text": "探索控制器決定回頭修已知弱點時，排序器替每個失敗模式評分，決定投資哪一個", "verdict": "完全支持", "card_quote": "探索控制器決定 PULL 之後，臂優先排序器要決定這次投資哪一個已知臂。", "note": "c2"}
+    ], "errors": []},
+    {"block": "第 4 張", "atoms": [
+      {"text": "tnxtee 和另外 10 道題同屬時間類一組；第一批過關後嚴重度 0.62 → 0.12；被選中 3 次，tnxtee 一次都沒被抽到", "verdict": "完全支持", "card_quote": "這個臂雖然被選中過 3 次，tnxtee 本身卻一次都沒被抽到。", "note": "fpa c5，0.62→0.12 原文「就從 0.62 驟降到 0.12」"},
+      {"text": "一題一組維持 75 組，是失敗模式最多時 35 個的兩倍以上", "verdict": "完全支持", "card_quote": "單題臂版本在 GAIA2 上維持 75 個獨立的臂，是失敗模式臂最多時（35 個）的兩倍以上", "note": "fpa c6；75 > 70"},
+      {"text": "4bytkx 第 31 輪修好又弄丟，之後超過 10 輪沒重跑，被判成最近修好：嚴重度 0.80 → 0.15，排名第 6 → 第 52", "verdict": "完全支持", "card_quote": "讓它的嚴重度從 0.80 掉到 0.15、排名從第 6 掉到第 52", "note": "fpa c6"},
+      {"text": "嚴重度＝排序器判斷這個弱點在目前外殼下是否仍活躍", "verdict": "完全支持", "card_quote": "這個失敗模式在目前的外殼下是否仍然活躍。", "note": "c4 定義"},
+      {"text": "抽到還沒修好題目的輪次比例，GAIA2 比按類別、一題一組高 16.5% 與 35.3%，TB2 高 29.9% 與 23.8%", "verdict": "完全支持", "card_quote": "失敗模式臂在兩個基準上都明顯領先：GAIA2 比類別臂與單題臂分別高 16.5 與 35.3 pp，TB2 則高 29.9 與 23.8 pp。", "note": "fpa c7；pp→% 為人定規則；指標定義與卡一致"},
+      {"text": "GAIA2 是模擬手機環境的 Agent 評測；TB2 是命令列任務", "verdict": "完全支持", "card_quote": "Terminal-Bench 2.0（TB2）：89 個真實的命令列任務", "note": "overview c13"}
+    ], "errors": []},
+    {"block": "第 5 張", "atoms": [
+      {"text": "失敗模式由 LLM 從失敗紀錄裡抽出來，強制分兩階段", "verdict": "完全支持", "card_quote": "臂要從失敗紀錄裡長出來，靠的是失敗模式抽取器。", "note": "fpa c13，並有「然後強制分兩個階段處理。」"},
+      {"text": "直接塞舊清單，LLM 容易被帶著走（錨定偏誤），把新問題硬塞進舊分類", "verdict": "完全支持", "card_quote": "LLM 很容易產生錨定偏誤（anchoring bias）：一看到現成的分類表，就傾向把新問題硬塞進舊分類。", "note": "fpa c13"},
+      {"text": "第一階段逐題盲抽、禁止看既有清單，每筆寫成抽象症狀標籤配具體根因證據", "verdict": "完全支持", "card_quote": "這個階段禁止查看既有臂清單。每筆失敗以「抽象的候選症狀標籤」配上「具體的根因證據」成對寫進", "note": "fpa c13"},
+      {"text": "第二階段對照既有清單三選一：同一種、組合、全新", "verdict": "完全支持", "card_quote": "(a) Same，根因與行為都一致，連到既有的臂；(b) Composition，是好幾個既有原子臂的組合，同時標記多個 ID；(c) New，全新的失敗類型，呼叫 pattern register 註冊新臂。", "note": "fpa c14"},
+      {"text": "保留根因讓表面相似、根因不同的錯誤分得開；Prompt 要求一個補丁應該能修好一個模式", "verdict": "完全支持", "card_quote": "表面症狀相似、根因不同的錯誤，可以靠根因區分開來，不會被過度合併（over-merge）。Prompt 裡也明文要求模式必須原子化（一個補丁應該能修好一個模式）", "note": "fpa c15"},
+      {"text": "這招能搬到任何 LLM 歸類任務：trace 摘要、客訴或錯誤工單歸類、知識庫入庫", "verdict": "完全支持", "card_quote": "凡是自動 trace 摘要、客訴或錯誤工單歸類、知識庫入庫這類任務", "note": "fpa c17 部落格判斷，以作者口吻直述，未比卡強"},
+      {"text": "主標：先各自寫、再對照舊清單，分類才不會被帶偏", "verdict": "完全支持", "card_quote": "幾乎不增加開發成本，卻能讓分類邊界維持乾淨。", "note": "fpa c17 與 c13 錨定偏誤一起支持"}
+    ], "errors": []},
+    {"block": "第 6 張", "atoms": [
+      {"text": "只看最近還失敗多少來排優先，會把沒下補丁的隨機過關誤判成不用再修", "verdict": "完全支持", "card_quote": "只看數字，這兩種情況都會被誤判成「不用再修」。", "note": "c1；殘餘失敗率的白話"},
+      {"text": "P8 前三次被抽中，題目重跑剛好過關，沒有產生補丁", "verdict": "完全支持", "card_quote": "P8 前三次被抽中時，相關題目重跑都剛好過關，所以沒有產生補丁。", "note": "c10"},
+      {"text": "排序器仍給高分：執行本來就隨機、也沒有補丁處理它，這種過關證據力很弱", "verdict": "完全支持", "card_quote": "Agent 執行本來就有隨機性，而且到目前為止根本沒有任何補丁直接處理這個失敗模式。所以它持續給 P8 相當高的優先度。", "note": "c10"},
+      {"text": "同一個失敗模式出現在更多題目上，P8 再次被選中；補丁被接受，最佳驗證集準確率 61.5% → 63.1%", "verdict": "完全支持", "card_quote": "P8 最終再次被選中，產生的補丁被接受，把最佳驗證集準確率從 61.5% 推升到 63.1%。", "note": "c10"},
+      {"text": "另一種假修好：補丁修好那批題目卻讓驗證集退化被回滾，外殼裡沒有這個修復", "verdict": "完全支持", "card_quote": "題目看起來修過，外殼裡其實沒有這個修復。", "note": "c3"},
+      {"text": "主標：前三次重跑剛好過關，它其實還沒修好", "verdict": "完全支持", "card_quote": "這只是運氣好，弱點還在。", "note": "c3 搭配 c10 後續才產生被接受的補丁"}
+    ], "errors": []},
+    {"block": "第 7 張", "atoms": [
+      {"text": "排序器是唯讀的 LLM Session，替每個失敗模式評嚴重度、可修復性、泛化廣度、副作用風險四項", "verdict": "完全支持", "card_quote": "排序器是一個唯讀的分析 Session。", "note": "c4；LLM 評分見 c1"},
+      {"text": "風險越高分越低，平均成一個分數", "verdict": "完全支持", "card_quote": "四個維度等權平均（風險取反向），得到這個臂的學習進度分數", "note": "c5"},
+      {"text": "溫度 0.15 的 Softmax 依分數抽", "verdict": "完全支持", "card_quote": "排序器不是貪婪地（greedy）挑最高分，而是做 Softmax 隨機抽樣，溫度", "note": "c5，= 0.15"},
+      {"text": "X 分數 0.80 → 95.3%、Y 分數 0.35 → 4.7%；分數差 0.45，抽中機率差約 20 倍", "verdict": "完全支持", "card_quote": "下被放大成約 20 倍的機率比，絕大多數預算會投向臂 X，但臂 Y 仍保有將近 5% 的機會被抽回來複檢。這就是論文所說的「聚焦但不貪婪」（focused but non-greedy）。", "note": "c6；已重算"},
+      {"text": "說明用的數值，論文沒有公布任何分項分數", "verdict": "完全支持", "card_quote": "以下各軸數值純屬說明用，論文沒有公布任何臂的分項分數", "note": "c6 qualifier 已帶出"}
+    ], "errors": []},
+    {"block": "第 8 張", "atoms": [
+      {"text": "修成功比例 GAIA2：ActiveSaddler 50.0%、拿掉排序器 30.0%、AutoSaddler 21.7%；TB2：75.0%、36.4%、33.3%", "verdict": "完全支持", "card_quote": "拿掉臂優先排序器 | 30.0% | 36.4%", "note": "c13；主標 30.0% 為 GAIA2 數字，圖上分組標明 GAIA2"},
+      {"text": "拿掉排序器＝每個失敗模式給一樣的分數、均勻抽", "verdict": "完全支持", "card_quote": "拿掉臂優先排序器（每個臂給一樣的分數，其他流程不變，在 Softmax 下等於均勻抽）", "note": "c14"},
+      {"text": "測試集拿掉排序器 GAIA2 掉 4.5%、TB2 掉 7.5%，幾乎打回原版", "verdict": "完全支持", "card_quote": "GAIA2 掉 4.5 pp、TB2 掉 7.5 pp，幾乎打回 AutoSaddler 的水準。", "note": "c14；pp→% 人定規則"},
+      {"text": "TB2 測試集只有 40 題，一題就佔 2.5%", "verdict": "完全支持", "card_quote": "TB2 的測試集只有 40 題，每一題就佔 2.5 pp", "note": "c14 qualifier"}
+    ], "errors": []},
+    {"block": "第 9 張", "atoms": [
+      {"text": "按失敗症狀分組：類別太粗、一題一組太細，失敗模式能橫跨多題彙整證據", "verdict": "完全支持", "card_quote": "失敗模式臂切在症狀層級。一個失敗模式可以橫跨多道題彙整證據", "note": "fpa c1"},
+      {"text": "改用只追蹤失敗率的簡單評分，GAIA2 測試集落後 3.1%", "verdict": "完全支持", "card_quote": "EMA 評分比完全拿掉排序器好 1.4 pp，但仍落後完整版 3.1 pp", "note": "c15；完整版 59.8 為測試 Pass@1（c14 comparison_target），只在 GAIA2 測的限定有寫 GAIA2 與置頂回覆"},
+      {"text": "大部分預算給最該修的，修好的偶爾抽回來看有沒有被改壞", "verdict": "完全支持", "card_quote": "讓修好的臂偶爾還會被抽回來檢查有沒有被後續補丁改壞。", "note": "c7、c6"},
+      {"text": "主標：看證據，不只看過關率", "verdict": "完全支持", "card_quote": "所以 ActiveSaddler 讓 LLM 讀完整的證據自己判斷。", "note": "c1"}
+    ], "errors": []},
+    {"block": "Threads 正文", "atoms": [
+      {"text": "ActiveSaddler 在自動優化 Agent 外殼（Prompt、工具與控制邏輯）時，抓到兩種假修好：沒下補丁的隨機過關，以及修好那批題目卻讓驗證集退化而被回滾的補丁", "verdict": "完全支持", "card_quote": "只看殘餘失敗率決定優先度，會把「沒下補丁的隨機過關」與「修好了卻因驗證集退化被回滾」都誤判成不用再修", "note": "c1、c3；外殼定義見 overview c2，CI 比喻為放行項"},
+      {"text": "把失敗按症狀分組，再讓 LLM 讀完整證據替每組評分，依分數抽籤決定先修哪個；修好的也留一點機率抽回來複檢", "verdict": "完全支持", "card_quote": "LLM 四軸評分加上低溫 Softmax，分得出「真修好」與「運氣好」，而且聚焦但不貪婪", "note": "c1、c5、c7、fpa c1"},
+      {"text": "P8 前三次重跑剛好過關、沒有補丁，排序器仍給高優先度；後來補丁被接受，最佳驗證集準確率 61.5% → 63.1%", "verdict": "完全支持", "card_quote": "P8 最終再次被選中，產生的補丁被接受，把最佳驗證集準確率從 61.5% 推升到 63.1%。", "note": "c10"},
+      {"text": "GAIA2 上訓練中失敗的題目最後修成功 50.0%；固定隨機順序的 AutoSaddler 只有 21.7%", "verdict": "完全支持", "card_quote": "AutoSaddler（固定順序） | 21.7% | 33.3%", "note": "c13"}
+    ], "errors": []},
+    {"block": "Threads 最後一則", "atoms": [
+      {"text": "按失敗症狀追蹤弱點，過關要看有沒有補丁、補丁有沒有留在外殼裡；修好的不壓成零分，留機率複檢", "verdict": "完全支持", "card_quote": "不准把已過關的臂硬壓成 0 分。", "note": "c1、c3、c7、fpa c1"},
+      {"text": "95.3% 對 4.7% 是說明用數值，論文沒有公布分項分數", "verdict": "完全支持", "card_quote": "以下各軸數值純屬說明用，論文沒有公布任何臂的分項分數", "note": "c6 qualifier"},
+      {"text": "只看過關率的 EMA 評分只在 GAIA2 測", "verdict": "完全支持", "card_quote": "論文在 GAIA2 上測了兩種非 LLM 的替代品", "note": "c15 qualifier"},
+      {"text": "TB2 測試集只有 40 題，一題就佔 2.5%", "verdict": "完全支持", "card_quote": "TB2 的測試集只有 40 題，每一題就佔 2.5 pp", "note": "c14 qualifier"}
+    ], "errors": []},
+    {"block": "IG caption", "atoms": [
+      {"text": "重跑過關≠修好：ActiveSaddler 失敗題修成功 50.0%，固定順序 21.7%", "verdict": "完全支持", "card_quote": "ActiveSaddler | 50.0% | 75.0%", "note": "c13；caption 首句未標 GAIA2，但封面與內文都標明是 GAIA2，屬 hook 省略次要限定"},
+      {"text": "各小節標題與括號說明（GAIA2 是模擬手機環境的 Agent 評測；修成功定義）", "verdict": "完全支持", "card_quote": "GAIA2：在模擬手機環境裡評估通用助理能力", "note": "與各張一致；overview c13、c13"}
+    ], "errors": []}
+  ],
+  "recalculations": [
+    {"block": "第 7 張", "expression": "exp((0.80-0.35)/0.15)", "result": "20.09（約 20 倍）"},
+    {"block": "第 7 張", "expression": "1/(1+exp(-3))", "result": "0.9526 → 95.3%；Y = 4.7%"},
+    {"block": "第 4 張", "expression": "35*2 vs 75", "result": "70 < 75，兩倍以上成立"},
+    {"block": "第 9 張", "expression": "59.8 - 56.7", "result": "3.1"}
+  ],
+  "gaps": []
+}

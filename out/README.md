@@ -17,6 +17,14 @@
 - Coding Agent 外殼實測 第 4 則：[AI 寫程式卡死 7.5 小時，問題不在模型](harness-tax/harness-system-failure-modes/README.md)
 - 該不該拆 Subagent？ 第 3 則：[規則寫在 prompt 是拜託，寫進 tool 才擋得住](subagent-fold/judgment-skill-hard-rules-tool-code/README.md)
 
+## Agent 外殼優化：先修哪一題（`active-saddler`）
+
+| 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
+|---|---|---|---|---|---|
+| 1 | `activesaddler-curriculum-overview-results`＋`activesaddler-cost-per-patch-vs-accuracy` | 同樣練到 58.5%，題目隨機排要花 4.6 倍的錢 | 未做 | 未做 | [README](activesaddler-curriculum-overview-results/README.md) |
+| 2 | `activesaddler-llm-arm-scoring`＋`activesaddler-failure-pattern-arms` | Agent 重跑過關，不代表弱點修好了 | 未做 | 未做 | [README](activesaddler-llm-arm-scoring/README.md) |
+| 3 | `activesaddler-explore-pull-draw` | 該回頭修舊 bug，還是去找新 bug？ | 未做 | 未做 | [README](activesaddler-explore-pull-draw/README.md) |
+
 ## AI Coding Agent 帳單拆解（`agent-cost`）
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |

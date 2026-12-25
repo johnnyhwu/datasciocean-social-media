@@ -54,3 +54,12 @@ queue:
   - date: "2027-01-07"
     concept: harness-design-conditional-system
     series: harness-design
+  - date: "2027-01-08"
+    concept: activesaddler-curriculum-overview-results
+    series: active-saddler
+  - date: "2027-01-09"
+    concept: activesaddler-llm-arm-scoring
+    series: active-saddler
+  - date: "2027-01-10"
+    concept: activesaddler-explore-pull-draw
+    series: active-saddler

@@ -134,3 +134,8 @@
 ## harness-design「Coding Agent 外殼怎麼設計」（審查全過，已排程 2027-01-02～2027-01-05，待人 review）
 
 2026-12-22，4 則（`harness-design-coding-agents` 4 張卡，一卡一則；A9 零前情提要，`recap: false`），發文順序：① `toolset-vs-bash-capability-crossover`（9 張，「強模型只給一個 Bash，成本砍 53%、成功率不降反升」）② `context-mgmt-survival-staged-elision`（9 張，「32k 視窗不做上下文管理，550B 強模型只剩 6.4%」）③ `planning-scaffold-vs-brake`（9 張，「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」）④ `harness-design-conditional-system`（9 張，「跑了 176 組實驗，Agent 外殼沒有標準答案」）。前三則以 `cite_concepts` 引用第 4 張卡的實驗設定。版型 `series/harness-design/render_slides.py`（Dark Switchboard Editorial × Bento，`obsidian-sky`；新圖型翻轉條 diverge、開關矩陣 matrix、三段條 segbar、Prefix Cache 序列條 prefix，回歸測試 `tests/test_switchboard_style.py`）。審查：忠實者 3～5 輪（第 3 輪起只審改過的區塊）、讀者 2～4 輪、編輯 2 輪。待人 review 後設 `members_locked`；排程到期照 `publish-flow.md` 先 dry-run。
+
+## active-saddler「Agent 外殼優化：先修哪一題」（審查全過，已排程 2027-01-08～2027-01-10，待人 review）
+
+2026-12-26，3 則（`active-saddler` 5 張卡合併成 3 則；A9 零前情提要，`recap: false`），發文順序：① `activesaddler-curriculum-overview-results`＋併入 `activesaddler-cost-per-patch-vs-accuracy`（9 張，「同樣練到 58.5%，題目隨機排要花 4.6 倍的錢」）② `activesaddler-llm-arm-scoring`＋併入 `activesaddler-failure-pattern-arms`（9 張，「Agent 重跑過關，不代表弱點修好了」）③ `activesaddler-explore-pull-draw`（9 張，「該回頭修舊 bug，還是去找新 bug？」）。第 2、3 則以 `cite_concepts` 引用第 1 則主卡的 AutoSaddler 與 GAIA2／TB2 定義。版型 `series/active-saddler/render_slides.py`（Dark Triage Editorial × Bento，`obsidian-rose`；沿用 harness-design 積木，新圖型分診時間軸 timeline、分組橫條 bars「組…」，回歸測試 `tests/test_triage_style.py`）。審查：忠實者 2～3 輪、讀者 2 輪、編輯 1 輪，系列層讀者測試封面 3／4／4。待人 review 後設 `members_locked`；排程到期照 `publish-flow.md` 先 dry-run。
+

@@ -1,0 +1,19 @@
+{
+  "post": "activesaddler-llm-arm-scoring",
+  "blocks": [
+    {"block": "第 3 張", "atoms": [
+      {"text": "把每次失敗整理成待修的弱點", "verdict": "完全支持", "card_quote": "每一輪的失敗都會被轉成臂，下一輪的排序器就多了可以挑的目標。", "note": "activesaddler-failure-pattern-arms:c2；本卡 c2「失敗模式臂把隱式、多對多的弱點變成可追蹤的目標」"},
+      {"text": "ActiveSaddler 套在自動修外殼的優化器 AutoSaddler 外面，只換掉每輪挑哪幾題", "verdict": "完全支持", "card_quote": "ActiveSaddler 完全不動這個修殼引擎，只在最外層換掉課程策略", "note": "activesaddler-curriculum-overview-results:c3（AutoSaddler 是底層外殼優化器）；本卡 c2「套在外殼自動優化器外面的動態選題課程」"},
+      {"text": "外殼是包在模型外面的 Prompt、工具與控制邏輯", "verdict": "完全支持", "card_quote": "", "note": "放行的名詞白話定義"},
+      {"text": "失敗模式＝一種失敗症狀，可以橫跨多道題", "verdict": "完全支持", "card_quote": "失敗模式臂切在症狀層級。一個失敗模式可以橫跨多道題彙整證據", "note": "activesaddler-failure-pattern-arms:c1（引用未標 c1，但內容在提供的卡上）"},
+      {"text": "例：GAIA2 的 P8「跨 App 彙整前沒把來源列舉完整，導致數字答案錯誤」，橫跨 4 道題", "verdict": "完全支持", "card_quote": "GAIA2 的 P8「跨 App 彙整前沒有把來源列舉完整，導致數字答案錯誤」", "note": "activesaddler-failure-pattern-arms:c4「都各自橫跨 4 道題」"},
+      {"text": "整場優化下來 GAIA2 長出 35 個、TB2 長出 15 個；一道複雜題可同時掛在好幾個模式下", "verdict": "完全支持", "card_quote": "一道複雜的題目也可以同時掛在好幾個模式下。整場優化下來，GAIA2 長出 35 個失敗模式臂、TB2 長出 15 個", "note": "activesaddler-failure-pattern-arms:c4；「會越長越多」是 c2 每輪轉成臂的白話"},
+      {"text": "像拉霸機的一支臂：拉一次＝挑一批題目來跑，拉下去才知道修掉多少弱點；外殼一直變，報酬也跟著變", "verdict": "完全支持", "card_quote": "拉一支臂就是挑一批題目來跑，報酬就是這批題目能幫外殼修掉多少弱點；外殼一直在變，報酬也就一直在變。", "note": "activesaddler-failure-pattern-arms:c3；背景說明直述可"},
+      {"text": "每輪先由探索控制器決定回頭修已知弱點、還是探新題", "verdict": "完全支持", "card_quote": "探索控制器決定本輪要探索未見題目（DRAW）還是修補已知臂（PULL）。", "note": "activesaddler-curriculum-overview-results:c4（引用未列 c4，但在提供的卡上）；本卡 c2 支持 PULL 部分"},
+      {"text": "回頭修時，優先排序器替每個失敗模式評分，決定投資哪一個", "verdict": "完全支持", "card_quote": "探索控制器決定 PULL 之後，臂優先排序器要決定這次投資哪一個已知臂。", "note": "本卡 c2；c1「讓 LLM 讀完整證據替每個失敗模式臂評分」"}
+    ],
+     "errors": []}
+  ],
+  "recalculations": [],
+  "gaps": []
+}
