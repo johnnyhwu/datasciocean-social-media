@@ -1,11 +1,9 @@
 concept: single-loop-progressive-disclosure
 formats:
   ig_carousel:
-    status: ready
-    pack: out/subagent-fold/subagent-boundary-lossy-handoff
+    status: published
     merged_into: subagent-boundary-lossy-handoff
   threads_thread:
-    status: ready
-    pack: out/subagent-fold/subagent-boundary-lossy-handoff
+    status: published
     merged_into: subagent-boundary-lossy-handoff
 posts: []
