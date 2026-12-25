@@ -1,9 +1,23 @@
 concept: subagent-boundary-lossy-handoff
 formats:
   ig_carousel:
-    status: ready
-    pack: out/subagent-fold/subagent-boundary-lossy-handoff
+    status: published
   threads_thread:
-    status: ready
-    pack: out/subagent-fold/subagent-boundary-lossy-handoff
-posts: []
+    status: published
+posts:
+- post_id: subagent-boundary-lossy-handoff:ig_carousel
+  format: ig_carousel
+  series_id: subagent-fold
+  url: https://www.instagram.com/p/DhX50VaD2eY/
+  published_at: 2026-12-25T13:39:52+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []
+- post_id: subagent-boundary-lossy-handoff:threads_thread
+  format: threads_thread
+  series_id: subagent-fold
+  url: https://www.threads.com/@datasciocean/post/DhX6GDHj5Q4
+  published_at: 2026-12-25T13:41:26+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []
