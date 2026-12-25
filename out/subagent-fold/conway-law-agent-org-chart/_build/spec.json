@@ -361,7 +361,7 @@
       ]
     },
     "last": {
-      "text": "帶走一句：多切一個 agent 之前，先問「只有一個團隊負責時，這條邊界還在嗎？」；真的要折，一次只改一件事，讓 eval 逐題比對決定。\n\n補充：\n「為什麼會長成組織圖」的三步是一般知識加推論，一個合理的解釋。\n把 A、B、C 三種做法讀成依序的階段是我的推論，Anthropic 沒明說。\n每題要跑幾次才夠，Anthropic 沒說。\n\n完整拆解：datasciocean.com/ai-concept/subagent-fold\n同系列：每拆一個 subagent，就多一次會掉細節的傳話（尚未發布）\n同系列：規則寫在 prompt 是拜託，寫進 tool 才擋得住（尚未發布）",
+      "text": "帶走一句：多切一個 agent 之前，先問「只有一個團隊負責時，這條邊界還在嗎？」；真的要折，一次只改一件事，讓 eval 逐題比對決定。\n\n補充：\n「為什麼會長成組織圖」的三步是一般知識加推論，一個合理的解釋。\n把 A、B、C 三種做法讀成依序的階段是我的推論，Anthropic 沒明說。\n每題要跑幾次才夠，Anthropic 沒說。\n\n完整拆解：datasciocean.com/ai-concept/subagent-fold\n同系列：每拆一個 subagent，就多一次會掉細節的傳話\nhttps://www.threads.com/@datasciocean/post/DhX6GDHj5Q4\n同系列：規則寫在 prompt 是拜託，寫進 tool 才擋得住（尚未發布）",
       "link": "https://datasciocean.com/ai-concept/subagent-fold/",
       "refs": [
         "c1",
