@@ -137,7 +137,8 @@ Anthropic 認為這放到 agent 上特別傷：一般軟體的團隊邊界會變
 每題要跑幾次才夠，Anthropic 沒說。
 
 完整拆解：datasciocean.com/ai-concept/subagent-fold
-同系列：每拆一個 subagent，就多一次會掉細節的傳話（尚未發布）
+同系列：每拆一個 subagent，就多一次會掉細節的傳話
+https://www.threads.com/@datasciocean/post/DhX6GDHj5Q4
 同系列：規則寫在 prompt 是拜託，寫進 tool 才擋得住（尚未發布）
 引用：c1, c7, subagent-fold-eval-gated-migration:c1, subagent-fold-eval-gated-migration:c9, subagent-fold-eval-gated-migration:c17
 

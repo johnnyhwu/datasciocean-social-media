@@ -1,9 +1,23 @@
 concept: conway-law-agent-org-chart
 formats:
   ig_carousel:
-    status: ready
-    pack: out/subagent-fold/conway-law-agent-org-chart
+    status: published
   threads_thread:
-    status: ready
-    pack: out/subagent-fold/conway-law-agent-org-chart
-posts: []
+    status: published
+posts:
+- post_id: conway-law-agent-org-chart:ig_carousel
+  format: ig_carousel
+  series_id: subagent-fold
+  url: https://www.instagram.com/p/DhYPzIjj4Nl/
+  published_at: 2026-12-25T16:51:51+0000
+  hook_type: 讀者心中的疑問
+  mentions: []
+  backfilled: []
+- post_id: conway-law-agent-org-chart:threads_thread
+  format: threads_thread
+  series_id: subagent-fold
+  url: https://www.threads.com/@datasciocean/post/DhYQDznDxVo
+  published_at: 2026-12-25T16:53:22+0000
+  hook_type: 讀者心中的疑問
+  mentions: []
+  backfilled: []
