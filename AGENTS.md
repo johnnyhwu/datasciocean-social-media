@@ -74,7 +74,7 @@ datasciocean-video 的 handoff.json ──[根目錄 distribute 呼叫 publish_r
 
 - **觀念卡**：和 `concept-wiki` 只透過卡的格式交接，契約是 `concept-wiki/docs/card-format.md`；卡上不放發布格式欄位。
 - **契約 2**：`handoff.json` → `publish_reel.py`。
-- **契約 5**：`insights.py` 寫 `growth/snapshots/`，`posts` 以觀念 id、`videos` 以 `video_id` 為 key。
+- **契約 5**：`insights.py` 寫 `growth/snapshots/`，`posts` 以觀念 id、`videos` 以 `video_id` 為 key；欄位只增不改（說明在 `insights.py` 開頭）。
 - **契約 6**：`utm.py` 對 `datasciocean.com` 連結自動、冪等附 UTM。
 - `state/schedule.yaml` 由根目錄的 SessionStart hook 讀取；只用 `state.py schedule add` 改，不手改格式。
 

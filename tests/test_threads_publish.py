@@ -32,7 +32,8 @@ def check(name, ok, detail=""):
 
 
 class Fake:
-    def __init__(self, fail_on_create=None, statuses=None):
+    def __init__(self, fail_on_create=None, statuses=None, tags=None):
+        self.tags = list(tags or [])      # 依序回讀到的標籤：字串、None（平台丟掉）、"ERR"（讀取失敗）；用完沿用最後一個
         self.calls, self.c, self.p = [], 0, 0
         self.fail_on_create, self.statuses = fail_on_create, list(statuses or [])
         self.creates = 0
@@ -53,6 +54,11 @@ class Fake:
             return 200, {"id": f"C{self.c}"}
         if path.startswith("C"):
             return 200, {"status": self.statuses.pop(0) if self.statuses else "FINISHED"}
+        if path.startswith("P") and params.get("fields") == "id,topic_tag":
+            t = (self.tags.pop(0) if len(self.tags) > 1 else self.tags[0]) if self.tags else None
+            if t == "ERR":
+                return 400, {"error": {"code": 100, "message": f"nope access_token={TOKEN}"}}
+            return 200, {"id": path, **({"topic_tag": t} if t else {})}
         if path.startswith("P"):
             return 200, {"permalink": "https://www.threads.net/@x/post/ABC", "timestamp": "2026-10-07T08:00:00+0000"}
         if path.endswith("threads_publishing_limit"):
@@ -115,6 +121,104 @@ def kinds(fk):
 
 def client(fk, sleeps=None):
     return TA.ThreadsClient(TOKEN, "U1", transport=fk, sleep=(sleeps.append if sleeps is not None else (lambda s: None)))
+
+
+def set_threads(pack: Path, **kw) -> Path:
+    f = pack / "_build" / "spec.json"
+    sp = json.loads(f.read_text(encoding="utf-8"))
+    for k, v in kw.items():
+        if k == "text":
+            sp["threads"]["body"]["text"] = v
+        else:
+            sp["threads"][k] = v
+    f.write_text(json.dumps(sp, ensure_ascii=False), encoding="utf-8")
+    return pack
+
+
+def topic_tag_cases(tmp: Path, env: dict, logs: list):
+    """topic_tag（2026-12-27，對照實驗 E1）：選填、只放根貼文、送出前檢查、發布後回讀。"""
+    gets = lambda fk: [x for x in fk.calls if x[2].get("fields") == "id,topic_tag"]
+    posts_of = lambda fk: [x for x in fk.calls if x[0] == "POST"]
+    creates_of = lambda fk: [x[2] for x in posts_of(fk) if x[1].endswith("/threads")]
+    n = iter(range(100))
+    pack = lambda **kw: set_threads(fake_carousel_pack(tmp / f"tag{next(n)}", 3), **kw)
+
+    for ok in ("LLM", "Context Engineering", "人工智慧", "字" * 50):
+        check(f"標籤格式正確（必須通過，測誤殺）：{ok[:20]}", TA.topic_tag_problems(ok) == [])
+    for bad, want in (("", "是空的"), ("  ", "是空的"), ("字" * 51, "超過 50"), ("Node.js", "不允許的字元"), ("R&D", "不允許的字元"), ("#LLM", "不要寫 #"),
+                      ("LLM,RAG", "多個標籤"), ("LLM、RAG", "多個標籤"), (["LLM"], "一個字串"), (" LLM", "空白"), ("a\nb", "換行")):
+        check(f"抓得到：壞標籤 {str(bad)[:12]!r}", any(want in p for p in TA.topic_tag_problems(bad)), TA.topic_tag_problems(bad))
+    check("正文的 # 會變成標籤：抓得到 #engineering；網址的 #、純數字 #1 不算",
+          TA.inline_tags("公司 #engineering 頻道") == ["engineering"] and TA.inline_tags("看 https://a.com/x#part 第 #1 名 C# 語言") == [])
+
+    # 沒有標籤：和以前一模一樣
+    fk = Fake()
+    r = TP.publish_thread(pack(), True, env, client(fk), H(), fetch=opener_ok)
+    check("沒寫 topic_tag：請求沒有這個參數、不回讀、紀錄沒有標籤欄位（向後相容）",
+          r["ok"] and all("topic_tag" not in c for c in creates_of(fk)) and not gets(fk) and not any(k.startswith("topic_tag") for k in logs[-1]) and r["warnings"] == [], r)
+    pk = pack()
+    plan = TP.plan_thread(pk, H())
+    plan_old = {k: v for k, v in plan.items() if k not in ("topic_tag", "warnings")}
+    check("沒有標籤時指紋和舊版相同（發到一半的能續發）；有標籤時不同",
+          TP.fingerprint(plan, "v1.0", "U1") == TP.fingerprint(plan_old, "v1.0", "U1") != TP.fingerprint(plan | {"topic_tag": "LLM"}, "v1.0", "U1"))
+
+    # dry-run 預覽
+    fk = Fake()
+    r = TP.publish_thread(pack(topic_tag="LLM"), False, env, client(fk), H(), fetch=opener_ok)
+    s = TP.PC.compact(r)
+    check("dry-run：預覽標籤（完整版與 --summary），只在根貼文，沒有 POST",
+          r["ok"] and r["topic_tag"] == s["topic_tag"] == "LLM" and [q["params"].get("topic_tag") for q in r["requests"]] == ["LLM", None]
+          and s["requests"][0]["topic_tag"] == "LLM" and not posts_of(fk), r.get("problems"))
+    for bad in ("R&D", ["LLM", "RAG"]):
+        fk = Fake()
+        r = TP.publish_thread(pack(topic_tag=bad), True, env, client(fk), H(), fetch=opener_ok)
+        check(f"抓得到：壞標籤 {bad!r} → --confirm 也不發", not r["ok"] and not posts_of(fk) and any("topic_tag" in p for p in r["problems"]), r["problems"])
+    fk = Fake()
+    r = TP.publish_thread(pack(topic_tag="LLM", text="公司 #engineering 頻道"), True, env, client(fk), H(), fetch=opener_ok)
+    check("抓得到：正文的 # 和 topic_tag 衝突 → 不發", not r["ok"] and not posts_of(fk) and any("衝突" in p for p in r["problems"]), r["problems"])
+    r = TP.publish_thread(pack(text="公司 #engineering 頻道"), False, env, client(Fake()), H(), fetch=opener_ok)
+    check("沒有 topic_tag 但正文有 # → 警告會自動變成標籤", r["ok"] and any("#engineering" in w for w in r["warnings"]), r["warnings"])
+
+    # 發布＋回讀
+    fk = Fake(tags=["llm"])
+    r = TP.publish_thread(pack(topic_tag="LLM"), True, env, client(fk), H(), fetch=opener_ok)
+    check("--confirm：標籤只在輪播本體（子項與回覆都沒有）", r["ok"] and [c.get("topic_tag") for c in creates_of(fk)] == [None] * 3 + ["LLM", None], creates_of(fk))
+    check("回讀到標籤（大小寫不同也算）→ kept、沒有警告、寫進紀錄",
+          r["topic_tag_check"]["status"] == "kept" and r["warnings"] == [] and (logs[-1]["topic_tag_requested"], logs[-1]["topic_tag"], logs[-1]["topic_tag_status"]) == ("LLM", "llm", "kept"), r)
+    fk, sl = Fake(tags=[None, "LLM"]), []
+    r = TP.publish_thread(pack(topic_tag="LLM"), True, env, client(fk, sl), H(), fetch=opener_ok)
+    check("第一次還沒讀到、第二次讀到 → kept（等 5 秒再讀）", r["topic_tag_check"]["status"] == "kept" and len(gets(fk)) == 2 and sl.count(5) == 1, r["topic_tag_check"])
+    for tags, status in (([None], "dropped"), (["別的"], "changed"), (["ERR"], "unknown")):
+        fk = Fake(tags=tags)
+        r = TP.publish_thread(pack(topic_tag="LLM"), True, env, client(fk), H(), fetch=opener_ok)
+        check(f"抓得到：回讀結果 {status} → 警告＋寫進紀錄；貼文算發布成功、不重發、不刪除、不含 token",
+              r["ok"] and r["topic_tag_check"]["status"] == logs[-1]["topic_tag_status"] == status and any("不要重發" in w for w in r["warnings"])
+              and len(r["post_ids"]) == 2 and not [x for x in fk.calls if x[0] == "DELETE"] and TOKEN not in json.dumps([r, logs[-1]], ensure_ascii=False), r)
+
+    # 對照實驗 E1 的分組
+    orig = TP.PC.topic_tag_experiment
+    dry = lambda **kw: TP.publish_thread(pack(**kw), False, env, client(Fake()), H(), fetch=opener_ok)["warnings"]
+    TP.PC.topic_tag_experiment = lambda path=None: {"fake-carousel": "有"}
+    check("抓得到：E1「有標籤」組卻沒寫標籤 → 警告", any("有標籤" in w for w in dry()) and dry(topic_tag="LLM") == [])
+    TP.PC.topic_tag_experiment = lambda path=None: {"fake-carousel": "無"}
+    check("抓得到：E1「無標籤」組卻寫了標籤、或正文有 # → 警告", any("無標籤" in w for w in dry(topic_tag="LLM")) and any("污染" in w for w in dry(text="去 #AI 頻道")) and dry() == [])
+    TP.PC.topic_tag_experiment = orig
+    reg = orig()
+    check("growth/experiments.md 的 E1 登記表：12 則、有／無各 6、依序交替", len(reg) == 12 and [g for g in reg.values()] in (["有", "無"] * 6, ["無", "有"] * 6), reg)
+    import re
+    sec = (ROOT / "growth/experiments.md").read_text(encoding="utf-8").split("## 對照實驗 E1", 1)[1].split("\n## ", 1)[0]
+    cells = [[c.strip().strip("`") for c in l.strip("|").split("|")] for l in sec.splitlines() if re.match(r"\| \d+ \|", l)]
+    check("登記表的建議標籤格式都正確；「無」組沒有建議標籤", all((TA.topic_tag_problems(c[4]) == []) if c[3] == "有" else c[4] == "—" for c in cells) and len(cells) == 12, cells)
+
+    # 客戶端
+    fk = Fake()
+    c = client(fk)
+    for name, kw in (("壞標籤", {"topic_tag": "a.b"}), ("輪播子項帶標籤", {"topic_tag": "LLM", "carousel_item": True})):
+        try:
+            c.create_post("IMAGE", image_url="u", **kw); caught = False
+        except ig_api.IGError:
+            caught = True
+        check(f"抓得到：create_post {name} → 送出前就擋", caught and not fk.calls)
 
 
 def main():
@@ -248,6 +352,8 @@ def main():
         fk = Fake()
         r = TP.publish_thread(pk, True, env, client(fk, []), H(), fetch=opener_ok)
         check("沒有 last：--confirm 只發一則（3 個子項 → 輪播本體 → 發佈），沒有回覆", r["ok"] and kinds(fk) == ["create"] * 4 + ["publish"] and r["post_ids"] == ["P1"], (kinds(fk), r.get("error")))
+
+        topic_tag_cases(tmp, env, logs)
 
         # 客戶端
         c = client(Fake(statuses=["IN_PROGRESS", "FINISHED"]), [])

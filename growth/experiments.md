@@ -43,6 +43,33 @@
 | `activesaddler-llm-arm-scoring` | （未發布，排程 2027-01-09） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 2 則（併入 failure-pattern-arms 卡）：反直覺斷言「Agent 重跑過關，不代表弱點修好了」；無前情提要，第 2 張追蹤弱點前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問怎麼判斷 bug 真的修好 |
 | `activesaddler-explore-pull-draw` | （未發布，排程 2027-01-10） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 3 則：讀者疑問「該回頭修舊 bug，還是去找新 bug？」；無前情提要，第 2 張維護評測集的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問評測集多久全量重跑 |
 
+## 對照實驗 E1：Threads topic_tag
+
+2026-12-27 登記，action 是 `plan.md` 的 A10。**問題**：Threads 貼文加 1 個精準的 `topic_tag`，瀏覽會不會變多？
+
+- **做法**：照排程順序的 12 則，有／無標籤交替，各 6 則。發布前就分好組，不因為貼文好壞換組；排程日期變了照原組別發。只差標籤，正文、圖與其他 action 照原計畫。
+- **執行**：「有」組發布前在 spec 寫 `threads.topic_tag`（建議標籤可換成更準的，換了就改這張表），重跑 `check_a.py` 與 `build_package.py`；「無」組不寫，正文也不能有 `#字詞`（平台會自動當成標籤，2026-12-21 的 `always-on-discernment-start-quiet` 就這樣被標成 engineering）。spec 和組別對不上，`threads_publish.py` 的 dry-run 會警告。
+- **判讀**：每則滿 7 天後，比兩組**第 7 天（±1 天）Threads views 的中位數**。有標籤組 ≥ 1.5 倍 → **保留**（A10 改 `kept`，寫進 `threads-and-caption.md`）；不到 1.5 倍 → **不保留**（A10 改 `dropped`）。這個門檻只用在 E1，取代 `README.md` 規則 4 的一般門檻。
+- **不計入**：標籤被平台丟掉、對照組卻有標籤、讀不到標籤、沒有第 7 天快照。任一組剩不到 4 則就寫「樣本不足」，不硬判。
+- **時間**：最後一則預定 2027-01-08，最早 2027-01-15 判讀。之後沒有新貼文時，仍要在每則滿 7 天那天跑 `insights.py pull`，不然沒有第 7 天的數字。
+- **看結果**：`insights.py align` 最後一段自動算兩組中位數、倍數與結論。
+- **限制**：每組只有 6 則，一則爆紅就會影響結果。系列第 1 則在「有」組 1 則、「無」組 3 則，另外主題與發文日期也沒有控制。
+
+| # | 觀念 | 預定發布日 | 組別 | 建議標籤 |
+|---|---|---|---|---|
+| 1 | `clm-context-as-editable-file` | 2026-12-28 | 有 | Context Engineering |
+| 2 | `context-edit-cost-by-position` | 2026-12-29 | 無 | — |
+| 3 | `clm-results-tight-budget-not-across-the-board` | 2026-12-30 | 有 | Context Engineering |
+| 4 | `harness-tax-success-model-cost-harness` | 2026-12-31 | 無 | — |
+| 5 | `harness-component-ablations` | 2027-01-01 | 有 | AI Agent |
+| 6 | `compaction-threshold-escape-valve` | 2027-01-02 | 無 | — |
+| 7 | `harness-system-failure-modes` | 2027-01-03 | 有 | AI Coding |
+| 8 | `toolset-vs-bash-capability-crossover` | 2027-01-04 | 無 | — |
+| 9 | `context-mgmt-survival-staged-elision` | 2027-01-05 | 有 | Context Engineering |
+| 10 | `planning-scaffold-vs-brake` | 2027-01-06 | 無 | — |
+| 11 | `harness-design-conditional-system` | 2027-01-07 | 有 | AI Agent |
+| 12 | `activesaddler-curriculum-overview-results` | 2027-01-08 | 無 | — |
+
 ## 判讀紀錄
 
 每次發布後的判讀寫在這裡（新的在上面）：日期、用哪個快照、哪個 action 有幾則、結果或方向、狀態有沒有改。

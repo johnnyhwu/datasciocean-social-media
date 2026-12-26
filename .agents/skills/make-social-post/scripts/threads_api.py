@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 
 import ig_api
@@ -19,6 +20,37 @@ POLL_INTERVAL_S = 10
 POLL_MAX_ATTEMPTS = 12
 TEXT_MAX = 500
 CAROUSEL_MIN, CAROUSEL_MAX = 2, 20     # 官方：Threads 輪播 2～20 個子項
+TOPIC_TAG_MAX = 50                     # 官方：topic_tag 1～50 字元，不可含「.」「&」；每則貼文只有 1 個
+_URL = re.compile(r"https?://\S+")
+_INLINE_TAG = re.compile(r"(?<![\w#])#([^\s.&@!?,;:#]+)")
+
+
+def topic_tag_problems(tag) -> list[str]:
+    """topic_tag 的格式問題（空 = 通過）。None 代表沒有要放標籤。「.」「&」與長度是官方限制；其餘是我們的規則（只放 1 個、不寫 #）。"""
+    if tag is None:
+        return []
+    if not isinstance(tag, str):
+        return [f"topic_tag 要是一個字串（每則最多 1 個標籤），目前是 {type(tag).__name__}"]
+    if not tag.strip():
+        return ["topic_tag 是空的：不放標籤就不要寫這個欄位"]
+    out = []
+    if tag != tag.strip() or re.search(r"[\t\r\n]", tag):
+        out.append(f"topic_tag {tag!r} 前後有空白或含換行")
+    if len(tag) > TOPIC_TAG_MAX:
+        out.append(f"topic_tag {len(tag)} 字，超過 {TOPIC_TAG_MAX}")
+    bad = [c for c in ".&" if c in tag]
+    if bad:
+        out.append(f"topic_tag {tag!r} 含官方不允許的字元 {' '.join(bad)}")
+    if "#" in tag:
+        out.append(f"topic_tag {tag!r} 不要寫 #（欄位值就是標籤本身）")
+    if re.search(r"[,，、;；]", tag):
+        out.append(f"topic_tag {tag!r} 看起來是多個標籤：每則只能選 1 個")
+    return out
+
+
+def inline_tags(text: str) -> list[str]:
+    """正文裡會被平台自動當成標籤的 #字詞（官方：第一個有效的會變成該則的標籤；純數字不算；網址裡的 # 不算）。"""
+    return [t for t in _INLINE_TAG.findall(_URL.sub(" ", text or "")) if not t.isdigit()]
 
 
 class ThreadsClient(ig_api.IGClient):
@@ -40,7 +72,13 @@ class ThreadsClient(ig_api.IGClient):
     def create_post(self, media_type: str, text: str | None = None, image_url: str | None = None,
                     video_url: str | None = None,
                     link_attachment: str | None = None, reply_to_id: str | None = None,
-                    children: list[str] | None = None, carousel_item: bool = False) -> str:
+                    children: list[str] | None = None, carousel_item: bool = False,
+                    topic_tag: str | None = None) -> str:
+        bad = topic_tag_problems(topic_tag)
+        if topic_tag is not None and carousel_item:
+            bad.append("topic_tag 只能放在貼文本體，不能放在輪播子項")
+        if bad:                                            # 送出前就擋，不靠平台報錯（它可能默默丟棄）
+            raise IGError("；".join(bad))
         p: dict = {"media_type": media_type}
         if text:
             p["text"] = text
@@ -56,6 +94,8 @@ class ThreadsClient(ig_api.IGClient):
             p["link_attachment"] = link_attachment
         if reply_to_id:
             p["reply_to_id"] = reply_to_id
+        if topic_tag:
+            p["topic_tag"] = topic_tag
         return self._call("POST", f"{self._uid()}/threads", p)["id"]
 
     def container_status(self, container_id: str) -> str:
@@ -80,6 +120,10 @@ class ThreadsClient(ig_api.IGClient):
 
     def media_info(self, media_id: str) -> dict:
         return self._call("GET", media_id, {"fields": "permalink,timestamp"})
+
+    def media_topic_tag(self, media_id: str) -> str | None:
+        """貼文實際帶的標籤；官方：沒有標籤時回應裡不會有這個欄位。"""
+        return self._call("GET", media_id, {"fields": "id,topic_tag"}).get("topic_tag") or None
 
     def delete(self, media_id: str) -> dict:
         """DELETE /{threads-media-id}；需要 threads_delete 權限，每天 100 次。"""

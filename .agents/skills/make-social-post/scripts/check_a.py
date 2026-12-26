@@ -11,6 +11,7 @@ spec.json 欄位：
   slides[].quals       這個區塊帶出的限定條件，格式 "c3#1"（c3 的第 1 條 qualifiers）
   slides[].fig_refs    （選用）這張重製圖參考了卡上哪張圖，格式 "<article>/<src>"（例如 "sag/figure1.png"）；必須是這張 refs 的主張所附的圖
   threads.body / threads.items[] / threads.last   各有 text、refs、quals（items 另有 slide；threads.mode 是 carousel 時沒有 items）
+  threads.topic_tag    （選用）這則 Threads 貼文的 1 個標籤（字串，不寫 #；格式規則在 threads_api.topic_tag_problems）
   caption.first / caption.nav / caption.hashtags / caption.nav_refs
 """
 from __future__ import annotations
@@ -24,6 +25,7 @@ import yaml
 
 import cardlib as W
 import diagrams as D
+import threads_api as TA
 
 P = W.load_params()
 OK_STATUS = {"normal", "author_confirmed"}
@@ -243,6 +245,9 @@ def main(spec_path: str) -> int:
         err.append(f"Threads 正文 {len(th['body']['text'])} 字，超過 {P['thread_body_max_chars']}")
     if re.search(r"https?://|datasciocean\.com", th["body"]["text"]) or any(re.search(r"https?://|datasciocean\.com", it["text"]) for it in th.get("items", [])):
         err.append("Threads：連結只能放在最後一則")
+    err += [f"Threads：{x}" for x in TA.topic_tag_problems(th.get("topic_tag"))]
+    if th.get("topic_tag") is not None and TA.inline_tags(th["body"]["text"]):
+        err.append(f"Threads：正文有 #{TA.inline_tags(th['body']['text'])[0]}，平台會自動當成標籤，和 topic_tag 衝突；把正文的 # 拿掉")
     carousel = th.get("mode") == "carousel"
     if carousel:     # 一則輪播貼文（全部投影片）＋最後一則回覆；不逐張寫串文
         if th.get("items"):

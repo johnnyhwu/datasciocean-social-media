@@ -50,6 +50,8 @@ publish --confirm →
 | 輪播 | 2～20 個子項；子項不放文字、不單獨發佈 |
 | 文字 | 500 字元；emoji 以 UTF-8 位元組計；每則最多 5 個不同連結；文字中的第一個網址會成為連結預覽；`link_attachment` 只限純文字貼文 |
 | 圖片 | JPEG 與 PNG、8 MB 以內、寬 320～1440、比例最多 10:1、sRGB。我們的 IG JPEG 直接可用 |
+| 標籤 | `topic_tag`（建 container 時的參數）：1～50 字元，不可含 `.` `&`；每則 1 個。沒用這個參數時，正文第一個有效的 `#字詞` 會自動變成標籤（純數字不算）。用 `GET /{id}?fields=topic_tag` 讀回，沒有標籤就沒有這個欄位 |
+| 成效 | 單則：views、likes、replies（根貼文含所有層級的回覆，也含自己的）、reposts、quotes、shares，**沒有 clicks**。帳號：另有每日 views、`clicks`（依連結）、`follower_demographics`（一次一種 breakdown，要滿 100 個追蹤者） |
 | 等待 | 官方：建好 container 後平均約等 30 秒再發佈 |
 | 發文上限 | 250 則／24 小時（輪播算 1 則） |
 | 回覆 | `reply_to_id`；官方寫需為根貼文擁有者，或有 `threads_keyword_search`／`threads_manage_mentions` |
@@ -59,7 +61,8 @@ publish --confirm →
 ## 還沒驗證（要實測）
 
 1. container 的 `status` 值官方沒列全：程式把 `FINISHED`／`PUBLISHED` 視為完成，`ERROR`／`EXPIRED` 視為失敗，其餘繼續等。
-2. 圖片的替代文字：官方參數表沒有 `alt_text`，所以 Threads 附圖沒有替代文字。
+2. `topic_tag` 參數還沒有用真實貼文發過；官方也沒寫格式錯誤或回覆帶標籤會怎樣，所以發布後一定回讀。
+3. 圖片的替代文字：官方參數表沒有 `alt_text`，所以 Threads 附圖沒有替代文字。
 
 ## 已實測驗證（2026-10-07，帳號 @datasciocean）
 
@@ -67,3 +70,5 @@ publish --confirm →
 2. `graph.threads.net` + `v1.0` 可用；額度端點 `threads_publishing_limit` 可用：貼文 250、**回覆 1000**／24 小時。
 3. Dashboard 產生的 token 是 60 天長效。
 4. `DELETE` 需要 `threads_delete`：沒有時回 `HTTP 403｜code 10｜Application does not have permission for this action`，程式會回報並提示，不會假裝成功。
+5. （2026-12-26，唯讀）目前的 token 有 `threads_manage_insights` 與 `threads_read_replies`：帳號 clicks、每日 views、輪廓、`/{id}/conversation`（含 `is_reply_owned_by_me`）都讀得到。每日 views 的 `end_time` 實際是那一天的**起點**（美國太平洋時間 0 點）。
+6. （2026-12-26，唯讀）`topic_tag` 讀得回來：正文寫了 `#engineering` 的 `always-on-discernment-start-quiet` 讀到 `engineering`，沒有 # 的貼文沒有這個欄位。

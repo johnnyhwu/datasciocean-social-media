@@ -100,12 +100,15 @@ caption 第一句用 `first_refs`。`refs` 只證明「有對應」，不證明�
 {
   "body":  { "text": "…", "refs": ["c3"], "quals": ["c3#1"] },
   "mode": "carousel",                                           // 輪播；不寫 items（逐張串文是 legacy，見下）
+  "topic_tag": "Context Engineering",                           // 選用：這則的 1 個標籤，見下
   "last":  { "text": "帶走一句話\n文章：datasciocean.com/…\n同系列：<planned_title>（尚未發布）",
              "refs": ["c1", "c2"], "link": "https://datasciocean.com/ai-concept/<slug>/" }
 }
 ```
 
 **輪播模式（2026-10-12 起是預設；新貼文一律用，skillopt 三則都是）**：加 `"mode": "carousel"`、**不寫 `items`**。Threads 發成**一則輪播貼文**（`body` 當正文，附**全部投影片**，順序與 IG 相同，2～20 張）＋**一則回覆**（`last`，帶連結預覽與系列；獨立貼文沒有連結時可省略）；沒有逐張串文，所以正文要自己撐起重點與限定條件。沒寫 `mode` 是舊的逐張串文（legacy，只留給已發布的三則 jev-cascade 與測試；新貼文不要用）。
+
+**`topic_tag`（選用，2026-12-27）**：這則 Threads 貼文的標籤，最多 1 個，是字串、不寫 `#`。1～50 字，不可含 `.` 與 `&`（官方限制）；程式另外擋逗號、頓號（多個標籤）與前後空白。只放在輪播本體，回覆不放。沒有要放就不寫這個欄位。寫了它，正文就不能有 `#字詞`（平台會自動當成標籤，兩者衝突）。程式 A 與發布 dry-run 都會檢查。**目前只有對照實驗 E1「有」組的貼文寫**（`growth/experiments.md`）。
 
 ## caption
 

@@ -21,3 +21,4 @@
 | A7 | **讀者審查的讀者設定改成「懂一點技術的工程師」**（至少 Threads），不再把架構細節砍掉 | 觀察 6 | 改 reader 提示詞或分平台 | 間接：A1、A2 的貼文表現 | decide（人 2026-11-22 照 Claude 建議：先不改；同時改讀者標準會和 A1 混在一起分不出效果。RAGU 前 3 則（A1）判讀完再提一次） |
 | A8 | 發文時段 | 無資料 | — | — | dropped（人 2026-11-22 照 Claude 建議：維持 `AGENTS.md`「範圍外」，不試） |
 | A9 | **零前情提要＋白話痛點**：每則獨立可懂，封面與 Threads 首句直接講「AI／AI 助理」＋生活或工作痛點，非系列讀者也看得下去 | 人 2026-12-13 改版 always-on 時定的原則；成效還沒有證據 | 系列檔 `recap: false`、不放回顧頁，縮寫只留圖卡小字；第 2 張清單另記 A5 | 連續 3 則滿 7 天後，IG reach／saved 與 Threads views／shares 中位數 ≥ 同年齡前幾則的 2 倍。always-on 每則同時套用 A5，兩者分不開，只能一起判 | trying（always-on 第 1 則起；12-21：2 則滿 7 天，一高一低） |
+| A10 | **Threads 每則加 1 個精準的 `topic_tag`**，讓追蹤該主題、還沒追蹤我們的人看到 | 官方 API 支援；成效還沒有證據 | spec 寫 `threads.topic_tag`（`spec-json.md`「threads」） | 對照實驗 E1（`experiments.md`）：12 則交替有／無，有標籤組第 7 天 views 中位數 ≥ 1.5 倍則保留 | trying（E1，2026-12-28 起；只照登記表套用，不要自己加在別則） |

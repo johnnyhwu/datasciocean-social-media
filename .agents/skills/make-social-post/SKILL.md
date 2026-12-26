@@ -60,13 +60,13 @@ description: 把 concept-wiki 的觀念卡做成 IG 輪播與 Threads 串文的�
 | `verify_faithful.py`、`verify_reader.py`、`verify_figure.py` | 驗證忠實者／讀者／重製圖審查者的 JSON：引用逐字出自卡或貼文、分級、陷阱題；重製圖要有原圖位置與讀到的內容 |
 | `batch_check.py` | 批次層檢查：相鄰 hook 樣態、相鄰系列色、模板 hash、標題一致、存量 |
 | `ig_publish.py`、`ig_api.py` | IG 官方 API 發佈：prepare／preflight／publish（dry-run 預設，`--confirm` 才發）、token 管理 |
-| `threads_publish.py`、`threads_api.py` | Threads 官方 API 發佈整串：publish／rollback／delete／token-info（dry-run 預設；中途失敗可續發） |
+| `threads_publish.py`、`threads_api.py` | Threads 官方 API 發佈整串：publish／rollback／delete／token-info（dry-run 預設；中途失敗可續發；選填 `topic_tag`，發布後回讀） |
 | `publish_common.py`、`hosting.py` | 兩個平台共用：`.env` 讀寫、token 效期與自動 refresh、JPEG 驗證；圖片託管介面（GitHub raw 網址） |
 | `spec_diff.py` | 審查後的改動範圍：目前 spec 與上次審查通過的版本差在哪些區塊（給忠實者的 `{ONLY_BLOCKS}`）；`--mark` 記下通過版本；也記每張 PNG 的雜湊，審查後圖變了會列「圖變了」 |
 | `series_links.py` | Threads 最後一則的「同系列」：把已發布的貼文從「（尚未發布）」補成標題＋網址（dry-run／`--write`）；發布 dry-run 會擋沒補的 |
 | `series_deps.py` | 系列規劃：列出該合併成一則的候選（輔助，不是偵測器；最後由 Claude 判斷） |
 | `state.py` | 各觀念各格式的狀態（`not_tried`／`ready`／`published`／`unsuitable`）、發布紀錄、回補清單（`state/`）；`schedule list／due／add` 維護發文排程（`batch-and-publish.md` §3） |
-| `insights.py` | 流量追蹤（唯讀）：抓每則已發布貼文（`posts`，觀念 id）與 Reels／Threads Video（`videos`，`video_id`）的指標與帳號追蹤數，寫 `growth/snapshots/`；輸出前拿掉 token |
+| `insights.py` | 流量追蹤（唯讀）：抓每則已發布貼文（`posts`，觀念 id）與 Reels／Threads Video（`videos`，`video_id`）的指標、帳號追蹤數與 Threads 帳號層級數據，寫 `growth/snapshots/`；固定印第 3／7 天對齊表與對照實驗（`align` 只印這兩段）；輸出前拿掉 token |
 | `publish_reel.py` | 外掛介面：吃 `datasciocean-video` 的 `handoff.json`，發 IG Reels（含第一則留言、`--backfill-ig-comment` 補留言）與 Threads Video（dry-run 預設，`--confirm` 才發）；給根目錄 `distribute` 用，流程見 `references/reel-publish.md` |
 | `utm.py` | 根目錄契約 6：對 `datasciocean.com` 連結冪等附加 UTM（`threads_publish.py`、`publish_reel.py` 自動呼叫） |
 | `cardlib.py` | 共用：唯讀解析觀念卡（含主張附的 `figures`：圖路徑、缺檔報錯、sha256 核對）、系列與發布包路徑、文字正規化與逐字比對 |
