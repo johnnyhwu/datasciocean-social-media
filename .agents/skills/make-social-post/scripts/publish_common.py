@@ -15,6 +15,7 @@ import hosting
 import ig_api
 
 ENV_PATH = W.ROOT / ".env"
+EXPERIMENTS = W.ROOT / "growth" / "experiments.md"
 TOKEN_LIFETIME_DAYS = 60
 WARN_DAYS = 14                 # 剩餘效期少於這個天數就警告，並在 token 存在滿 24 小時時自動 refresh
 MIN_WIDTH, MAX_WIDTH = 320, 1440
@@ -104,15 +105,33 @@ def validate_jpeg(path: Path) -> list[str]:
     return errs
 
 
+def topic_tag_experiment(path: Path | None = None) -> dict[str, str]:
+    """growth/experiments.md「對照實驗 E1」登記表 → {觀念 id: "有"|"無"}（第 2 欄觀念 id、第 4 欄組別）；沒有登記表就是空的。"""
+    path = path or EXPERIMENTS
+    out: dict[str, str] = {}
+    if not path.exists():
+        return out
+    on = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            on = line[3:].strip().startswith("對照實驗 E1")
+            continue
+        if on and line.startswith("|"):
+            cells = [c.strip().strip("`") for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 4 and re.fullmatch(r"[a-z0-9\-]+", cells[1]) and cells[3] in ("有", "無"):
+                out[cells[1]] = cells[3]
+    return out
+
+
 def compact(result: dict) -> dict:
     """--summary：把 dry-run／發佈結果縮成人要看的部分（problems、warnings、張數、caption／正文、額度、結果）。
-    url_checks 只留數量與失敗的；requests 只留步驟名稱，以及 caption／text（人要確認的文字）。"""
+    url_checks 只留數量與失敗的；requests 只留步驟名稱，以及 caption／text／topic_tag（人要確認的內容）。"""
     out = {k: v for k, v in result.items() if k not in ("url_checks", "requests")}
     if "url_checks" in result:
         bad = [c for c in result["url_checks"] if not c.get("ok")]
         out["url_checks"] = {"total": len(result["url_checks"]), "failed": bad}
     if "requests" in result:
-        out["requests"] = [{"step": r.get("step"), **{k: r["params"][k] for k in ("caption", "text") if k in (r.get("params") or {})}}
+        out["requests"] = [{"step": r.get("step"), **{k: r["params"][k] for k in ("caption", "text", "topic_tag") if k in (r.get("params") or {})}}
                            for r in result["requests"] if any(k in (r.get("params") or {}) for k in ("caption", "text")) or not r.get("params")]
         out["request_count"] = len(result["requests"])
     return out

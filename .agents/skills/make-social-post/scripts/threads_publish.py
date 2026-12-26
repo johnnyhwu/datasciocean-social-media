@@ -8,7 +8,9 @@
 每一則發完就把 id 寫進 _build/threads-progress.json；中途失敗，修好後再執行同一個指令會從下一則繼續，
 不會重複發。
 輪播做法（threads.mode: carousel，2026-10-12）：根貼文是一則輪播（正文＋全部投影片，與 IG 同順序，最多 20 張），
-最後一則文字回覆它（帶連結預覽、系列其他則）；只有 2 則，沒有逐張串文。想整串撤掉：rollback --confirm（用 DELETE /{id}，需要 threads_delete 權限）。
+最後一則文字回覆它（帶連結預覽、系列其他則）；只有 2 則，沒有逐張串文。
+標籤（選填，spec 的 threads.topic_tag）：每則最多 1 個，只放在根貼文；dry-run 會預覽與檢查格式，發布後回讀確認平台有沒有丟掉。
+想整串撤掉：rollback --confirm（用 DELETE /{id}，需要 threads_delete 權限）。
 
 用法（repo 根目錄）：
   uv run python .agents/skills/make-social-post/scripts/threads_publish.py whoami [--no-write]
@@ -85,6 +87,42 @@ def plan_thread(pack: Path, host: hosting.Host) -> dict:
     return _finish_plan(d, posts, problems)
 
 
+def topic_tag_warnings(concept: str, tag: str | None, inline: list[str]) -> list[str]:
+    """標籤和 growth/experiments.md「對照實驗 E1」的分組對不上，或正文的 # 會變成標籤：發布前要停下來處理。"""
+    group = PC.topic_tag_experiment().get(concept)
+    if group == "有" and tag is None:
+        return ["對照實驗 E1：這則分在「有標籤」組，但 spec 沒有 threads.topic_tag（建議標籤見 growth/experiments.md）"]
+    if group == "無" and tag is not None:
+        return [f"對照實驗 E1：這則分在「無標籤」組，但 spec 有 topic_tag {tag!r}"]
+    if inline and tag is None:
+        return [f"正文有 #{inline[0]}，平台會自動把它當成這則的標籤" + ("（對照實驗 E1 的「無標籤」組會被污染）" if group else "")]
+    return []
+
+
+def verify_topic_tag(client: TA.ThreadsClient, media_id: str, want: str, attempts: int = 3, interval: int = 5) -> dict:
+    """發布後回讀標籤。貼文已經發出去了，所以這裡絕不丟例外，也不影響發布結果。
+    status：kept（有，大小寫不計）／changed（變成別的）／dropped（平台丟掉了）／unknown（讀不到，不能當成有或沒有）。"""
+    got, err = None, None
+    for i in range(attempts):
+        if i:
+            client.sleep(interval)
+        try:
+            got, err = client.media_topic_tag(media_id), None
+        except Exception as e:       # noqa: BLE001
+            err = ig_api.scrub(str(e), client.token)
+        if got:
+            break
+    if got:
+        status = "kept" if got.strip().casefold() == want.strip().casefold() else "changed"
+    else:
+        status = "unknown" if err else "dropped"
+    return {"requested": want, "actual": got, "status": status, **({"error": err} if status == "unknown" else {})}
+
+
+TAG_NOTES = {"changed": "平台把標籤改成別的", "dropped": "平台沒有保留標籤（默默丟棄）",
+             "unknown": "回讀失敗，不知道標籤有沒有生效；insights.py pull 會再讀一次"}
+
+
 def _finish_plan(d: dict, posts: list[dict], problems: list[str]) -> dict:
     import utm as UTM
     campaign = f"{d.get('series') or 'standalone'}-{d['concept']}"
@@ -93,6 +131,13 @@ def _finish_plan(d: dict, posts: list[dict], problems: list[str]) -> dict:
         p["text"] = UTM.tag_text_urls(p["text"], source="threads", medium=medium, campaign=campaign)
         if p.get("link_attachment"):
             p["link_attachment"] = UTM.append_utm(p["link_attachment"], source="threads", medium=medium, campaign=campaign)
+    tag = d["threads"].get("topic_tag")
+    problems += TA.topic_tag_problems(tag)
+    inline = TA.inline_tags(posts[0]["text"])
+    if tag is not None:
+        posts[0]["topic_tag"] = tag
+        if inline:
+            problems.append(f"正文有 #{inline[0]}，平台會自動當成標籤，和 topic_tag 衝突：把正文的 # 拿掉")
     for i, p in enumerate(posts, 1):
         n = threads_len(p["text"])
         if n > TA.TEXT_MAX:
@@ -105,7 +150,8 @@ def _finish_plan(d: dict, posts: list[dict], problems: list[str]) -> dict:
         stale = []
     for t in stale:
         problems.append(f"最後一則還寫「{t}（尚未發布）」，但它已經發布：先跑 series_links.py <spec.json> --write 補上網址，再重跑 check_a.py 與 build_package.py")
-    return {"concept": d["concept"], "series": d.get("series"), "hook_style": d["hook"]["style"], "posts": posts, "problems": problems}
+    return {"concept": d["concept"], "series": d.get("series"), "hook_style": d["hook"]["style"], "posts": posts, "problems": problems,
+            "topic_tag": tag, "warnings": topic_tag_warnings(d["concept"], tag, inline)}
 
 
 def fingerprint(plan: dict, version: str, user_id: str | None) -> str:
@@ -117,6 +163,8 @@ def fingerprint(plan: dict, version: str, user_id: str | None) -> str:
     h.update(json.dumps([[p["kind"], p["media_type"], p["text"], p.get("image_url"), p.get("link_attachment"),
                           [c["image_url"] for c in p.get("children", [])]] for p in plan["posts"]],
                         ensure_ascii=False).encode())
+    if plan.get("topic_tag") is not None:      # 沒有標籤時指紋和以前相同，發到一半的舊進度檔照樣能續發
+        h.update(json.dumps(["topic_tag", plan["topic_tag"]], ensure_ascii=False).encode())
     h.update(json.dumps([version, user_id]).encode())
     return h.hexdigest()[:16]
 
@@ -140,6 +188,8 @@ def describe(plan: dict, version: str) -> list[dict]:
             params["children"] = [f"<子項 container：第 {c['slide']} 張 {c['image_url']}>" for c in p["children"]]
         if p.get("link_attachment"):
             params["link_attachment"] = p["link_attachment"]
+        if p.get("topic_tag") is not None:
+            params["topic_tag"] = p["topic_tag"]
         if i > 1:
             params["reply_to_id"] = "<前一則的 id>"
         out.append({"step": f"第 {i} 則（{p['kind']}）", "chars": threads_len(p["text"]),
@@ -180,7 +230,7 @@ def publish_thread(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClien
         else:
             resume_from = len(prog["published"])
     result = {"ok": False, "mode": "publish" if confirm else "dry-run", "concept": plan["concept"], "post_count": len(plan["posts"]),
-              "problems": problems, "requests": describe(plan, version), "url_checks": url_checks,
+              "problems": problems, "warnings": list(plan["warnings"]), "topic_tag": plan["topic_tag"], "requests": describe(plan, version), "url_checks": url_checks,
               "resume_from": resume_from, "already_published_ids": (prog or {}).get("published", [])}
     if client:
         try:
@@ -210,7 +260,7 @@ def publish_thread(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClien
                     client.wait_ready(k, initial_wait=0, interval=3)
                     kids.append(k)
             cid = client.create_post(p["media_type"], text=p["text"], image_url=p.get("image_url"),
-                                     link_attachment=p.get("link_attachment"), reply_to_id=prev, children=kids)
+                                     link_attachment=p.get("link_attachment"), reply_to_id=prev, children=kids, topic_tag=p.get("topic_tag"))
             client.wait_ready(cid)
             prog["published"].append(client.publish(cid))
             save_progress(pack, prog)
@@ -225,8 +275,15 @@ def publish_thread(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClien
     if record:
         with contextlib.redirect_stdout(sys.stderr):      # record 會印訊息；stdout 只留 JSON
             ST.record(plan["concept"], "threads_thread", info.get("permalink", ""), when, plan["series"], plan["hook_style"], [])
-    log_publish({"time": when, "concept": plan["concept"], "format": "threads_thread", "root_id": root_id,
-                 "permalink": info.get("permalink"), "post_ids": prog["published"]})
+    entry = {"time": when, "concept": plan["concept"], "format": "threads_thread", "root_id": root_id,
+             "permalink": info.get("permalink"), "post_ids": prog["published"]}
+    if plan["topic_tag"] is not None:
+        chk = verify_topic_tag(client, root_id, plan["topic_tag"])
+        result["topic_tag_check"] = chk
+        entry.update(topic_tag_requested=chk["requested"], topic_tag=chk["actual"], topic_tag_status=chk["status"])
+        if chk["status"] != "kept":
+            result["warnings"].append(f"topic_tag {chk['requested']!r}：{TAG_NOTES[chk['status']]}（實際：{chk['actual']!r}）。貼文已發布，不要重發")
+    log_publish(entry)
     (pack / "_build" / PROGRESS_NAME).unlink(missing_ok=True)
     result.update(ok=True, root_id=root_id, permalink=info.get("permalink"), published_at=when, post_ids=prog["published"])
     return result
@@ -459,7 +516,8 @@ def main(argv: list[str]) -> int:
         PC.set_env("THREADS_TOKEN_REFRESHED_AT", dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
         return emit({"ok": True, "expires_in_s": body.get("expires_in"), "note": "長效 token 已寫入 .env（不會顯示）"})
     if a.cmd == "publish":
-        res = publish_thread(Path(a.pack).resolve(), a.confirm, env, client, host, record=not a.no_record) | {"warnings": warns}
+        res = publish_thread(Path(a.pack).resolve(), a.confirm, env, client, host, record=not a.no_record)
+        res["warnings"] = res["warnings"] + warns
         if a.confirm and res.get("ok") and not a.no_record:
             note = PC.refresh_index(Path(a.pack).resolve())
             if note:

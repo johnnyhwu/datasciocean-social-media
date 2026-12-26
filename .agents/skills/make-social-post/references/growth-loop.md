@@ -13,12 +13,12 @@
 
 `uv run python .agents/skills/make-social-post/scripts/insights.py pull`
 
-寫出 `growth/snapshots/<今天>.json` 並印表（`posts`：每則輪播／串文的 IG 與 Threads 指標、發布天數、套用的 action；`videos`：`publish_reel.py` 發的 IG Reels＋Threads Video，以 `video_id` 為 key，根目錄契約 5；帳號追蹤數）。同一天發兩次就覆寫當天的快照。抓不到（token 過期、網路）就說一聲、跳過，不擋發布。
+寫出 `growth/snapshots/<今天>.json` 並印表（`posts`：每則輪播／串文的 IG 與 Threads 指標、發布天數、套用的 action；`videos`：`publish_reel.py` 發的 IG Reels＋Threads Video，以 `video_id` 為 key，根目錄契約 5；帳號追蹤數，與 Threads 每日 views、連結點擊、受眾輪廓）。接著固定印**第 3／7 天對齊表**（IG 分享率、收藏率＝÷ 觸及；Threads 回覆數已扣自回）與進行中的對照實驗 E1；只想看這兩段用 `insights.py align`（`--all` 全部貼文、`--json`）。對齊表只收發布後第 3、7 天 ±1 天內的快照，那幾天沒跑 `pull` 就會是「—」，補不回來。連結點擊只有帳號層級，API 沒有單則的。同一天發兩次就覆寫當天的快照。抓不到（token 過期、網路）就說一聲、跳過，不擋發布。
 
 ## 2. 想（同一次，接著做；約 10 分鐘）
 
 1. 和上一份快照比：追蹤數變化（IG、Threads）、這期間發了哪幾則。
-2. 每個 `trying` 的 action：套用了幾則？表現和基準（`plan.md` 上方，對齊貼文年齡）比起來如何？照 `growth/README.md` 規則 4 判斷，未滿 3 則只寫方向。
+2. 每個 `trying` 的 action：套用了幾則？表現和基準（`plan.md` 上方，對齊貼文年齡）比起來如何？照 `growth/README.md` 規則 4 判斷，未滿 3 則只寫方向。對照實驗照 `experiments.md` 登記的門檻，直接用 `align` 印的結論。
 3. 有沒有新的現象（某則特別高或特別低）？寫成假設，不要直接當結論。
 4. 寫進 `growth/experiments.md` 的「判讀紀錄」一行；有新假設就加進 `plan.md` 成新的 action（`todo`）；判定有效的改 `kept` 並把做法寫進對應的 reference（例如 `ig-carousel.md`、`hooks.md`），無效的改 `dropped` 寫原因。
 5. 發現值得寫成一份報告的大變化（例如追蹤數一週多 10%、或某個 action 判定），寫 `growth/reports/<日期>-<主題>.md`。平常只寫判讀紀錄一行就好。
@@ -26,7 +26,7 @@
 
 ## 3. 改（開始做新的一則時，在寫 spec 之前）
 
-1. 讀 `growth/plan.md`，挑 1～2 個 action：`trying` 但還不滿 3 則的優先（才判讀得了），其次證據最強、成本最低的 `todo`。`decide` 的不挑（要人決定）。
+1. 讀 `growth/plan.md`，挑 1～2 個 action：`trying` 但還不滿 3 則的優先（才判讀得了），其次證據最強、成本最低的 `todo`。`decide` 的不挑（要人決定）。A10（topic_tag）只照 `experiments.md` 的 E1 登記表做，不自己挑。
 2. 不能為了 action 違反 `AGENTS.md` 規則：事實主張與數字須忠於卡（Fact Anchor），hook 仍不欺騙，改了的文字照常審查。
 3. 把挑的 action 寫進這則的 `_build/progress.md`（為什麼挑、怎麼做）。
 

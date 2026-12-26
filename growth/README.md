@@ -13,9 +13,9 @@
 | 路徑 | 是什麼 |
 |---|---|
 | `plan.md` | 活的行動清單：每個 action 的假設、證據、狀態、怎麼判斷有效 |
-| `experiments.md` | 每則貼文套用了哪些 action（一行一則）＋每次判讀的結果 |
+| `experiments.md` | 每則貼文套用了哪些 action（一行一則）、對照實驗的分組與門檻、每次判讀的結果 |
 | `reports/YYYY-MM-DD-<主題>.md` | 有日期、不改的分析快照；要更新就寫新的一份 |
-| `snapshots/YYYY-MM-DD.json` | `insights.py pull` 抓的原始數字（`posts` 每則貼文、`videos` 每支 Reels／Threads Video 的指標，帳號追蹤數），不含任何 token |
+| `snapshots/YYYY-MM-DD.json` | `insights.py pull` 抓的原始數字（`posts` 每則貼文、`videos` 每支 Reels／Threads Video 的指標，`account` 帳號追蹤數與 Threads 每日 views、連結點擊、受眾輪廓；欄位說明在 `insights.py` 開頭），不含任何 token |
 
 ## 規則
 
@@ -23,6 +23,6 @@
 2. `plan.md` 的 action 改狀態時，就地更新，並在 `experiments.md` 記一行。
 3. 結論要寫出資料來源與時間（哪個快照、貼文發布幾天）；推論標「推論」。
 4. 樣本很小（每天一則）：**單則貼文的高低不下結論**；一個 action 至少套用 3 則、而且差距明顯（例：中位數差 2 倍）才判有效或無效，否則寫「方向」。
-5. 比較要對齊貼文年齡（發布後天數）；Threads 的 views 官方標為「開發中」指標。
+5. 比較要對齊貼文年齡：用 `insights.py align` 的第 3／7 天對齊表；回覆數看扣掉自回的（`replies_external`），加 `*` 的舊數字含自己的回覆，不要混著比；Threads 的 views 官方標為「開發中」指標。
 6. 憑證不進這裡：`insights.py` 輸出前會拿掉 token（API 的 paging 網址夾帶 token，2026-11-21 外洩過一次）。
 7. 只做「讀數據 → 改內容」：不買廣告、不互讚、不改帳號設定。發文時段、帳號簡介目前不在本專案範圍（`AGENTS.md`），要試得先問人。

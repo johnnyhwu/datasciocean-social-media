@@ -277,19 +277,20 @@ def ig_md(d: dict, title: str, series_name: str | None, alts: dict) -> str:
 
 def threads_md(d: dict, title: str) -> str:
     th = d["threads"]
+    tag = [f"- 標籤（topic_tag）：**{th['topic_tag']}**"] if th.get("topic_tag") else []
     if th.get("mode") == "carousel":
         n = len(d["slides"])
         how = ("，再用一則回覆放連結與系列（連結只放那則回覆）" if th.get("last") else "；沒有連結要放，**不發回覆**，只發這一則")
         L = [f"# Threads：{title}", "",
              f"- 發文方式：**一則輪播貼文**（正文＋全部 {n} 張圖，順序與 IG 相同）{how}",
-             "- 圖檔在 `../ig/`（與 IG 輪播共用同一套）", "", "## 貼文正文（附下方全部圖片）", ""] + fence(th["body"]["text"]) + [""]
+             "- 圖檔在 `../ig/`（與 IG 輪播共用同一套）", *tag, "", "## 貼文正文（附下方全部圖片）", ""] + fence(th["body"]["text"]) + [""]
         L += ["## 附圖（依序）", ""] + [f"![第 {i} 頁](../ig/{i:02d}.png)" for i in range(1, n + 1)] + [""]
         if th.get("last"):
             L += ["## 回覆：連結與系列", ""] + fence(th["last"]["text"]) + [""]
         return "\n".join(L)
     L = [f"# Threads 串文：{title}", "",
          "- 發文方式：正文用「新增到串文」**一次發出**，每則串文附下方標註的圖；**連結只放最後一則**（置頂）",
-         "- 圖檔在 `../ig/`（與 IG 輪播共用同一套）", "", "## 正文", ""] + fence(th["body"]["text"]) + [""]
+         "- 圖檔在 `../ig/`（與 IG 輪播共用同一套）", *tag, "", "## 正文", ""] + fence(th["body"]["text"]) + [""]
     for j, it in enumerate(th["items"], 1):
         L += [f"## 串文 {j}（附圖：第 {it['slide']} 頁）", "", f"![第 {it['slide']} 頁](../ig/{it['slide']:02d}.png)", ""] + fence(it["text"]) + [""]
     L += ["## 最後一則（置頂）", ""] + fence(th["last"]["text"]) + [""]
