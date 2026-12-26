@@ -20,7 +20,7 @@ members:
     summary: 同一個開關換個模型就翻轉；換模型前要重測，評估不能只看最後的成功率
 hashtag: AgentHarness
 recap: false   # 沿用 A9（人 2026-12-13 always-on 定的原則）：每則零前情提要，第 2 張直接給可收藏清單
-status: ready   # 2026-12-23 審查全過、已排程 2027-01-02～2027-01-05；待人 review 後加 members_locked
+status: ready   # 2026-12-23 審查全過、已排程（日期看 `state.py schedule list`）；待人 review 後加 members_locked
 ---
 
 # Coding Agent 外殼怎麼設計

@@ -1,6 +1,6 @@
 # Reels／Threads Video 外掛發布（`publish_reel.py`）
 
-**誰會用**：根目錄主控代理的 `distribute` skill，把 `datasciocean-video` 做好的 Short 發到 IG Reels 與 Threads Video。本 repo 只提供這個介面與憑證，不製作影片、不維護交接契約。
+**誰會用**：根目錄主控代理的 `distribute` skill，把 `datasciocean-video` 做好的 Short 發到 IG Reels 與 Threads Video。本 repo 只提供這個介面與憑證，不製作影片、不維護交接契約；發完的紀錄 commit、PR 合併與 worktree 收尾由 Root 照 `distribute` 做。
 
 ```
 S=.agents/skills/make-social-post/scripts
@@ -11,7 +11,7 @@ H=/abs/path/to/repos/datasciocean-video/videos/<id>/short/handoff.json
 
 | 事項 | SSOT | 本 repo 做什麼 |
 |---|---|---|
-| `handoff.json` 欄位 | 根目錄 `docs/contracts.md` 契約 2 | 照讀；多讀兩個選填欄位（下表），沒填也能發 |
+| `handoff.json` 欄位 | 根目錄 `docs/contracts.md` 契約 2 | 照讀；選填欄位沒填也能發（下表） |
 | UTM 參數 | 根目錄契約 6 | `utm.py` 自動、冪等附加，只動 `datasciocean.com` 連結 |
 | 成效快照 | 根目錄契約 5 | `insights.py pull` 把 Reels／Threads Video 以 `video_id` 為 key 寫進 `growth/snapshots/*.json` 的 `videos` |
 | 片尾口播、caption、留言文案 | `datasciocean-video` 的 `make-short` | 不改寫，只檢查長度與附 UTM |
@@ -23,10 +23,10 @@ H=/abs/path/to/repos/datasciocean-video/videos/<id>/short/handoff.json
 |---|---|---|
 | `video_id`、`mp4_path`、`ig_caption`、`threads_text` | 是 | `mp4_path` 可絕對或相對 video repo 根目錄；檔名不是 `short-social.mp4` 會警告（契約 2：不可送有 YouTube 箭頭片尾的版本） |
 | `threads_reply_text` | 否 | Threads Video 底下的回覆（長片連結） |
-| `ig_comment_text` | 否（本 repo 擴充） | IG Reels 第一則留言全文 |
-| `long_video_url` | 否（本 repo 擴充） | 沒有 `ig_comment_text` 時，留言組成「完整動畫解說看這裡：＋網址」 |
+| `ig_comment_text` | 否 | IG Reels 第一則留言全文 |
+| `long_video_url` | 否 | 沒有 `ig_comment_text` 時，留言組成「完整動畫解說看這裡：＋網址」 |
 
-IG 第一則留言的文案：`ig_comment_text` ＞ `long_video_url` ＞ `threads_reply_text`；三個都沒有就只警告、不留言。**為什麼要留言**：`short-social.mp4` 片尾口播說「連結我也放在留言區了」，IG 不留言就和影片對不上。IG 留言裡的網址不能點，只是讓說法成立；可點的連結在個人檔案。兩個擴充欄位還沒寫進根目錄契約 2，要列入契約由根目錄治理任務決定。
+IG 第一則留言的文案：`ig_comment_text` ＞ `long_video_url` ＞ `threads_reply_text`；三個都沒有就只警告、不留言。**為什麼要留言**：`short-social.mp4` 片尾口播說「連結我也放在留言區了」，IG 不留言就和影片對不上。IG 留言裡的網址不能點，只是讓說法成立；可點的連結在個人檔案。
 
 ## 流程
 

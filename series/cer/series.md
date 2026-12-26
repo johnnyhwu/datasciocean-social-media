@@ -32,5 +32,5 @@ members_locked: true
   - CER-LAST 對照組在卡 1（c14）與卡 3（c4、c5）都有：放第 1 則當「看過程」的證據；第 3 則只用一句帶過，主力放數學與問答、強弱模型。
 - 不能用（`pending_author_confirmation`）：卡 3 的 c8（Llama 3.2 3B 的 4.1%）、c9（所有資料集都贏）、c14（弱模型提升巨大）、c15（DeepSeek-R1 變體 87.2%→90.2%）；c16 是由 c15 的結果推出來的，一併不用。
 - 用語：Self-Consistency＝多數決（第一次出現寫「Self-Consistency（多數決）」）；推理路徑＝AI 從頭推到答案的一次完整過程；信心＝AI 對某個答案有多確定（模型輸出它的機率；卡上叫「自信度」，貼文一律寫「信心」，人 2026-11-17）；一票＝一條推理路徑。
-- 新系列的草圖與樣張省略（前例：UniversalRAG、Prompt Repetition，人說只 review 成品；`CLAUDE.md` 規則 12）；風格回歸測試 `tests/test_chips_style.py`。
+- 新系列的草圖與樣張省略（前例：UniversalRAG、Prompt Repetition，人說只 review 成品；`AGENTS.md` 規則 12）；風格回歸測試 `tests/test_chips_style.py`。
 - 2026-11-17 人 review 三則成品後接受系列名、三則標題與 hook，`members_locked: true`；人的回饋：「把握」一律改「信心」（記進 config/terms.yaml）、第 1 則第 7 張拆成兩張、第 9 張籌碼標籤改寫。

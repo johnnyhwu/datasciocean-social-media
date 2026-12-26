@@ -3,7 +3,7 @@
 為什麼有這份：2026-10-11 人的回饋——「每篇 post 的 chart 都是同一個模板、都是 bar chart；文字下面空出來的區塊是塗鴉牆，
 流程圖、任何圖都可以，只要讓讀者更好理解、覺得有趣」。所以除了橫條圖，另有下列 kind（spec 的 `kind` 欄位）：
   flow      由上往下的流程：nodes（每個 text、選用 sub）、選用 outcomes（兩三個結果，good 金色／bad 外框）、選用 loop（底部虛線框的說明）
-  compare   兩欄並列：columns = [{head, items:[{text, sub?, gone?, emph?}]}]（gone = 劃掉、emph = 左側金條）
+  compare   兩欄並列：columns = [{head, items:[{text, sub?, gone?, muted?, emph?}]}]（gone = 劃掉、muted = 虛線框淡化、emph = 左側金條）
   pairs     「換掉什麼 → 換成什麼」：heads = [左標, 右標]、pairs = [[左, 右], …]、選用 outcomes[0]（底下一條橫框，tone: good 金色）
   samples   一個點 vs 一批點：nodes = [{text, sub?}, {text, sub?}]
   paths     亂走 vs 小步走：nodes = [{text, sub?}, {text, sub?}]
@@ -23,6 +23,7 @@
   seesaw    蹺蹺板（2026-10-22，Bradley-Terry）：nodes = [{text（隊名）, sub?（實力值）, blocks（方塊數）, win（贏的機率標籤）}, {…}]；重的一端壓低（傾斜角隨兩端比例）；梁下面一條橫條，長度與兩端方塊數的比例成正比；選用 outcomes[0]（底下一條橫框）；純示意
   hidden    水面上看得到的、水面下看不到的：heads = [上標籤, 下標籤]、nodes = 水面上的結果 [{text}]（最多 3）、outcomes = 水面下藏著的東西 [{text, sub?}]（畫成虛線框的「？」；最多 3）
   cycle     三個節點繞成一圈（A→B→C→A，最後一條箭頭金色）：nodes = 3 個 [{text, sub?}]、heads = 3 條邊的標籤（依序 A→B、B→C、C→A）、選用 outcomes[0]（底下一條橫框）
+  ring      環狀比較（2026-11-05，LLM-as-a-Verifier 第 2 則）：nodes = 3～8 個 [{text, emph?}]（從正上方順時針排成一圈，每個接下一個、最後接回第一個；只放短字）、選用 labels（每條邊的標籤，數量＝節點數）、選用 hot（金色的邊序號）、選用 heads[0]（圈中央的說明）、選用 outcomes[0]（底下一條橫框 {text, sub?}）
   links     左右兩排節點之間的連線（二部圖，2026-10-24，SAG 的「事件↔實體」）：nodes = 左排 [{text, sub?, emph?}]、outcomes = 右排 [{text, sub?, emph?}]、edges = [[左序號, 右序號], …]（0 起）、選用 hot = 要畫成金色粗線的邊、選用 heads = [左標籤, 右標籤]；連線全由 edges 決定，純示意時圖註要標「示意」
   hops      幾跳才到答案（2026-10-24，SAG 的「4 跳 vs 1 跳」）：nodes = 每一列 [{text, sub?, hops}]（hops＝箭頭數，圖上就畫幾條；text／sub 若有數字，必須等於 hops）、選用 heads = [起點標籤, 終點標籤]；每一跳等長，所以越多跳越長
   bubble    一個大泡泡圈住好幾個東西（2026-10-24，SAG 的「超邊」）：heads = [左標籤, 右標籤]、nodes = [{text, sub?}（左：一般的邊，只連兩點）, {text, sub?}（右：泡泡的說明）]、outcomes = 泡泡裡的項目 [{text}]（2～8 個，畫成小標籤）；左邊預設畫兩個點與一條線（`chain: true` 時改畫一串只連兩點的邊，用 outcomes 的名字標點，2～4 個）；右邊畫金色泡泡

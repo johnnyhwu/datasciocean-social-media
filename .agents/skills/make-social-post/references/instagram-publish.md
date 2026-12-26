@@ -2,7 +2,7 @@
 
 走 Meta 官方 API（host: `graph.instagram.com`，Instagram User access token，**不需要** Facebook Page），不使用任何第三方封裝服務。
 
-**規則**：預設 dry-run；要實際發佈必須由人明確確認後才加 `--confirm`（AGENTS.md 規則 9）。token 只放 `.env`，不得出現在聊天、log、錯誤訊息、commit。Threads 的設定與發佈見 `threads-publish.md`；**兩個平台從頭到尾的發布程序見 `publish-flow.md`**（照那份做）。
+**發布照 `publish-flow.md` 做**；這份只放 IG 的設定、官方限制與實測結果。發布授權與憑證規則見 `AGENTS.md` 規則 9、16。Threads 見 `threads-publish.md`。
 
 ## 一次性設定（人做）
 
@@ -16,7 +16,7 @@
 
 權限（Instagram Login）：`instagram_business_basic`、`instagram_business_content_publish`；Reels 第一則留言（`publish_reel.py`）另需 `instagram_business_manage_comments`（舊名 `instagram_manage_comments`；2026-12-12 以唯讀 `GET /{media-id}/comments` 確認目前 token 有）。自己的帳號、自己的 App：官方寫 **App Review 不需要，Standard Access 即可**。
 
-**還沒驗證**：App 在 Development 模式時，帳號是否要先被加進 App 角色／測試人員，官方沒有講；若 `whoami` 失敗，先查這個。
+若 `whoami` 失敗，先查 App 是不是 Development 模式、帳號要不要先加進 App 角色（官方沒有講）。
 
 ## 流程（API 沒有草稿功能，「預檢」是最接近的替代）
 
@@ -46,12 +46,12 @@ publish --confirm → 預檢在 23 小時內、內容指紋沒變、container �
 |---|---|
 | 圖片 | 只支援 **JPEG**（MPO、JPS 不支援）；8 MB 以內；寬 320～1440；比例 4:5～1.91:1；sRGB。我們的 1080×1350 剛好是 4:5 下限 |
 | 圖片網址 | 必須是公開、不需登入、可直接下載、**不帶 query 參數**；Meta 自己去抓。**圖片沒有「直接上傳本機檔案」的方式**（`rupload` 只文件化了影片） |
-| 輪播 | 官方文件寫最多 10 張，**但 2026-10-12 實測：建立 11、15、20 個子項的 carousel container 都成功（只建 container、沒呼叫 media_publish）**，所以 `ig_publish.py` 的上限放寬到 20；**2026-10-12 實發 19 張成功**（`skillopt-overview`，預檢沿用、`media_publish` 沒被拒；API 回報成功，張數與順序由人在 IG 上確認）；實測 4:5 不會被裁；`is_carousel_item=true` 的子項各建一個 container，再建 `media_type=CAROUSEL`、`children=…` 的 container；**caption 只放在 carousel container**，子項不支援 |
+| 輪播 | 官方文件寫最多 10 張，**但 2026-10-12 實測：建立 11、15、20 個子項的 carousel container 都成功（只建 container、沒呼叫 media_publish）**，所以 `ig_publish.py` 的上限放寬到 20；**2026-10-12 實發 19 張成功**（`skillopt-overview`，預檢沿用、`media_publish` 沒被拒；API 回報成功，張數與順序由人在 IG 上確認）；`is_carousel_item=true` 的子項各建一個 container，再建 `media_type=CAROUSEL`、`children=…` 的 container；**caption 只放在 carousel container**，子項不支援 |
 | alt_text | 單圖與輪播每張圖都支援 `alt_text` |
 | is_ai_generated | 輪播只能設在 carousel container，子項會報錯。專案規則 10：預設不加（`IG_AI_GENERATED=false`） |
 | caption | 最多 2200 字元、30 個 hashtag、20 個 @tag |
 | container 狀態 | `IN_PROGRESS`、`FINISHED`、`ERROR`、`EXPIRED`、`PUBLISHED`；24 小時沒發佈就 EXPIRED；官方建議**每分鐘查一次，最多 5 分鐘** |
-| 發文上限 | 官方各頁說法不一致（25、50、100 都出現）。不寫死，發文前用 `content_publishing_limit` 查 |
+| 發文上限 | 官方各頁說法不一致（25、50、100 都出現）；我們的帳號回報 100／24 小時。不寫死，發文前用 `content_publishing_limit` 查 |
 | token | 長效 60 天；`GET graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token`；token 存在滿 24 小時、未過期才能 refresh；60 天沒 refresh 就失效且無法再 refresh |
 | 錯誤碼 | 9004（抓不到圖）、9007（容器還沒 FINISHED）、9（超過發文上限）、36000（圖太大）、36001（格式不支援）；token 過期（190）官方錯誤碼頁沒列 |
 
@@ -64,10 +64,8 @@ publish --confirm → 預檢在 23 小時內、內容指紋沒變、container �
 
 ## 還沒驗證
 
-0. ~~超過 10 張的輪播能不能真的 `media_publish`~~：**已驗證（2026-10-12，19 張）**，API 沒有拒絕；上限仍以 `ig_publish.py` 的 20 張為準（20 張的實發還沒做過）。
-
-1. API 能不能刪除或封存貼文：官方文件沒寫；發現錯誤時只報告給人，由人決定要不要處理（測試貼文曾由人手動封存）。
-2. 官方各頁對發文上限的說法不一致；實際帳號 `content_publishing_limit` 回報上限 100／24 小時，用量 0。
+1. 20 張的實發（上限以 `ig_publish.py` 的 20 張為準，實發過 19 張）。
+2. API 能不能刪除或封存貼文：官方文件沒寫；發現錯誤時只報告給人，由人決定。
 
 ## 錯誤處理
 
@@ -79,15 +77,6 @@ publish --confirm → 預檢在 23 小時內、內容指紋沒變、container �
 | 已發布過（state 是 `published`） | 拒絕再發 |
 | 圖片網址抓不到（常見：還沒 push） | 不發，列出哪張的網址不能用 |
 
-## 限時動態（Stories）：研究結論（2026-10-07，尚未實作）
+## 限時動態（Stories）：不做
 
-官方 `POST /<IG_ID>/media` 參考頁：`media_type=STORIES` 可以發限時動態，**但：**
-
-| 項目 | 結果 |
-|---|---|
-| 圖片規格 | JPEG、8 MB 以內、sRGB；建議 9:16（否則會裁切或留白）。我們的版型是 4:5，要發 Stories 需要另做 9:16 的版型 |
-| 可用參數 | `image_url`（或 `video_url`）、`user_tags`（標記帳號與座標）。**沒有 `caption`、`alt_text`** |
-| **連結貼紙** | **不支援。** 官方寫「Publishing stickers (i.e., link, poll, location) is not supported」；互動貼紙只能在 app 內加 |
-| 其他 | 提及帳號可以（用 `user_tags`，不是貼紙）；不支援 `collaborators`；是否計入發文額度、Stories 的存在時間，官方頁沒寫（一般是 24 小時） |
-
-**結論**：我們限時動態的目的是「加連結貼紙指向文章」，API 做不到；人也不手動做（2026-10-10 決定），所以**不做限時動態**，也不提醒。要不要做 9:16 版型的純圖限時動態，是另一件事，需要人決定。精選集與置頂同樣不做。
+官方 API 可以發 `media_type=STORIES`，但**不支援連結貼紙**（「Publishing stickers (i.e., link, poll, location) is not supported」），也沒有 `caption`、`alt_text`，圖要另做 9:16。我們要的正是連結貼紙，所以不做（2026-10-07 查證，2026-10-10 人決定）。

@@ -33,4 +33,4 @@ members_locked: true
 - 卡上全部主張都是 `normal`，沒有 `pending_author_confirmation`。
 - 用語：Prefill＝讀題階段、Decode＝寫答案階段（第 2 則起）；Token＝字（第一次出現放括號）；Baseline＝原本只貼一次；CoT＝要模型先一步步推理（"Think step by step"）。
 - 2026-11-15 人 review 三則成品後接受系列名、三則標題與 hook，`members_locked: true`。
-- 新系列的草圖與樣張省略（前例：UniversalRAG，人 2026-11-09 說只 review 成品；`CLAUDE.md` 規則 12）；風格回歸測試 `tests/test_echo_style.py`。
+- 新系列的草圖與樣張省略（前例：UniversalRAG，人 2026-11-09 說只 review 成品；`AGENTS.md` 規則 12）；風格回歸測試 `tests/test_echo_style.py`。
