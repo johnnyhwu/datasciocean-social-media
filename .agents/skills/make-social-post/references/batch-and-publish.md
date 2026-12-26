@@ -49,7 +49,7 @@ status: planning                 # planning | publishing | done
 1. 概覽先發。
 2. 其後「被依賴的先發」（例如 confound 先於 efficiency）。
 3. 相鄰兩則（含跨系列）的 hook 樣態不同。
-4. 同時只進行一個系列，系列內連續每天一則；獨立 post 安插在系列之間或填補空檔。
+4. 同時只進行一個系列，系列內連續每天一則；獨立 post 安插在系列之間或填補空檔。**例外（2026-12-27，人同意）**：對照實驗 E2 期間，每 2 則 Agent 之間插 1 則 RAG，順序照 `growth/experiments.md` 的 E2 登記表；RAG 還沒 `ready` 就不插，Agent 照原順序發。
 5. 相鄰系列的封面色不同。
 
 ### 發文排程（`state/schedule.yaml`）

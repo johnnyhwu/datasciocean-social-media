@@ -105,33 +105,43 @@ def validate_jpeg(path: Path) -> list[str]:
     return errs
 
 
-def topic_tag_experiment(path: Path | None = None) -> dict[str, str]:
-    """growth/experiments.md「對照實驗 E1」登記表 → {觀念 id: "有"|"無"}（第 2 欄觀念 id、第 4 欄組別）；沒有登記表就是空的。"""
+def experiment_rows(exp: str, path: Path | None = None) -> list[list[str]]:
+    """growth/experiments.md「對照實驗 <exp>」登記表的資料列（第 1 欄是編號、第 2 欄是觀念 id 的列）；沒有就是空的。"""
     path = path or EXPERIMENTS
-    out: dict[str, str] = {}
+    out: list[list[str]] = []
     if not path.exists():
         return out
     on = False
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
-            on = line[3:].strip().startswith("對照實驗 E1")
+            on = re.match(rf"對照實驗 {exp}(?!\d)", line[3:].strip()) is not None
             continue
         if on and line.startswith("|"):
             cells = [c.strip().strip("`") for c in line.strip().strip("|").split("|")]
-            if len(cells) >= 4 and re.fullmatch(r"[a-z0-9\-]+", cells[1]) and cells[3] in ("有", "無"):
-                out[cells[1]] = cells[3]
+            if len(cells) >= 4 and re.fullmatch(r"[a-z0-9\-]*[a-z][a-z0-9\-]*", cells[1]):
+                out.append(cells)
     return out
+
+
+def topic_tag_experiment(path: Path | None = None) -> dict[str, str]:
+    """E1 登記表 → {觀念 id: "有"|"無"}（第 2 欄觀念 id、第 4 欄組別）。"""
+    return {c[1]: c[3] for c in experiment_rows("E1", path) if c[3] in ("有", "無")}
+
+
+def link_post_experiment(path: Path | None = None) -> list[str]:
+    """E3 登記表（輪播＋第二波連結卡的配對）→ 觀念 id，照登記順序。"""
+    return [c[1] for c in experiment_rows("E3", path)]
 
 
 def compact(result: dict) -> dict:
     """--summary：把 dry-run／發佈結果縮成人要看的部分（problems、warnings、張數、caption／正文、額度、結果）。
-    url_checks 只留數量與失敗的；requests 只留步驟名稱，以及 caption／text／topic_tag（人要確認的內容）。"""
+    url_checks 只留數量與失敗的；requests 只留步驟名稱，以及 caption／text／topic_tag／link_attachment（人要確認的內容）。"""
     out = {k: v for k, v in result.items() if k not in ("url_checks", "requests")}
     if "url_checks" in result:
         bad = [c for c in result["url_checks"] if not c.get("ok")]
         out["url_checks"] = {"total": len(result["url_checks"]), "failed": bad}
     if "requests" in result:
-        out["requests"] = [{"step": r.get("step"), **{k: r["params"][k] for k in ("caption", "text", "topic_tag") if k in (r.get("params") or {})}}
+        out["requests"] = [{"step": r.get("step"), **{k: r["params"][k] for k in ("caption", "text", "topic_tag", "link_attachment") if k in (r.get("params") or {})}}
                            for r in result["requests"] if any(k in (r.get("params") or {}) for k in ("caption", "text")) or not r.get("params")]
         out["request_count"] = len(result["requests"])
     return out

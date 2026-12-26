@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import re
 import time
+from urllib.parse import urlsplit
 
 import ig_api
 from ig_api import IGError, scrub
@@ -22,6 +23,8 @@ TEXT_MAX = 500
 CAROUSEL_MIN, CAROUSEL_MAX = 2, 20     # 官方：Threads 輪播 2～20 個子項
 TOPIC_TAG_MAX = 50                     # 官方：topic_tag 1～50 字元，不可含「.」「&」；每則貼文只有 1 個
 _URL = re.compile(r"https?://\S+")
+LINK_HOSTS = ("datasciocean.com", "www.datasciocean.com")      # 連結卡只導回自己的 blog（契約 6 的 UTM 只加在這個網域）
+_BARE_SITE = re.compile(r"datasciocean\.com", re.IGNORECASE)
 _INLINE_TAG = re.compile(r"(?<![\w#])#([^\s.&@!?,;:#]+)")
 
 
@@ -53,6 +56,68 @@ def inline_tags(text: str) -> list[str]:
     return [t for t in _INLINE_TAG.findall(_URL.sub(" ", text or "")) if not t.isdigit()]
 
 
+def text_len(text: str) -> int:
+    """官方：500 字元上限，emoji 以 UTF-8 位元組數計。其餘字元算 1。"""
+    return sum(len(ch.encode("utf-8")) if ord(ch) >= 0x1F000 else 1 for ch in text)
+
+
+def link_attachment_problems(link) -> list[str]:
+    """link_attachment 的格式問題（空 = 通過）。None 代表沒有要放連結。"""
+    if link is None:
+        return []
+    if not isinstance(link, str) or re.search(r"\s", link):
+        return [f"link_attachment 要是一個沒有空白的網址：{link!r}"]
+    u = urlsplit(link)
+    if u.scheme not in ("http", "https") or not u.netloc:
+        return [f"link_attachment 要是完整的 http(s) 網址：{link!r}"]
+    return []
+
+
+def link_post_of(threads: dict) -> dict | None:
+    """spec 的 threads.link_post → {text, link, …}；沒寫 link 就用最後一則回覆的文章連結。沒有 link_post 回傳 None。"""
+    lp = threads.get("link_post")
+    if lp is None:
+        return None
+    if not isinstance(lp, dict):
+        return {"text": "", "link": None}
+    return {**lp, "text": lp.get("text") or "", "link": lp.get("link") or (threads.get("last") or {}).get("link")}
+
+
+def link_post_problems(threads: dict, overlap_max: float) -> list[str]:
+    """第二波「原生文字＋連結卡」（spec 的 threads.link_post）的格式問題；程式 A 與發布 dry-run 共用。"""
+    lp = link_post_of(threads)
+    if lp is None:
+        return []
+    text, link, out = lp["text"], lp["link"], []
+    if not isinstance(text, str) or not text.strip():
+        return ["link_post 沒有文字"]
+    if text_len(text) > TEXT_MAX:
+        out.append(f"link_post {text_len(text)} 字，超過 {TEXT_MAX}")
+    if _URL.search(text) or _BARE_SITE.search(text):
+        out.append("link_post 的文字不能放網址：連結只放連結卡，否則點擊會分散到沒有 UTM 的網址")
+    if inline_tags(text):
+        out.append(f"link_post 的文字有 #{inline_tags(text)[0]}，平台會自動當成標籤；把 # 拿掉")
+    if lp.get("topic_tag") is not None:
+        out.append("link_post 不放 topic_tag（E3 只改「連結放哪裡」一個分發變數）")
+    if not link:
+        out.append("link_post 沒有連結：寫 link，或讓 threads.last 有 link")
+    else:
+        bad = link_attachment_problems(link)
+        u = urlsplit(link) if not bad else None
+        if u and (u.scheme != "https" or u.netloc.lower() not in LINK_HOSTS or not u.path.strip("/")):
+            bad = [f"link_post 的連結要是 https://datasciocean.com/ 的文章頁：{link!r}"]
+        elif u and "utm_" in u.query.lower():
+            bad = ["link_post 的連結不要自己寫 UTM，發布程式會加"]
+        out += bad
+    grams = lambda s: {s[i:i + 2] for i in range(len(s) - 1)}
+    flat = lambda s: re.sub(r"\s+", "", s)
+    mine = grams(flat(text))
+    body = grams(flat((threads.get("body") or {}).get("text") or ""))
+    if mine and len(mine & body) / len(mine) > overlap_max:
+        out.append(f"link_post 和輪播正文的重疊率 {len(mine & body) / len(mine):.0%}，超過 {overlap_max:.0%}：要換一個角度寫，不是重貼正文")
+    return out
+
+
 class ThreadsClient(ig_api.IGClient):
     def __init__(self, token: str, user_id: str | None = None, version: str = API_VERSION, host: str = API_HOST,
                  transport=ig_api.default_transport, sleep=time.sleep):
@@ -77,6 +142,10 @@ class ThreadsClient(ig_api.IGClient):
         bad = topic_tag_problems(topic_tag)
         if topic_tag is not None and carousel_item:
             bad.append("topic_tag 只能放在貼文本體，不能放在輪播子項")
+        if link_attachment is not None:
+            bad += link_attachment_problems(link_attachment)
+            if media_type != "TEXT" or carousel_item:      # 官方：只限純文字貼文；不默默丟掉，免得發出去才發現沒有連結
+                bad.append(f"link_attachment 只能放在純文字（TEXT）貼文，目前是 {media_type}")
         if bad:                                            # 送出前就擋，不靠平台報錯（它可能默默丟棄）
             raise IGError("；".join(bad))
         p: dict = {"media_type": media_type}
@@ -90,7 +159,7 @@ class ThreadsClient(ig_api.IGClient):
             p["is_carousel_item"] = "true"
         if children:                                       # 輪播本體：media_type=CAROUSEL，children 是子項 container id
             p["children"] = ",".join(children)
-        if link_attachment and media_type == "TEXT":      # link_attachment 只限純文字貼文
+        if link_attachment:
             p["link_attachment"] = link_attachment
         if reply_to_id:
             p["reply_to_id"] = reply_to_id
@@ -124,6 +193,10 @@ class ThreadsClient(ig_api.IGClient):
     def media_topic_tag(self, media_id: str) -> str | None:
         """貼文實際帶的標籤；官方：沒有標籤時回應裡不會有這個欄位。"""
         return self._call("GET", media_id, {"fields": "id,topic_tag"}).get("topic_tag") or None
+
+    def media_link(self, media_id: str) -> str | None:
+        """貼文實際帶的連結卡網址（2026-12-27 唯讀實測可用）；沒有連結卡時回應裡沒有這個欄位。"""
+        return self._call("GET", media_id, {"fields": "id,link_attachment_url"}).get("link_attachment_url") or None
 
     def delete(self, media_id: str) -> dict:
         """DELETE /{threads-media-id}；需要 threads_delete 權限，每天 100 次。"""

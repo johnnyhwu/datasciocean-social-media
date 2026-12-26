@@ -35,6 +35,8 @@ publish --confirm →
   全部完成 → 取根貼文的 permalink → state.py record（threads_thread 變 published）→ 寫 state/threads-publish-log.jsonl
 ```
 
+**第二波連結卡**（`link-post`，2026-12-27）：建一則 TEXT、帶 `link_attachment`（自動加 `utm_medium=post`）→ 等完成 → `threads_publish` → 回讀 `link_attachment_url`。紀錄寫 `state/threads-publish-log.jsonl`（`format: threads_link_post`，用 `media_id`，不用輪播的 `root_id`），不改 `state/<觀念>.yaml`。要撤掉用 `delete <media_id>`；`rollback` 只管輪播那一串。
+
 - **中途失敗**：修好問題後再執行同一個指令，會從下一則繼續，不會重複發。內容在發到一半後被改過會被擋下。
 - **撤掉整串**：`rollback --confirm`（`DELETE /{id}`，由後往前刪；需要 `threads_delete` 權限，每天 100 次）。
 - 與 IG 不同：Threads 的串文**無法預檢**（回覆需要前一則「已發佈」的 id），所以沒有 preflight；風險由 dry-run、進度檔、rollback 承擔。
@@ -48,7 +50,7 @@ publish --confirm →
 |---|---|
 | 發文 | `POST /{id}/threads`（建 container）→ `POST /{id}/threads_publish`；`media_type`：TEXT、IMAGE、VIDEO、CAROUSEL |
 | 輪播 | 2～20 個子項；子項不放文字、不單獨發佈 |
-| 文字 | 500 字元；emoji 以 UTF-8 位元組計；每則最多 5 個不同連結；文字中的第一個網址會成為連結預覽；`link_attachment` 只限純文字貼文 |
+| 文字 | 500 字元；emoji 以 UTF-8 位元組計；每則最多 5 個不同連結；文字中的第一個網址會成為連結預覽；`link_attachment` 只限純文字貼文（程式在送出前就擋，不會默默丟掉）；用 `GET /{id}?fields=link_attachment_url` 讀回 |
 | 圖片 | JPEG 與 PNG、8 MB 以內、寬 320～1440、比例最多 10:1、sRGB。我們的 IG JPEG 直接可用 |
 | 標籤 | `topic_tag`（建 container 時的參數）：1～50 字元，不可含 `.` `&`；每則 1 個。沒用這個參數時，正文第一個有效的 `#字詞` 會自動變成標籤（純數字不算）。用 `GET /{id}?fields=topic_tag` 讀回，沒有標籤就沒有這個欄位 |
 | 成效 | 單則：views、likes、replies（根貼文含所有層級的回覆，也含自己的）、reposts、quotes、shares，**沒有 clicks**。帳號：另有每日 views、`clicks`（依連結）、`follower_demographics`（一次一種 breakdown，要滿 100 個追蹤者） |
@@ -72,3 +74,4 @@ publish --confirm →
 4. `DELETE` 需要 `threads_delete`：沒有時回 `HTTP 403｜code 10｜Application does not have permission for this action`，程式會回報並提示，不會假裝成功。
 5. （2026-12-26，唯讀）目前的 token 有 `threads_manage_insights` 與 `threads_read_replies`：帳號 clicks、每日 views、輪廓、`/{id}/conversation`（含 `is_reply_owned_by_me`）都讀得到。每日 views 的 `end_time` 實際是那一天的**起點**（美國太平洋時間 0 點）。
 6. （2026-12-26，唯讀）`topic_tag` 讀得回來：正文寫了 `#engineering` 的 `always-on-discernment-start-quiet` 讀到 `engineering`，沒有 # 的貼文沒有這個欄位。
+7. （2026-12-27，唯讀）`link_attachment_url` 讀得回來，而且和送出的網址一字不差（含 UTM）；沒有連結卡的貼文沒有這個欄位。獨立貼文（不是回覆）帶連結卡還沒有實際發過。

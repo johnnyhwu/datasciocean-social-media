@@ -32,7 +32,8 @@ def check(name, ok, detail=""):
 
 
 class Fake:
-    def __init__(self, fail_on_create=None, statuses=None, tags=None):
+    def __init__(self, fail_on_create=None, statuses=None, tags=None, link="ECHO", info_ok=True):
+        self.link, self.info_ok, self.sent_link = link, info_ok, None      # link：回讀到的連結卡（"ECHO"＝和送出的一樣、None＝平台丟掉、"ERR"＝讀取失敗）
         self.tags = list(tags or [])      # 依序回讀到的標籤：字串、None（平台丟掉）、"ERR"（讀取失敗）；用完沿用最後一個
         self.calls, self.c, self.p = [], 0, 0
         self.fail_on_create, self.statuses = fail_on_create, list(statuses or [])
@@ -51,6 +52,7 @@ class Fake:
             if self.fail_on_create == self.creates:
                 return 400, {"error": {"code": 100, "message": f"bad request access_token={TOKEN}"}}
             self.c += 1
+            self.sent_link = params.get("link_attachment", self.sent_link)
             return 200, {"id": f"C{self.c}"}
         if path.startswith("C"):
             return 200, {"status": self.statuses.pop(0) if self.statuses else "FINISHED"}
@@ -59,6 +61,13 @@ class Fake:
             if t == "ERR":
                 return 400, {"error": {"code": 100, "message": f"nope access_token={TOKEN}"}}
             return 200, {"id": path, **({"topic_tag": t} if t else {})}
+        if path.startswith("P") and params.get("fields") == "id,link_attachment_url":
+            if self.link == "ERR":
+                return 400, {"error": {"code": 100, "message": f"nope access_token={TOKEN}"}}
+            got = self.sent_link if self.link == "ECHO" else self.link
+            return 200, {"id": path, **({"link_attachment_url": got} if got else {})}
+        if path.startswith("P") and not self.info_ok:
+            return 400, {"error": {"code": 100, "message": f"nope access_token={TOKEN}"}}
         if path.startswith("P"):
             return 200, {"permalink": "https://www.threads.net/@x/post/ABC", "timestamp": "2026-10-07T08:00:00+0000"}
         if path.endswith("threads_publishing_limit"):
@@ -221,6 +230,124 @@ def topic_tag_cases(tmp: Path, env: dict, logs: list):
         check(f"抓得到：create_post {name} → 送出前就擋", caught and not fk.calls)
 
 
+def link_post_cases(tmp: Path, env: dict, logs: list):
+    """第二波「原生文字＋連結卡」（2026-12-27，對照實驗 E3）：預設 dry-run、滿 24 小時、不重複、UTM、回讀。"""
+    NOW = dt.datetime(2026, 12, 29, 12, tzinfo=dt.timezone.utc)
+    ART = "https://datasciocean.com/ai-concept/x/"
+    WANT = ART + "?utm_source=threads&utm_medium=post&utm_campaign=s-fake-carousel"
+    LP = {"text": "換一個角度：第二波的原生文字，講一個取捨。", "refs": ["c1"], "link": ART}
+    posts_of = lambda fk: [x for x in fk.calls if x[0] == "POST"]
+    n = iter(range(100))
+    nolog = tmp / "no-log.jsonl"
+    pack = lambda lp=LP, **kw: set_threads(fake_carousel_pack(tmp / f"lp{next(n)}", 2), **({"link_post": lp} if lp is not None else {}), **kw)
+    saved = TP.ST.load, TP.PC.link_post_experiment
+    orig_reg = TP.PC.link_post_experiment
+
+    def carousel(hours):
+        t = (NOW - dt.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%S+0000") if hours is not None else None
+        TP.ST.load = lambda c: {"formats": {}, "posts": [{"format": "threads_thread", "url": "https://t/root", "published_at": t}] if t else []}
+
+    def go(pk, confirm=False, fk=None, fetch=opener_ok, log=nolog, cl=True):
+        fk = fk or Fake()
+        return TP.publish_link_post(pk, confirm, env, client(fk) if cl else None, fetch=fetch, now=NOW, log_path=log), fk
+
+    TP.PC.link_post_experiment = lambda path=None: ["fake-carousel"]
+    carousel(30)
+    r, fk = go(pack())
+    s = TP.PC.compact(r)
+    check("連結卡 dry-run：純文字、連結帶 utm_medium=post、沒有任何 POST、沒有問題與警告",
+          r["ok"] and r["mode"] == "dry-run" and r["requests"][0]["params"] == {"media_type": "TEXT", "text": LP["text"], "link_attachment": WANT} and not posts_of(fk) and r["warnings"] == [], r)
+    check("連結卡 --summary 看得到全文與連結", s["requests"][0]["text"] == LP["text"] and s["requests"][0]["link_attachment"] == WANT, s)
+    r, _ = go(pack({k: v for k, v in LP.items() if k != "link"}, last={"text": "x", "refs": ["結構"], "link": ART}))
+    check("沒寫 link → 用最後一則回覆的文章", r["ok"] and r["requests"][0]["params"]["link_attachment"] == WANT, r)
+    seen = []
+    go(pack(), fetch=lambda req, timeout=0: (seen.append(req.full_url), opener_ok(req))[1])
+    check("檢查文章時用沒有 UTM 的網址（不污染流量統計）", seen == [ART], seen)
+
+    r, fk = go(pack(), True)
+    creates = [x[2] for x in posts_of(fk) if x[1].endswith("/threads")]
+    check("連結卡 --confirm：只建一則 TEXT、不是回覆、沒有標籤；發佈一次",
+          r["ok"] and len(creates) == 1 and creates[0]["link_attachment"] == WANT and not {"reply_to_id", "topic_tag", "image_url"} & set(creates[0]) and kinds(fk) == ["create", "publish"], (r, creates))
+    check("連結卡紀錄：用 media_id，沒有 root_id／post_ids（不會蓋掉輪播的 id）、連結 kept",
+          logs[-1]["format"] == "threads_link_post" and logs[-1]["media_id"] == "P1" and not {"root_id", "post_ids"} & set(logs[-1]) and logs[-1]["link_status"] == "kept" and r["link_check"]["status"] == "kept", logs[-1])
+    lg = tmp / "lp-log.jsonl"
+    lg.write_text(json.dumps({"concept": "fake-carousel", "format": "threads_thread", "root_id": "R", "post_ids": ["R", "R2"]}) + "\n" + json.dumps(logs[-1]) + "\n", encoding="utf-8")
+    check("連結卡發過之後，rollback／回補找到的仍是輪播那串", TP.last_logged_ids("fake-carousel", lg) == ["R", "R2"])
+    r, fk = go(pack(), True, log=lg)
+    check("抓得到：連結卡已發過 → 不重複發", not r["ok"] and not posts_of(fk) and any("已經發過" in p for p in r["problems"]), r["problems"])
+
+    for link, status in ((None, "dropped"), ("https://datasciocean.com/other/", "changed"), ("ERR", "unknown")):
+        k = len(logs)
+        r, fk = go(pack(), True, Fake(link=link))
+        check(f"抓得到：連結卡回讀 {status} → 警告、寫進紀錄、算發布成功、不重發、不含 token",
+              r["ok"] and len(logs) == k + 1 and logs[-1]["link_status"] == status and any("不要重發" in w for w in r["warnings"]) and kinds(fk) == ["create", "publish"]
+              and TOKEN not in json.dumps([r, logs[-1]], ensure_ascii=False), r)
+    k = len(logs)
+    r, _ = go(pack(), True, Fake(info_ok=False))
+    check("發出去後讀不到網址 → 照樣留紀錄（才擋得住重發）", r["ok"] and len(logs) == k + 1 and logs[-1]["media_id"] == "P1" and logs[-1]["permalink"] is None, r)
+    k = len(logs)
+    r, _ = go(pack(), True, Fake(fail_on_create=1))
+    check("抓得到：建立失敗 → 不寫紀錄、錯誤不含 token", not r["ok"] and len(logs) == k and TOKEN not in json.dumps(r, ensure_ascii=False), r)
+    r, _ = go(pack(), True, cl=False)
+    check("連結卡沒有 token → 不發、不當機", not r["ok"] and "沒有 token" in r["error"])
+
+    for name, lp, want in (
+            ("沒有 link_post", None, "沒有 threads.link_post"), ("文字空白", {**LP, "text": " "}, "沒有文字"), ("超過 500 字", {**LP, "text": "字" * 501}, "超過 500"),
+            ("文字放了網址", {**LP, "text": "看 https://a.com/x"}, "不能放網址"), ("文字放了裸網域", {**LP, "text": "看 datasciocean.com/x"}, "不能放網址"),
+            ("文字有 #", {**LP, "text": "去 #AI 頻道"}, "自動當成標籤"), ("帶 topic_tag", {**LP, "topic_tag": "LLM"}, "不放 topic_tag"),
+            ("別人的網域", {**LP, "link": "https://example.com/post/"}, "文章頁"), ("只連首頁", {**LP, "link": "https://datasciocean.com/"}, "文章頁"),
+            ("http 不是 https", {**LP, "link": "http://datasciocean.com/a/"}, "文章頁"), ("自己寫 UTM", {**LP, "link": ART + "?utm_source=x"}, "不要自己寫 UTM"),
+            ("不是網址", {**LP, "link": "datasciocean"}, "http(s)"), ("重貼輪播正文", {**LP, "text": "輪播正文"}, "重疊率")):
+        r, fk = go(pack(lp), True)
+        check(f"抓得到：連結卡{name} → --confirm 也不發", not r["ok"] and not posts_of(fk) and any(want in p for p in r["problems"]), r["problems"])
+    r, fk = go(pack(), True, fetch=opener_404)
+    check("抓得到：文章 404 → 不發", not r["ok"] and not posts_of(fk) and any("HTTP 404" in p for p in r["problems"]), r["problems"])
+    carousel(None)
+    r, fk = go(pack(), True)
+    check("抓得到：輪播還沒發 → 不發", not r["ok"] and not posts_of(fk) and any("還沒發布" in p for p in r["problems"]), r["problems"])
+    carousel(23.5)
+    r, fk = go(pack(), True)
+    check("抓得到：輪播未滿 24 小時 → 不發", not r["ok"] and not posts_of(fk) and any("還沒滿 24" in p for p in r["problems"]), r["problems"])
+    for h, warn in ((24, False), (48, False), (49, True)):
+        carousel(h)
+        r, _ = go(pack())
+        check(f"輪播發布 {h} 小時：{'警告不計入配對' if warn else '沒有警告'}", r["ok"] and bool(r["warnings"]) == warn, (r["problems"], r["warnings"]))
+    carousel(30)
+    TP.PC.link_post_experiment = lambda path=None: []
+    r, _ = go(pack())
+    check("抓得到：沒登記在 E3 → 警告", r["ok"] and any("E3" in w for w in r["warnings"]), r["warnings"])
+    TP.ST.load, TP.PC.link_post_experiment = saved
+
+    # 輪播的計畫與指紋不受 link_post 影響（發到一半的能續發）
+    a, b = pack(None), pack()
+    pa, pb = TP.plan_thread(a, H()), TP.plan_thread(b, H())
+    strip = lambda p: [{k: v for k, v in x.items() if k not in ("children",)} for x in p["posts"]]
+    check("寫了 link_post 不影響輪播：則數、內容一樣", strip(pa) == strip(pb) and len(pb["posts"]) == 2 and not pb["problems"], pb["problems"])
+    fk = Fake()
+    try:
+        client(fk).create_post("CAROUSEL", children=["C1", "C2"], link_attachment=ART); caught = False
+    except ig_api.IGError:
+        caught = True
+    check("抓得到：create_post 把連結卡放在非純文字貼文 → 送出前就擋（以前是默默丟掉）", caught and not fk.calls)
+
+    import build_package as BP
+    d = json.loads((b / "_build" / "spec.json").read_text(encoding="utf-8"))
+    md = BP.threads_md(d, "t")
+    check("threads/post.md 有第二波的文字與連結；沒寫就沒有這一段", LP["text"] in md and ART in md and "第二波" not in BP.threads_md(json.loads((a / "_build" / "spec.json").read_text(encoding="utf-8")), "t"))
+
+    reg = orig_reg()
+    e1 = TP.PC.topic_tag_experiment()
+    tags = [e1[c] for c in reg if c in e1]
+    check("growth/experiments.md 的 E3 登記表：6 組、不重複；和 E1 重疊的有／無標籤各半", len(reg) == 6 == len(set(reg)) and tags.count("有") == tags.count("無"), (reg, tags))
+    e2 = TP.PC.experiment_rows("E2")
+    rag, agent = [c[1] for c in e2 if c[3] == "RAG"], [c[1] for c in e2 if c[3] == "Agent"]
+    check("growth/experiments.md 的 E2 登記表：RAG 4 則、Agent 8 則；RAG 不在 E1；和 E3 不重疊",
+          (len(rag), len(agent)) == (4, 8) and not set(rag) & set(e1) and not set(rag + agent) & set(reg), (rag, agent))
+    check("E2 的 8 則 Agent 有／無標籤各 4（標籤效果不會只偏一邊）", [e1.get(c) for c in agent].count("有") == 4 == [e1.get(c) for c in agent].count("無"))
+    cards = ROOT / "concept-wiki" / "wiki" / "concepts"
+    check("E2、E3 登記的觀念都有卡", all((cards / f"{c}.md").exists() for c in rag + agent + reg))
+
+
 def main():
     env = {}
     recs, logs = [], []
@@ -354,6 +481,7 @@ def main():
         check("沒有 last：--confirm 只發一則（3 個子項 → 輪播本體 → 發佈），沒有回覆", r["ok"] and kinds(fk) == ["create"] * 4 + ["publish"] and r["post_ids"] == ["P1"], (kinds(fk), r.get("error")))
 
         topic_tag_cases(tmp, env, logs)
+        link_post_cases(tmp, env, logs)
 
         # 客戶端
         c = client(Fake(statuses=["IN_PROGRESS", "FINISHED"]), [])

@@ -27,6 +27,7 @@ import yaml
 
 import cardlib as W
 import diagrams as D
+import threads_api as TA
 
 CONTENT = {"text", "table", "chart_bars", "chart_sounding", "diagram"}
 # 投影片欄位白名單：文字內容欄位都必須輸出到審查文字與 ig/post.md；版面參數不輸出。遇到不認得的欄位就報錯，
@@ -192,6 +193,10 @@ def review_files(d: dict, build: Path) -> None:
                 L.append(f"引用：{', '.join(th['last']['refs'])}")
         else:
             L += ["", "（沒有最後一則回覆：只發輪播貼文）"]
+        if th.get("link_post"):
+            L += ["", "### 第二波連結卡（輪播發布 24～48 小時後另發的獨立貼文，讀者不一定看過輪播）", th["link_post"]["text"]]
+            if with_refs:
+                L.append(f"引用：{', '.join(th['link_post']['refs'])}" + (f"｜帶出限定條件：{', '.join(th['link_post'].get('quals', []))}" if th["link_post"].get("quals") else ""))
         L += ["", "## IG caption", "", caption_text(d)]
         (build / name).write_text("\n".join(L) + "\n", encoding="utf-8")
 
@@ -287,6 +292,9 @@ def threads_md(d: dict, title: str) -> str:
         L += ["## 附圖（依序）", ""] + [f"![第 {i} 頁](../ig/{i:02d}.png)" for i in range(1, n + 1)] + [""]
         if th.get("last"):
             L += ["## 回覆：連結與系列", ""] + fence(th["last"]["text"]) + [""]
+        if th.get("link_post"):
+            L += ["## 第二波：原生文字＋連結卡（輪播發布 24～48 小時後另發）", "",
+                  f"- 連結卡：{TA.link_post_of(th)['link']}（發布時自動加 UTM）", ""] + fence(th["link_post"]["text"]) + [""]
         return "\n".join(L)
     L = [f"# Threads 串文：{title}", "",
          "- 發文方式：正文用「新增到串文」**一次發出**，每則串文附下方標註的圖；**連結只放最後一則**（置頂）",

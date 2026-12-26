@@ -47,6 +47,10 @@ IG 第一則留言的文案：`ig_comment_text` ＞ `long_video_url` ＞ `thread
 | 已發布過 | 依 `video_id` 查發布紀錄，兩邊各自擋下，不重發 |
 | 暫存清理失敗 | warning 會列出 tag，手動 `gh release delete <tag> --repo johnnyhwu/datasciocean-video-staging --yes --cleanup-tag` |
 
+## 發布節奏（實驗 E4，2026-12-27 起）
+
+目標每週 2～3 支，兩支之間隔 48 小時以上；長片還沒公開的不發（留言會附長片連結）。基準、庫存、每週紀錄與判讀門檻都在 `growth/experiments.md` 的 E4。每發一支，就在那張每週節奏表補「實際」。
+
 ## 測試
 
 `tests/test_publish_reel.py`（假 transport、假暫存，不連網）：dry-run 全文與不送請求、confirm 的呼叫順序與紀錄、留言缺權限不中斷、補留言查重、已發布不重發、輸出不含 token。改了 `publish_reel.py`、`ig_api.py`、`threads_api.py` 或 `utm.py` 都要跑。

@@ -8,14 +8,15 @@
 |---|---|
 | 發布完一則（迴圈的「量」與「想」） | `growth-loop.md` §1，然後 `plan.md` |
 | 開始做新的一則（迴圈的「改」） | `plan.md`（挑 action）、`experiments.md`（記下這則套用了什麼） |
+| 看改了哪些策略、改前是多少 | `experiments.md` 的「策略改動總表」 |
 | 判斷某個改變有沒有效 | `experiments.md` 的套用紀錄，再看對應日期的 `reports/` |
 
 | 路徑 | 是什麼 |
 |---|---|
 | `plan.md` | 活的行動清單：每個 action 的假設、證據、狀態、怎麼判斷有效 |
-| `experiments.md` | 每則貼文套用了哪些 action（一行一則）、對照實驗的分組與門檻、每次判讀的結果 |
+| `experiments.md` | 每則貼文套用了哪些 action（一行一則）、**策略改動總表**（改了什麼、改前基準、何時判讀）、實驗 E1～E4 的分組與門檻、每次判讀的結果 |
 | `reports/YYYY-MM-DD-<主題>.md` | 有日期、不改的分析快照；要更新就寫新的一份 |
-| `snapshots/YYYY-MM-DD.json` | `insights.py pull` 抓的原始數字（`posts` 每則貼文、`videos` 每支 Reels／Threads Video 的指標，`account` 帳號追蹤數與 Threads 每日 views、連結點擊、受眾輪廓；欄位說明在 `insights.py` 開頭），不含任何 token |
+| `snapshots/YYYY-MM-DD.json` | `insights.py pull` 抓的原始數字（`posts` 每則貼文、`videos` 每支 Reels／Threads Video 的指標，`link_posts` 每則第二波連結卡，`account` 帳號追蹤數與 Threads 每日 views、連結點擊、受眾輪廓；欄位說明在 `insights.py` 開頭），不含任何 token |
 
 ## 規則
 
