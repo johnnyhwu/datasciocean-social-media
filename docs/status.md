@@ -10,9 +10,9 @@
 |---|---|---|---|
 | `subagent-fold` | 3 | 人已接受並鎖定；第 1、2 則已發布 | 發第 3 則 |
 | `clm` | 3 | 已鎖定、`ready`、已排程 | 照排程發 |
-| `harness-tax` | 4 | 審查全過、`ready`、已排程；**待人 review** | 人接受後加 `members_locked: true` 再發第 1 則 |
-| `harness-design` | 4 | 同上 | 同上 |
-| `active-saddler` | 3 | 同上 | 同上 |
+| `harness-tax` | 4 | 人已接受並鎖定、`ready`、已排程 | 照排程發 |
+| `harness-design` | 4 | 人已接受並鎖定、`ready`、已排程 | 照排程發 |
+| `active-saddler` | 3 | 人已接受並鎖定、`ready`、已排程 | 照排程發 |
 | `tasteful-agent` | 3 | 審查全過；**待人 review**，未標 `ready`、未排程 | 人接受後 `state.py ready`、鎖定、排程 |
 | `discard-history-relevance-at-the-time`（獨立貼文，跨卡綜述） | 1 | 審查全過；**待人 review**，未標 `ready`、未排程 | 人接受後 `state.py ready`、排程 |
 
