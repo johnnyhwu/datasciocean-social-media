@@ -22,3 +22,6 @@
 | A8 | 發文時段 | 無資料 | — | — | dropped（人 2026-11-22 照 Claude 建議：維持 `AGENTS.md`「範圍外」，不試） |
 | A9 | **零前情提要＋白話痛點**：每則獨立可懂，封面與 Threads 首句直接講「AI／AI 助理」＋生活或工作痛點，非系列讀者也看得下去 | 人 2026-12-13 改版 always-on 時定的原則；成效還沒有證據 | 系列檔 `recap: false`、不放回顧頁，縮寫只留圖卡小字；第 2 張清單另記 A5 | 連續 3 則滿 7 天後，IG reach／saved 與 Threads views／shares 中位數 ≥ 同年齡前幾則的 2 倍。always-on 每則同時套用 A5，兩者分不開，只能一起判 | trying（always-on 第 1 則起；12-21：2 則滿 7 天，一高一低） |
 | A10 | **Threads 每則加 1 個精準的 `topic_tag`**，讓追蹤該主題、還沒追蹤我們的人看到 | 官方 API 支援；成效還沒有證據 | spec 寫 `threads.topic_tag`（`spec-json.md`「threads」） | 對照實驗 E1（`experiments.md`）：12 則交替有／無，有標籤組第 7 天 views 中位數 ≥ 1.5 倍則保留 | trying（E1，2026-12-28 起；只照登記表套用，不要自己加在別則） |
+| A11 | **Agent 排程裡每 2 則插 1 則 RAG／企業搜尋題**，把過去爆紅的題材接回來 | 破 1,000 看的 5 則全是 RAG；但最近的 `ragu` 4 則沒有紅（E2 基準） | 照 `experiments.md` 的 E2 登記表 | E2：RAG 第 7 天分享中位數 ≥ Agent 2 倍且 ≥ 2，並且 ≥ 1 則破 1,000 看 | trying（E2，RAG 還沒做；預定 2026-12-31 起） |
+| A12 | **輪播後 24～48 小時，Threads 另發純文字＋連結卡**，讀者少點一層就到文章 | 連結只放回覆時，近 28 天 Threads UTM 只有 6～9 次 | spec 寫 `threads.link_post`，用 `threads_publish.py link-post` 發 | E3：28 天 Threads UTM ≥ 25，並且 6 組合計點擊 ≥ 輪播回覆 2 倍 | trying（E3，2026-12-28 起；只照登記表發） |
+| A13 | **IG Reels 每週 2～3 支** | Reels 觸及中位數是輪播的 2.9 倍（158.5 對 54.5） | 照 E4 的每週節奏表，由 Root `distribute` 發 | E4：新的 8 支第 7 天觸及中位數 ≥ 200、≥ 同期輪播 2 倍、平均觀看 ≥ 8.5 秒 | trying（E4，2026-12-28 起；影片庫存只有 1 支） |

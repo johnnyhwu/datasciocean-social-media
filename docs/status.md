@@ -45,6 +45,7 @@
 
 ## 待人決定
 
+- RAG 穿插（E2）的 4 則還沒做，第 1 則 `decisionrag-tree-navigation-decision-model` 預定 2026-12-31；`state.py schedule` 目前只能接在最後，插入中間要先補功能。
 - `config/params.yaml` 的 `structure_text_max_chars` 與 `ai_tone_blacklist` 仍是初稿。
 - Threads token 是否補 `threads_delete` 權限（沒有則刪除只能由人在 app 手動做）。
 - 非 `junction` 系列的主標 `\n` 要不要也改成照換行（`spec-json.md`「頂層」）。

@@ -62,6 +62,8 @@ def run(spec, series_dir=None):
         return r.returncode, r.stdout + r.stderr
 
 
+LINK_POST = {"text": "每天要做幾十萬次判斷的工作，該交給誰？先想清楚：判斷錯一次，你賠得起嗎？", "refs": ["c18"]}
+QUAL_CLAIM = "c6"      # jev-overview 裡有 1 條限定條件的主張
 RECAP = {"layout": "recap", "title": "前情提要", "current": "confound-three-questions", "refs": ["結構"]}
 
 
@@ -99,6 +101,10 @@ CASES = [  # (名稱, 基底, 修改, 預期錯誤中要出現的字串)
     ("圖註被截斷成片段（以「；」結尾）", GOOD_A, lambda s: s["slides"][4].update(note="Recall@5：前 5 筆找回的比例；"), "像被截斷"),
     ("圖註太長、單行放不下（2026-11-17）", GOOD_A, lambda s: s["slides"][4].update(note="我的判斷：Jev 的 67.8% 一致率，量的是有多像，不是對不對；一致率高不代表答案正確，讀數字時要分開看"), "超過單行上限"),
     ("圖註以「上」結尾（HINT）", GOOD_A, lambda s: s["slides"][4].update(note="Recall@5：前 5 筆找回的比例；MuSiQue 上"), "確認是完整的一句"),
+    ("連結卡 link_post 沒有 refs", GOOD_A, lambda s: s["threads"].update(link_post={**LINK_POST, "refs": []}), "threads.link_post: 沒有 refs"),
+    ("連結卡引用的主張沒帶限定條件（輪播帶了也不算）", GOOD_A, lambda s: s["threads"].update(link_post={**LINK_POST, "refs": [QUAL_CLAIM], "quals": []}), "threads.link_post: 限定條件未帶出"),
+    ("連結卡的文字放了網址", GOOD_A, lambda s: s["threads"].update(link_post={**LINK_POST, "text": "看 https://a.com"}), "不能放網址"),
+    ("連結卡重貼輪播正文", GOOD_A, lambda s: s["threads"].update(link_post={**LINK_POST, "text": s["threads"]["body"]["text"]}), "重疊率"),
     ("Threads topic_tag 含不允許的字元", GOOD_A, lambda s: s["threads"].update(topic_tag="R&D"), "不允許的字元"),
     ("Threads topic_tag 寫了多個", GOOD_A, lambda s: s["threads"].update(topic_tag=["LLM", "RAG"]), "每則最多 1 個"),
     ("Threads topic_tag 和正文的 # 衝突", GOOD_A, lambda s: (s["threads"].update(topic_tag="LLM"), s["threads"]["body"].update(text=s["threads"]["body"]["text"] + " #RAG")), "衝突"),
@@ -120,7 +126,7 @@ def main():
     carousel_ok = mut(GOOD_A, lambda s: (s["threads"].update(mode="carousel"), s["threads"].pop("items")))
     waived_ok = mut(GOOD_A, lambda s: (s.update(waived_quals=[{"id": q, "reason": "人決定刪除"} for q in s["threads"]["body"]["quals"]]), s["threads"]["body"].update(quals=[])))
     series_title_ok = mut(GOOD_A, lambda s: s["threads"]["last"].update(text=s["threads"]["last"]["text"] + "\n同系列：這一定要看（尚未發布）"))
-    for base, name in ((series_title_ok, "正確的貼文 A：最後一則「同系列」的標題含比較詞（標題是系列檔的，不檢查；必須通過，測誤殺）"), (waived_ok, "正確的貼文 A：限定條件有寫理由地放行（必須通過，測誤殺）"), (mut(GOOD_A, lambda s: s["slides"][6].update(note="這幾條失效模式，最後一條要特別留意。")), "正確的貼文 A：圖註有「最後」（不是比較詞「最」；必須通過，測誤殺）"), (GOOD_A, "正確的貼文 A（必須通過）"), (GOOD_B, "正確的貼文 B（必須通過）"), (mut(GOOD_A, lambda s: s["threads"].update(topic_tag="LLM Judge")), "正確的貼文 A 加上 Threads topic_tag（必須通過，測誤殺）"), (carousel_ok, "正確的貼文 A 改成 Threads 輪播模式（必須通過，測誤殺）"), (mut(GOOD_A, standalone), "正確的獨立貼文（series: null，延伸閱讀列已發布的貼文；必須通過，測誤殺）"), (mut(GOOD_A, lambda s: (standalone(s), s["slides"].pop())), "正確的獨立貼文：最後一張是帶走、沒有延伸閱讀（必須通過，測誤殺）"), (mut(GOOD_A, lambda s: (standalone(s), s["slides"].pop(), s["threads"].update(mode="carousel"), s["threads"].pop("items"), s["threads"].pop("last"))), "正確的獨立貼文：Threads 輪播沒有最後一則回覆（必須通過，測誤殺）")):
+    for base, name in ((series_title_ok, "正確的貼文 A：最後一則「同系列」的標題含比較詞（標題是系列檔的，不檢查；必須通過，測誤殺）"), (waived_ok, "正確的貼文 A：限定條件有寫理由地放行（必須通過，測誤殺）"), (mut(GOOD_A, lambda s: s["slides"][6].update(note="這幾條失效模式，最後一條要特別留意。")), "正確的貼文 A：圖註有「最後」（不是比較詞「最」；必須通過，測誤殺）"), (GOOD_A, "正確的貼文 A（必須通過）"), (GOOD_B, "正確的貼文 B（必須通過）"), (mut(GOOD_A, lambda s: s["threads"].update(link_post=dict(LINK_POST))), "正確的貼文 A 加上第二波連結卡 link_post（必須通過，測誤殺）"), (mut(GOOD_A, lambda s: s["threads"].update(topic_tag="LLM Judge")), "正確的貼文 A 加上 Threads topic_tag（必須通過，測誤殺）"), (carousel_ok, "正確的貼文 A 改成 Threads 輪播模式（必須通過，測誤殺）"), (mut(GOOD_A, standalone), "正確的獨立貼文（series: null，延伸閱讀列已發布的貼文；必須通過，測誤殺）"), (mut(GOOD_A, lambda s: (standalone(s), s["slides"].pop())), "正確的獨立貼文：最後一張是帶走、沒有延伸閱讀（必須通過，測誤殺）"), (mut(GOOD_A, lambda s: (standalone(s), s["slides"].pop(), s["threads"].update(mode="carousel"), s["threads"].pop("items"), s["threads"].pop("last"))), "正確的獨立貼文：Threads 輪播沒有最後一則回覆（必須通過，測誤殺）")):
         code, out = run(base)
         ok = code == 0
         fails += not ok

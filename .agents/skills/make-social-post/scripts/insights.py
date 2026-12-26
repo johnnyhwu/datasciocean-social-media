@@ -18,6 +18,7 @@ pull 與 table 都會固定接著印第 3／7 天對齊表（從所有快照挑�
   th_replies_source     api（讀整串對話數的）或 log（對話讀不到，用發佈紀錄推估）
   ig_share_rate／ig_save_rate   分享數、收藏數 ÷ 觸及（0.0123 = 1.23%；沒有觸及就沒有這兩欄）
   th_topic_tag、th_topic_tag_group   貼文實際的標籤與對照實驗 E1 的組別（只有登記在 E1 或發布時帶標籤的貼文才有）
+  link_posts                第二波連結卡（E3，threads_publish.py link-post 發的）：每則的 th 指標、link（含 UTM）、link_clicks_28d
   account.th_views_daily   近 28 天每日 views（日期是美國太平洋時間；complete: false 是還沒過完的那天）
   account.th_clicks        連結點擊 {"7d"／"28d": {total, links}}；API 只有帳號層級，沒有單則
   account.th_demographics  追蹤者輪廓 country／city／age／gender；repo 是公開的，少於 5 人的分組併入 other
@@ -33,6 +34,7 @@ import statistics
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import publish_common as pc  # noqa: E402
@@ -261,6 +263,29 @@ def load_videos() -> list[dict]:
     return [v for v in vids.values() if v.get("ig_media_id") or v.get("th_media_id")]
 
 
+def load_link_posts() -> list[dict]:
+    """發佈紀錄裡 format: threads_link_post（第二波連結卡）→ 每則一筆，以觀念 id 為 key。"""
+    rows = {}
+    for x in read_jsonl(STATE / "threads-publish-log.jsonl"):
+        if x.get("format") == "threads_link_post" and x.get("concept") and x.get("media_id"):
+            rows[x["concept"]] = {"concept": x["concept"], "media_id": x["media_id"], "th_url": x.get("permalink"), "th_published_at": x.get("time"),
+                                  "campaign": x.get("campaign"), "link": x.get("link"), "hours_after_carousel": x.get("hours_after_carousel")}
+    return list(rows.values())
+
+
+def utm_clicks(account: dict, medium: str, campaign: str, window: str = "28d") -> int | None:
+    """Threads 帳號連結點擊裡，utm_source=threads、指定 medium 與 campaign 的點擊數；沒有點擊資料是 None（不當成 0）。"""
+    clicks = (account.get("th_clicks") or {}).get(window)
+    if clicks is None:
+        return None
+    total = 0
+    for x in clicks.get("links") or []:
+        q = parse_qs(urlsplit(x.get("url") or "").query)
+        if (q.get("utm_source"), q.get("utm_medium"), q.get("utm_campaign")) == (["threads"], [medium], [campaign]):
+            total += x.get("clicks") or 0
+    return total
+
+
 def experiment_tags() -> dict:
     """growth/experiments.md 的「套用紀錄」表 → {觀念: [action id…]}。第一欄是觀念 id、第三欄是 action id（逗號分隔）。"""
     tags = {}
@@ -363,9 +388,20 @@ def pull(ig_client, th_client, now: dt.datetime | None = None) -> dict:
                 row["th_error"] = str(e)[:160]
         return row
 
+    def link_row(p: dict) -> dict:
+        row = {k: v for k, v in p.items() if k != "media_id"} | {"th_age_days": age_days(p["th_published_at"], now)}
+        try:
+            row["th"], src = threads_metrics(th_client, p["media_id"], own.get(p["media_id"], set()))
+            if src:
+                row["th_replies_source"] = src
+        except Exception as e:
+            row["th_error"] = str(e)[:160]
+        return row
+
     with ThreadPoolExecutor(max_workers=PULL_WORKERS) as pool:      # 只是唯讀 GET；map 保持原順序
         posts = list(pool.map(post_row, load_published()))
         videos = list(pool.map(video_row, load_videos()))
+        link_posts = list(pool.map(link_row, load_link_posts()))
     account = {}
     try:
         b = ig_client._call("GET", ig_client._uid(), {"fields": "followers_count,media_count"}, retry=False)
@@ -377,7 +413,9 @@ def pull(ig_client, th_client, now: dt.datetime | None = None) -> dict:
     except Exception as e:
         account["th_error"] = str(e)[:160]
     account.update(threads_account(th_client, now))
-    return {"taken_at": now.strftime("%Y-%m-%dT%H:%M:%S%z"), "account": account, "posts": posts, "videos": videos}
+    for p in link_posts:      # 同一個觀念的兩條路徑：連結卡（post）與輪播下的回覆（reply）
+        p["link_clicks_28d"] = {m: utm_clicks(account, m, p["campaign"] or "") for m in ("post", "reply")}
+    return {"taken_at": now.strftime("%Y-%m-%dT%H:%M:%S%z"), "account": account, "posts": posts, "videos": videos, "link_posts": link_posts}
 
 
 def cell(v, width: int) -> str:
@@ -434,6 +472,12 @@ def table(snap: dict) -> str:
         lines.append("")
         section(f"{'發布日':10} {'影片（Reels／Threads Video）':40} {'天':>5} | {'IG看':>5} {'觸及':>4} {'讚':>3} {'藏':>3} {'享':>3} {'留':>3} {'分享率':>6} {'收藏率':>6} | {th_head}",
                 vids, "video_id", ("likes", "saved", "shares", "comments"), lambda v: "")
+    if snap.get("link_posts"):
+        lines += ["", f"{'發布日':10} {'第二波連結卡（E3）':40} {'天':>5} | {th_head} | 近 28 天點擊：連結卡／輪播回覆（只算帶 UTM 的）"]
+        for p in snap["link_posts"]:
+            t, c = p.get("th") or {}, p.get("link_clicks_28d") or {}
+            lines.append(f"{(p.get('th_published_at') or '')[:10]:10} {p['concept'][:40]:40} {cell(p.get('th_age_days'), 5)} | {cell(t.get('views'), 5)} {cell(t.get('likes'), 3)} "
+                         f"{cell(replies_shown(t), 4)} {cell(t.get('shares'), 3)} | {cell(c.get('post'), 1)}／{cell(c.get('reply'), 1)}")
     lines.append("回＝Threads 回覆數，已扣掉自己的回覆；加 * 是舊快照，還含自己的回覆。分享率、收藏率＝÷ 觸及。")
     return "\n".join(lines)
 

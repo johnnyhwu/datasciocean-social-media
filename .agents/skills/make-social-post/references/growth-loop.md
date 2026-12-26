@@ -13,7 +13,7 @@
 
 `uv run python .agents/skills/make-social-post/scripts/insights.py pull`
 
-寫出 `growth/snapshots/<今天>.json` 並印表（`posts`：每則輪播／串文的 IG 與 Threads 指標、發布天數、套用的 action；`videos`：`publish_reel.py` 發的 IG Reels＋Threads Video，以 `video_id` 為 key，根目錄契約 5；帳號追蹤數，與 Threads 每日 views、連結點擊、受眾輪廓）。接著固定印**第 3／7 天對齊表**（IG 分享率、收藏率＝÷ 觸及；Threads 回覆數已扣自回）與進行中的對照實驗 E1；只想看這兩段用 `insights.py align`（`--all` 全部貼文、`--json`）。對齊表只收發布後第 3、7 天 ±1 天內的快照，那幾天沒跑 `pull` 就會是「—」，補不回來。連結點擊只有帳號層級，API 沒有單則的。同一天發兩次就覆寫當天的快照。抓不到（token 過期、網路）就說一聲、跳過，不擋發布。
+寫出 `growth/snapshots/<今天>.json` 並印表（`posts`：每則輪播／串文的 IG 與 Threads 指標、發布天數、套用的 action；`videos`：`publish_reel.py` 發的 IG Reels＋Threads Video，以 `video_id` 為 key，根目錄契約 5；帳號追蹤數，與 Threads 每日 views、連結點擊、受眾輪廓）。接著固定印**第 3／7 天對齊表**（IG 分享率、收藏率＝÷ 觸及；Threads 回覆數已扣自回）與進行中的對照實驗 E1；發過第二波連結卡（E3）之後，快照多一塊 `link_posts`，列出每則連結卡的指標與近 28 天點擊（連結卡和輪播回覆分開算，只算帶 UTM 的）。只想看這兩段用 `insights.py align`（`--all` 全部貼文、`--json`）。對齊表只收發布後第 3、7 天 ±1 天內的快照，那幾天沒跑 `pull` 就會是「—」，補不回來。連結點擊只有帳號層級，API 沒有單則的。同一天發兩次就覆寫當天的快照。抓不到（token 過期、網路）就說一聲、跳過，不擋發布。
 
 ## 2. 想（同一次，接著做；約 10 分鐘）
 
@@ -26,13 +26,15 @@
 
 ## 3. 改（開始做新的一則時，在寫 spec 之前）
 
-1. 讀 `growth/plan.md`，挑 1～2 個 action：`trying` 但還不滿 3 則的優先（才判讀得了），其次證據最強、成本最低的 `todo`。`decide` 的不挑（要人決定）。A10（topic_tag）只照 `experiments.md` 的 E1 登記表做，不自己挑。
+1. 讀 `growth/plan.md`，挑 1～2 個 action：`trying` 但還不滿 3 則的優先（才判讀得了），其次證據最強、成本最低的 `todo`。`decide` 的不挑（要人決定）。A10～A13 是對照實驗，只照 `experiments.md` 的登記表做，不自己挑。
 2. 不能為了 action 違反 `AGENTS.md` 規則：事實主張與數字須忠於卡（Fact Anchor），hook 仍不欺騙，改了的文字照常審查。
 3. 把挑的 action 寫進這則的 `_build/progress.md`（為什麼挑、怎麼做）。
 
 ## 4. 記
 
 在 `growth/experiments.md` 的「套用紀錄」加一行：`| 觀念 id | 發布日 | A1, A3 | 做了什麼 |`（發布日在發布後補上）。`insights.py` 靠這一欄把 action 帶進快照。交成品給人時，順便說這則套用了哪些 action。
+
+**開新的實驗或策略改動時**（人 2026-12-27：改動與改前基準都要記清楚，之後才對得起來）：先在 `experiments.md` 的「策略改動總表」加一行，再寫該實驗的一節，**動手前**就要有這五樣：改動日期、改前基準（數字、來源快照、貼文年齡）、分組或名單、判讀門檻、判讀日。基準登記後不改；重量到新數字就另外寫。
 
 ## 注意
 

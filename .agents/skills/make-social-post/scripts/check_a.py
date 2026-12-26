@@ -11,6 +11,7 @@ spec.json 欄位：
   slides[].quals       這個區塊帶出的限定條件，格式 "c3#1"（c3 的第 1 條 qualifiers）
   slides[].fig_refs    （選用）這張重製圖參考了卡上哪張圖，格式 "<article>/<src>"（例如 "sag/figure1.png"）；必須是這張 refs 的主張所附的圖
   threads.body / threads.items[] / threads.last   各有 text、refs、quals（items 另有 slide；threads.mode 是 carousel 時沒有 items）
+  threads.link_post    （選用）第二波「原生文字＋連結卡」：text、refs、quals、link（不寫就用 last.link）；格式規則在 threads_api.link_post_problems
   threads.topic_tag    （選用）這則 Threads 貼文的 1 個標籤（字串，不寫 #；格式規則在 threads_api.topic_tag_problems）
   caption.first / caption.nav / caption.hashtags / caption.nav_refs
 """
@@ -99,6 +100,8 @@ def main(spec_path: str) -> int:
         # 「同系列：<planned_title>」與下一行網址是系列檔的標題（人決定、鎖定後不改，batch_check 另驗），不是主張的內容，不做比較詞等內容檢查
         last_lines = [l for l in th["last"]["text"].split("\n") if not l.startswith(("同系列：", "http"))]
         blocks.append(("threads.last", ["\n".join(last_lines)], th["last"].get("refs"), th["last"].get("quals", []), None))
+    if isinstance(th.get("link_post"), dict):
+        blocks.append(("threads.link_post", [th["link_post"].get("text") or ""], th["link_post"].get("refs"), th["link_post"].get("quals", []), None))
     cap = doc["caption"]
     blocks.append(("caption.first", [cap["first"]], cap.get("first_refs"), [], None))
     blocks.append(("hook", [strip_marks(doc["hook"]["title"]), doc["hook"]["subtitle"]], doc["hook"].get("refs"), doc["hook"].get("quals", []), None))
@@ -120,12 +123,19 @@ def main(spec_path: str) -> int:
         bad = [r for r in refs if r not in claims]
         if bad:
             err.append(f"{name}: 引用不存在的主張 {bad}"); continue
+        alone = name == "threads.link_post"      # 另外發的一則，讀者看不到輪播：限定條件要自己帶，也不能替輪播帶
         for r in refs:
-            used_claims.add(r)
+            if not alone:
+                used_claims.add(r)
             # 5. 狀態
             if claims[r]["status"] not in OK_STATUS:
                 err.append(f"{name}: 引用了 {r}，狀態是 {claims[r]['status']}（不得使用）")
-        used_quals.update(quals)
+        if alone:
+            waived_ids = {w.get("id") for w in doc.get("waived_quals") or [] if isinstance(w, dict)}
+            err += [f"{name}: 限定條件未帶出：{r}#{k}（連結卡是獨立的一則，要自己帶）" for r in refs
+                    for k in range(1, len(claims[r].get("qualifiers", [])) + 1) if f"{r}#{k}" not in quals and f"{r}#{k}" not in waived_ids]
+        else:
+            used_quals.update(quals)
         # 參考圖：fig_refs 列出這張重製圖參考了卡上哪張圖；必須是這張引用的主張所附的圖，檔案要在、沒被改過
         if sl and sl.get("fig_refs"):
             try:
@@ -248,6 +258,7 @@ def main(spec_path: str) -> int:
     err += [f"Threads：{x}" for x in TA.topic_tag_problems(th.get("topic_tag"))]
     if th.get("topic_tag") is not None and TA.inline_tags(th["body"]["text"]):
         err.append(f"Threads：正文有 #{TA.inline_tags(th['body']['text'])[0]}，平台會自動當成標籤，和 topic_tag 衝突；把正文的 # 拿掉")
+    err += [f"Threads：{x}" for x in TA.link_post_problems(th, P["thread_desc_overlap_max"])]
     carousel = th.get("mode") == "carousel"
     if carousel:     # 一則輪播貼文（全部投影片）＋最後一則回覆；不逐張寫串文
         if th.get("items"):

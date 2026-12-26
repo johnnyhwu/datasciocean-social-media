@@ -21,6 +21,9 @@
   uv run python .agents/skills/make-social-post/scripts/threads_publish.py backfill [--confirm]
       回補（2026-10-10）：state/backfill.md 列的每則已發布串文，在它**最後一則**下面接一則回覆，列出之後才發布的同系列貼文（標題＋Threads 連結）；
       一則串文缺幾則就合成一則回覆。預設 dry-run；--confirm 才發，成功後自動標記已回補（IG 不回補）
+  uv run python .agents/skills/make-social-post/scripts/threads_publish.py link-post out/<series>/<concept> [--confirm] [--summary]
+      第二波「原生文字＋連結卡」（2026-12-27，對照實驗 E3）：輪播發布 24～48 小時後，另發一則純文字貼文，文章放 link_attachment
+      （自動加 utm_medium=post）。文字在 spec 的 threads.link_post。預設 dry-run；發布後回讀連結卡、寫發佈紀錄（format=threads_link_post）
   uv run python .agents/skills/make-social-post/scripts/threads_publish.py delete <media_id> ... [--confirm]
 輸出一律是 JSON。
 """
@@ -47,9 +50,9 @@ PUBLISH_LOG = W.ROOT / "state" / "threads-publish-log.jsonl"
 WARN_DAYS = PC.WARN_DAYS
 
 
-def threads_len(text: str) -> int:
-    """官方：500 字元上限，emoji 以 UTF-8 位元組數計。其餘字元算 1。"""
-    return sum(len(ch.encode("utf-8")) if ord(ch) >= 0x1F000 else 1 for ch in text)
+LINK_POST_FORMAT = "threads_link_post"
+LINK_POST_HOURS = (24, 48)      # 第二波連結卡：輪播發布後幾小時內發（growth/experiments.md 的 E3）
+threads_len = TA.text_len
 
 
 def plan_thread(pack: Path, host: hosting.Host) -> dict:
@@ -123,9 +126,13 @@ TAG_NOTES = {"changed": "平台把標籤改成別的", "dropped": "平台沒有�
              "unknown": "回讀失敗，不知道標籤有沒有生效；insights.py pull 會再讀一次"}
 
 
+def campaign_of(d: dict) -> str:
+    return f"{d.get('series') or 'standalone'}-{d['concept']}"
+
+
 def _finish_plan(d: dict, posts: list[dict], problems: list[str]) -> dict:
     import utm as UTM
-    campaign = f"{d.get('series') or 'standalone'}-{d['concept']}"
+    campaign = campaign_of(d)
     for p in posts:
         medium = "post" if p["kind"].startswith("root") else "reply"
         p["text"] = UTM.tag_text_urls(p["text"], source="threads", medium=medium, campaign=campaign)
@@ -289,6 +296,134 @@ def publish_thread(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClien
     return result
 
 
+# ---------------------------------------------------------------- 第二波：原生文字＋連結卡（E3）
+def link_posted(concept: str, path: Path | None = None) -> dict | None:
+    """發佈紀錄裡這個觀念已經發過的連結卡（最近一筆）；沒有就是 None。"""
+    path = path or PUBLISH_LOG
+    if not path.exists():
+        return None
+    hits = [e for e in map(json.loads, filter(str.strip, path.read_text(encoding="utf-8").splitlines()))
+            if e.get("concept") == concept and e.get("format") == LINK_POST_FORMAT]
+    return hits[-1] if hits else None
+
+
+def check_article(url: str, opener=hosting.urllib.request.urlopen) -> tuple[bool, str]:
+    """連結卡指向的文章抓得到（用沒有 UTM 的網址，不影響流量統計）。"""
+    try:
+        with opener(hosting.urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+            r.read(1)
+        return True, "OK"
+    except hosting.urllib.error.HTTPError as e:
+        return False, f"HTTP {e.code}"
+    except (hosting.urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        return False, f"連不上：{e}"
+
+
+def verify_link(client: TA.ThreadsClient, media_id: str, want: str, attempts: int = 3, interval: int = 5) -> dict:
+    """發布後回讀連結卡；和 verify_topic_tag 一樣絕不丟例外。status：kept／changed／dropped／unknown。"""
+    got, err = None, None
+    for i in range(attempts):
+        if i:
+            client.sleep(interval)
+        try:
+            got, err = client.media_link(media_id), None
+        except Exception as e:       # noqa: BLE001
+            err = ig_api.scrub(str(e), client.token)
+        if got:
+            break
+    status = ("kept" if got == want else "changed") if got else ("unknown" if err else "dropped")
+    return {"requested": want, "actual": got, "status": status, **({"error": err} if status == "unknown" else {})}
+
+
+LINK_NOTES = {"changed": "平台上的連結和送出的不同，UTM 可能對不起來", "dropped": "平台沒有保留連結卡", "unknown": "回讀失敗，不知道連結卡有沒有生效"}
+
+
+def plan_link_post(pack: Path, now: dt.datetime, log_path: Path | None = None) -> dict:
+    """連結卡的內容、問題（擋下發布）與警告（停下來問人）。輪播要先發布，而且滿 24 小時。"""
+    import utm as UTM
+    d = W.untex(json.loads((pack / "_build" / "spec.json").read_text(encoding="utf-8")))
+    concept, problems, warnings = d["concept"], [], []
+    lp = TA.link_post_of(d["threads"])
+    if lp is None:
+        problems.append("spec 沒有 threads.link_post：先寫好文字、跑 check_a.py 並審查（references/spec-json.md「threads」）")
+        lp = {"text": "", "link": None}
+    else:
+        problems += TA.link_post_problems(d["threads"], W.load_params()["thread_desc_overlap_max"])
+    link = lp["link"]
+    if link and not problems:
+        link = UTM.append_utm(link, source="threads", medium="post", campaign=campaign_of(d))
+    if (old := link_posted(concept, log_path)):
+        problems.append(f"這則的連結卡已經發過（{old.get('permalink') or old.get('media_id')}）；不重複發佈")
+    hours = None
+    post = next((p for p in reversed(ST.load(concept).get("posts") or []) if p.get("format") == "threads_thread" and p.get("published_at")), None)
+    if not post:
+        problems.append("這則的 Threads 輪播還沒發布：連結卡是第二波，要等輪播發布 24 小時後")
+    else:
+        try:
+            t0 = dt.datetime.fromisoformat(str(post["published_at"]))
+            hours = round((now - (t0 if t0.tzinfo else t0.replace(tzinfo=dt.timezone.utc))).total_seconds() / 3600, 1)
+        except ValueError:
+            problems.append(f"看不懂輪播的發布時間 {post['published_at']!r}，算不出隔了多久")
+    if hours is not None and hours < LINK_POST_HOURS[0]:
+        problems.append(f"輪播才發布 {hours} 小時，還沒滿 {LINK_POST_HOURS[0]} 小時")
+    elif hours is not None and hours > LINK_POST_HOURS[1]:
+        warnings.append(f"輪播已發布 {hours} 小時，超過 {LINK_POST_HOURS[1]} 小時：這一對不計入 E3 的配對判讀")
+    if concept not in PC.link_post_experiment():
+        warnings.append("這則沒有登記在 growth/experiments.md 的 E3：先登記或確認真的要發")
+    return {"concept": concept, "campaign": campaign_of(d), "text": lp["text"], "article": lp["link"], "link": link,
+            "hours_after_carousel": hours, "carousel_url": (post or {}).get("url"), "problems": problems, "warnings": warnings}
+
+
+def publish_link_post(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClient | None,
+                      fetch=hosting.urllib.request.urlopen, now=None, log_path: Path | None = None) -> dict:
+    now = now or dt.datetime.now(dt.timezone.utc)
+    plan = plan_link_post(pack, now, log_path)
+    problems = list(plan["problems"])
+    if plan["article"] and not TA.link_attachment_problems(plan["article"]):
+        ok, why = check_article(plan["article"], fetch)
+        if not ok:
+            problems.append(f"文章網址不能用：{plan['article']}｜{why}")
+    version = env.get("THREADS_API_VERSION") or TA.API_VERSION
+    result = {"ok": False, "mode": "publish" if confirm else "dry-run", "concept": plan["concept"], "format": LINK_POST_FORMAT,
+              "hours_after_carousel": plan["hours_after_carousel"], "carousel_url": plan["carousel_url"], "problems": problems, "warnings": list(plan["warnings"]),
+              "requests": [{"step": "第二波連結卡（獨立貼文，不是回覆）", "chars": threads_len(plan["text"]), "POST": f"/{version}/<THREADS_ID>/threads",
+                            "params": {"media_type": "TEXT", "text": plan["text"], "link_attachment": plan["link"]},
+                            "then": "等約 30 秒、確認 container 完成，再 POST threads_publish"}]}
+    if not confirm:
+        result["note"] = "dry-run：沒有送出任何發文請求。要實際發佈請先經人確認，再加 --confirm。"
+        result["ok"] = not problems
+        return result
+    if problems:
+        result["error"] = "有問題，沒有發佈"
+        return result
+    if not client:
+        result["error"] = "沒有 token，無法發佈"
+        return result
+    cid = None
+    try:
+        cid = client.create_post("TEXT", text=plan["text"], link_attachment=plan["link"])
+        client.wait_ready(cid)
+        media_id = client.publish(cid)
+    except ig_api.IGError as e:
+        result.update(error=str(e), hint="還沒有寫發佈紀錄。先到帳號確認這則有沒有出現，沒有才再執行一次（網路中斷時可能其實已經發出）" if cid else "沒有發出，修好後可以重跑")
+        return result
+    info = {}
+    try:
+        info = client.media_info(media_id)
+    except Exception as e:       # noqa: BLE001 — 已經發出去了，讀不到網址也要留下紀錄
+        result["warnings"].append(f"已發布，但讀不到網址：{ig_api.scrub(str(e), client.token)}")
+    when = info.get("timestamp") or now.strftime("%Y-%m-%dT%H:%M:%S%z")
+    chk = verify_link(client, media_id, plan["link"])
+    if chk["status"] != "kept":
+        result["warnings"].append(f"連結卡：{LINK_NOTES[chk['status']]}（實際：{chk['actual']!r}）。貼文已發布，不要重發")
+    # 用 media_id、不用 root_id／post_ids：insights.py 與 rollback 靠那兩個欄位找輪播，混用會把輪播蓋掉
+    log_publish({"time": when, "concept": plan["concept"], "format": LINK_POST_FORMAT, "media_id": media_id, "permalink": info.get("permalink"),
+                 "campaign": plan["campaign"], "link": plan["link"], "link_status": chk["status"], "hours_after_carousel": plan["hours_after_carousel"]},
+                **({"path": log_path} if log_path else {}))
+    result.update(ok=True, media_id=media_id, permalink=info.get("permalink"), published_at=when, link_check=chk)
+    return result
+
+
 def last_logged_ids(concept: str, path: Path | None = None) -> list[str]:
     """整串發完後進度檔會刪除；這時改讀發佈紀錄裡該貼文最近一次的各則 id。"""
     path = path or PUBLISH_LOG
@@ -425,6 +560,9 @@ def main(argv: list[str]) -> int:
     pp = sub.add_parser("publish")
     pp.add_argument("pack"); pp.add_argument("--confirm", action="store_true"); pp.add_argument("--no-record", action="store_true")
     pp.add_argument("--summary", action="store_true", help="輸出縮短版：problems、warnings、則數、每則的完整文字、額度與結果")
+    lk = sub.add_parser("link-post")
+    lk.add_argument("pack"); lk.add_argument("--confirm", action="store_true")
+    lk.add_argument("--summary", action="store_true", help="輸出縮短版：problems、warnings、完整文字、連結與結果")
     rb = sub.add_parser("rollback")
     rb.add_argument("pack"); rb.add_argument("--confirm", action="store_true")
     bf = sub.add_parser("backfill")
@@ -439,7 +577,7 @@ def main(argv: list[str]) -> int:
     needs_token = a.cmd in ("whoami", "limit", "token-status", "token-info", "refresh-token", "exchange-token") or confirm
     client = make_client(env) if (env.get("THREADS_ACCESS_TOKEN") or needs_token) else None
     warns = []
-    if client and a.cmd not in ("token-status", "exchange-token") and (a.cmd not in ("publish", "backfill") or confirm):
+    if client and a.cmd not in ("token-status", "exchange-token") and (a.cmd not in ("publish", "backfill", "link-post") or confirm):
         warns = PC.ensure_token_fresh(client, env, token_key="THREADS_ACCESS_TOKEN", ts_key="THREADS_TOKEN_REFRESHED_AT")
         env = PC.load_env()
         client.token = env["THREADS_ACCESS_TOKEN"]
@@ -522,6 +660,10 @@ def main(argv: list[str]) -> int:
             note = PC.refresh_index(Path(a.pack).resolve())
             if note:
                 res["warnings"] = res["warnings"] + [note]
+        return emit(PC.compact(res) if a.summary else res)
+    if a.cmd == "link-post":
+        res = publish_link_post(Path(a.pack).resolve(), a.confirm, env, client)
+        res["warnings"] = res["warnings"] + warns
         return emit(PC.compact(res) if a.summary else res)
     if a.cmd == "rollback":
         return emit(rollback(Path(a.pack).resolve(), a.confirm, client))

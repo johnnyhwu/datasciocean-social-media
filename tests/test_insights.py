@@ -158,6 +158,37 @@ def new_metrics():
         check("標籤讀不到 → 用發布時回讀的結果，並記錯誤", p["th_topic_tag"] == "LLM" and p["th_topic_tag_error"])
 
 
+def link_posts():
+    """第二波連結卡（E3）：進快照、點擊依 utm_medium 分開、不影響輪播那一列。"""
+    import datetime as dt
+    now = dt.datetime(2026, 11, 11, tzinfo=dt.timezone.utc)
+    url = lambda m, c="s-c1", s="threads": f"https://datasciocean.com/a?utm_source={s}&utm_medium={m}&utm_campaign={c}"
+    acc = {"th_clicks": {"28d": {"total": 0, "links": [{"url": url("post"), "clicks": 5}, {"url": url("reply"), "clicks": 2}, {"url": url("post", "s-c2"), "clicks": 9},
+                                                         {"url": url("post", s="youtube"), "clicks": 7}, {"url": "https://datasciocean.com/a", "clicks": 3}]}}}
+    check("點擊分流：只算同 medium、同 campaign、來自 threads 的", (I.utm_clicks(acc, "post", "s-c1"), I.utm_clicks(acc, "reply", "s-c1"), I.utm_clicks(acc, "reply", "s-c2")) == (5, 2, 0))
+    check("沒有點擊資料 → None，不當成 0", I.utm_clicks({}, "post", "s-c1") is None)
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        (d / "state").mkdir()
+        (d / "state" / "c1.yaml").write_text("concept: c1\nposts:\n- format: threads_thread\n  url: t\n  published_at: 2026-11-01T00:00:00+0000\n", encoding="utf-8")
+        log = [{"concept": "c1", "format": "threads_thread", "root_id": "r1", "post_ids": ["r1", "r2"]},
+               {"time": "2026-11-04T00:00:00+0000", "concept": "c1", "format": "threads_link_post", "media_id": "L1", "permalink": "p", "campaign": "s-c1", "link": url("post"), "hours_after_carousel": 30}]
+        (d / "state" / "threads-publish-log.jsonl").write_text("\n".join(json.dumps(x) for x in log) + "\n", encoding="utf-8")
+        old = I.ROOT, I.STATE, I.GROWTH, I.SNAP, I.EXPERIMENTS
+        I.ROOT, I.STATE, I.GROWTH, I.SNAP, I.EXPERIMENTS = d, d / "state", d / "growth", d / "growth" / "snapshots", d / "growth" / "experiments.md"
+        check("連結卡的紀錄不會蓋掉輪播的 id", I.media_ids()[1] == {"c1": "r1"})
+        th = RichTH()
+        snap = json.loads(I.safe_dump(I.pull(RateIG(), th, now=now), [TOK_IG, TOK_TH]))
+        lp = snap["link_posts"][0]
+        check("快照 link_posts：指標、年齡、連結、兩條路徑的點擊；輪播照舊在 posts",
+              len(snap["link_posts"]) == 1 and lp["th"]["views"] == 100 and lp["th_age_days"] == 7.0 and lp["link"] == url("post") and lp["link_clicks_28d"] == {"post": 0, "reply": 0}
+              and [p["concept"] for p in snap["posts"]] == ["c1"] and "r1/insights" in [c[0] for c in th.calls])
+        check("印表有連結卡區塊；舊快照沒有 link_posts 不當機", "第二波連結卡" in I.table(snap) and "第二波連結卡" not in I.table({k: v for k, v in snap.items() if k != "link_posts"}))
+        lp2 = I.pull(RateIG(), RichTH(account_ok=False), now=now)["link_posts"][0]
+        check("讀不到帳號點擊 → None，指標照抓", lp2["link_clicks_28d"] == {"post": None, "reply": None} and lp2["th"]["views"] == 100)
+        I.ROOT, I.STATE, I.GROWTH, I.SNAP, I.EXPERIMENTS = old
+
+
 def align_and_e1():
     def snap(day, *posts):
         return {"taken_at": f"2026-11-{day:02d}T00:00:00+0000", "account": {}, "posts": list(posts), "videos": []}
@@ -255,6 +286,7 @@ def main():
         except RuntimeError:
             check("safe_dump 抹掉格式相符的 token", False)
     new_metrics()
+    link_posts()
     align_and_e1()
     print("全部通過" if not FAILS else f"{len(FAILS)} 項失敗")
     return 1 if FAILS else 0
