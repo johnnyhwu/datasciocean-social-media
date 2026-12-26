@@ -11,7 +11,7 @@
 
 以上目錄都在 `.gitignore`（字型除外，授權允許隨 repo 散布）。
 
-## 第一次在新機器上
+## 第一次在新機器上（主 clone）
 
 ```
 git submodule update --init --remote      # concept-wiki（觀念卡）
@@ -19,9 +19,20 @@ uv sync                                    # 建 .venv，依 uv.lock 安裝
 PLAYWRIGHT_BROWSERS_PATH=$PWD/.playwright-browsers uv run playwright install chromium
 ```
 
-## 之後每次
+## 在 worktree 開工（平常都是這樣）
 
-`git submodule update --remote`，然後直接用 `uv run python .agents/skills/make-social-post/scripts/<name>.py`。
+Root 派工時通常已備好；缺什麼補什麼。`<主 clone>` 是 `repos/datasciocean-social-media` 的絕對路徑。
+
+```
+git submodule update --init --remote                         # 做貼文要用最新的卡；只改流程文件或程式用 --init 即可
+ln -s <主 clone>/.venv .venv                                 # 已存在就跳過
+ln -s <主 clone>/.playwright-browsers .playwright-browsers   # 渲染與大部分回歸測試要用
+ln -s <主 clone>/.env .env                                   # 只有發布、抓成效才需要
+```
+
+- 軟連結都在 `.gitignore`，不要 `git add`。`.venv` 是共用的：不要在 worktree 裡 `uv add` 或改依賴版本，要改先問人。
+- `--remote` 會讓 submodule 指標顯示為已變更，要不要一起 commit 照 `AGENTS.md` 規則 15。
+- 收工時 worktree 由 Root 移除（移除前會先拆掉軟連結），Repo Agent 不自己刪。
 
 ## 驗證環境
 

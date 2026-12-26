@@ -1,4 +1,4 @@
-# 讀者提示詞（見 review-loop.md）：預設是「一般讀者」
+# 讀者提示詞（見 review-loop.md）
 
 用全新 subagent 執行。**只看貼文，不看卡、不看 blog、看不到引用編號。** 把 `{POST_PATH}`（`post-reader.md`）、`{IMAGES}`（`out/<系列>/<觀念>/_build/contact-sheet.png`，加上要細看的 `ig/NN.png`）、`{BACKGROUND_TERMS}`、`{OUT_PATH}`、`{QUESTIONS}`（撰寫者針對這則貼文出的題目，答案都確定在貼文上）、`{TRAP}`（陷阱題，貼文上確定沒有；驗證時用 `verify_reader.py <post-reader.md> <reader.json> --trap N`，貼文在前）換成實際內容。**`{QUESTIONS}` 固定要有一題順序題**：貼文裡有依序發生的步驟時，問「先做什麼、再做什麼」（Cerebras 第 2 則：人看不出 RRF 和 reranker 的順序）。
 

@@ -11,7 +11,7 @@
 | 系列只剩一則 | 視為獨立 post |
 | 兩張卡互相依賴、分開發都不好懂 | **合成一則**（Claude 決定）（雙卡貼文，spec 與 state 的做法見 `spec-json.md`「雙卡貼文」）。例：`judge-readable-vs-derive` 後半要用到 AUROC，AUROC 在 `confidence-three-metrics` 才定義 |
 
-### 規劃系列時決定：哪些卡要合併？（B1；2026-11-10 起由 Claude 決定）
+### 規劃系列時決定：哪些卡要合併？
 
 做系列規劃（決定成員與發文順序）時，**一定要走這一步，不論腳本有沒有信號**：
 1. 跑 `uv run python .agents/skills/make-social-post/scripts/series_deps.py <系列 id>`，列出候選（重複的主張、用到對方主題術語…）。**它不是偵測器**：2026-10-08 實測，它挑不出我們後來合併的那一對，真正的理由靠讀者角度判斷。
@@ -38,9 +38,9 @@ members_locked: true             # 第 1 則發布前定案（含合併）
 status: planning                 # planning | publishing | done
 ```
 
-**成員清單（含哪些卡合併）要在第 1 則發布前定案**，並加 `members_locked: true`：IG 系列地圖發布後改不了圖（2026-10-08 的教訓：第 1 則已發布才決定合併，第 1 則的系列地圖永遠列著舊的 5 則）。`ig_publish.py`、`threads_publish.py` 的 dry-run 會在還沒鎖定、也沒有成員發布過時警告。**預設整個系列的 spec 都做完、張數與標題都定案，才鎖定並發第 1 則**（人，2026-10-11；鎖定後不改成員與 `planned_title`）。人明確要求先發第 1 則時可以（sag），鎖定前用一句話講明代價：系列名與後面各則的預定標題從此印在圖上、不能改，後面每發一則都要補 Threads 回補與「同系列」連結。鎖定後才又合併的，回補時連到合併後那一則（§2）。
+**成員清單（含哪些卡合併）要在第 1 則發布前定案**，並加 `members_locked: true`：IG 系列地圖發布後改不了圖。`ig_publish.py`、`threads_publish.py` 的 dry-run 會在還沒鎖定、也沒有成員發布過時警告。**預設整個系列的 spec 都做完、張數與標題都定案、人 review 接受，才鎖定並發第 1 則**；鎖定後不改成員與 `planned_title`。人明確要求先發第 1 則時可以，鎖定前用一句話講明代價：系列名與後面各則的預定標題從此印在圖上、不能改。
 
-**鎖定後才又合併的後果**（2026-10-10 實例：第 1、2 則已發布，才把最後兩張卡合成一則）：已發布的貼文系列地圖永遠列著舊的成員數（這次是 4 則，實際只有 3 則），本機的圖要保持和網路上一致，所以**不重渲已發布的貼文**；改 `series.md` 後，已發布貼文的系列地圖 PNG 在 `--force` 重渲時會跟著變，不要做。做法：照常改系列檔，回補時把連結指向合併後的那一則，並在報告裡告訴人。
+**鎖定後才又合併**：已發布的系列地圖會永遠列著舊的成員數。照常改系列檔，但**不重渲已發布的貼文**（本機的圖要和網路上一致），回補時把連結指向合併後的那一則，並在報告裡告訴人。
 
 `planned_title` 在系列規劃時就定下，系列地圖與 Threads 最後一則都用它。獨立 post 沒有系列檔。系列檔、視覺哲學與模板都在本 repo；**觀念卡在 concept-wiki submodule，不得修改**。
 
@@ -52,11 +52,15 @@ status: planning                 # planning | publishing | done
 4. 同時只進行一個系列，系列內連續每天一則；獨立 post 安插在系列之間或填補空檔。
 5. 相鄰系列的封面色不同。
 
+### 發文排程（`state/schedule.yaml`）
+
+每天 1 則，用 `state.py schedule` 維護：`list`、`due [--date D]`、`add <觀念> [--date D]`（沒給日期就接在最後一天隔天；只收 `ready`、有獨立發布包的主卡）。**排程只提醒、不發文**：到期照 `publish-flow.md` 跑 dry-run，人說「發」才 `--confirm`。根目錄的 SessionStart hook 不用 YAML 套件直接解析它，所以格式固定（`cadence`、`timezone`、`queue` 每項 `date`／`concept`／`series` 三行），不要手改成別的寫法。
+
 ## 4. 批次層檢查（`batch_check.py`）
 
 每週批次約 7 則，交給人確認之前跑一次，參數順序 = 預計發文順序：相鄰 hook 樣態不同、相鄰系列封面色不同、同系列「還沒發布」的貼文模板 hash 相同（已發布的不比對）、串文裡的「同系列：…」標題與 `planned_title` 一致、存量（`state/` 裡 ready 的觀念數）低於 `min_stock`（7）就提醒、為 0 就暫停發文。
 
-**系列層讀者測試**（人 2026-11-21）：每則各自通過讀者審查，不代表整個系列讀起來好。系列全部做完、交成品之前，派**一個全新的一般讀者 subagent 照發文順序讀完所有則**（每則看 `contact-sheet.png`＋`post-reader.md` 的 IG 部分），回答：每則封面點擊意願（1～5）、用自己的話講每則重點、讀到第幾張想滑走、每兩則之間接得順不順、哪一則可以不要或合併、會不會追完；存 `out/<系列>/_series-reader-test.json`。有封面 ≤2 分、或「講不出重點」、或明顯跳主題的，先改系列規劃再交成品。（RAGU 首測：六則封面 4/4/2/1/2/3，第 3～5 則像建圖教學，讀者在第 3、4 則流失。）
+**系列層讀者測試**（人 2026-11-21）：每則各自通過讀者審查，不代表整個系列讀起來好。系列全部做完、交成品之前，派**一個全新的讀者 subagent（設定同 `reader-prompt.md`）照發文順序讀完所有則**（每則看 `contact-sheet.png`＋`post-reader.md` 的 IG 部分），回答：每則封面點擊意願（1～5）、用自己的話講每則重點、讀到第幾張想滑走、每兩則之間接得順不順、哪一則可以不要或合併、會不會追完；存 `out/<系列>/_series-reader-test.json`。有封面 ≤2 分、或「講不出重點」、或明顯跳主題的，先改系列規劃再交成品。（RAGU 首測：六則封面 4/4/2/1/2/3，第 3～5 則像建圖教學，讀者在第 3、4 則流失。）
 
 **存量不夠時，寧可跳過一天，也不降低審查標準。** 「每天一則」是內部目標，不對外公開承諾。
 
@@ -74,7 +78,7 @@ status: planning                 # planning | publishing | done
 
 `out/README.md` 是全部貼文的總入口（待發布清單與各系列狀態），`out/<series>/README.md` 是系列的發文順序。
 
-確認後：`state.py ready <concept> <format> <pack-dir> --hook-accepted`（每個格式各一次），接著依 `publish-flow.md` 發布。**標 ready 的同一則回報裡，順便問人要不要整串授權**（附上那句：「prepare、push `ig/jpg/`、發佈到兩個平台」），人說了才能連續執行。
+確認後：`state.py ready <concept> <format> <pack-dir> --hook-accepted`（每個格式各一次），接著依 `publish-flow.md` 發布（標 ready 的回報裡順便問人要不要整串授權，見該檔 §1）。
 
 ## 7. 發布後：寫回狀態
 
@@ -87,7 +91,7 @@ uv run python .agents/skills/make-social-post/scripts/state.py record <concept> 
 
 寫入 `state/<concept>.yaml` 的 `posts[]`（必須記錄：觀念 id、系列 id、格式、網址、發布時間、hook 樣態、提及的觀念；成效分析另做獨立系統，這些識別碼事後很難補），格式狀態改 `published`，並重算 `state/backfill.md`（已發布、但缺少「之後才發布的同系列或提及觀念」連結的貼文）。
 
-**回補只做 Threads，由 Claude 做**（人 2026-10-10 決定）：`threads_publish.py backfill`（dry-run）→ 乾淨就直接 `--confirm`（不用問人，人 2026-11-22；`publish-flow.md` 第 9 步），會在原串文最後一則下面接一則回覆，列出之後才發布的同系列貼文（標題＋Threads 連結），成功後自動在 `state/<觀念>.yaml` 的 `backfilled` 加上觀念 id、清單就會消失。**IG 不回補**（API 不能改 caption，人也不手動做；已發布貼文的系列地圖維持原樣）。一則串文缺幾則就合成一則回覆。
+**回補只做 Threads**：照 `publish-flow.md` 步驟 9。它在原串文最後一則下面接一則回覆，列出之後才發布的同系列貼文（標題＋Threads 連結；缺幾則就合成一則回覆），成功後自動寫 `state/<觀念>.yaml` 的 `backfilled`、清單就會消失。
 
 ## 8. 未驗證事項（結果影響參數，不影響產出內容；人不做手動驗證，所以只在有機會順便看到時記錄）
 

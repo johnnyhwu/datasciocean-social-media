@@ -21,7 +21,7 @@ members:
     summary: 請求大小、指令逾時、該留的行程、傳給子代理的規則：模型顧不到的系統基本功要靠外殼補
 hashtag: AgentHarness
 recap: false   # 沿用 A9（人 2026-12-13 always-on 定的原則）：每則零前情提要，第 2 張直接給可收藏清單
-status: ready   # 2026-12-22 審查全過、已排程 2026-12-29～2027-01-01；待人 review 後加 members_locked
+status: ready   # 2026-12-22 審查全過、已排程（日期看 `state.py schedule list`）；待人 review 後加 members_locked
 ---
 
 # Coding Agent 外殼實測

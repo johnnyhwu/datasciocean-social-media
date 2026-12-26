@@ -19,7 +19,7 @@ members:
     summary: 看手上還剩多少沒修好的弱點決定，不要寫死每幾輪探索一次；修好的也要低頻抽檢
 hashtag: AgentHarness
 recap: false   # 沿用 A9（人 2026-12-13 always-on 定的原則）：每則零前情提要，第 2 張直接給可收藏清單
-status: ready   # 2026-12-26 審查全過、已排程 2027-01-08～2027-01-10；待人 review 後加 members_locked
+status: ready   # 2026-12-26 審查全過、已排程（日期看 `state.py schedule list`）；待人 review 後加 members_locked
 ---
 
 # Agent 外殼優化：先修哪一題

@@ -2,9 +2,7 @@
 
 走 Meta 官方 Threads API（host: `graph.threads.net`，官方頁面也出現 `graph.threads.com`，可用 `THREADS_API_HOST` 切換），不使用任何第三方封裝服務。
 
-**兩個平台從頭到尾的發布程序見 `publish-flow.md`**（照那份做）；這份是 Threads 的設定、官方限制與實測結果。
-
-**規則**：預設 dry-run；實際發佈必須由人明確確認後才加 `--confirm`（AGENTS.md 規則 9）。token 與 app secret 只放 `.env`，不得出現在聊天、log、錯誤訊息、commit。
+**發布照 `publish-flow.md` 做**；這份只放 Threads 的設定、官方限制與實測結果。發布授權與憑證規則見 `AGENTS.md` 規則 9、16。
 
 ## 一次性設定（人做）
 
@@ -42,13 +40,14 @@ publish --confirm →
 - 與 IG 不同：Threads 的串文**無法預檢**（回覆需要前一則「已發佈」的 id），所以沒有 preflight；風險由 dry-run、進度檔、rollback 承擔。
 - 第一次實測用 `--no-record`，並用 `rollback` 或 `delete` 清掉測試串文。
 
-**輪播模式**（`threads.mode: carousel`，2026-10-12 加入）：根貼文是 `media_type=CAROUSEL`——先為每張圖建一個子項 container（`media_type=IMAGE`、`image_url`、`is_carousel_item=true`，不放文字、不單獨發佈），再建輪播本體（`children=<子項 id，逗號分隔>`、`text`=正文），確認完成後 `threads_publish`；最後一則 TEXT（帶 `link_attachment`）`reply_to_id` 回覆根貼文。共 2 則發佈。官方：輪播 2～20 個子項。**2026-10-12 用真實帳號發了 19 張輪播＋1 則回覆（`skillopt-overview`），API 全程成功**；圖片張數與順序由人在 Threads 上確認；官方參數表沒有圖片 `alt_text`，輪播圖沒有替代文字。
+**實測**：2026-10-12 用真實帳號發了 19 張輪播＋1 則回覆（`skillopt-overview`），API 全程成功。
 
 ## 官方限制（已查證；來源是官方文件）
 
 | 項目 | 內容 |
 |---|---|
 | 發文 | `POST /{id}/threads`（建 container）→ `POST /{id}/threads_publish`；`media_type`：TEXT、IMAGE、VIDEO、CAROUSEL |
+| 輪播 | 2～20 個子項；子項不放文字、不單獨發佈 |
 | 文字 | 500 字元；emoji 以 UTF-8 位元組計；每則最多 5 個不同連結；文字中的第一個網址會成為連結預覽；`link_attachment` 只限純文字貼文 |
 | 圖片 | JPEG 與 PNG、8 MB 以內、寬 320～1440、比例最多 10:1、sRGB。我們的 IG JPEG 直接可用 |
 | 等待 | 官方：建好 container 後平均約等 30 秒再發佈 |
@@ -59,9 +58,8 @@ publish --confirm →
 
 ## 還沒驗證（要實測）
 
-1. 額度查詢端點 `threads_publishing_limit` 的欄位官方頁沒寫；失敗只會在 dry-run 輸出一行說明，不影響發佈。
-2. container 的 `status` 值官方沒列全：程式把 `FINISHED`／`PUBLISHED` 視為完成，`ERROR`／`EXPIRED` 視為失敗，其餘繼續等。
-3. 圖片的替代文字：官方參數表沒有 `alt_text`，所以 Threads 附圖沒有替代文字。
+1. container 的 `status` 值官方沒列全：程式把 `FINISHED`／`PUBLISHED` 視為完成，`ERROR`／`EXPIRED` 視為失敗，其餘繼續等。
+2. 圖片的替代文字：官方參數表沒有 `alt_text`，所以 Threads 附圖沒有替代文字。
 
 ## 已實測驗證（2026-10-07，帳號 @datasciocean）
 

@@ -29,4 +29,4 @@ status: planning
 
 **`planned_title` 與系列名都是草案**，待人確認；系列名會印在每一張圖上，發布後不能改。
 
-**鎖定前的待辦**：四則的 spec 都做完、張數與 `planned_title` 定案、人同意發第 1 則，才加 `members_locked: true`（`CLAUDE.md` 工作方式）。
+**鎖定前的待辦**：四則的 spec 都做完、張數與 `planned_title` 定案、人同意發第 1 則，才加 `members_locked: true`（`batch-and-publish.md` §2）。
