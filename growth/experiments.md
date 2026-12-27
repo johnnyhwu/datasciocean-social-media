@@ -19,9 +19,9 @@
 | `taste-bench-frontier-results` | （未發布） | A3, A4, A5, A6 | 系列 tasteful-agent 第 2 則：第 7 張「從自家 agent 紀錄挖評測題」配方；9 張 |
 | `taste-privileged-teacher-distillation` | （未發布） | A3, A4, A6 | 系列 tasteful-agent 第 3 則；9 張；Threads 結尾問截斷詞表留誰的前 K 名 |
 | `subagent-boundary-lossy-handoff` | 2026-12-25 | A1, A3, A4, A6 | 系列 subagent-fold 第 1 則：該不該拆 subagent（系統分工）；帶走張「拆之前先問這 3 題」＋追蹤 CTA；8 張；Threads 結尾提問 |
-| `judgment-skill-hard-rules-tool-code` | （未發布） | A1, A3, A4, A6 | 系列 subagent-fold 第 2 則：規則寫 prompt 還是 tool、元件放哪（系統分工）；可收藏「三個家」分類；8 張；Threads 結尾問哪條規則還只寫在 prompt |
-| `conway-law-agent-org-chart` | 2026-12-26 | A1, A3, A4, A6 | 系列 subagent-fold 第 3 則：邊界是技術需要還是組織圖、eval 決定要不要折；8 張；Threads 結尾問哪條邊界其實是組織圖 |
-| `clm-context-as-editable-file` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 1 則：context 變成檔案、模型用 Bash 改（系統怎麼搭）；可收藏「留／存檔／壓／刪／原地改」決策表；8 張；Threads 開場系統取捨句（A2 首次）、結尾問 context 爆掉怎麼處理 |
+| `judgment-skill-hard-rules-tool-code` | 2026-12-27 | A1, A3, A4, A6 | 系列 subagent-fold 第 3 則：規則寫 prompt 還是 tool、元件放哪（系統分工）；可收藏「三個家」分類；8 張；Threads 結尾問哪條規則還只寫在 prompt |
+| `conway-law-agent-org-chart` | 2026-12-26 | A1, A3, A4, A6 | 系列 subagent-fold 第 2 則：邊界是技術需要還是組織圖、eval 決定要不要折；8 張；Threads 結尾問哪條邊界其實是組織圖 |
+| `clm-context-as-editable-file` | （未發布，排程 2026-12-28） | A1, A2, A3, A4, A6, A10 | 系列 clm 第 1 則：context 變成檔案、模型用 Bash 改（系統怎麼搭）；可收藏「留／存檔／壓／刪／原地改」決策表；8 張；Threads 開場系統取捨句（A2 首次）、結尾問 context 爆掉怎麼處理 |
 | `context-edit-cost-by-position` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 2 則：改 context 的成本看位置（KV 快取）、success-gated 效率獎勵（系統怎麼搭）；可收藏「改 context 前先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會改開頭 |
 | `clm-results-tight-budget-not-across-the-board` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 3 則：論文數字怎麼讀（相對值、best-of-three、dev 對 test）、什麼時候該放手給模型；可收藏「讀論文數字先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會換成絕對值 |
 | `discard-history-relevance-at-the-time` | （未發布） | A2, A3, A4, A5, A6 | 跨卡綜述獨立貼文（5 個來源、7 張卡）：Context 爆了怎麼辦；第 2 張放可收藏的五格決策表（A5 首次試）；9 張；Threads 開場「不是全部壓成摘要，而是每一塊各自決定」、結尾問踩過丟錯資料的坑嗎 |
@@ -42,7 +42,7 @@
 | `activesaddler-curriculum-overview-results` | （未發布，排程 2027-01-09） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 1 則（併入 cost-per-patch 卡）：數字落差「同樣練到 58.5%，題目隨機排要多花 4.6 倍的錢」；無前情提要，第 2 張自動修外殼前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問題目順序是不是寫死的 |
 | `activesaddler-llm-arm-scoring` | （未發布，排程 2027-01-10） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 2 則（併入 failure-pattern-arms 卡）：反直覺斷言「Agent 重跑過關，不代表弱點修好了」；無前情提要，第 2 張追蹤弱點前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問怎麼判斷 bug 真的修好 |
 | `activesaddler-explore-pull-draw` | （未發布，排程 2027-01-11） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 3 則：讀者疑問「該回頭修舊 bug，還是去找新 bug？」；無前情提要，第 2 張維護評測集的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問評測集多久全量重跑 |
-| `decisionrag-tree-navigation-decision-model` | （未發布，排程 2026-12-31，待人 review） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 1 則（借用 `tree-routing-bounded-by-node-descriptions`、`decisionrag-results-gain-source`）：讀者疑問「RAG 一直答錯，換個強一點的 LLM 就好？」；檢索系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問答錯時先查檢索還是先換模型；不加標籤、不發連結卡 |
+| `decisionrag-tree-navigation-decision-model` | （未發布，排程 2026-12-31） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 1 則（借用 `tree-routing-bounded-by-node-descriptions`、`decisionrag-results-gain-source`）：讀者疑問「RAG 一直答錯，換個強一點的 LLM 就好？」；檢索系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問答錯時先查檢索還是先換模型；不加標籤、不發連結卡 |
 
 ## 策略改動總表（改了什麼、改前多少、何時判讀）
 
@@ -130,7 +130,7 @@
 | 12 | `harness-design-conditional-system` | 2027-01-11 | Agent | 原 01-07 |
 
 - 後面的 Agent 跟著順延：`activesaddler-curriculum-overview-results` 01-12、`activesaddler-llm-arm-scoring` 01-13、`activesaddler-explore-pull-draw` 01-14。
-- **上表是 4 則都插進去之後的日期；實際日期看 `state.py schedule list`**。2026-12-27 做好第 1 則（待人 review），已用 `state.py schedule insert --pending-review` 插到 12-31，後面 11 則 Agent 各順延一天；第 2～4 則還沒做，做好一則插一則。
+- **上表是 4 則都插進去之後的日期；實際日期看 `state.py schedule list`**。2026-12-27 做好第 1 則（同日人 review 接受、已標 `ready`），已用 `state.py schedule insert --pending-review` 插到 12-31，後面 11 則 Agent 各順延一天；第 2～4 則還沒做，做好一則插一則。
 - **RAG 來不及就不等**：Agent 照原順序發，RAG 往後移到下 2 則 Agent 之後。整批只晚一格時，8 則 Agent 名單不變；晚超過一格，要在看到數據之前重新登記。
 
 **判讀**（最後一則 Agent 滿 7 天，預定 2027-01-18；看 `insights.py align` 的第 7 天欄位）：
@@ -230,6 +230,7 @@
 
 | 日期 | 快照 | action | 則數 | 結果 | 狀態變化 |
 |---|---|---|---|---|---|
+| 2026-12-27 | 2026-12-27（台北時間 23:39） | A1, A3, A4, A6 | subagent-fold 第 3 則剛發（不計） | 發布日快照，只記錄不判讀。追蹤數和 12-26 比：IG 1,680 持平、Threads 583→584。subagent-fold 第 1 則 2.1 天：Threads 390 看、5 分享，IG 看 77、觸及 27；第 2 則 1.9 天：Threads 242 看、2 分享，IG 看 67、觸及 29。Threads 近 28 天連結點擊 16，持平。第 1、2 則已回補第 3 則的連結 | 無；A5、A9 照舊等 always-on 第 3 則滿 7 天（12-28）再判讀 |
 | 2026-12-27 | 2026-12-26（UTC；台北時間 12-27 00:57） | A11, A12, A13 | 0（都還沒開始） | **E2、E3、E4 的改前基準**，數字在各實驗的「改前基準」。追蹤數 IG 1,679→1,680、Threads 582→583。Threads 近 28 天連結點擊 16，其中 8 次點的是沒帶 UTM 的 blog 網址 | 新增 A11、A12、A13（trying） |
 | 2026-12-26 | 2026-12-25（UTC，覆寫同日稍早那份；稍早版本在 git 635760b） | A1, A3, A4, A6 | subagent-fold 的 conway-law-agent-org-chart 剛發（不計）；第 1 則 0.1 天 | 發布日快照，只記錄不判讀。追蹤數 IG 1,679、Threads 582，和 12-25 稍早持平。subagent-fold 第 1 則 0.1 天：IG 看 27、觸及 8；Threads 272 看、2 回覆（已接近 always-on 第 4 則 1.3 天的 289）。第 1 則已回補 conway-law-agent-org-chart 的 Threads 連結 | 無；A5、A9 照舊等 always-on 第 3 則滿 7 天（12-28）再判讀 |
 | 2026-12-24 | 2026-12-24（對照 2026-12-21） | A3, A4, A5, A6, A9 | always-on 第 4 則剛發（不計）；第 3 則 2.8 天、未滿 7 天 | 發布日快照，只記錄不判讀。always-on 第 1 則 11.3 天：IG 看 335、觸及 114、收藏 3；Threads 348 看、4 分享，和 12-21 幾乎持平。第 2 則 9.8 天：IG 128、Threads 153。第 3 則 2.8 天：IG 110、觸及 41、收藏 1；Threads 108 看。這份快照的 always-on-memory-anti-rot 還沒帶 `experiments`（套用紀錄是發布後才補），下次 pull 才會帶入 | 無；A5、A9 等第 3 則滿 7 天（12-28）再判讀 |

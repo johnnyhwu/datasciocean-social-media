@@ -5,8 +5,8 @@
 | 系列 | （獨立貼文） |
 | 觀念 | `decisionrag-tree-navigation-decision-model`（卡：`concept-wiki/wiki/concepts/decisionrag-tree-navigation-decision-model.md`）；引用 `tree-routing-bounded-by-node-descriptions`；引用 `decisionrag-results-gain-source` |
 | hook 樣態 | 讀者心中的疑問 |
-| IG 輪播 | 未做（9 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 待發布（9 張） |
+| Threads 串文 | 待發布（2 則） |
 
 ## 要看／要發的檔案
 

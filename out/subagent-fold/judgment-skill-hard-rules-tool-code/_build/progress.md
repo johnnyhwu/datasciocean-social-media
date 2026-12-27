@@ -1,6 +1,7 @@
 # progress：judgment-skill-hard-rules-tool-code
 
 ## 現況
+- 2026-12-27：已發布到 IG 與 Threads（Threads 回覆第一次被平台以 subcode 4279047 拒絕，續發成功，沒有重複）；系列完結。下一步：E3 連結卡 12-28～12-29（spec 還沒寫 `threads.link_post`）。
 - 審查全過（忠實者 r3 局部重審通過、讀者 r2、編輯 r1）；spec_diff --mark 完成。系列順序調整後是第 3 則。
 - r1 後重排：退款例子提前到第 3 張，搬家表改成「三個家」決策表（第 6 張）。
 - 2026-12-02 人 review 接受，已 `state.py ready --hook-accepted`（兩格式）；下一步：依系列順序發布。

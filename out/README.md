@@ -18,7 +18,7 @@
 - Coding Agent 外殼實測 第 2 則：[叫 AI 開 Subagent 分工，成本直接飆 3～24 倍](harness-tax/harness-component-ablations/README.md)
 - Coding Agent 外殼實測 第 3 則：[提早壓縮上下文想省錢，反而更貴更慢？](harness-tax/compaction-threshold-escape-valve/README.md)
 - Coding Agent 外殼實測 第 4 則：[AI 寫程式卡死 7.5 小時，問題不在模型](harness-tax/harness-system-failure-modes/README.md)
-- 該不該拆 Subagent？ 第 3 則：[規則寫在 prompt 是拜託，寫進 tool 才擋得住](subagent-fold/judgment-skill-hard-rules-tool-code/README.md)
+- 獨立貼文：[decisionrag-tree-navigation-decision-model](standalone/decisionrag-tree-navigation-decision-model/README.md)
 
 ## Agent 外殼優化：先修哪一題（`active-saddler`）
 
@@ -165,7 +165,7 @@
 |---|---|---|---|---|---|
 | 1 | `subagent-boundary-lossy-handoff`＋`single-loop-progressive-disclosure` | 每拆一個 subagent，就多一次會掉細節的傳話 | 已發布 | 已發布 | [README](subagent-boundary-lossy-handoff/README.md) |
 | 2 | `conway-law-agent-org-chart`＋`subagent-fold-eval-gated-migration` | 多切一個 agent 之前，先問它是不是組織圖 | 已發布 | 已發布 | [README](conway-law-agent-org-chart/README.md) |
-| 3 | `judgment-skill-hard-rules-tool-code` | 規則寫在 prompt 是拜託，寫進 tool 才擋得住 | 待發布 | 待發布 | [README](judgment-skill-hard-rules-tool-code/README.md) |
+| 3 | `judgment-skill-hard-rules-tool-code` | 規則寫在 prompt 是拜託，寫進 tool 才擋得住 | 已發布 | 已發布 | [README](judgment-skill-hard-rules-tool-code/README.md) |
 
 ## AI 的決策品味（`tasteful-agent`）
 
@@ -188,6 +188,6 @@
 |---|---|---|---|
 | `bradley-terry-pairwise-preference` | 已發布 | 已發布 | [README](standalone/bradley-terry-pairwise-preference/README.md) |
 | `decision-transformer-reward-conditioning` | 已發布 | 已發布 | [README](standalone/decision-transformer-reward-conditioning/README.md) |
-| `decisionrag-tree-navigation-decision-model` | 未做 | 未做 | [README](standalone/decisionrag-tree-navigation-decision-model/README.md) |
+| `decisionrag-tree-navigation-decision-model` | 待發布 | 待發布 | [README](standalone/decisionrag-tree-navigation-decision-model/README.md) |
 | `discard-history-relevance-at-the-time` | 未做 | 未做 | [README](standalone/discard-history-relevance-at-the-time/README.md) |
 

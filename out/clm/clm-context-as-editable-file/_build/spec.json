@@ -404,6 +404,7 @@
   },
   "threads": {
     "mode": "carousel",
+    "topic_tag": "Context Engineering",
     "body": {
       "text": "context 爆了，不再替模型設計壓縮工具，\n直接把 context 變成一個檔案，讓它用 Bash 自己改。\n\n這是 Context Language Models 論文的做法，叫 CLM。\n\n過去的方法，總有一件事鎖在人手裡：\nharness 用固定規則做摘要，模型完全沒有發言權；\naction-based 讓模型決定何時壓縮，\n但能做哪些操作，是人設計好的選單。\nCLM 連「怎麼改」都交給模型。\n\n放手之後，模型還自己發明了計分板、筆記欄，\n和一個同一次任務中被呼叫 37 次的輔助函數。\n\n每一塊 context 該留、存檔、壓、刪，還是原地改，\n我整理成一張五格表，在第 6 張。\n\n你的 agent 現在怎麼處理 context 爆掉？\n只有摘要，還是能存檔、原地改？",
       "refs": [

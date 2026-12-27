@@ -1,9 +1,23 @@
 concept: judgment-skill-hard-rules-tool-code
 formats:
   ig_carousel:
-    status: ready
-    pack: out/subagent-fold/judgment-skill-hard-rules-tool-code
+    status: published
   threads_thread:
-    status: ready
-    pack: out/subagent-fold/judgment-skill-hard-rules-tool-code
-posts: []
+    status: published
+posts:
+- post_id: judgment-skill-hard-rules-tool-code:ig_carousel
+  format: ig_carousel
+  series_id: subagent-fold
+  url: https://www.instagram.com/p/DhdQge_CfAr/
+  published_at: 2026-12-27T15:34:10+0000
+  hook_type: 正面對決
+  mentions: []
+  backfilled: []
+- post_id: judgment-skill-hard-rules-tool-code:threads_thread
+  format: threads_thread
+  series_id: subagent-fold
+  url: https://www.threads.com/@datasciocean/post/DhdQwTmidsp
+  published_at: 2026-12-27T15:35:40+0000
+  hook_type: 正面對決
+  mentions: []
+  backfilled: []

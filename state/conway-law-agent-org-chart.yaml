@@ -20,4 +20,5 @@ posts:
   published_at: 2026-12-25T16:53:22+0000
   hook_type: 讀者心中的疑問
   mentions: []
-  backfilled: []
+  backfilled:
+  - judgment-skill-hard-rules-tool-code
