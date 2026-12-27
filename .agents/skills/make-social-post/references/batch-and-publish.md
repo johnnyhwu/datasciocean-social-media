@@ -54,7 +54,7 @@ status: planning                 # planning | publishing | done
 
 ### 發文排程（`state/schedule.yaml`）
 
-每天 1 則，用 `state.py schedule` 維護：`list`、`due [--date D]`、`add <觀念> [--date D]`（沒給日期就接在最後一天隔天；只收 `ready`、有獨立發布包的主卡）。**排程只提醒、不發文**：到期照 `publish-flow.md` 跑 dry-run，人說「發」才 `--confirm`。根目錄的 SessionStart hook 不用 YAML 套件直接解析它，所以格式固定（`cadence`、`timezone`、`queue` 每項 `date`／`concept`／`series` 三行），不要手改成別的寫法。
+每天 1 則，用 `state.py schedule` 維護：`list`、`due [--date D]`、`add <觀念> [--date D]`（沒給日期就接在最後一天隔天；只收 `ready`、有獨立發布包的主卡）、`insert <觀念> --date D`（插到 D，那天起還沒發布的依序順延；遇到空檔就停，已發布的不動；先加 `--dry-run` 看會怎麼改）。做完但還在等人 review 的，`insert` 加 `--pending-review` 先佔位：**不會標成 `ready`**，`list`／`due` 會寫「待人 review，還不能發」，人接受後照 §6 標 `ready`，日期不用再動；到期還沒接受就不發，把它往後挪或先發下一則（問人）。**排程只提醒、不發文**：到期照 `publish-flow.md` 跑 dry-run，人說「發」才 `--confirm`。根目錄的 SessionStart hook 不用 YAML 套件直接解析它，所以格式固定（`cadence`、`timezone`、`queue` 每項 `date`／`concept`／`series` 三行），不要手改成別的寫法。
 
 ## 4. 批次層檢查（`batch_check.py`）
 

@@ -31,17 +31,18 @@
 | `always-on-deferred-approval-toctou` | 2026-12-14 | A3, A4, A5, A6, A9 | 系列 always-on 第 2 則（併入 security-insider-threat）：痛點「主管晚 3 天才按同意，會不會多退一次款」；無前情提要，第 2 張上線檢查清單（六項）；8 張；帶走張追蹤 CTA；Threads 結尾問核准 API 有沒有檢查訂單版本 |
 | `always-on-discernment-start-quiet` | 2026-12-21 | A3, A4, A5, A6, A9 | 系列 always-on 第 3 則：痛點「AI 助理太愛插嘴」；無前情提要，第 2 張「先做這六件事」清單；6 張（比 A4 目標 7～9 張再少 1 張）；帶走張追蹤 CTA；Threads 結尾問上次多嘴是什麼時候 |
 | `always-on-memory-anti-rot` | 2026-12-24 | A3, A4, A5, A6, A9 | 系列 always-on 第 4 則（原排程 12-22，延到 12-24 17:01 台北時間發布）：痛點「AI 助理越用越亂、記一堆過時資料」；無前情提要，第 2 張「照這六件事整理」清單；7 張；帶走張收藏＋追蹤 CTA；Threads 結尾問記錯過什麼過時的事 |
-| `harness-tax-success-model-cost-harness` | （未發布，排程 2026-12-31） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 1 則（併入 harness-tax-three-cost-sinks）：痛點「同一個 AI 模型換個外殼，帳單差 5.1 倍」；無前情提要，第 2 張選工具前的對照清單；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問算過工具定義吃掉多少 token 嗎 |
-| `harness-component-ablations` | （未發布，排程 2027-01-01） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 2 則：痛點「叫 AI 開 Subagent 分工，成本直接飆 3～24 倍」；無前情提要，第 2 張改外殼設定前的五項清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有限制子代理再生子代理 |
-| `compaction-threshold-escape-valve` | （未發布，排程 2027-01-02） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 3 則：讀者疑問「提早壓縮上下文想省錢？反而貴 1.70 倍」；無前情提要，第 2 張調壓縮門檻前的清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮門檻是預設值還是自己調過 |
-| `harness-system-failure-modes` | （未發布，排程 2027-01-03） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 4 則：情境痛點「AI 寫程式卡死 7.5 小時，問題不在模型」；無前情提要，第 2 張「外殼該替 AI 補上的五件事」清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問指令逾時設多久 |
-| `toolset-vs-bash-capability-crossover` | （未發布，排程 2027-01-04） | A3, A4, A5, A6, A9 | 系列 harness-design 第 1 則：反直覺斷言「強模型只給一個 Bash，成本砍 53%、成功率不降反升」；無前情提要，第 2 張配工具前的四個問題；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型時有沒有重測工具配置 |
-| `context-mgmt-survival-staged-elision` | （未發布，排程 2027-01-05） | A3, A4, A5, A6, A9 | 系列 harness-design 第 2 則：數字落差「32k 視窗不做上下文管理，550B 強模型只剩 6.4%」；無前情提要，第 2 張管對話歷史的五步；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮上下文是刪還是摘要 |
-| `planning-scaffold-vs-brake` | （未發布，排程 2027-01-06） | A3, A4, A5, A6, A9 | 系列 harness-design 第 3 則：讀者疑問「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」；無前情提要，第 2 張加計畫功能前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有用待辦清單 |
-| `harness-design-conditional-system` | （未發布，排程 2027-01-07） | A3, A4, A5, A6, A9 | 系列 harness-design 第 4 則：反直覺斷言「跑了 176 組實驗，Agent 外殼沒有標準答案」；無前情提要，第 2 張換模型前重測的五項；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型會不會重測外殼設定 |
-| `activesaddler-curriculum-overview-results` | （未發布，排程 2027-01-08） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 1 則（併入 cost-per-patch 卡）：數字落差「同樣練到 58.5%，題目隨機排要多花 4.6 倍的錢」；無前情提要，第 2 張自動修外殼前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問題目順序是不是寫死的 |
-| `activesaddler-llm-arm-scoring` | （未發布，排程 2027-01-09） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 2 則（併入 failure-pattern-arms 卡）：反直覺斷言「Agent 重跑過關，不代表弱點修好了」；無前情提要，第 2 張追蹤弱點前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問怎麼判斷 bug 真的修好 |
-| `activesaddler-explore-pull-draw` | （未發布，排程 2027-01-10） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 3 則：讀者疑問「該回頭修舊 bug，還是去找新 bug？」；無前情提要，第 2 張維護評測集的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問評測集多久全量重跑 |
+| `harness-tax-success-model-cost-harness` | （未發布，排程 2027-01-01） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 1 則（併入 harness-tax-three-cost-sinks）：痛點「同一個 AI 模型換個外殼，帳單差 5.1 倍」；無前情提要，第 2 張選工具前的對照清單；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問算過工具定義吃掉多少 token 嗎 |
+| `harness-component-ablations` | （未發布，排程 2027-01-02） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 2 則：痛點「叫 AI 開 Subagent 分工，成本直接飆 3～24 倍」；無前情提要，第 2 張改外殼設定前的五項清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有限制子代理再生子代理 |
+| `compaction-threshold-escape-valve` | （未發布，排程 2027-01-03） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 3 則：讀者疑問「提早壓縮上下文想省錢？反而貴 1.70 倍」；無前情提要，第 2 張調壓縮門檻前的清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮門檻是預設值還是自己調過 |
+| `harness-system-failure-modes` | （未發布，排程 2027-01-04） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 4 則：情境痛點「AI 寫程式卡死 7.5 小時，問題不在模型」；無前情提要，第 2 張「外殼該替 AI 補上的五件事」清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問指令逾時設多久 |
+| `toolset-vs-bash-capability-crossover` | （未發布，排程 2027-01-05） | A3, A4, A5, A6, A9 | 系列 harness-design 第 1 則：反直覺斷言「強模型只給一個 Bash，成本砍 53%、成功率不降反升」；無前情提要，第 2 張配工具前的四個問題；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型時有沒有重測工具配置 |
+| `context-mgmt-survival-staged-elision` | （未發布，排程 2027-01-06） | A3, A4, A5, A6, A9 | 系列 harness-design 第 2 則：數字落差「32k 視窗不做上下文管理，550B 強模型只剩 6.4%」；無前情提要，第 2 張管對話歷史的五步；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮上下文是刪還是摘要 |
+| `planning-scaffold-vs-brake` | （未發布，排程 2027-01-07） | A3, A4, A5, A6, A9 | 系列 harness-design 第 3 則：讀者疑問「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」；無前情提要，第 2 張加計畫功能前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有用待辦清單 |
+| `harness-design-conditional-system` | （未發布，排程 2027-01-08） | A3, A4, A5, A6, A9 | 系列 harness-design 第 4 則：反直覺斷言「跑了 176 組實驗，Agent 外殼沒有標準答案」；無前情提要，第 2 張換模型前重測的五項；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型會不會重測外殼設定 |
+| `activesaddler-curriculum-overview-results` | （未發布，排程 2027-01-09） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 1 則（併入 cost-per-patch 卡）：數字落差「同樣練到 58.5%，題目隨機排要多花 4.6 倍的錢」；無前情提要，第 2 張自動修外殼前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問題目順序是不是寫死的 |
+| `activesaddler-llm-arm-scoring` | （未發布，排程 2027-01-10） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 2 則（併入 failure-pattern-arms 卡）：反直覺斷言「Agent 重跑過關，不代表弱點修好了」；無前情提要，第 2 張追蹤弱點前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問怎麼判斷 bug 真的修好 |
+| `activesaddler-explore-pull-draw` | （未發布，排程 2027-01-11） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 3 則：讀者疑問「該回頭修舊 bug，還是去找新 bug？」；無前情提要，第 2 張維護評測集的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問評測集多久全量重跑 |
+| `decisionrag-tree-navigation-decision-model` | （未發布，排程 2026-12-31，待人 review） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 1 則（借用 `tree-routing-bounded-by-node-descriptions`、`decisionrag-results-gain-source`）：讀者疑問「RAG 一直答錯，換個強一點的 LLM 就好？」；檢索系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問答錯時先查檢索還是先換模型；不加標籤、不發連結卡 |
 
 ## 策略改動總表（改了什麼、改前多少、何時判讀）
 
@@ -49,7 +50,7 @@
 
 | 實驗 | 改動日期 | 改了什麼 | 改前基準（來源） | 判讀門檻 | 判讀日 | 結果 |
 |---|---|---|---|---|---|---|
-| E1（A10） | 2026-12-27 | Threads 加 1 個 `topic_tag` | 無標籤組就是對照（見 E1） | 有標籤組第 7 天 views 中位數 ≥ 1.5 倍 | 最早 2027-01-15；E2 插入後順延到 2027-01-19 | 收集中 |
+| E1（A10） | 2026-12-27 | Threads 加 1 個 `topic_tag` | 無標籤組就是對照（見 E1） | 有標籤組第 7 天 views 中位數 ≥ 1.5 倍 | 最早 2027-01-16（已插 1 則 RAG）；E2 全部插入後順延到 2027-01-19 | 收集中 |
 | E2（A11） | 2026-12-27 | Agent 排程每 2 則插 1 則 RAG，共 4 則 | Threads 累計中位數：RAG 13 則 445 看／5 分享；Agent 9 則 159 看／0 分享（`snapshots/2026-12-26.json`） | RAG 第 7 天分享中位數 ≥ Agent 2 倍且 ≥ 2，並且 ≥ 1 則破 1,000 看 | 2027-01-18 | 收集中 |
 | E3（A12） | 2026-12-27 | 輪播後 24～48 小時，Threads 另發純文字＋連結卡 | 近 28 天 Threads UTM：6（2026-12-26 盤點）、9（2026-12-27 00:57 重量）；全部來自 `reply`，`post` 是 0 | 28 天 Threads UTM ≥ 25，並且 6 組合計連結卡點擊 ≥ 輪播回覆 2 倍 | 2027-01-22 | 收集中 |
 | E4（A13） | 2026-12-27 | IG Reels 加到每週 2～3 支 | 觸及中位數：Reels 4 支 158.5、輪播 12 則 54.5；Reels 平均觀看 8.3 秒（`snapshots/2026-12-25.json`） | 新的 8 支第 7 天觸及中位數 ≥ 200、≥ 同期輪播 2 倍、平均觀看 ≥ 8.5 秒 | 第 8 支滿 7 天後 | 收集中 |
@@ -64,7 +65,7 @@
 - **執行**：「有」組發布前在 spec 寫 `threads.topic_tag`（建議標籤可換成更準的，換了就改這張表），重跑 `check_a.py` 與 `build_package.py`；「無」組不寫，正文也不能有 `#字詞`（平台會自動當成標籤，2026-12-21 的 `always-on-discernment-start-quiet` 就這樣被標成 engineering）。spec 和組別對不上，`threads_publish.py` 的 dry-run 會警告。
 - **判讀**：每則滿 7 天後，比兩組**第 7 天（±1 天）Threads views 的中位數**。有標籤組 ≥ 1.5 倍 → **保留**（A10 改 `kept`，寫進 `threads-and-caption.md`）；不到 1.5 倍 → **不保留**（A10 改 `dropped`）。這個門檻只用在 E1，取代 `README.md` 規則 4 的一般門檻。
 - **不計入**：標籤被平台丟掉、對照組卻有標籤、讀不到標籤、沒有第 7 天快照。任一組剩不到 4 則就寫「樣本不足」，不硬判。
-- **時間**：最後一則預定 2027-01-08，最早 2027-01-15 判讀；E2 的 4 則 RAG 都插進來後，最後一則順延到 2027-01-12、2027-01-19 判讀（組別不變，RAG 不在 E1 裡）。之後沒有新貼文時，仍要在每則滿 7 天那天跑 `insights.py pull`，不然沒有第 7 天的數字。
+- **時間**：最後一則預定 2027-01-09（12-27 插入第 1 則 RAG 後順延一天），最早 2027-01-16 判讀；E2 的 4 則 RAG 都插進來後，最後一則順延到 2027-01-12、2027-01-19 判讀（組別不變，RAG 不在 E1 裡）。之後沒有新貼文時，仍要在每則滿 7 天那天跑 `insights.py pull`，不然沒有第 7 天的數字。
 - **看結果**：`insights.py align` 最後一段自動算兩組中位數、倍數與結論。
 - **限制**：每組只有 6 則，一則爆紅就會影響結果。系列第 1 則在「有」組 1 則、「無」組 3 則，另外主題與發文日期也沒有控制。
 
@@ -73,15 +74,15 @@
 | 1 | `clm-context-as-editable-file` | 2026-12-28 | 有 | Context Engineering |
 | 2 | `context-edit-cost-by-position` | 2026-12-29 | 無 | — |
 | 3 | `clm-results-tight-budget-not-across-the-board` | 2026-12-30 | 有 | Context Engineering |
-| 4 | `harness-tax-success-model-cost-harness` | 2026-12-31 | 無 | — |
-| 5 | `harness-component-ablations` | 2027-01-01 | 有 | AI Agent |
-| 6 | `compaction-threshold-escape-valve` | 2027-01-02 | 無 | — |
-| 7 | `harness-system-failure-modes` | 2027-01-03 | 有 | AI Coding |
-| 8 | `toolset-vs-bash-capability-crossover` | 2027-01-04 | 無 | — |
-| 9 | `context-mgmt-survival-staged-elision` | 2027-01-05 | 有 | Context Engineering |
-| 10 | `planning-scaffold-vs-brake` | 2027-01-06 | 無 | — |
-| 11 | `harness-design-conditional-system` | 2027-01-07 | 有 | AI Agent |
-| 12 | `activesaddler-curriculum-overview-results` | 2027-01-08 | 無 | — |
+| 4 | `harness-tax-success-model-cost-harness` | 2027-01-01 | 無 | — |
+| 5 | `harness-component-ablations` | 2027-01-02 | 有 | AI Agent |
+| 6 | `compaction-threshold-escape-valve` | 2027-01-03 | 無 | — |
+| 7 | `harness-system-failure-modes` | 2027-01-04 | 有 | AI Coding |
+| 8 | `toolset-vs-bash-capability-crossover` | 2027-01-05 | 無 | — |
+| 9 | `context-mgmt-survival-staged-elision` | 2027-01-06 | 有 | Context Engineering |
+| 10 | `planning-scaffold-vs-brake` | 2027-01-07 | 無 | — |
+| 11 | `harness-design-conditional-system` | 2027-01-08 | 有 | AI Agent |
+| 12 | `activesaddler-curriculum-overview-results` | 2027-01-09 | 無 | — |
 
 ## 對照實驗 E2：排程穿插 RAG 題
 
@@ -105,7 +106,7 @@
 | `corpusmap-entity-map-method` | 18／0 | **RAG 2** | Agent 怎麼在公司文件庫找答案，接近爆紅的 Cerebras |
 | `graph-vs-vector-clustering-modularity` | 14／0 | **RAG 3** | 圖分群和向量分群差在哪；公式要收起來，過去偏數學的題沒有紅 |
 | `multi-document-vs-multi-hop` | 10／0 | **RAG 4** | 什麼時候要 Agent 迴圈、什麼時候一次撈齊，讀完就能用來選做法 |
-| `corpusmap-build-reuse-incremental`、`tree-routing-bounded-by-node-descriptions` | 12／0、12／0 | 備用 | 前者可頂替 RAG 2 或 4，後者適合併進 RAG 1 |
+| `corpusmap-build-reuse-incremental`、`tree-routing-bounded-by-node-descriptions` | 12／0、12／0 | 備用 | 前者可頂替 RAG 2 或 4；後者已用 `cite_concepts` 併進 RAG 1，不再單獨做 |
 | `decisionrag-results-gain-source`、`corpusmap-results-gain-source` | 14／0、16／0 | 不選 | 「論文數字怎麼讀」型，過去表現普通 |
 | `decisionrag-speedup-deployment-fairness` | 15／1（c5） | 不選 | 同上，而且結論主張 c5 還沒確認、不能用 |
 | `entity-resolution-not-clustering`、`bipartite-shared-neighbor-over-edges` | 15／0、14／0 | 不選 | 建圖細節，題目太窄 |
@@ -129,7 +130,7 @@
 | 12 | `harness-design-conditional-system` | 2027-01-11 | Agent | 原 01-07 |
 
 - 後面的 Agent 跟著順延：`activesaddler-curriculum-overview-results` 01-12、`activesaddler-llm-arm-scoring` 01-13、`activesaddler-explore-pull-draw` 01-14。
-- **上表是規劃，`state/schedule.yaml` 還沒改**：4 則 RAG 都還沒做，排程只收 `ready` 的貼文。每做好一則、人接受後才插入，把後面整批往後移一天。
+- **上表是 4 則都插進去之後的日期；實際日期看 `state.py schedule list`**。2026-12-27 做好第 1 則（待人 review），已用 `state.py schedule insert --pending-review` 插到 12-31，後面 11 則 Agent 各順延一天；第 2～4 則還沒做，做好一則插一則。
 - **RAG 來不及就不等**：Agent 照原順序發，RAG 往後移到下 2 則 Agent 之後。整批只晚一格時，8 則 Agent 名單不變；晚超過一格，要在看到數據之前重新登記。
 
 **判讀**（最後一則 Agent 滿 7 天，預定 2027-01-18；看 `insights.py align` 的第 7 天欄位）：

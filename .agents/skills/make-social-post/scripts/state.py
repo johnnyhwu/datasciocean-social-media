@@ -22,6 +22,9 @@
       列出到期（日期 ≤ 今天，Asia/Taipei）還沒發布的貼文；沒有就印「今天沒有到期的貼文」
   uv run python .agents/skills/make-social-post/scripts/state.py schedule add <concept> [--date YYYY-MM-DD]
       把一則 ready 的貼文排進去；沒給日期就接在最後一天的隔天。併入別則的副卡、已發布、已排過、同一天已有貼文都會拒絕
+  uv run python .agents/skills/make-social-post/scripts/state.py schedule insert <concept> --date YYYY-MM-DD [--pending-review] [--dry-run]
+      插到指定日期；那天起還沒發布的貼文依序順延（只往後推到有空檔為止，不改先後順序，已發布的不動）。--dry-run 只印會怎麼改。
+      --pending-review：貼文做完、還在等人 review（沒有標 ready）也能先佔位；發布包的程式 B 要全過。人接受後照常 state.py ready
 
 狀態值：not_tried | ready | published | unsuitable。
 posts[] 必須記錄的識別碼（成效分析系統事後很難補）：觀念 id、系列 id、格式、網址、發布時間、hook 樣態、提及的觀念。
@@ -255,7 +258,7 @@ def parse_schedule(text: str) -> dict:
 
 
 def dump_schedule(s: dict) -> str:
-    lines = ["# 發文排程：每天 1 則（state.py schedule list／due／add 維護；SessionStart hook 會讀這份提醒）。",
+    lines = ["# 發文排程：每天 1 則（state.py schedule list／due／add／insert 維護；SessionStart hook 會讀這份提醒）。",
              "# 排程不會自動發文：到期那天照 publish-flow.md 跑 dry-run，人說「發」才 --confirm。",
              f"cadence: {s.get('cadence', 'daily')}", f"timezone: {s.get('timezone', SCHEDULE_TZ)}", "queue:"]
     for it in sorted(s["queue"], key=lambda x: x["date"]):
@@ -293,6 +296,25 @@ def _post_status(concept: str) -> str:
     return "ready" if "ready" in sts else sts[0]
 
 
+def _pack_of(concept: str) -> str:
+    """發布包資料夾：state 有記就用它；還沒標 ready 的照慣例推 out/<系列或 standalone>/<觀念>。"""
+    rec = (load(concept)["formats"].get("ig_carousel") or {}).get("pack")
+    return rec or f"out/{series_of(concept)}/{concept}"
+
+
+def _pack_built(concept: str) -> bool:
+    """發布包真的做完：有 spec.json、有人看的 README.md，程式 B 全過。"""
+    b = W.ROOT / _pack_of(concept)
+    cb = b / "_build" / "checks-b.json"
+    return ((b / "_build" / "spec.json").exists() and (b / "README.md").exists() and cb.exists()
+            and json.loads(cb.read_text(encoding="utf-8")).get("pass") is True)
+
+
+def _sched_label(concept: str) -> str:
+    st = _post_status(concept)
+    return "待人 review，還不能發" if st == "not_tried" and _pack_built(concept) else st
+
+
 def series_of(concept: str) -> str:
     members, _ = series_info()
     return next((sid for sid, ms in members.items() if concept in ms), "standalone")
@@ -305,7 +327,7 @@ def schedule_list() -> None:
         return
     print(f"排程：{s['cadence']}，時區 {s['timezone']}，共 {len(s['queue'])} 則")
     for it in sorted(s["queue"], key=lambda x: x["date"]):
-        print(f"  {it['date']}  {it['concept']}（{it.get('series', 'standalone')}）  [{_post_status(it['concept'])}]")
+        print(f"  {it['date']}  {it['concept']}（{it.get('series', 'standalone')}）  [{_sched_label(it['concept'])}]")
 
 
 def schedule_due(on: str | None = None) -> list[dict]:
@@ -317,25 +339,73 @@ def schedule_due(on: str | None = None) -> list[dict]:
         print(f"今天（{today}）沒有到期的貼文")
     for it in due:
         late = "（逾期）" if _date(it["date"]) < today else ""
-        print(f"到期{late}：{it['date']}  {it['concept']}（{it.get('series', 'standalone')}）  [{_post_status(it['concept'])}]  "
-              f"發布包 {(load(it['concept'])['formats'].get('ig_carousel') or {}).get('pack', '?')}")
+        print(f"到期{late}：{it['date']}  {it['concept']}（{it.get('series', 'standalone')}）  [{_sched_label(it['concept'])}]  "
+              f"發布包 {_pack_of(it['concept'])}")
     return due
+
+
+def _cannot_schedule(concept: str, queue: list[dict], pending_review: bool = False) -> str | None:
+    """不能排進去的原因；可以排就回傳 None（add 與 insert 共用）。"""
+    fm = load(concept)["formats"]
+    if any((v or {}).get("merged_into") for v in fm.values()):
+        return f"{concept} 已併入 {next(v['merged_into'] for v in fm.values() if v and v.get('merged_into'))}，排主卡那一則"
+    st = _post_status(concept)
+    if pending_review and st == "not_tried":
+        if not _pack_built(concept):
+            return f"{concept} 的發布包還沒做完（{_pack_of(concept)} 要有 spec.json、README.md，而且程式 B 全過）"
+    elif st != "ready":
+        return f"{concept} 的狀態是 {st}，只有 ready 的貼文能排進去"
+    if any(it["concept"] == concept for it in queue):
+        return f"{concept} 已經在排程裡"
+    return None
+
+
+def schedule_insert(concept: str, on: str, pending_review: bool = False, dry_run: bool = False) -> int:
+    """插到 on 那天，把擋到的未發布貼文依序往後推一天；遇到空檔就停，已發布（含只發了一個平台）的日期不動、直接跳過。"""
+    import datetime as dt
+    s = load_schedule()
+    day = _date(on)
+    today = _today(s.get("timezone") or SCHEDULE_TZ)
+    why = _cannot_schedule(concept, s["queue"], pending_review)
+    if not why and day < today:
+        why = f"{day} 已經過去了（今天是 {today}）"
+    fixed = {_date(it["date"]) for it in s["queue"] if _post_status(it["concept"]) in ("published", "partly_published")}
+    if not why and day in fixed:
+        why = f"{day} 那天的貼文已經發布，不能順延"
+    if why:
+        print(f"拒絕：{why}")
+        return 1
+    moved, last = [], day       # last：目前已經被佔走的最後一天
+    for it in sorted(s["queue"], key=lambda x: x["date"]):
+        cur = _date(it["date"])
+        if cur < day or cur in fixed:
+            continue
+        if cur > last:          # 前面有空檔，後面不用再推
+            break
+        new = last + dt.timedelta(days=1)
+        while new in fixed:
+            new += dt.timedelta(days=1)
+        moved.append((it["concept"], cur, new))
+        it["date"] = new.isoformat()
+        last = new
+    s["queue"].append({"date": day.isoformat(), "concept": concept, "series": series_of(concept)})
+    if not dry_run:
+        STATE.mkdir(exist_ok=True)
+        schedule_path().write_text(dump_schedule(s), encoding="utf-8")
+    print(f"{'（dry-run，沒有寫入）會插入' if dry_run else '已插入'}：{day}  {concept}  [{_sched_label(concept)}]")
+    print(f"順延 {len(moved)} 則" + ("：" if moved else ""))
+    for c, a, b in moved:
+        print(f"  {a} → {b}  {c}")
+    return 0
 
 
 def schedule_add(concept: str, on: str | None = None) -> int:
     import datetime as dt
     s = load_schedule()
     day = _date(on) if on else None     # 日期格式先驗，錯了直接報錯
-    fm = load(concept)["formats"]
-    if any((v or {}).get("merged_into") for v in fm.values()):
-        print(f"拒絕：{concept} 已併入 {next(v['merged_into'] for v in fm.values() if v and v.get('merged_into'))}，排主卡那一則")
-        return 1
-    st = _post_status(concept)
-    if st != "ready":
-        print(f"拒絕：{concept} 的狀態是 {st}，只有 ready 的貼文能排進去")
-        return 1
-    if any(it["concept"] == concept for it in s["queue"]):
-        print(f"拒絕：{concept} 已經在排程裡")
+    why = _cannot_schedule(concept, s["queue"])
+    if why:
+        print(f"拒絕：{why}")
         return 1
     if day:
         pass
@@ -366,8 +436,14 @@ def schedule(a: list[str]) -> int:
                 print("用法：state.py schedule add <concept> [--date YYYY-MM-DD]")
                 return 1
             return schedule_add(a[1], opt("--date"))
+        elif sub == "insert":
+            if len(a) < 2 or a[1].startswith("--") or not opt("--date"):
+                print("用法：state.py schedule insert <concept> --date YYYY-MM-DD [--pending-review] [--dry-run]")
+                return 1
+            return schedule_insert(a[1], opt("--date"), "--pending-review" in a, "--dry-run" in a)
         else:
-            print("用法：state.py schedule list | due [--date YYYY-MM-DD] | add <concept> [--date YYYY-MM-DD]")
+            print("用法：state.py schedule list | due [--date YYYY-MM-DD] | add <concept> [--date YYYY-MM-DD]"
+                  " | insert <concept> --date YYYY-MM-DD [--pending-review] [--dry-run]")
             return 1
     except ValueError as e:
         print(f"錯誤：{e}")

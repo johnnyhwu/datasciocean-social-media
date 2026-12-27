@@ -385,7 +385,7 @@
       ]
     },
     "last": {
-      "text": "帶走一句：需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼。\n\n補充：router 搬去模型，Anthropic 只說它被折進主 loop；而且不是全部都要折，Anthropic 列了三種仍該保留 subagent 的情況。\n\n完整拆解：datasciocean.com/ai-concept/subagent-fold\n同系列：每拆一個 subagent，就多一次會掉細節的傳話（尚未發布）\n同系列：多切一個 agent 之前，先問它是不是組織圖（尚未發布）",
+      "text": "帶走一句：需要判斷的交給模型或 skill，絕對不能違反的寫進 tool 程式碼，固定的機械式步驟留給一般程式碼。\n\n補充：router 搬去模型，Anthropic 只說它被折進主 loop；而且不是全部都要折，Anthropic 列了三種仍該保留 subagent 的情況。\n\n完整拆解：datasciocean.com/ai-concept/subagent-fold\n同系列：每拆一個 subagent，就多一次會掉細節的傳話\nhttps://www.threads.com/@datasciocean/post/DhX6GDHj5Q4\n同系列：多切一個 agent 之前，先問它是不是組織圖\nhttps://www.threads.com/@datasciocean/post/DhYQDznDxVo",
       "link": "https://datasciocean.com/ai-concept/subagent-fold/",
       "refs": [
         "c1",

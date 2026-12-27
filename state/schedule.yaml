@@ -1,4 +1,4 @@
-# 發文排程：每天 1 則（state.py schedule list／due／add 維護；SessionStart hook 會讀這份提醒）。
+# 發文排程：每天 1 則（state.py schedule list／due／add／insert 維護；SessionStart hook 會讀這份提醒）。
 # 排程不會自動發文：到期那天照 publish-flow.md 跑 dry-run，人說「發」才 --confirm。
 cadence: daily
 timezone: Asia/Taipei
@@ -31,35 +31,38 @@ queue:
     concept: clm-results-tight-budget-not-across-the-board
     series: clm
   - date: "2026-12-31"
+    concept: decisionrag-tree-navigation-decision-model
+    series: standalone
+  - date: "2027-01-01"
     concept: harness-tax-success-model-cost-harness
     series: harness-tax
-  - date: "2027-01-01"
+  - date: "2027-01-02"
     concept: harness-component-ablations
     series: harness-tax
-  - date: "2027-01-02"
+  - date: "2027-01-03"
     concept: compaction-threshold-escape-valve
     series: harness-tax
-  - date: "2027-01-03"
+  - date: "2027-01-04"
     concept: harness-system-failure-modes
     series: harness-tax
-  - date: "2027-01-04"
+  - date: "2027-01-05"
     concept: toolset-vs-bash-capability-crossover
     series: harness-design
-  - date: "2027-01-05"
+  - date: "2027-01-06"
     concept: context-mgmt-survival-staged-elision
     series: harness-design
-  - date: "2027-01-06"
+  - date: "2027-01-07"
     concept: planning-scaffold-vs-brake
     series: harness-design
-  - date: "2027-01-07"
+  - date: "2027-01-08"
     concept: harness-design-conditional-system
     series: harness-design
-  - date: "2027-01-08"
+  - date: "2027-01-09"
     concept: activesaddler-curriculum-overview-results
     series: active-saddler
-  - date: "2027-01-09"
+  - date: "2027-01-10"
     concept: activesaddler-llm-arm-scoring
     series: active-saddler
-  - date: "2027-01-10"
+  - date: "2027-01-11"
     concept: activesaddler-explore-pull-draw
     series: active-saddler
