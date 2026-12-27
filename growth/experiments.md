@@ -37,13 +37,15 @@
 | `harness-system-failure-modes` | （未發布，排程 2027-01-05） | A3, A4, A5, A6, A9 | 系列 harness-tax 第 4 則：情境痛點「AI 寫程式卡死 7.5 小時，問題不在模型」；無前情提要，第 2 張「外殼該替 AI 補上的五件事」清單；8 張；帶走張收藏＋追蹤 CTA；Threads 結尾問指令逾時設多久 |
 | `toolset-vs-bash-capability-crossover` | （未發布，排程 2027-01-07） | A3, A4, A5, A6, A9 | 系列 harness-design 第 1 則：反直覺斷言「強模型只給一個 Bash，成本砍 53%、成功率不降反升」；無前情提要，第 2 張配工具前的四個問題；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型時有沒有重測工具配置 |
 | `context-mgmt-survival-staged-elision` | （未發布，排程 2027-01-08） | A3, A4, A5, A6, A9 | 系列 harness-design 第 2 則：數字落差「32k 視窗不做上下文管理，550B 強模型只剩 6.4%」；無前情提要，第 2 張管對話歷史的五步；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問壓縮上下文是刪還是摘要 |
-| `planning-scaffold-vs-brake` | （未發布，排程 2027-01-09） | A3, A4, A5, A6, A9 | 系列 harness-design 第 3 則：讀者疑問「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」；無前情提要，第 2 張加計畫功能前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有用待辦清單 |
-| `harness-design-conditional-system` | （未發布，排程 2027-01-10） | A3, A4, A5, A6, A9 | 系列 harness-design 第 4 則：反直覺斷言「跑了 176 組實驗，Agent 外殼沒有標準答案」；無前情提要，第 2 張換模型前重測的五項；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型會不會重測外殼設定 |
-| `activesaddler-curriculum-overview-results` | （未發布，排程 2027-01-11） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 1 則（併入 cost-per-patch 卡）：數字落差「同樣練到 58.5%，題目隨機排要多花 4.6 倍的錢」；無前情提要，第 2 張自動修外殼前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問題目順序是不是寫死的 |
-| `activesaddler-llm-arm-scoring` | （未發布，排程 2027-01-12） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 2 則（併入 failure-pattern-arms 卡）：反直覺斷言「Agent 重跑過關，不代表弱點修好了」；無前情提要，第 2 張追蹤弱點前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問怎麼判斷 bug 真的修好 |
-| `activesaddler-explore-pull-draw` | （未發布，排程 2027-01-13） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 3 則：讀者疑問「該回頭修舊 bug，還是去找新 bug？」；無前情提要，第 2 張維護評測集的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問評測集多久全量重跑 |
+| `planning-scaffold-vs-brake` | （未發布，排程 2027-01-10） | A3, A4, A5, A6, A9 | 系列 harness-design 第 3 則：讀者疑問「要不要叫 AI 先列計畫？弱模型救命、強模型省 30%」；無前情提要，第 2 張加計畫功能前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問有沒有用待辦清單 |
+| `harness-design-conditional-system` | （未發布，排程 2027-01-11） | A3, A4, A5, A6, A9 | 系列 harness-design 第 4 則：反直覺斷言「跑了 176 組實驗，Agent 外殼沒有標準答案」；無前情提要，第 2 張換模型前重測的五項；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問換模型會不會重測外殼設定 |
+| `activesaddler-curriculum-overview-results` | （未發布，排程 2027-01-12） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 1 則（併入 cost-per-patch 卡）：數字落差「同樣練到 58.5%，題目隨機排要多花 4.6 倍的錢」；無前情提要，第 2 張自動修外殼前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問題目順序是不是寫死的 |
+| `activesaddler-llm-arm-scoring` | （未發布，排程 2027-01-13） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 2 則（併入 failure-pattern-arms 卡）：反直覺斷言「Agent 重跑過關，不代表弱點修好了」；無前情提要，第 2 張追蹤弱點前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問怎麼判斷 bug 真的修好 |
+| `activesaddler-explore-pull-draw` | （未發布，排程 2027-01-14） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 3 則：讀者疑問「該回頭修舊 bug，還是去找新 bug？」；無前情提要，第 2 張維護評測集的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問評測集多久全量重跑 |
 | `decisionrag-tree-navigation-decision-model` | （未發布，排程 2026-12-31） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 1 則（借用 `tree-routing-bounded-by-node-descriptions`、`decisionrag-results-gain-source`）：讀者疑問「RAG 一直答錯，換個強一點的 LLM 就好？」；檢索系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問答錯時先查檢索還是先換模型；不加標籤、不發連結卡 |
 | `corpusmap-entity-map-method` | （未發布，排程 2027-01-03，待人 review） | A1, A2, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 2 則（借用 `corpusmap-results-gain-source`、`corpusmap-build-reuse-incremental`、`bipartite-shared-neighbor-over-edges`）：情境痛點「答案在會議記錄裡，AI 搜專案名卻搜不到」；文件搜尋系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問哪種文件 AI 老是搜不到；不加標籤、不發連結卡 |
+| `graph-vs-vector-clustering-modularity` | （未發布，排程 2027-01-06，待人 review） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 3 則（借用 `ragu-results-peeling-confounds`、`ragu-pipeline-two-stage-extraction-consolidation`）：讀者疑問「問 AI『他是誰』，該給同類，還是相關的事？」；向量分群和圖分群怎麼選；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 只看語意還是也看關係；不加標籤、不發連結卡 |
+| `multi-document-vs-multi-hop` | （未發布，排程 2027-01-09，待人 review） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 4 則（借用 `corpusmap-entity-map-method`、`multihop-vector-vs-graphrag-pain-points`）：解除必要條件「答案散在好幾份文件，Agent 不一定要一步步查」；什麼時候跑 Agent 迴圈、什麼時候一次撈齊；9 張；第 5 張是可收藏的判斷圖；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 比較常線索斷掉還是文件漏掉；不加標籤、不發連結卡 |
 
 ## 策略改動總表（改了什麼、改前多少、何時判讀）
 
@@ -51,7 +53,7 @@
 
 | 實驗 | 改動日期 | 改了什麼 | 改前基準（來源） | 判讀門檻 | 判讀日 | 結果 |
 |---|---|---|---|---|---|---|
-| E1（A10） | 2026-12-27 | Threads 加 1 個 `topic_tag` | 無標籤組就是對照（見 E1） | 有標籤組第 7 天 views 中位數 ≥ 1.5 倍 | 最早 2027-01-18（已插 3 則 RAG）；E2 全部插入後順延到 2027-01-19 | 收集中 |
+| E1（A10） | 2026-12-27 | Threads 加 1 個 `topic_tag` | 無標籤組就是對照（見 E1） | 有標籤組第 7 天 views 中位數 ≥ 1.5 倍 | 2027-01-19（E2 的 4 則 RAG 都已插入） | 收集中 |
 | E2（A11） | 2026-12-27 | Agent 排程每 2 則插 1 則 RAG，共 4 則 | Threads 累計中位數：RAG 13 則 445 看／5 分享；Agent 9 則 159 看／0 分享（`snapshots/2026-12-26.json`） | RAG 第 7 天分享中位數 ≥ Agent 2 倍且 ≥ 2，並且 ≥ 1 則破 1,000 看 | 2027-01-18 | 收集中 |
 | E3（A12） | 2026-12-27 | 輪播後 24～48 小時，Threads 另發純文字＋連結卡 | 近 28 天 Threads UTM：6（2026-12-26 盤點）、9（2026-12-27 00:57 重量）；全部來自 `reply`，`post` 是 0 | 28 天 Threads UTM ≥ 25，並且 6 組合計連結卡點擊 ≥ 輪播回覆 2 倍 | 2027-01-22 | 收集中 |
 | E4（A13） | 2026-12-27 | IG Reels 加到每週 2～3 支 | 觸及中位數：Reels 4 支 158.5、輪播 12 則 54.5；Reels 平均觀看 8.3 秒（`snapshots/2026-12-25.json`） | 新的 8 支第 7 天觸及中位數 ≥ 200、≥ 同期輪播 2 倍、平均觀看 ≥ 8.5 秒 | 第 8 支滿 7 天後 | 收集中 |
@@ -66,7 +68,7 @@
 - **執行**：「有」組發布前在 spec 寫 `threads.topic_tag`（建議標籤可換成更準的，換了就改這張表），重跑 `check_a.py` 與 `build_package.py`；「無」組不寫，正文也不能有 `#字詞`（平台會自動當成標籤，2026-12-21 的 `always-on-discernment-start-quiet` 就這樣被標成 engineering）。spec 和組別對不上，`threads_publish.py` 的 dry-run 會警告。
 - **判讀**：每則滿 7 天後，比兩組**第 7 天（±1 天）Threads views 的中位數**。有標籤組 ≥ 1.5 倍 → **保留**（A10 改 `kept`，寫進 `threads-and-caption.md`）；不到 1.5 倍 → **不保留**（A10 改 `dropped`）。這個門檻只用在 E1，取代 `README.md` 規則 4 的一般門檻。
 - **不計入**：標籤被平台丟掉、對照組卻有標籤、讀不到標籤、沒有第 7 天快照。任一組剩不到 4 則就寫「樣本不足」，不硬判。
-- **時間**：最後一則預定 2027-01-11（插入 3 則 RAG 後順延三天），最早 2027-01-18 判讀；E2 的 4 則 RAG 都插進來後，最後一則順延到 2027-01-12、2027-01-19 判讀（組別不變，RAG 不在 E1 裡）。之後沒有新貼文時，仍要在每則滿 7 天那天跑 `insights.py pull`，不然沒有第 7 天的數字。
+- **時間**：最後一則預定 2027-01-12（E2 的 4 則 RAG 都插入後順延四天），2027-01-19 判讀（組別不變，RAG 不在 E1 裡）。之後沒有新貼文時，仍要在每則滿 7 天那天跑 `insights.py pull`，不然沒有第 7 天的數字。
 - **看結果**：`insights.py align` 最後一段自動算兩組中位數、倍數與結論。
 - **限制**：每組只有 6 則，一則爆紅就會影響結果。系列第 1 則在「有」組 1 則、「無」組 3 則，另外主題與發文日期也沒有控制。
 
@@ -81,9 +83,9 @@
 | 7 | `harness-system-failure-modes` | 2027-01-05 | 有 | AI Coding |
 | 8 | `toolset-vs-bash-capability-crossover` | 2027-01-07 | 無 | — |
 | 9 | `context-mgmt-survival-staged-elision` | 2027-01-08 | 有 | Context Engineering |
-| 10 | `planning-scaffold-vs-brake` | 2027-01-09 | 無 | — |
-| 11 | `harness-design-conditional-system` | 2027-01-10 | 有 | AI Agent |
-| 12 | `activesaddler-curriculum-overview-results` | 2027-01-11 | 無 | — |
+| 10 | `planning-scaffold-vs-brake` | 2027-01-10 | 無 | — |
+| 11 | `harness-design-conditional-system` | 2027-01-11 | 有 | AI Agent |
+| 12 | `activesaddler-curriculum-overview-results` | 2027-01-12 | 無 | — |
 
 ## 對照實驗 E2：排程穿插 RAG 題
 
@@ -105,7 +107,6 @@
 |---|---|---|---|
 | `decisionrag-tree-navigation-decision-model` | 16／0 | **RAG 1** | 檢索系統怎麼搭，最接近過去爆紅的題型 |
 | `corpusmap-entity-map-method` | 18／0 | **RAG 2** | Agent 怎麼在公司文件庫找答案，接近爆紅的 Cerebras |
-| `graph-vs-vector-clustering-modularity` | （未發布，排程 2027-01-06，待人 review） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 3 則（借用 `ragu-results-peeling-confounds`、`ragu-pipeline-two-stage-extraction-consolidation`）：讀者疑問「問 AI『他是誰』，該給同類，還是相關的事？」；向量分群和圖分群怎麼選；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 只看語意還是也看關係；不加標籤、不發連結卡 |
 | `graph-vs-vector-clustering-modularity` | 14／0 | **RAG 3** | 圖分群和向量分群差在哪；公式要收起來，過去偏數學的題沒有紅 |
 | `multi-document-vs-multi-hop` | 10／0 | **RAG 4** | 什麼時候要 Agent 迴圈、什麼時候一次撈齊，讀完就能用來選做法 |
 | `corpusmap-build-reuse-incremental`、`tree-routing-bounded-by-node-descriptions` | 12／0、12／0 | 不再單獨做 | 前者的重點已用 `cite_concepts` 併進 RAG 2；後者已用 `cite_concepts` 併進 RAG 1，不再單獨做 |
@@ -132,7 +133,7 @@
 | 12 | `harness-design-conditional-system` | 2027-01-11 | Agent | 原 01-07 |
 
 - 後面的 Agent 跟著順延：`activesaddler-curriculum-overview-results` 01-12、`activesaddler-llm-arm-scoring` 01-13、`activesaddler-explore-pull-draw` 01-14。
-- **上表是 4 則都插進去之後的日期；實際日期看 `state.py schedule list`**。2026-12-27 做好第 1 則（同日人 review 接受、已標 `ready`），已用 `state.py schedule insert --pending-review` 插到 12-31，後面 11 則 Agent 各順延一天；同日做好第 2 則（待人 review），插到 2027-01-03，後面 9 則 Agent 再順延一天。2026-12-28 做好第 3 則（待人 review），插到 2027-01-06，後面 7 則 Agent 再順延一天。第 4 則還沒做，做好就插。
+- **上表是 4 則都插進去之後的日期；實際日期看 `state.py schedule list`**。2026-12-27 做好第 1 則（同日人 review 接受、已標 `ready`），已用 `state.py schedule insert --pending-review` 插到 12-31，後面 11 則 Agent 各順延一天；同日做好第 2 則（待人 review），插到 2027-01-03，後面 9 則 Agent 再順延一天。2026-12-28 做好第 3 則（待人 review），插到 2027-01-06，後面 7 則 Agent 再順延一天；同日做好第 4 則（待人 review），插到 2027-01-09，後面 5 則 Agent 再順延一天。4 則都已插入，實際日期和上表一致。
 - **RAG 來不及就不等**：Agent 照原順序發，RAG 往後移到下 2 則 Agent 之後。整批只晚一格時，8 則 Agent 名單不變；晚超過一格，要在看到數據之前重新登記。
 
 **判讀**（最後一則 Agent 滿 7 天，預定 2027-01-18；看 `insights.py align` 的第 7 天欄位）：
