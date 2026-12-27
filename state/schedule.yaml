@@ -40,29 +40,32 @@ queue:
     concept: harness-component-ablations
     series: harness-tax
   - date: "2027-01-03"
+    concept: corpusmap-entity-map-method
+    series: standalone
+  - date: "2027-01-04"
     concept: compaction-threshold-escape-valve
     series: harness-tax
-  - date: "2027-01-04"
+  - date: "2027-01-05"
     concept: harness-system-failure-modes
     series: harness-tax
-  - date: "2027-01-05"
+  - date: "2027-01-06"
     concept: toolset-vs-bash-capability-crossover
     series: harness-design
-  - date: "2027-01-06"
+  - date: "2027-01-07"
     concept: context-mgmt-survival-staged-elision
     series: harness-design
-  - date: "2027-01-07"
+  - date: "2027-01-08"
     concept: planning-scaffold-vs-brake
     series: harness-design
-  - date: "2027-01-08"
+  - date: "2027-01-09"
     concept: harness-design-conditional-system
     series: harness-design
-  - date: "2027-01-09"
+  - date: "2027-01-10"
     concept: activesaddler-curriculum-overview-results
     series: active-saddler
-  - date: "2027-01-10"
+  - date: "2027-01-11"
     concept: activesaddler-llm-arm-scoring
     series: active-saddler
-  - date: "2027-01-11"
+  - date: "2027-01-12"
     concept: activesaddler-explore-pull-draw
     series: active-saddler

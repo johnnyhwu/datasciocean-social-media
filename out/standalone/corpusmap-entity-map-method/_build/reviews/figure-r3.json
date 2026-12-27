@@ -1,0 +1,368 @@
+{
+  "slides": [
+    {
+      "slide": 2,
+      "items": [
+        {
+          "what": "路徑四個節點的順序與連線",
+          "reproduced": "Atlas 的 Entity Page → Q3 Status Report → J. Chen 的 Entity Page → Nov 6 Standup，直線依序相連",
+          "original_position": "(b) 圖綠色路徑，由左上 Project Atlas 到右下 Nov 6 Standup",
+          "original": "Project Atlas → Q3 Status Report → J. Chen → Nov 6 Standup",
+          "in_claim": "路徑是 Atlas → Status Report → J. Chen → Nov 6 Standup",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點類型（圓＝專案／人，方＝文件）",
+          "reproduced": "Atlas 標「專案」、J. Chen 標「人」，兩者同為圓形黃色；Q3 Status Report、Nov 6 Standup 標「文件」，方形藍色",
+          "original_position": "(a) 圖右下圖例與各節點底色、(b) 圖各節點",
+          "original": "圖例 Document 為藍色、Entity 為橘色；Project Atlas 與 J. Chen（人像 icon）是 Entity，另兩者是 Document",
+          "in_claim": "地圖是一張二部圖：一邊是實體，一邊是文件，連線只出現在實體與文件之間",
+          "verdict": "一致"
+        },
+        {
+          "what": "Atlas 的 Entity Page 內容",
+          "reproduced": "列出提到 Atlas 的文件",
+          "original_position": "(b) 圖左上 Project Atlas 卡片",
+          "original": "卡片列出 Oct 28 Email、Q3 Status Report、Acme MSA",
+          "in_claim": "每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "verdict": "一致"
+        },
+        {
+          "what": "Q3 Status Report 是橋",
+          "reproduced": "同時提到 Atlas 和 J. Chen，它就是橋",
+          "original_position": "(b) 圖中央 Q3 Status Report 方塊",
+          "original": "…Atlas owner: J. Chen…，左接 Project Atlas、右接 J. Chen",
+          "in_claim": "Q3 Status Report 同時連到 Project Atlas 與 J. Chen，它就是橋",
+          "verdict": "一致"
+        },
+        {
+          "what": "J. Chen 的 Entity Page 內容",
+          "reproduced": "列出提到 J. Chen 的文件",
+          "original_position": "(b) 圖右側 J. Chen 卡片",
+          "original": "卡片列出 Q3 Status Report、Nov 6 Standup",
+          "in_claim": "每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "verdict": "一致"
+        },
+        {
+          "what": "Nov 6 Standup 沒寫 Atlas，但在 J. Chen 那頁找得到",
+          "reproduced": "會議記錄，沒寫 Atlas，但在 J. Chen 那頁找得到",
+          "original_position": "(b) 圖右下 Nov 6 Standup 方塊與 J. Chen 卡片第二列；(a) 圖左下 Nov 6 Standup",
+          "original": "內文是 blocked on J. Chen’s infra review，沒有 Atlas；J. Chen 卡片列有 Nov 6 Standup",
+          "in_claim": "Nov 6 Standup 的內文沒有出現 \"Atlas\"，所以 grep Atlas 永遠找不到它，靠這座橋才接得上",
+          "verdict": "一致"
+        },
+        {
+          "what": "主標：靠同一個人接起來",
+          "reproduced": "專案名斷掉的地方，用同一個人接起來",
+          "original_position": "(b) 圖 Q3 Status Report → J. Chen → Nov 6 Standup 一段",
+          "original": "兩份文件都提到 J. Chen，由 J. Chen 頁相連",
+          "in_claim": "兩份文件若共用一個實體就透過它相連",
+          "verdict": "一致"
+        },
+        {
+          "what": "論文名稱與機構",
+          "reproduced": "KAIST 與 Microsoft 的論文 CorpusMap",
+          "original_position": "原圖只有「CorpusMap」字樣（(a)、(b) 圖標題），沒有機構",
+          "original": "沒有機構名",
+          "in_claim": "CorpusMap（論文 Follow the Entities，KAIST 與 Microsoft）",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "Entity Page 的定義",
+          "reproduced": "替反覆出現的人、專案、事件各寫一個專屬頁面，叫 Entity Page，再連到提到它的文件",
+          "original_position": "(a) 圖中央 Project Atlas 連到各文件；(b) 圖有 Incident #214、J. Chen 等實體卡片",
+          "original": "實體卡片列出並連到文件",
+          "in_claim": "把反覆出現的人、專案、事件解析成實體，每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "verdict": "一致"
+        },
+        {
+          "what": "Agent 使用的指令",
+          "reproduced": "Agent 沒有新工具，用的是 ls、grep、cat 這類指令",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "查詢時 agent 沒有任何新工具，用與讀原始文件相同的 shell 指令（ls、find、grep、cat 等）讀 Entity Page",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "預設附候選文件清單",
+          "reproduced": "預設還會先附一份建議先看的文件清單，但論文正文沒寫附幾份",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "系統在 agent 開始前先附一份候選文件清單",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "圖註標明簡化範圍（省略 Incident #214、Oct 28 Email、Acme MSA 等）",
+          "reproduced": "簡化重畫：只留論文例子裡的一條路，其他文件和連線省略",
+          "original_position": "(b) 圖整體",
+          "original": "另有經 Incident #214 的連線與其他文件；重製圖已標明省略，且沒有排他說法",
+          "in_claim": "路徑是 Atlas → Status Report → J. Chen → Nov 6 Standup",
+          "verdict": "一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slide": 5,
+      "items": [
+        {
+          "what": "GPT-5.5 綜合品質分增益",
+          "reproduced": "+6.44",
+          "original_position": "GPT-5.5 區塊 CorpusMap 列與 Raw Corpus 列，Overall 的 Quality 欄",
+          "original": "72.55 與 66.11，相減為 +6.44",
+          "in_claim": "CorpusMap 對 Raw Corpus 的 Overall Quality 增益是 +6.44、+11.73、+6.76、+6.99（GPT-5.5、Luna、Terra、Sol），四個模型都是最高",
+          "verdict": "一致"
+        },
+        {
+          "what": "GPT-5.5 輸入 token 減幅",
+          "reproduced": "−57%",
+          "original_position": "GPT-5.5 區塊 CorpusMap 列，Overall 的 Rel. Tok. 欄",
+          "original": "0.43×（Raw Corpus 為 1.00×），即少 57%",
+          "in_claim": "CorpusMap 的 Rel. Tok. 是 0.43、0.65、0.66、0.43（GPT-5.5、Luna、Terra、Sol），也就是輸入 token 少 34% 到 57%",
+          "verdict": "一致"
+        },
+        {
+          "what": "GPT-5.6 Luna 綜合品質分增益",
+          "reproduced": "+11.73",
+          "original_position": "Luna 區塊 CorpusMap 列與 Raw Corpus 列，Overall 的 Quality 欄",
+          "original": "65.58 與 53.85，相減為 +11.73",
+          "in_claim": "CorpusMap 對 Raw Corpus 的 Overall Quality 增益是 +6.44、+11.73、+6.76、+6.99（GPT-5.5、Luna、Terra、Sol），四個模型都是最高",
+          "verdict": "一致"
+        },
+        {
+          "what": "GPT-5.6 Luna 輸入 token 減幅",
+          "reproduced": "−35%",
+          "original_position": "Luna 區塊 CorpusMap 列，Overall 的 Rel. Tok. 欄",
+          "original": "0.65×（Raw Corpus 為 1.00×），即少 35%",
+          "in_claim": "CorpusMap 的 Rel. Tok. 是 0.43、0.65、0.66、0.43（GPT-5.5、Luna、Terra、Sol），也就是輸入 token 少 34% 到 57%",
+          "verdict": "一致"
+        },
+        {
+          "what": "GPT-5.6 Terra 綜合品質分增益",
+          "reproduced": "+6.76",
+          "original_position": "Terra 區塊 CorpusMap 列與 Raw Corpus 列，Overall 的 Quality 欄",
+          "original": "72.51 與 65.75，相減為 +6.76",
+          "in_claim": "CorpusMap 對 Raw Corpus 的 Overall Quality 增益是 +6.44、+11.73、+6.76、+6.99（GPT-5.5、Luna、Terra、Sol），四個模型都是最高",
+          "verdict": "一致"
+        },
+        {
+          "what": "GPT-5.6 Terra 輸入 token 減幅",
+          "reproduced": "−34%",
+          "original_position": "Terra 區塊 CorpusMap 列，Overall 的 Rel. Tok. 欄",
+          "original": "0.66×（Raw Corpus 為 1.00×），即少 34%",
+          "in_claim": "CorpusMap 的 Rel. Tok. 是 0.43、0.65、0.66、0.43（GPT-5.5、Luna、Terra、Sol），也就是輸入 token 少 34% 到 57%",
+          "verdict": "一致"
+        },
+        {
+          "what": "GPT-5.6 Sol 綜合品質分增益",
+          "reproduced": "+6.99",
+          "original_position": "Sol 區塊 CorpusMap 列與 Raw Corpus 列，Overall 的 Quality 欄",
+          "original": "74.68 與 67.69，相減為 +6.99",
+          "in_claim": "CorpusMap 對 Raw Corpus 的 Overall Quality 增益是 +6.44、+11.73、+6.76、+6.99（GPT-5.5、Luna、Terra、Sol），四個模型都是最高",
+          "verdict": "一致"
+        },
+        {
+          "what": "GPT-5.6 Sol 輸入 token 減幅",
+          "reproduced": "−57%",
+          "original_position": "Sol 區塊 CorpusMap 列，Overall 的 Rel. Tok. 欄",
+          "original": "0.43×（Raw Corpus 為 1.00×），即少 57%",
+          "in_claim": "CorpusMap 的 Rel. Tok. 是 0.43、0.65、0.66、0.43（GPT-5.5、Luna、Terra、Sol），也就是輸入 token 少 34% 到 57%",
+          "verdict": "一致"
+        },
+        {
+          "what": "主標",
+          "reproduced": "四個模型分數都變高，輸入 token 比直接搜少 34% 到 57%",
+          "original_position": "四個區塊 CorpusMap 列的 Overall 兩欄",
+          "original": "Quality 都高於 Raw Corpus；Rel. Tok. 為 0.43、0.65、0.66、0.43",
+          "in_claim": "CorpusMap 的 Rel. Tok. 是 0.43、0.65、0.66、0.43（GPT-5.5、Luna、Terra、Sol），也就是輸入 token 少 34% 到 57%",
+          "verdict": "一致"
+        },
+        {
+          "what": "直接搜的基準分數範圍",
+          "reproduced": "53.85 到 67.69 分",
+          "original_position": "四個區塊 Raw Corpus 列，Overall 的 Quality 欄",
+          "original": "66.11、53.85、65.75、67.69",
+          "in_claim": "同一模型下的 Raw Corpus（Overall Quality 66.11、53.85、65.75、67.69）",
+          "verdict": "一致"
+        },
+        {
+          "what": "綜合品質分的定義",
+          "reproduced": "綜合品質分是三組分數的平均",
+          "original_position": "表頭 EnterpriseRAG-Bench、WixQA、HERB 三組與 Overall Quality 欄",
+          "original": "三個基準加一個 Overall Quality 欄",
+          "in_claim": "頭條指標 Overall Quality 是三個基準分數的平均",
+          "verdict": "一致"
+        },
+        {
+          "what": "題數與選題條件",
+          "reproduced": "397 題來自三組測試，每題都要湊齊至少兩份文件",
+          "original_position": "沒有題數；三組測試見表頭",
+          "original": "沒有題數",
+          "in_claim": "只取「答案標註至少兩份 gold 文件」（gold 文件指回答該題真正需要的文件）的題目，共 397 題",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "右欄欄名「答題的輸入 token，比直接搜少」的範圍（圖上沒寫是三組比值的幾何平均；補充已交代資料來自三組測試，讀者會當整體值讀，不構成 blocker，記為其他）",
+          "reproduced": "答題的輸入 token，比直接搜少",
+          "original_position": "表頭 Overall 下的 Rel. Tok. 欄",
+          "original": "Overall Rel. Tok. ↓",
+          "in_claim": "Rel. Tok. 是各基準「該方法的輸入 token ÷ 同模型下 Raw Corpus（不加任何導航層、直接搜原始文件）的 token」的幾何平均",
+          "verdict": "一致"
+        },
+        {
+          "what": "每份文件一頁重點只贏兩個模型",
+          "reproduced": "論文也試過替每份文件寫一頁重點，四個模型裡只有兩個贏過直接搜",
+          "original_position": "四個區塊 Document Page 列與 Raw Corpus 列，Overall 的 Quality 欄",
+          "original": "66.41 對 66.11、55.73 對 53.85（贏）；62.91 對 65.75、66.31 對 67.69（輸）",
+          "in_claim": "Document Page 四個模型中只贏兩個（GPT-5.5、Luna）",
+          "verdict": "一致"
+        },
+        {
+          "what": "不是多做一份目錄就有用",
+          "reproduced": "不是多做一份目錄就有用",
+          "original_position": "四個區塊各導航層列的 Overall Quality 欄",
+          "original": "多種導航層低於 Raw Corpus",
+          "in_claim": "加一層導航層不保證有幫助",
+          "verdict": "一致"
+        },
+        {
+          "what": "圖註：顯著性檢定的重抽單位",
+          "reproduced": "論文做了顯著性檢定，重抽的單位是題目，不是獨立重跑整套實驗",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "重抽樣的單位是題目，不是獨立重跑整套實驗",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "長條與印出數值的大小順序",
+          "reproduced": "左欄 Luna 最長、GPT-5.5 最短；右欄 GPT-5.5 與 Sol 等長、Terra 最短，與印出的數值相符",
+          "original_position": "同上各 Overall 欄",
+          "original": "數值順序相同",
+          "in_claim": "CorpusMap 對 Raw Corpus 的 Overall Quality 增益是 +6.44、+11.73、+6.76、+6.99（GPT-5.5、Luna、Terra、Sol），四個模型都是最高",
+          "verdict": "一致"
+        }
+      ],
+      "errors": [
+        "其他"
+      ]
+    },
+    {
+      "slide": 6,
+      "items": [
+        {
+          "what": "GPT-5.5 建圖成本上限",
+          "reproduced": "GPT-5.5 自己畫 4,732.14（美元，成本上限）",
+          "original_position": "Map Builder 為 GPT-5.5 的列，Cost 欄",
+          "original": "≤$4,732.14",
+          "in_claim": "Luna 建圖的一次性建構成本上限 74.65 美元，約為 GPT-5.5 建圖（上限 4,732.14 美元）的 1.6%",
+          "verdict": "一致"
+        },
+        {
+          "what": "Luna 建圖成本上限",
+          "reproduced": "Luna 畫 74.65（美元，成本上限）",
+          "original_position": "Map Builder 為 Luna 的列，Cost 欄",
+          "original": "≤$74.65",
+          "in_claim": "Luna 建圖的一次性建構成本上限 74.65 美元，約為 GPT-5.5 建圖（上限 4,732.14 美元）的 1.6%",
+          "verdict": "一致"
+        },
+        {
+          "what": "沒有地圖的分數",
+          "reproduced": "65.60",
+          "original_position": "Raw Corpus 列，GPT-5.5 欄",
+          "original": "65.60",
+          "in_claim": "GPT-5.5 的 Raw Corpus（EnterpriseRAG-Bench 65.60、WixQA 70.41、HERB 62.31）",
+          "verdict": "一致"
+        },
+        {
+          "what": "用 Luna 地圖的分數",
+          "reproduced": "73.59",
+          "original_position": "Map Builder 為 Luna 的列，GPT-5.5 欄",
+          "original": "73.59",
+          "in_claim": "代價是 GPT-5.5 用 Luna 的地圖得 73.59，用自己建的得 76.60，差 3.01",
+          "verdict": "一致"
+        },
+        {
+          "what": "用自己畫的地圖的分數",
+          "reproduced": "76.60",
+          "original_position": "Map Builder 為 GPT-5.5 的列，GPT-5.5 欄",
+          "original": "76.60",
+          "in_claim": "代價是 GPT-5.5 用 Luna 的地圖得 73.59，用自己建的得 76.60，差 3.01",
+          "verdict": "一致"
+        },
+        {
+          "what": "成本比例",
+          "reproduced": "成本上限約是 GPT-5.5 自己畫的 1.6%",
+          "original_position": "Cost 欄 Luna 列與 GPT-5.5 列",
+          "original": "≤$74.65 與 ≤$4,732.14，相除約 1.6%",
+          "in_claim": "Luna 建圖的一次性建構成本上限 74.65 美元，約為 GPT-5.5 建圖（上限 4,732.14 美元）的 1.6%",
+          "verdict": "一致"
+        },
+        {
+          "what": "分數差",
+          "reproduced": "分數少 3.01",
+          "original_position": "GPT-5.5 欄，GPT-5.5 列與 Luna 列",
+          "original": "76.60 與 73.59，相差 3.01",
+          "in_claim": "代價是 GPT-5.5 用 Luna 的地圖得 73.59，用自己建的得 76.60，差 3.01",
+          "verdict": "一致"
+        },
+        {
+          "what": "比沒有地圖高的分數",
+          "reproduced": "高 7.99 分",
+          "original_position": "GPT-5.5 欄，Luna 列與 Raw Corpus 列",
+          "original": "73.59 與 65.60，相差 7.99",
+          "in_claim": "增益 +7.99、+5.14、+9.89、+2.88",
+          "verdict": "一致"
+        },
+        {
+          "what": "最便宜的模型是 Luna",
+          "reproduced": "論文讓最便宜的 GPT-5.6 Luna 來畫，再交給 GPT-5.5 答題",
+          "original_position": "Cost 欄四列；Luna 列 GPT-5.5 欄",
+          "original": "Luna ≤$74.65 為四列最低",
+          "in_claim": "用最便宜的 Luna 建的地圖",
+          "verdict": "一致"
+        },
+        {
+          "what": "主標：便宜模型建、貴模型用",
+          "reproduced": "地圖交給便宜模型畫，貴的模型照樣能用",
+          "original_position": "Luna 列 GPT-5.5 欄與 Raw Corpus 列 GPT-5.5 欄",
+          "original": "73.59 高於 65.60",
+          "in_claim": "可以用便宜模型建一次給貴模型重用",
+          "verdict": "一致"
+        },
+        {
+          "what": "離線建好可重用",
+          "reproduced": "地圖是事先離線畫好的，可以重用",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "地圖全部離線建、可以增量更新、可以用便宜模型建一次給貴模型重用",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "測試範圍",
+          "reproduced": "GPT-5.5 在其中一組測試的分數；這組測試叫 EnterpriseRAG-Bench，論文只在這組試過",
+          "original_position": "沒有（表上未印資料集名稱）",
+          "original": "沒有",
+          "in_claim": "數字只在 EnterpriseRAG-Bench 上",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "沒附標準差",
+          "reproduced": "也沒附標準差",
+          "original_position": "整張表各格",
+          "original": "各格只有單一數值，沒有 ±",
+          "in_claim": "地圖重用表沒有標準差",
+          "verdict": "一致"
+        },
+        {
+          "what": "長條與印出數值的大小順序",
+          "reproduced": "成本圖 GPT-5.5 遠長於 Luna；分數圖 65.60、73.59、76.60 依序變長，與印出的數值相符",
+          "original_position": "Cost 欄與 GPT-5.5 欄",
+          "original": "數值順序相同",
+          "in_claim": "代價是 GPT-5.5 用 Luna 的地圖得 73.59，用自己建的得 76.60，差 3.01",
+          "verdict": "一致"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
