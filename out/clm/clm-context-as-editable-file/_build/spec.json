@@ -431,6 +431,20 @@
         "context-chunk-keep-offload-compress-delete:c1#1",
         "context-chunk-keep-offload-compress-delete:c14#2"
       ]
+    },
+    "link_post": {
+      "text": "在 system prompt 開頭寫一句「context 快滿了記得整理」，聽起來很合理。\n問題是，模型不太會估自己用了多少 context。\n\nContext Language Models 論文在附錄測過這件事：\ncontext 一長，模型估出來的用量，會落在重複出現的那幾個數字。\n用量提示離它要估的那一刻越近，越有效。\n這個測試只有 50 個輸入，測的也不是論文主要實驗用的模型，當方向看就好。\n\n換成 agent 的設計，我會這樣做：\n・用量由環境去量，不叫模型自己猜。\n・每次工具結果都附上目前用量，不要只在開頭講一次。\n・token、時間、金額預算，都照同一套回報。\n\n連讓模型用 Bash 改自己 context 的 CLM，實驗裡剩 2,048 tokens 時，也是靠 harness（包在模型外面、負責跑迴圈的程式）提醒它該編輯了。\n\n但論文沒說明對手有沒有同樣的提醒，這會影響「CLM 勝出」該歸功於誰。\n文章把這些比較條件和實驗數字一起拆開看。",
+      "refs": [
+        "c8",
+        "c11",
+        "c12",
+        "c13",
+        "c14"
+      ],
+      "quals": [
+        "c13#1",
+        "c14#1"
+      ]
     }
   }
 }

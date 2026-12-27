@@ -1,0 +1,471 @@
+{
+  "post": "graph-vs-vector-clustering-modularity",
+  "blocks": [
+    {
+      "block": "第 1 張",
+      "atoms": [
+        {
+          "text": "Dennis Ritchie 創造了 C 語言",
+          "verdict": "完全支持",
+          "card_quote": "原文說 Ritchie 創造了 C 語言",
+          "note": "卡直接寫明"
+        },
+        {
+          "text": "照「像不像」分，他跟爸爸同一群，因為都是人",
+          "verdict": "完全支持",
+          "card_quote": "群 A = {Dennis Ritchie, Alistair E. Ritchie}   ← 都是人",
+          "note": "爸爸即父親，屬放行項"
+        },
+        {
+          "text": "照「有沒有關係」分，他跟 C 語言、Unix、過世日期、過世時的年齡同一群",
+          "verdict": "完全支持",
+          "card_quote": "群 1 = {Dennis, C語言, Unix, Oct12, 70}         ← 都跟 Ritchie 這個主題有關",
+          "note": "成員一致"
+        },
+        {
+          "text": "主標提問：該給同類，還是相關的事",
+          "verdict": "完全支持",
+          "card_quote": "會分到一起的 | 同類的東西 | 有關係的東西",
+          "note": "提問框景，內文有對應"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 2 張",
+      "atoms": [
+        {
+          "text": "作品、過世日期、年齡語意上八竿子打不著，會希望一次撈到",
+          "verdict": "完全支持",
+          "card_quote": "使用者問「Dennis Ritchie 是誰」，你希望一次撈到他的作品、死亡日期、年齡，這些東西語意上八竿子打不著，但共同構成一個可以被摘要的主題",
+          "note": "與卡同義"
+        },
+        {
+          "text": "它們都連到同一個人；圖上九個點與連線關係",
+          "verdict": "完全支持",
+          "card_quote": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡），並經由唯一的橋連到父親 Alistair E. Ritchie，再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "note": "點與關係一致"
+        },
+        {
+          "text": "GraphRAG 先請 LLM 抽出人、組織、產品和關係，連成圖",
+          "verdict": "完全支持",
+          "card_quote": "GraphRAG 的解法是先請 LLM 把文件裡的實體（人、組織、產品）跟關係抽出來建成知識圖",
+          "note": "一致"
+        },
+        {
+          "text": "例圖出自 GraphRAG 系統 RAGU 的論文",
+          "verdict": "完全支持",
+          "card_quote": "blog 拿論文自己的 demo 實算",
+          "note": "一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "向量分群把同類的收在一起，語意相似即距離近",
+          "verdict": "完全支持",
+          "card_quote": "向量分群（k-means / DBSCAN）的「像」是向量距離近（語意相似），會分到一起的是同類的東西",
+          "note": "向量的白話定義不加新事實"
+        },
+        {
+          "text": "分成人、軟體、地名、數值四群",
+          "verdict": "完全支持",
+          "card_quote": "向量分群按語意會得到 {Dennis Ritchie, Alistair E. Ritchie}（都是人）、{C 語言, Unix}（都是軟體）、{Murray Hill, New Jersey}（都是地名）、{Oct 12 2011, 70}（都是數值）",
+          "note": "成員與標籤一致，圖註標明是示範例子"
+        },
+        {
+          "text": "四群裡沒有放 Bell Laboratories",
+          "verdict": "完全支持",
+          "card_quote": "向量分群按語意會得到 {Dennis Ritchie, Alistair E. Ritchie}（都是人）、{C 語言, Unix}（都是軟體）、{Murray Hill, New Jersey}（都是地名）、{Oct 12 2011, 70}（都是數值）",
+          "note": "卡列出的四群確實沒有它"
+        },
+        {
+          "text": "這是一份分類；同群的是爸爸，作品在另一群",
+          "verdict": "完全支持",
+          "card_quote": "向量分群給你「分類」，圖分群給你「主題」。",
+          "note": "分類一詞有據，分組由 c11 支持"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 4 張",
+      "atoms": [
+        {
+          "text": "圖分群看誰連得多，收在一起的是一個主題",
+          "verdict": "完全支持",
+          "card_quote": "圖分群（Leiden）的「像」是連得多（結構相關），會分到一起的是有關係的東西；向量分群給你「分類」，圖分群給你「主題」",
+          "note": "一致"
+        },
+        {
+          "text": "RAGU 用 Leiden 這類圖分群演算法",
+          "verdict": "完全支持",
+          "card_quote": "Step 5 的社群偵測用的是 Hierarchical Leiden",
+          "note": "主詞是方法名"
+        },
+        {
+          "text": "切成兩群：跟 Dennis Ritchie 有關、跟貝爾實驗室有關",
+          "verdict": "完全支持",
+          "card_quote": "圖分群按結構會得到 {Dennis, C 語言, Unix, Oct12, 70}（都跟 Ritchie 這個主題有關）與 {Alistair, Bell Labs, Murray Hill, NJ}（都跟貝爾實驗室這個地點有關）",
+          "note": "一致"
+        },
+        {
+          "text": "父子這條線被切斷",
+          "verdict": "完全支持",
+          "card_quote": "Alistair 跟 Dennis 之間那條橋被犧牲成跨社群的邊，換來兩邊各自的內聚度",
+          "note": "一致"
+        },
+        {
+          "text": "同群內語意可以差很多，這是目的所在",
+          "verdict": "完全支持",
+          "card_quote": "所以「一個社群內部語意差很多」不是缺陷，是設計目的。",
+          "note": "一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "要比隨便亂連多才算",
+          "verdict": "完全支持",
+          "card_quote": "這一群內部的邊，比隨機亂連的情況多出多少？",
+          "note": "一致"
+        },
+        {
+          "text": "有些點本來就連很多線，所以要扣掉隨便連也會有的部分",
+          "verdict": "完全支持",
+          "card_quote": "所以要扣掉「純粹因為它度數高、本來就該有的邊數」",
+          "note": "白話改寫，意思不變"
+        },
+        {
+          "text": "群內線佔 0.500（8 條中的 4 條），隨機 0.316（(9/16)²），多出 0.184",
+          "verdict": "完全支持",
+          "card_quote": "4/8 − (9/16)^2 = 0.500 − 0.316 = 0.184",
+          "note": "數字重算相符"
+        },
+        {
+          "text": "每一群都這樣算再加總，叫做 modularity（模組度）",
+          "verdict": "完全支持",
+          "card_quote": "Q = Σ_c [ e_c/m  −  (d_c / 2m)^2 ]",
+          "note": "一致"
+        },
+        {
+          "text": "兩端都落在群內所以平方",
+          "verdict": "完全支持",
+          "card_quote": "兩端都落在 c 就是平方",
+          "note": "一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "父子是連接兩群的唯一一條線",
+          "verdict": "完全支持",
+          "card_quote": "並經由唯一的橋連到父親 Alistair E. Ritchie",
+          "note": "一致"
+        },
+        {
+          "text": "拆散父子，換來兩群各自成團",
+          "verdict": "完全支持",
+          "card_quote": "Alistair 跟 Dennis 之間那條橋被犧牲成跨社群的邊，換來兩邊各自的內聚度",
+          "note": "一致"
+        },
+        {
+          "text": "切成兩群 0.367，全部塞成一群 0，切開比不切好",
+          "verdict": "完全支持",
+          "card_quote": "0.367 大於 0，所以切成兩群比不切好",
+          "note": "比較對象已寫明"
+        },
+        {
+          "text": "理論上限是 1，0.3 到 0.7 分群明顯",
+          "verdict": "完全支持",
+          "card_quote": "Q 的理論上限是 1，實務上 0.3 到 0.7 表示有明顯的社群結構",
+          "note": "一致"
+        },
+        {
+          "text": "整張圖 9 個點、8 條線",
+          "verdict": "完全支持",
+          "card_quote": "總邊數 m = 8，度數是 Dennis 5、Alistair 2、Bell Labs 2、Murray Hill 2、其餘各 1",
+          "note": "邊數直接有，節點數由列舉數出"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "RAGU 整理重複的東西時看語意，找主題時看關係",
+          "verdict": "完全支持",
+          "card_quote": "Step 3 的 consolidation 用語意相似度（同一個東西的不同寫法），Step 5 的社群偵測用結構相關性（不同東西之間的關聯）",
+          "note": "一致"
+        },
+        {
+          "text": "想分門別類用向量分群，想湊齊一個主題用圖分群",
+          "verdict": "完全支持",
+          "card_quote": "向量分群給你「分類」，圖分群給你「主題」。",
+          "note": "一致，兩側例子對應 c11"
+        },
+        {
+          "text": "使用者問「某某是誰」，要的是一整個主題，適合圖分群",
+          "verdict": "完全支持",
+          "card_quote": "使用者問「Dennis Ritchie 是誰」，你希望一次撈到他的作品、死亡日期、年齡，這些東西語意上八竿子打不著，但共同構成一個可以被摘要的主題",
+          "note": "由卡上的例子與判斷支持"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "三份考題上，RAGU 整套 GraphRAG 比純向量檢索只多 1.2% 到 4.3%",
+          "verdict": "完全支持",
+          "card_quote": "相對於純向量檢索的淨貢獻，就是這 1.2 到 4.3 pp。",
+          "note": "差距相符；三份考題見 c11"
+        },
+        {
+          "text": "BioASQ 不用圖 71.7%，用圖 72.9%",
+          "verdict": "完全支持",
+          "card_quote": "BioASQ | 71.7 | 72.9 | +1.2 pp",
+          "note": "數字相符"
+        },
+        {
+          "text": "分數由另一個 AI 只評一次，沒有誤差範圍與人工檢查，個位數差距不宜當結論",
+          "verdict": "完全支持",
+          "card_quote": "AC 是單一 judge 模型的單次評分，論文沒有 error bar、也沒有人工驗證 judge 準確度，個位數 pp 的差距不宜當結論。",
+          "note": "一致"
+        },
+        {
+          "text": "摘要說不同名字也能合併，方法段像只處理同名的，那就合併不了別名",
+          "verdict": "完全支持",
+          "card_quote": "abstract 說 DBSCAN 用於跨名字去重，方法段讀起來卻像是先用 (name, type) 分好組、再在同一組內部做 DBSCAN。後者根本無法合併別名。",
+          "note": "一致"
+        },
+        {
+          "text": "光看論文無法判定，要翻原始碼",
+          "verdict": "完全支持",
+          "card_quote": "論文的文字本身無法判定，要確認只能翻原始碼。",
+          "note": "一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 9 張",
+      "atoms": [
+        {
+          "text": "要湊出一個主題，看的是關係",
+          "verdict": "完全支持",
+          "card_quote": "向量分群給你「分類」，圖分群給你「主題」。",
+          "note": "一致"
+        },
+        {
+          "text": "向量分群把同類收在一起，例如他和爸爸都是人",
+          "verdict": "完全支持",
+          "card_quote": "群 A = {Dennis Ritchie, Alistair E. Ritchie}   ← 都是人",
+          "note": "一致"
+        },
+        {
+          "text": "圖分群會把作品、過世日期、年齡收在一起",
+          "verdict": "完全支持",
+          "card_quote": "群 1 = {Dennis, C語言, Unix, Oct12, 70}         ← 都跟 Ritchie 這個主題有關",
+          "note": "一致"
+        },
+        {
+          "text": "RAGU 整套 GraphRAG 跟不用圖的版本比，只多 1.2% 到 4.3%",
+          "verdict": "完全支持",
+          "card_quote": "相對於純向量檢索的淨貢獻，就是這 1.2 到 4.3 pp。",
+          "note": "一致"
+        },
+        {
+          "text": "加圖之前，先跑一組不用圖的對照",
+          "verdict": "部分支持",
+          "card_quote": "同一套程式、同一個 generation prompt，但完全不用圖",
+          "note": "卡有這組對照及其價值，但沒有直接建議讀者去跑；屬行動建議，未寫成論文事實，不列錯誤"
+        },
+        {
+          "text": "例子與數字來自 RAGU 論文（ITMO University）的解析",
+          "verdict": "完全支持",
+          "card_quote": "這個觀念出自 blog 對 RAGU（ITMO University 團隊的 GraphRAG 引擎）的解析",
+          "note": "一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 正文",
+      "atoms": [
+        {
+          "text": "向量分群：他跟爸爸同一群，C 語言和 Unix 在另一群",
+          "verdict": "完全支持",
+          "card_quote": "向量分群按語意會得到 {Dennis Ritchie, Alistair E. Ritchie}（都是人）、{C 語言, Unix}（都是軟體）、{Murray Hill, New Jersey}（都是地名）、{Oct 12 2011, 70}（都是數值）",
+          "note": "已標明是拿文字當例子"
+        },
+        {
+          "text": "GraphRAG 先把文字抽成關係圖",
+          "verdict": "完全支持",
+          "card_quote": "GraphRAG 的解法是先請 LLM 把文件裡的實體（人、組織、產品）跟關係抽出來建成知識圖",
+          "note": "一致"
+        },
+        {
+          "text": "再看誰連得多，他跟 C 語言、Unix、過世日期、年齡同一群",
+          "verdict": "完全支持",
+          "card_quote": "群 1 = {Dennis, C語言, Unix, Oct12, 70}         ← 都跟 Ritchie 這個主題有關",
+          "note": "一致"
+        },
+        {
+          "text": "這些東西語意上八竿子打不著，湊起來能回答他是誰",
+          "verdict": "完全支持",
+          "card_quote": "使用者問「Dennis Ritchie 是誰」，你希望一次撈到他的作品、死亡日期、年齡，這些東西語意上八竿子打不著，但共同構成一個可以被摘要的主題",
+          "note": "一致"
+        },
+        {
+          "text": "爸爸被分到貝爾實驗室那一群",
+          "verdict": "完全支持",
+          "card_quote": "群 2 = {Alistair, Bell Labs, Murray Hill, NJ}   ← 都跟貝爾實驗室這個地點有關",
+          "note": "一致"
+        },
+        {
+          "text": "兩群只靠父子這條線相連，切斷後換來各自成團",
+          "verdict": "完全支持",
+          "card_quote": "Alistair 跟 Dennis 之間那條橋被犧牲成跨社群的邊，換來兩邊各自的內聚度",
+          "note": "唯一的橋見 c6"
+        },
+        {
+          "text": "一群裡語意差很多不是分壞了",
+          "verdict": "完全支持",
+          "card_quote": "所以「一個社群內部語意差很多」不是缺陷，是設計目的。",
+          "note": "一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 最後一則",
+      "atoms": [
+        {
+          "text": "想分門別類看語意，想湊齊主題看關係",
+          "verdict": "完全支持",
+          "card_quote": "向量分群給你「分類」，圖分群給你「主題」。",
+          "note": "一致"
+        },
+        {
+          "text": "RAGU 論文裡，整套 GraphRAG 比純向量檢索只多 1.2% 到 4.3%",
+          "verdict": "完全支持",
+          "card_quote": "相對於純向量檢索的淨貢獻，就是這 1.2 到 4.3 pp。",
+          "note": "一致"
+        },
+        {
+          "text": "答對率由另一個 AI 只評一次，沒有人工檢查，個位數差距不宜當結論",
+          "verdict": "完全支持",
+          "card_quote": "AC 是單一 judge 模型的單次評分，論文沒有 error bar、也沒有人工驗證 judge 準確度，個位數 pp 的差距不宜當結論。",
+          "note": "一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "向量分群只看像不像，收同類；語意越相似距離越近",
+          "verdict": "完全支持",
+          "card_quote": "向量距離近（語意相似），會分到一起的是同類的東西",
+          "note": "一致"
+        },
+        {
+          "text": "圖分群看誰連得多，收在一起的是主題",
+          "verdict": "完全支持",
+          "card_quote": "圖分群（Leiden）的「像」是連得多（結構相關），會分到一起的是有關係的東西",
+          "note": "一致"
+        },
+        {
+          "text": "RAGU 用 Leiden 這類演算法",
+          "verdict": "完全支持",
+          "card_quote": "Step 5 的社群偵測用的是 Hierarchical Leiden",
+          "note": "一致"
+        },
+        {
+          "text": "線要比隨便亂連多才算",
+          "verdict": "完全支持",
+          "card_quote": "這一群內部的邊，比隨機亂連的情況多出多少？",
+          "note": "一致"
+        },
+        {
+          "text": "拆散父子，換來兩群各自成團",
+          "verdict": "完全支持",
+          "card_quote": "Alistair 跟 Dennis 之間那條橋被犧牲成跨社群的邊，換來兩邊各自的內聚度",
+          "note": "一致"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 5 張",
+      "expression": "4/8",
+      "result": "0.5"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "(9/16)**2",
+      "result": "0.3164"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "4/8-(9/16)**2",
+      "result": "0.1836"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "5+1+1+1+1",
+      "result": "9"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "4/8-(9/16)**2+3/8-(7/16)**2",
+      "result": "0.3672"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "8/8-(16/16)**2",
+      "result": "0.0"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "5+4",
+      "result": "9"
+    },
+    {
+      "block": "第 8 張",
+      "expression": "72.9-71.7",
+      "result": "1.2"
+    },
+    {
+      "block": "第 8 張",
+      "expression": "58.0-53.7",
+      "result": "4.3"
+    },
+    {
+      "block": "第 8 張",
+      "expression": "40.1-36.6",
+      "result": "3.5"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "1.2% 到 4.3% 與 71.7%／72.9% 都是 terse（短答案 prompt）設定下的數字，貼文全篇沒有交代這個設定；兩邊用同一設定，比較方向不受影響，故不列為錯誤",
+      "card_quote": "terse 設定下的 AC，NaiveRAG（不用圖）對 RAGU（用圖）在 BioASQ 是 71.7 對 72.9"
+    }
+  ]
+}

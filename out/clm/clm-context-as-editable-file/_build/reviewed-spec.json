@@ -404,6 +404,7 @@
   },
   "threads": {
     "mode": "carousel",
+    "topic_tag": "Context Engineering",
     "body": {
       "text": "context 爆了，不再替模型設計壓縮工具，\n直接把 context 變成一個檔案，讓它用 Bash 自己改。\n\n這是 Context Language Models 論文的做法，叫 CLM。\n\n過去的方法，總有一件事鎖在人手裡：\nharness 用固定規則做摘要，模型完全沒有發言權；\naction-based 讓模型決定何時壓縮，\n但能做哪些操作，是人設計好的選單。\nCLM 連「怎麼改」都交給模型。\n\n放手之後，模型還自己發明了計分板、筆記欄，\n和一個同一次任務中被呼叫 37 次的輔助函數。\n\n每一塊 context 該留、存檔、壓、刪，還是原地改，\n我整理成一張五格表，在第 6 張。\n\n你的 agent 現在怎麼處理 context 爆掉？\n只有摘要，還是能存檔、原地改？",
       "refs": [
@@ -429,6 +430,20 @@
         "c1#1",
         "context-chunk-keep-offload-compress-delete:c1#1",
         "context-chunk-keep-offload-compress-delete:c14#2"
+      ]
+    },
+    "link_post": {
+      "text": "在 system prompt 開頭寫一句「context 快滿了記得整理」，聽起來很合理。\n問題是，模型不太會估自己用了多少 context。\n\nContext Language Models 論文在附錄測過這件事：\ncontext 一長，模型估出來的用量，會落在重複出現的那幾個數字。\n用量提示離它要估的那一刻越近，越有效。\n這個測試只有 50 個輸入，測的也不是論文主要實驗用的模型，當方向看就好。\n\n換成 agent 的設計，我會這樣做：\n・用量由環境去量，不叫模型自己猜。\n・每次工具結果都附上目前用量，不要只在開頭講一次。\n・token、時間、金額預算，都照同一套回報。\n\n連讓模型用 Bash 改自己 context 的 CLM，實驗裡剩 2,048 tokens 時，也是靠 harness（包在模型外面、負責跑迴圈的程式）提醒它該編輯了。\n\n但論文沒說明對手有沒有同樣的提醒，這會影響「CLM 勝出」該歸功於誰。\n文章把這些比較條件和實驗數字一起拆開看。",
+      "refs": [
+        "c8",
+        "c11",
+        "c12",
+        "c13",
+        "c14"
+      ],
+      "quals": [
+        "c13#1",
+        "c14#1"
       ]
     }
   }
