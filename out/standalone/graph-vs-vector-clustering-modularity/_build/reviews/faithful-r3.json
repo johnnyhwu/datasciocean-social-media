@@ -1,0 +1,215 @@
+{
+  "post": "graph-vs-vector-clustering-modularity",
+  "blocks": [
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "線多還不算數，要比隨便亂連多才算",
+          "verdict": "完全支持",
+          "card_quote": "這一群內部的邊，比隨機亂連的情況多出多少？",
+          "note": "目標函數就是與隨機連線比較（c3）"
+        },
+        {
+          "text": "有些點本來就連了很多線，分到哪一群線都不會少，所以要扣掉隨便連也會有的部分",
+          "verdict": "完全支持",
+          "card_quote": "一個連了 100 條邊的節點，跟誰都會有很多內部邊。所以要扣掉「純粹因為它度數高、本來就該有的邊數」",
+          "note": "c4 的白話，沒有多出新因果"
+        },
+        {
+          "text": "群內的線佔全圖比例 0.500（全圖 8 條線，這一群 4 條）",
+          "verdict": "完全支持",
+          "card_quote": "4/8 − (9/16)^2 = 0.500 − 0.316 = 0.184",
+          "note": "前項為內部邊比例，m = 8、e_1 = 4（c5、c6、c7）"
+        },
+        {
+          "text": "隨便亂連也會有的比例 0.316：全圖 16 個線頭，這群有 9 個，(9/16)²",
+          "verdict": "完全支持",
+          "card_quote": "後項 = 隨機連線下的期望內部邊比例",
+          "note": "2m = 16、d_1 = 9，與 c5、c7 一致；線頭是放行的度數白話"
+        },
+        {
+          "text": "扣掉之後多出 0.184，就是 Dennis 這群抱團的程度",
+          "verdict": "完全支持",
+          "card_quote": "4/8 − (9/16)^2 = 0.500 − 0.316 = 0.184",
+          "note": "數字相符，抱團的程度是放行的白話"
+        },
+        {
+          "text": "每一群都這樣算再加總，叫做 modularity（模組度）",
+          "verdict": "完全支持",
+          "card_quote": "Q = Σ_c [ e_c/m  −  (d_c / 2m)^2 ]",
+          "note": "公式即逐群相減後加總；名稱見 c3"
+        },
+        {
+          "text": "Dennis 有 5 個線頭，另外四點各 1 個",
+          "verdict": "完全支持",
+          "card_quote": "總邊數 `m = 8`，度數是 Dennis 5、Alistair 2、Bell Labs 2、Murray Hill 2、其餘各 1。",
+          "note": "5 + 4 = 9，與 d_1 相符"
+        },
+        {
+          "text": "兩端都在群內所以平方",
+          "verdict": "完全支持",
+          "card_quote": "隨機連一條邊時，一端落在社群 c 的機率是度數佔比 `d_c/2m`，兩端都落在 c 就是平方。",
+          "note": "與 c5 的說明一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "拆散一對父子，換來兩群各自成團",
+          "verdict": "完全支持",
+          "card_quote": "Alistair 跟 Dennis 之間那條橋被犧牲成跨社群的邊，換來兩邊各自的內聚度",
+          "note": "父子關係見 c6，成團是內聚度的白話"
+        },
+        {
+          "text": "Dennis 和爸爸 Alistair 之間，是連接兩群的唯一一條線",
+          "verdict": "完全支持",
+          "card_quote": "|                  ← 唯一的橋",
+          "note": "c6 圖示標明唯一的橋；父親見 c6"
+        },
+        {
+          "text": "切掉它，兩群加總的分數比較高",
+          "verdict": "完全支持",
+          "card_quote": "0.367 大於 0，所以切成兩群比不切好。",
+          "note": "比較對象是全部塞成一群（c8）"
+        },
+        {
+          "text": "modularity 總分的理論上限是 1",
+          "verdict": "完全支持",
+          "card_quote": "Q 的理論上限是 1",
+          "note": "c9"
+        },
+        {
+          "text": "切成兩群 0.367",
+          "verdict": "完全支持",
+          "card_quote": "Q = 0.367",
+          "note": "c7，重算相符"
+        },
+        {
+          "text": "全部塞成一群是 0 分，因為線沒有比隨便亂連多",
+          "verdict": "完全支持",
+          "card_quote": "8/8 − (16/16)^2 = 0",
+          "note": "觀察比例等於期望比例，差為 0"
+        },
+        {
+          "text": "0.3 到 0.7：分群明顯",
+          "verdict": "完全支持",
+          "card_quote": "實務上 0.3 到 0.7 表示有明顯的社群結構",
+          "note": "數字與意思相符；圖上標籤省略「實務上」，見 gaps，未改變範圍"
+        },
+        {
+          "text": "切成兩群比較好，爸爸就不在 Dennis 那一群",
+          "verdict": "完全支持",
+          "card_quote": "社群 2 = {Alistair, Bell Labs, Murray Hill, New Jersey}",
+          "note": "c7、c8"
+        },
+        {
+          "text": "用示範圖手算，整張圖只有 9 個點、8 條線",
+          "verdict": "完全支持",
+          "card_quote": "總邊數 `m = 8`，度數是 Dennis 5、Alistair 2、Bell Labs 2、Murray Hill 2、其餘各 1。",
+          "note": "兩個社群的節點為 5 + 4 = 9"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "三份考題上，RAGU 整套 GraphRAG 跟純向量檢索相比，答對率只多 1.2% 到 4.3%",
+          "verdict": "完全支持",
+          "card_quote": "相對於純向量檢索的淨貢獻，就是這 1.2 到 4.3 pp。",
+          "note": "三份為 BioASQ、2Wiki、MuSiQue；pp 寫成 % 是人定規則"
+        },
+        {
+          "text": "兩邊都只答短答案",
+          "verdict": "完全支持",
+          "card_quote": "Benchmark（terse, AC） | NaiveRAG（不用圖） | RAGU（用圖） | 圖的淨貢獻",
+          "note": "terse 設定的白話，表頭涵蓋兩邊"
+        },
+        {
+          "text": "BioASQ 不用圖 71.7%，用圖 72.9%",
+          "verdict": "完全支持",
+          "card_quote": "BioASQ | 71.7 | 72.9 | +1.2 pp",
+          "note": "數字與比較對象相符"
+        },
+        {
+          "text": "答對率本身也可能不準：分數由另一個 AI 只評一次，沒有誤差範圍，也沒有人工檢查評得準不準",
+          "verdict": "完全支持",
+          "card_quote": "AC 是單一 judge 模型的單次評分，論文沒有 error bar、也沒有人工驗證 judge 準確度，個位數 pp 的差距不宜當結論。",
+          "note": "用「可能」，沒有比卡強；評分模型與生成模型不同，見第二張卡 c4"
+        },
+        {
+          "text": "個位數的差距，不宜當結論",
+          "verdict": "完全支持",
+          "card_quote": "AC 是單一 judge 模型的單次評分，論文沒有 error bar、也沒有人工驗證 judge 準確度，個位數 pp 的差距不宜當結論。",
+          "note": "同義"
+        },
+        {
+          "text": "RAGU 怎麼整理重複的東西，論文前後不一：摘要說不同名字也能合併，方法段讀起來卻像只處理同名的，那就合併不了別名",
+          "verdict": "完全支持",
+          "card_quote": "abstract 說 DBSCAN 用於跨名字去重，方法段讀起來卻像是先用 (name, type) 分好組、再在同一組內部做 DBSCAN。後者根本無法合併別名。",
+          "note": "保留了「讀起來像」的語氣"
+        },
+        {
+          "text": "光看論文無法判定，要翻原始碼",
+          "verdict": "完全支持",
+          "card_quote": "論文的文字本身無法判定，要確認只能翻原始碼。",
+          "note": "同義"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 5 張",
+      "expression": "4/8",
+      "result": "0.500"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "2*8；5+1+1+1+1",
+      "result": "16；9"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "(9/16)**2",
+      "result": "0.316"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "4/8-(9/16)**2",
+      "result": "0.184"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "(4/8-(9/16)**2)+(3/8-(7/16)**2)",
+      "result": "0.367"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "8/8-(16/16)**2",
+      "result": "0"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "5+4 個節點",
+      "result": "9"
+    },
+    {
+      "block": "第 8 張",
+      "expression": "72.9-71.7；58.0-53.7；40.1-36.6",
+      "result": "1.2；4.3；3.5"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "第 6 張圖上「0.3 到 0.7：分群明顯」沒有交代這是實務上的經驗範圍（輕微，不影響判定）",
+      "card_quote": "實務上 0.3 到 0.7 表示有明顯的社群結構"
+    }
+  ]
+}

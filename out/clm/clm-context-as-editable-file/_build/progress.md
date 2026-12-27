@@ -1,6 +1,7 @@
 # 進度：clm 第 1 則（clm-context-as-editable-file ＋ context-chunk-keep-offload-compress-delete）
 
 ## 現況（每次覆寫）
+- 2026-12-28：E3 第 2 組連結卡的文字已寫進 `threads.link_post`（角度：模型估不準自己用了多少 context，用量要由環境回報），程式 A PASS、忠實者 r1 blocker 0（`reviews/faithful-linkpost-r1.json`），還沒發。輪播發布滿 24 小時後、48 小時內跑 `threads_publish.py link-post` dry-run，人說「發」才 `--confirm`。
 - 2026-12-27：E1「有」組，已加 `threads.topic_tag`＝Context Engineering，程式 A PASS、已重組發布包；還沒 `ig_publish.py prepare`。排 2026-12-28，等人說「發」。
 - 2026-12-04：人 review 接受，state ready（--hook-accepted），系列 members_locked；下一步發布。
 - 做到：spec 8 張寫完；程式 A PASS、程式 B 8/8、contact sheet、build_package 完成；自檢已改 4 處。

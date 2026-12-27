@@ -15,6 +15,7 @@
 | `tasteful-agent` | 3 | 審查全過；**待人 review**，未標 `ready`、未排程 | 人接受後 `state.py ready`、鎖定、排程 |
 | `decisionrag-tree-navigation-decision-model`（獨立貼文，E2 的 RAG 第 1 則） | 1 | 人已接受（2026-12-27）、`ready`、已排程 2026-12-31 | 照排程發 |
 | `corpusmap-entity-map-method`（獨立貼文，E2 的 RAG 第 2 則） | 1 | 審查全過；**待人 review**，未標 `ready`；已用 `--pending-review` 佔 2027-01-03 | 人接受後 `state.py ready`；2027-01-03 前沒接受就不發 |
+| `graph-vs-vector-clustering-modularity`（獨立貼文，E2 的 RAG 第 3 則） | 1 | 審查全過；**待人 review**，未標 `ready`；已用 `--pending-review` 佔 2027-01-06 | 人接受後 `state.py ready`；2027-01-06 前沒接受就不發 |
 | `discard-history-relevance-at-the-time`（獨立貼文，跨卡綜述） | 1 | 審查全過；**待人 review**，未標 `ready`、未排程 | 人接受後 `state.py ready`、排程 |
 
 ## 已發完
@@ -47,7 +48,7 @@
 
 ## 待人決定
 
-- RAG 穿插（E2）：第 1 則 `decisionrag-tree-navigation-decision-model` 人已接受、排 2026-12-31；第 2 則 `corpusmap-entity-map-method` 做完、待人 review，已排 2027-01-03；第 3～4 則還沒做，做好一則就用 `state.py schedule insert` 插入。
+- RAG 穿插（E2）：第 1 則 `decisionrag-tree-navigation-decision-model` 人已接受、排 2026-12-31；第 2 則 `corpusmap-entity-map-method` 做完、待人 review，已排 2027-01-03；第 3 則 `graph-vs-vector-clustering-modularity` 做完、待人 review，已排 2027-01-06；第 4 則還沒做，做好就用 `state.py schedule insert` 插入。
 - `config/params.yaml` 的 `structure_text_max_chars` 與 `ai_tone_blacklist` 仍是初稿。
 - Threads token 是否補 `threads_delete` 權限（沒有則刪除只能由人在 app 手動做）。
 - 非 `junction` 系列的主標 `\n` 要不要也改成照換行（`spec-json.md`「頂層」）。

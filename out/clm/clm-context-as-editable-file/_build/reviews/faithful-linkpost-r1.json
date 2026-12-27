@@ -1,0 +1,97 @@
+{
+  "post": "clm-context-as-editable-file",
+  "blocks": [
+    {
+      "block": "threads.link_post",
+      "atoms": [
+        {
+          "text": "模型不太會估自己用了多少 context",
+          "verdict": "完全支持",
+          "card_quote": "論文 Appendix G 發現現有模型不太會估",
+          "note": "c13；開頭的 system prompt 情境是業界框景，不判"
+        },
+        {
+          "text": "Context Language Models 論文在附錄測過這件事",
+          "verdict": "完全支持",
+          "card_quote": "論文 Appendix G 發現現有模型不太會估",
+          "note": "c13；Appendix G 即附錄"
+        },
+        {
+          "text": "context 一長，模型估出來的用量會落在重複出現的那幾個數字",
+          "verdict": "完全支持",
+          "card_quote": "長 context 下，模型的估計會落在重複出現的幾個數字",
+          "note": "c13；長 context 的條件有保留"
+        },
+        {
+          "text": "用量提示離它要估的那一刻越近，越有效",
+          "verdict": "完全支持",
+          "card_quote": "提示離估計點越近越有效",
+          "note": "c13；白話等義，沒有使用待確認的 c13b（給提示後誤差下降）"
+        },
+        {
+          "text": "這個測試只有 50 個輸入",
+          "verdict": "完全支持",
+          "card_quote": "只測了 50 個輸入，而且測的是 GPT-5.4、Claude 4.6 Sonnet、GPT-5.4-mini，不是主要實驗用的 Qwen3.6-27B",
+          "note": "c13、c14 的限定條件，在本則內帶到"
+        },
+        {
+          "text": "測的也不是論文主要實驗用的模型，當方向看就好",
+          "verdict": "完全支持",
+          "card_quote": "只測了 50 個輸入，而且測的是 GPT-5.4、Claude 4.6 Sonnet、GPT-5.4-mini，不是主要實驗用的 Qwen3.6-27B",
+          "note": "限定條件有帶到；「當方向看就好」是作者的保守語氣，沒有加新事實"
+        },
+        {
+          "text": "用量由環境去量，不叫模型自己猜",
+          "verdict": "完全支持",
+          "card_quote": "任何資源（token、時間、金額預算）都由環境量測，附在每次工具結果裡回報",
+          "note": "c14 部落格推論，以作者口吻寫，未寫成論文結論"
+        },
+        {
+          "text": "每次工具結果都附上目前用量，不要只在開頭講一次",
+          "verdict": "完全支持",
+          "card_quote": "回報要貼近決策點，每輪都附，比只在開頭講一次有效",
+          "note": "c14；作者建議語氣，未宣稱已驗證"
+        },
+        {
+          "text": "token、時間、金額預算，都照同一套回報",
+          "verdict": "完全支持",
+          "card_quote": "任何資源（token、時間、金額預算）都由環境量測，附在每次工具結果裡回報",
+          "note": "c14；三項資源與卡一致"
+        },
+        {
+          "text": "CLM 讓模型用 Bash 改自己的 context",
+          "verdict": "完全支持",
+          "card_quote": "模型像編輯其他檔案一樣，用 Bash 或 Python 改它",
+          "note": "c8；「它」指 context 檔案"
+        },
+        {
+          "text": "實驗裡剩 2,048 tokens 時，也是靠 harness 提醒它該編輯了",
+          "verdict": "完全支持",
+          "card_quote": "離預算上限還剩 2,048 tokens 時，harness 會送出「該編輯 context 了」的提醒",
+          "note": "c11；數字與觸發者一致，範圍限在實驗裡"
+        },
+        {
+          "text": "harness 是包在模型外面、負責跑迴圈的程式",
+          "verdict": "完全支持",
+          "card_quote": "harness（包在模型外面、負責跑 agent 迴圈與組裝每輪 context 的程式）",
+          "note": "名詞白話定義，為卡上 c2 定義的縮短版，意思未變"
+        },
+        {
+          "text": "論文沒說明對手有沒有同樣的提醒",
+          "verdict": "完全支持",
+          "card_quote": "論文沒說明對手（如 Codex 風格的摘要 harness）有沒有享受同樣的待遇",
+          "note": "c12；「待遇」包含提醒，貼文說法較窄，未超出卡"
+        },
+        {
+          "text": "這會影響「CLM 勝出」該歸功於誰",
+          "verdict": "完全支持",
+          "card_quote": "這影響「CLM 勝出」能歸功於誰",
+          "note": "c12"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [],
+  "gaps": []
+}

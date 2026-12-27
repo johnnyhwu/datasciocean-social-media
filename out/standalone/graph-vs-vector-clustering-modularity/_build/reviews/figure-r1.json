@@ -1,0 +1,386 @@
+{
+  "slides": [
+    {
+      "slide": 2,
+      "items": [
+        {
+          "what": "中心節點標籤",
+          "reproduced": "Dennis Ritchie（最大的節點）",
+          "original_position": "中央偏下、最大的紅色節點下方",
+          "original": "Dennis Ritchie",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤（中譯）",
+          "reproduced": "C 語言",
+          "original_position": "正下方粉紫色節點下方",
+          "original": "C Programming Language",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤（簡稱）",
+          "reproduced": "Unix",
+          "original_position": "左下粉紫色節點下方",
+          "original": "Unix Operating System",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤：日期",
+          "reproduced": "Oct 12, 2011",
+          "original_position": "右側偏下黃色節點下方",
+          "original": "October 12, 2011",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "日期節點的副標",
+          "reproduced": "過世日期",
+          "original_position": "Dennis 到 October 12, 2011 的邊",
+          "original": "沒有（這條邊上沒印關係標籤）",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "節點標籤：數字",
+          "reproduced": "70",
+          "original_position": "左側桃紅色節點下方",
+          "original": "70",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "70 的副標",
+          "reproduced": "過世時的年齡",
+          "original_position": "70 到 Dennis 的邊上標籤",
+          "original": "AGE_IS（只寫年齡，「過世時」來自主張，不矛盾）",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤",
+          "reproduced": "Alistair E. Ritchie",
+          "original_position": "中央偏上紅色節點下方",
+          "original": "Alistair E. Ritchie",
+          "in_claim": "並經由唯一的橋連到父親 Alistair E. Ritchie",
+          "verdict": "一致"
+        },
+        {
+          "what": "Alistair 的副標",
+          "reproduced": "爸爸",
+          "original_position": "Alistair 到 Dennis 的邊上標籤",
+          "original": "PARENT_OF",
+          "in_claim": "並經由唯一的橋連到父親 Alistair E. Ritchie",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤",
+          "reproduced": "Bell Laboratories",
+          "original_position": "最上方紅色節點下方",
+          "original": "Bell Laboratories",
+          "in_claim": "再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤",
+          "reproduced": "Murray Hill",
+          "original_position": "右上紫色節點下方",
+          "original": "Murray Hill",
+          "in_claim": "再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤",
+          "reproduced": "New Jersey",
+          "original_position": "右側黃色節點下方",
+          "original": "New Jersey",
+          "in_claim": "再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "verdict": "一致"
+        },
+        {
+          "what": "連線：Dennis 的四條外圍邊",
+          "reproduced": "Dennis 分別連到 70、Unix、C 語言、Oct 12, 2011",
+          "original_position": "中央節點往左、左下、下、右的四條邊",
+          "original": "Dennis 連到 70（AGE_IS）、Unix（WORKS_AS）、C（WORKS_AS）、October 12, 2011（無標籤）",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "連線：Alistair 與 Dennis",
+          "reproduced": "兩點之間一條線",
+          "original_position": "中央往上的邊",
+          "original": "Alistair E. Ritchie 與 Dennis Ritchie 相連（PARENT_OF）",
+          "in_claim": "並經由唯一的橋連到父親 Alistair E. Ritchie",
+          "verdict": "一致"
+        },
+        {
+          "what": "連線：Alistair、Bell、Murray Hill、New Jersey 的鏈",
+          "reproduced": "依序三條線相連",
+          "original_position": "上方到右側的三條邊",
+          "original": "WORKPLACE、LOCATED_IN、PART_OF 三條邊依序相連",
+          "in_claim": "再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點與邊的總數",
+          "reproduced": "9 個節點、8 條線",
+          "original_position": "全圖",
+          "original": "9 個節點、8 條邊",
+          "in_claim": "總邊數 m = 8",
+          "verdict": "一致"
+        },
+        {
+          "what": "主標",
+          "reproduced": "他的作品、過世日期、年齡，語意上八竿子打不著",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "你希望一次撈到他的作品、死亡日期、年齡，這些東西語意上八竿子打不著",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "補充：連到同一個人",
+          "reproduced": "但它們連到的是同一個人",
+          "original_position": "中央節點 Dennis Ritchie 的邊",
+          "original": "四個節點都連到 Dennis Ritchie",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "補充：GraphRAG 建圖（名詞說明：「人、組織、產品」是實體的白話）",
+          "reproduced": "GraphRAG 就是先請 LLM 把文件裡的人、組織、產品和關係抽出來，連成這樣一張圖",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "GraphRAG 先請 LLM 把文件裡的實體跟關係抽出來建成知識圖",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "結論框",
+          "reproduced": "問「Dennis Ritchie 是誰」，你會希望一次撈到他的作品、過世日期和年齡。那誰跟誰該放在同一群？",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "使用者問「Dennis Ritchie 是誰」，你希望一次撈到他的作品、死亡日期、年齡",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "圖註",
+          "reproduced": "改繪自 RAGU 論文示範的一小段文字，RAGU 是一套 GraphRAG 系統",
+          "original_position": "沒有",
+          "original": "沒有（出處文字不在圖上）",
+          "in_claim": "blog 拿論文自己的 demo 實算：一段關於 Dennis Ritchie 的文字建出的圖",
+          "verdict": "僅來自主張"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slide": 4,
+      "items": [
+        {
+          "what": "中心節點標籤",
+          "reproduced": "Dennis Ritchie（最大的節點）",
+          "original_position": "中央偏下、最大的紅色節點下方",
+          "original": "Dennis Ritchie",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤（中譯）",
+          "reproduced": "C 語言",
+          "original_position": "正下方粉紫色節點下方",
+          "original": "C Programming Language",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤（簡稱）",
+          "reproduced": "Unix",
+          "original_position": "左下粉紫色節點下方",
+          "original": "Unix Operating System",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤：日期",
+          "reproduced": "Oct 12, 2011",
+          "original_position": "右側偏下黃色節點下方",
+          "original": "October 12, 2011",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "日期節點的副標",
+          "reproduced": "過世日期",
+          "original_position": "Dennis 到 October 12, 2011 的邊",
+          "original": "沒有（這條邊上沒印關係標籤）",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "節點標籤：數字",
+          "reproduced": "70",
+          "original_position": "左側桃紅色節點下方",
+          "original": "70",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "70 的副標",
+          "reproduced": "過世時的年齡",
+          "original_position": "70 到 Dennis 的邊上標籤",
+          "original": "AGE_IS（只寫年齡，「過世時」來自主張，不矛盾）",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤",
+          "reproduced": "Alistair E. Ritchie",
+          "original_position": "中央偏上紅色節點下方",
+          "original": "Alistair E. Ritchie",
+          "in_claim": "並經由唯一的橋連到父親 Alistair E. Ritchie",
+          "verdict": "一致"
+        },
+        {
+          "what": "Alistair 的副標",
+          "reproduced": "爸爸",
+          "original_position": "Alistair 到 Dennis 的邊上標籤",
+          "original": "PARENT_OF",
+          "in_claim": "並經由唯一的橋連到父親 Alistair E. Ritchie",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤",
+          "reproduced": "Bell Laboratories",
+          "original_position": "最上方紅色節點下方",
+          "original": "Bell Laboratories",
+          "in_claim": "再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤",
+          "reproduced": "Murray Hill",
+          "original_position": "右上紫色節點下方",
+          "original": "Murray Hill",
+          "in_claim": "再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點標籤",
+          "reproduced": "New Jersey",
+          "original_position": "右側黃色節點下方",
+          "original": "New Jersey",
+          "in_claim": "再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "verdict": "一致"
+        },
+        {
+          "what": "連線：Dennis 的四條外圍邊",
+          "reproduced": "Dennis 分別連到 70、Unix、C 語言、Oct 12, 2011",
+          "original_position": "中央節點往左、左下、下、右的四條邊",
+          "original": "Dennis 連到 70（AGE_IS）、Unix（WORKS_AS）、C（WORKS_AS）、October 12, 2011（無標籤）",
+          "in_claim": "Dennis Ritchie 連向 C 語言、Unix、過世日期 Oct 12, 2011 與 70（過世時的年齡）",
+          "verdict": "一致"
+        },
+        {
+          "what": "連線：Alistair 與 Dennis",
+          "reproduced": "兩點之間一條線",
+          "original_position": "中央往上的邊",
+          "original": "Alistair E. Ritchie 與 Dennis Ritchie 相連（PARENT_OF）",
+          "in_claim": "並經由唯一的橋連到父親 Alistair E. Ritchie",
+          "verdict": "一致"
+        },
+        {
+          "what": "連線：Alistair、Bell、Murray Hill、New Jersey 的鏈",
+          "reproduced": "依序三條線相連",
+          "original_position": "上方到右側的三條邊",
+          "original": "WORKPLACE、LOCATED_IN、PART_OF 三條邊依序相連",
+          "in_claim": "再串成 Alistair → Bell Laboratories → Murray Hill → New Jersey 的鏈",
+          "verdict": "一致"
+        },
+        {
+          "what": "節點與邊的總數",
+          "reproduced": "9 個節點、8 條線",
+          "original_position": "全圖",
+          "original": "9 個節點、8 條邊",
+          "in_claim": "總邊數 m = 8",
+          "verdict": "一致"
+        },
+        {
+          "what": "分群：綠色群",
+          "reproduced": "Dennis Ritchie、C 語言、Unix、Oct 12, 2011、70 同為綠色並圈在一起",
+          "original_position": "全圖",
+          "original": "沒有明確標出分群（節點顏色與這個分組不同，也沒有圖例）",
+          "in_claim": "圖分群按結構會得到 {Dennis, C 語言, Unix, Oct12, 70}（都跟 Ritchie 這個主題有關）與 {Alistair, Bell Labs, Murray Hill, NJ}（都跟貝爾實驗室這個地點有關）",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "分群：紫色群",
+          "reproduced": "Alistair E. Ritchie、Bell Laboratories、Murray Hill、New Jersey 同為紫色並圈在一起",
+          "original_position": "全圖",
+          "original": "沒有明確標出分群（節點顏色與這個分組不同，也沒有圖例）",
+          "in_claim": "圖分群按結構會得到 {Dennis, C 語言, Unix, Oct12, 70}（都跟 Ritchie 這個主題有關）與 {Alistair, Bell Labs, Murray Hill, NJ}（都跟貝爾實驗室這個地點有關）",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "橋的標示",
+          "reproduced": "紅色虛線，標「父子這條線被切斷」",
+          "original_position": "Alistair 與 Dennis 之間的邊",
+          "original": "原圖是一般實線（PARENT_OF），沒有標示切斷",
+          "in_claim": "Alistair 跟 Dennis 之間那條橋被犧牲成跨社群的邊",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "主標",
+          "reproduced": "圖分群看誰跟誰連得多，收在一起的是一個主題",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "圖分群（Leiden）的「像」是連得多（結構相關），會分到一起的是有關係的東西；向量分群給你「分類」，圖分群給你「主題」",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "補充：演算法",
+          "reproduced": "RAGU 用的演算法屬於 Leiden 這一類",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "RAGU 在建圖後的社群偵測步驟用的是 Hierarchical Leiden",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "補充：切成兩群",
+          "reproduced": "它把同一張圖切成兩群：一群跟 Dennis Ritchie 有關，一群跟貝爾實驗室有關",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "圖分群按結構會得到 {Dennis, C 語言, Unix, Oct12, 70}（都跟 Ritchie 這個主題有關）與 {Alistair, Bell Labs, Murray Hill, NJ}（都跟貝爾實驗室這個地點有關）",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "結論框",
+          "reproduced": "同一群裡語意差很多，不是分壞了，是設計目的：它們湊起來，是一個可以寫成摘要的主題。",
+          "original_position": "沒有",
+          "original": "沒有",
+          "in_claim": "所以「一個社群內部語意差很多」不是缺陷，是設計目的",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "圖註：出處",
+          "reproduced": "改繪自 RAGU 論文的示範圖",
+          "original_position": "沒有",
+          "original": "沒有（出處文字不在圖上）",
+          "in_claim": "blog 拿論文自己的 demo 實算",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "圖註：顏色的意思。只記錄、非 blocker：原圖節點顏色並不對應這兩群，而圖註把「改繪自論文」與「顏色是分群結果」並列，沒有說明分群著色是重製時依主張加上的",
+          "reproduced": "顏色是分群結果",
+          "original_position": "各節點顏色",
+          "original": "Dennis、Alistair、Bell 同為紅色，C 與 Unix 粉紫，日期與 New Jersey 黃，Murray Hill 紫，70 桃紅；沒有圖例說明顏色意思",
+          "in_claim": "圖分群按結構會得到 {Dennis, C 語言, Unix, Oct12, 70}（都跟 Ritchie 這個主題有關）與 {Alistair, Bell Labs, Murray Hill, NJ}（都跟貝爾實驗室這個地點有關）",
+          "verdict": "僅來自主張"
+        }
+      ],
+      "errors": [
+        "其他"
+      ]
+    }
+  ]
+}
