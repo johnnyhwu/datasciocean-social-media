@@ -1,8 +1,8 @@
 # 進度：decisionrag-tree-navigation-decision-model
 
 ## 現況（覆寫）
-- 2026-12-27：審查全過（忠實者第 4 輪 blocker 0、讀者第 4 輪退回 0），已 `spec_diff.py --mark`。用 `schedule insert --pending-review` 佔 2026-12-31。**待人 review，未標 `ready`，還不能發。**
-- 下一步：人接受 → `state.py ready` → 照 `publish-flow.md` 準備 JPEG、dry-run、等人說「發」。12-31 前沒接受就不發。
+- 2026-12-27：審查全過（忠實者第 4 輪 blocker 0、讀者第 4 輪退回 0），已 `spec_diff.py --mark`。用 `schedule insert --pending-review` 佔 2026-12-31。同日人 review 接受，已 `state.py ready --hook-accepted`（兩格式）。
+- 下一步：12-31 照 `publish-flow.md` 準備 JPEG、dry-run、等人說「發」。
 
 ## 審查紀錄
 | 輪 | 忠實者 | 讀者 | 編輯 | 主要改動 |

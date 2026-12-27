@@ -1,6 +1,7 @@
 # 進度：clm 第 1 則（clm-context-as-editable-file ＋ context-chunk-keep-offload-compress-delete）
 
 ## 現況（每次覆寫）
+- 2026-12-27：E1「有」組，已加 `threads.topic_tag`＝Context Engineering，程式 A PASS、已重組發布包；還沒 `ig_publish.py prepare`。排 2026-12-28，等人說「發」。
 - 2026-12-04：人 review 接受，state ready（--hook-accepted），系列 members_locked；下一步發布。
 - 做到：spec 8 張寫完；程式 A PASS、程式 B 8/8、contact sheet、build_package 完成；自檢已改 4 處。
 - 審查：全過（忠實者第 4 輪＝人同意的第 7 張重審通過；讀者第 2 輪通過；編輯第 1 輪已處理）。spec_diff --mark 已記通過版本；batch_check PASS。

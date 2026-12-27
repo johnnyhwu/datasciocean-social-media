@@ -5,8 +5,8 @@
 | 系列 | 讓模型自己改 Context |
 | 觀念 | `clm-context-as-editable-file`（卡：`concept-wiki/wiki/concepts/clm-context-as-editable-file.md`）；併入 `context-chunk-keep-offload-compress-delete` |
 | hook 樣態 | 代價與取捨 |
-| IG 輪播 | 未做（8 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 待發布（8 張） |
+| Threads 串文 | 待發布（2 則） |
 
 ## 要看／要發的檔案
 

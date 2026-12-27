@@ -1,0 +1,9 @@
+concept: decisionrag-tree-navigation-decision-model
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/standalone/decisionrag-tree-navigation-decision-model
+  threads_thread:
+    status: ready
+    pack: out/standalone/decisionrag-tree-navigation-decision-model
+posts: []
