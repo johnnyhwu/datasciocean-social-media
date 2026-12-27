@@ -4,6 +4,9 @@
 
 ## 待發布
 
+- Agent 外殼優化：先修哪一題 第 1 則：[同樣練到 58.5%，題目隨機排要花 4.6 倍的錢](active-saddler/activesaddler-curriculum-overview-results/README.md)
+- Agent 外殼優化：先修哪一題 第 2 則：[Agent 重跑過關，不代表弱點修好了](active-saddler/activesaddler-llm-arm-scoring/README.md)
+- Agent 外殼優化：先修哪一題 第 3 則：[該回頭修舊 bug，還是去找新 bug？](active-saddler/activesaddler-explore-pull-draw/README.md)
 - 讓模型自己改 Context 第 1 則：[把 context 變成一個檔案，讓模型自己改](clm/clm-context-as-editable-file/README.md)
 - 讓模型自己改 Context 第 2 則：[改 context 越前面越貴；只獎勵便宜，模型會直接放棄](clm/context-edit-cost-by-position/README.md)
 - 讓模型自己改 Context 第 3 則：[論文說高 11.4%，換成絕對值約 6 點](clm/clm-results-tight-budget-not-across-the-board/README.md)
@@ -21,9 +24,9 @@
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
 |---|---|---|---|---|---|
-| 1 | `activesaddler-curriculum-overview-results`＋`activesaddler-cost-per-patch-vs-accuracy` | 同樣練到 58.5%，題目隨機排要花 4.6 倍的錢 | 未做 | 未做 | [README](activesaddler-curriculum-overview-results/README.md) |
-| 2 | `activesaddler-llm-arm-scoring`＋`activesaddler-failure-pattern-arms` | Agent 重跑過關，不代表弱點修好了 | 未做 | 未做 | [README](activesaddler-llm-arm-scoring/README.md) |
-| 3 | `activesaddler-explore-pull-draw` | 該回頭修舊 bug，還是去找新 bug？ | 未做 | 未做 | [README](activesaddler-explore-pull-draw/README.md) |
+| 1 | `activesaddler-curriculum-overview-results`＋`activesaddler-cost-per-patch-vs-accuracy` | 同樣練到 58.5%，題目隨機排要花 4.6 倍的錢 | 待發布 | 待發布 | [README](activesaddler-curriculum-overview-results/README.md) |
+| 2 | `activesaddler-llm-arm-scoring`＋`activesaddler-failure-pattern-arms` | Agent 重跑過關，不代表弱點修好了 | 待發布 | 待發布 | [README](activesaddler-llm-arm-scoring/README.md) |
+| 3 | `activesaddler-explore-pull-draw` | 該回頭修舊 bug，還是去找新 bug？ | 待發布 | 待發布 | [README](activesaddler-explore-pull-draw/README.md) |
 
 ## AI Coding Agent 帳單拆解（`agent-cost`）
 
@@ -185,5 +188,6 @@
 |---|---|---|---|
 | `bradley-terry-pairwise-preference` | 已發布 | 已發布 | [README](standalone/bradley-terry-pairwise-preference/README.md) |
 | `decision-transformer-reward-conditioning` | 已發布 | 已發布 | [README](standalone/decision-transformer-reward-conditioning/README.md) |
+| `decisionrag-tree-navigation-decision-model` | 未做 | 未做 | [README](standalone/decisionrag-tree-navigation-decision-model/README.md) |
 | `discard-history-relevance-at-the-time` | 未做 | 未做 | [README](standalone/discard-history-relevance-at-the-time/README.md) |
 

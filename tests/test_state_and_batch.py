@@ -213,6 +213,70 @@ with tempfile.TemporaryDirectory() as d:
     check("schedule due：已發布的不再列出", "jev-overview" not in out and "confound-three-questions" in out, out)
     rc, out = sched("due", "--date", "2000-01-01")
     check("schedule due：沒有到期 → 明講沒有", rc == 0 and "沒有到期" in out, out)
+    # schedule insert：插入指定日期、後面未發布的依序順延（2026-12-27，E2 穿插 RAG 用）
+    NEW = "decompose-narrow-and-shallow"        # 上面已設成 ready、還沒排
+    def queue(*items):
+        S.schedule_path().write_text(S.dump_schedule({"queue": [{"date": x, "concept": c, "series": "x"} for x, c in items]}), encoding="utf-8")
+    def q():
+        return [(it["date"], it["concept"]) for it in S.load_schedule()["queue"]]
+    a1, b1, pub = "confound-three-questions", "schema-valid-not-correct", "honest-probability-training"
+    queue(("2030-01-04", pub), ("2030-01-05", a1), ("2030-01-06", b1))
+    before = S.schedule_path().read_text(encoding="utf-8")
+    rc, out = sched("insert", NEW, "--date", "2030-01-05", "--dry-run")
+    check("schedule insert --dry-run：印出順延但不寫檔", rc == 0 and "2030-01-05 → 2030-01-06" in out and S.schedule_path().read_text(encoding="utf-8") == before, out)
+    rc, out = sched("insert", NEW, "--date", "2030-01-05")
+    check("schedule insert：插入那天，後面整批往後一天、先後順序不變，更早的不動", rc == 0 and "順延 2 則" in out
+          and q() == [("2030-01-04", pub), ("2030-01-05", NEW), ("2030-01-06", a1), ("2030-01-07", b1)], q())
+    days = [x for x, _ in q()]
+    check("schedule insert：每天仍然最多 1 則", len(days) == len(set(days)), days)
+    queue(("2030-01-05", a1), ("2030-01-08", b1))
+    rc, _ = sched("insert", NEW, "--date", "2030-01-05")
+    check("schedule insert：遇到空檔就停，空檔之後的不動", rc == 0 and q() == [("2030-01-05", NEW), ("2030-01-06", a1), ("2030-01-08", b1)], q())
+    queue(("2030-01-05", a1), ("2030-01-06", pub), ("2030-01-07", b1))
+    rc, _ = sched("insert", NEW, "--date", "2030-01-05")
+    check("schedule insert：已發布的不順延，跳過它的日期", rc == 0
+          and q() == [("2030-01-05", NEW), ("2030-01-06", pub), ("2030-01-07", a1), ("2030-01-08", b1)], q())
+    queue(("2030-01-05", a1),)
+    rc, out = sched("insert", NEW, "--date", "2030-01-09")
+    check("schedule insert：那天本來就空著 → 只排進去，不順延", rc == 0 and "順延 0 則" in out and q() == [("2030-01-05", a1), ("2030-01-09", NEW)], q())
+    half = "efficiency-accuracy-error-cost"
+    S.save({"concept": half, "posts": [], "formats": {"ig_carousel": {"status": "published"}, "threads_thread": {"status": "ready", "pack": "p"}}})
+    queue(("2030-01-04", pub), ("2030-01-05", a1), ("2030-01-06", half))
+    before = S.schedule_path().read_text(encoding="utf-8")
+    S.save({"concept": "jev-overview", "posts": [], "formats": {f: {"status": "ready", "pack": "p", "merged_into": a1} for f in S.FORMATS}})
+    for name, args, want in (("沒給日期", (NEW,), "用法"),
+                             ("日期格式錯", (NEW, "--date", "2030/1/5"), "YYYY-MM-DD"),
+                             ("日期已經過去", (NEW, "--date", "2020-01-01"), "已經過去"),
+                             ("那天的貼文已發布", (NEW, "--date", "2030-01-04"), "已經發布"),
+                             ("那天的貼文發了一個平台", (NEW, "--date", "2030-01-06"), "已經發布"),
+                             ("已經排過", (a1, "--date", "2030-01-05"), "已經在排程裡"),
+                             ("併入別則的副卡", ("jev-overview", "--date", "2030-01-05"), "已併入"),
+                             ("自己已發布", (pub, "--date", "2030-01-05", "--pending-review"), "published")):
+        rc, out = sched("insert", *args)
+        check(f"schedule insert：抓得到{name}（拒絕、排程檔不變）",
+              rc == 1 and want in out and S.schedule_path().read_text(encoding="utf-8") == before, out)
+    # 待人 review：發布包做完才能佔位，而且不會被當成 ready
+    S.path_of(NEW).unlink()
+    old_root, S.W.ROOT = S.W.ROOT, Path(d)
+    try:
+        rc, out = sched("insert", NEW, "--date", "2030-01-05")
+        check("schedule insert：沒有 ready 又沒加 --pending-review → 拒絕", rc == 1 and "not_tried" in out, out)
+        rc, out = sched("insert", NEW, "--date", "2030-01-05", "--pending-review")
+        check("schedule insert --pending-review：沒有發布包 → 拒絕", rc == 1 and "還沒做完" in out, out)
+        pk = Path(d) / S._pack_of(NEW)
+        (pk / "_build").mkdir(parents=True)
+        (pk / "README.md").write_text("x", encoding="utf-8")
+        (pk / "_build/spec.json").write_text("{}", encoding="utf-8")
+        (pk / "_build/checks-b.json").write_text('{"pass": false}', encoding="utf-8")
+        rc, out = sched("insert", NEW, "--date", "2030-01-05", "--pending-review")
+        check("schedule insert --pending-review：程式 B 沒過 → 拒絕（故意做壞）", rc == 1 and "還沒做完" in out, out)
+        (pk / "_build/checks-b.json").write_text('{"pass": true}', encoding="utf-8")
+        rc, out = sched("insert", NEW, "--date", "2030-01-05", "--pending-review")
+        _, due = sched("due", "--date", "2030-01-05")
+        check("schedule insert --pending-review：排進去、標「待人 review」、狀態不變成 ready", rc == 0 and "待人 review" in out
+              and "待人 review" in due and S._post_status(NEW) == "not_tried" and dict(q())["2030-01-05"] == NEW, out + due)
+    finally:
+        S.W.ROOT = old_root
     S.schedule_path().write_text("cadence: daily\nqueue:\n  - date: \"2030-01-01\"\n    concept: a\n  oops\n", encoding="utf-8")
     rc, out = sched("list")
     check("schedule：檔案格式壞掉 → 報錯而不是默默略過（故意做壞）", rc == 1 and "看不懂" in out, out)

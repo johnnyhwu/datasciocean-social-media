@@ -37,7 +37,7 @@ datasciocean-video 的 handoff.json ──[根目錄 distribute 呼叫 publish_r
 | 開新系列、設計模板、新增版型或圖型、調整品牌常數 | `.agents/skills/design-series-visuals/SKILL.md` |
 | 帶數字的圖：該用什麼圖、有沒有支撐主標、怎麼評圖 | `.agents/skills/chart-thinking/SKILL.md` |
 | Reels／Threads Video 外掛發布、IG 第一則留言與補留言 | `references/reel-publish.md` |
-| 哪天發哪一則（`state/schedule.yaml`） | `references/batch-and-publish.md` §3；`state.py schedule list`／`due`／`add`。排程只提醒、不發文 |
+| 哪天發哪一則（`state/schedule.yaml`） | `references/batch-and-publish.md` §3；`state.py schedule list`／`due`／`add`／`insert`（插入並順延）。排程只提醒、不發文 |
 | 流量追蹤與改進、進行中的實驗與改前基準 | `references/growth-loop.md`；狀態在 `growth/`（先讀 `growth/README.md`；實驗 E1～E4 在 `growth/experiments.md`） |
 | 第二波「原生文字＋連結卡」（Threads，E3） | 寫法 `references/threads-and-caption.md` §1；發布 `references/publish-flow.md` 步驟 11 |
 | 卡的格式、`status` 語意 | `concept-wiki/docs/card-format.md` |
@@ -77,7 +77,7 @@ datasciocean-video 的 handoff.json ──[根目錄 distribute 呼叫 publish_r
 - **契約 2**：`handoff.json` → `publish_reel.py`。
 - **契約 5**：`insights.py` 寫 `growth/snapshots/`，`posts` 與 `link_posts`（第二波連結卡）以觀念 id、`videos` 以 `video_id` 為 key；欄位只增不改（說明在 `insights.py` 開頭）。
 - **契約 6**：`utm.py` 對 `datasciocean.com` 連結自動、冪等附 UTM（Threads 回覆是 `reply`、第二波連結卡是 `post`）。
-- `state/schedule.yaml` 由根目錄的 SessionStart hook 讀取；只用 `state.py schedule add` 改，不手改格式。
+- `state/schedule.yaml` 由根目錄的 SessionStart hook 讀取；只用 `state.py schedule add`／`insert` 改，不手改格式。
 
 ## 測試
 

@@ -38,6 +38,8 @@ Anthropic 的說法：規則寫在 prompt 裡，只是「請」模型遵守；�
 補充：router 搬去模型，Anthropic 只說它被折進主 loop；而且不是全部都要折，Anthropic 列了三種仍該保留 subagent 的情況。
 
 完整拆解：datasciocean.com/ai-concept/subagent-fold
-同系列：每拆一個 subagent，就多一次會掉細節的傳話（尚未發布）
-同系列：多切一個 agent 之前，先問它是不是組織圖（尚未發布）
+同系列：每拆一個 subagent，就多一次會掉細節的傳話
+https://www.threads.com/@datasciocean/post/DhX6GDHj5Q4
+同系列：多切一個 agent 之前，先問它是不是組織圖
+https://www.threads.com/@datasciocean/post/DhYQDznDxVo
 ```
