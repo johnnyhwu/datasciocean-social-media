@@ -1,0 +1,471 @@
+{
+  "post": "multi-document-vs-multi-hop",
+  "blocks": [
+    {
+      "block": "第 1 張",
+      "atoms": [
+        {
+          "text": "答案散在好幾份文件，Agent 不一定要一步步查",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）有依賴，先讀 A 才知道要找 B；multi-document 不一定有依賴，只要求合併至少兩份",
+          "note": "合併多份不代表有依賴；與第 4、5 張內文一致，封面沒有說得更滿"
+        },
+        {
+          "text": "有的題目，讀完上一份才知道下一份要找什麼",
+          "verdict": "完全支持",
+          "card_quote": "multi-document 問的是「答案要合併幾份文件」，multi-hop 問的是「是否必須先讀完上一份，才知道下一份要找什麼」",
+          "note": "同義"
+        },
+        {
+          "text": "有的題目一開始就知道要找什麼，一次撈齊就好",
+          "verdict": "完全支持",
+          "card_quote": "可以，就是並列蒐集，重點在一次撈齊",
+          "note": "同義"
+        },
+        {
+          "text": "Atlas：先讀進度報告→知道負責人→找提到那個人的記錄",
+          "verdict": "完全支持",
+          "card_quote": "問題提到 Atlas，agent 從 Project Atlas 的頁面進到 Status Report 才讀到負責人是 J. Chen，再跳到 J. Chen 連到的 Nov 6 Standup 找到答案",
+          "note": "順序與卡一致；問句為放行的假設問法"
+        },
+        {
+          "text": "列出所有關於 RRB-17 的討論串：一次撈齊",
+          "verdict": "完全支持",
+          "card_quote": "並列的例子：「列出所有關於 RRB-17 的討論串」，要的是把一組文件撈齊",
+          "note": "例句逐字相同"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 2 張",
+      "atoms": [
+        {
+          "text": "讀完這一份，才知道下一份找誰",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）有依賴，先讀 A 才知道要找 B；multi-document 不一定有依賴，只要求合併至少兩份",
+          "note": "同義"
+        },
+        {
+          "text": "例子出自 CorpusMap 論文",
+          "verdict": "完全支持",
+          "card_quote": "用論文概觀圖的例子走一遍：Q3 Status Report 同時連到 Project Atlas 與 J. Chen",
+          "note": "卡寫明是論文概觀圖的例子"
+        },
+        {
+          "text": "CorpusMap 想幫 Agent 在大型文件庫裡找答案",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 是幫 agent 在大型文件庫裡找答案的導航層",
+          "note": "同義"
+        },
+        {
+          "text": "Q3 Status Report 寫 Atlas owner: J. Chen",
+          "verdict": "完全支持",
+          "card_quote": "從頁面進到 Status Report，讀到「Atlas owner: J. Chen」。",
+          "note": "逐字相符"
+        },
+        {
+          "text": "Nov 6 Standup 寫 blocked on J. Chen's infra review，答案到手",
+          "verdict": "完全支持",
+          "card_quote": "J. Chen 頁列出 Nov 6 Standup，裡面寫著「blocked on J. Chen's infra review」，答案到手。",
+          "note": "逐字相符，中譯同義"
+        },
+        {
+          "text": "會議記錄裡沒寫 Atlas",
+          "verdict": "完全支持",
+          "card_quote": "所以 grep Atlas 永遠找不到它，靠這座橋才接得上",
+          "note": "卡同句前半寫明內文沒有出現 Atlas"
+        },
+        {
+          "text": "不先讀進度報告，就不會知道要找 J. Chen",
+          "verdict": "完全支持",
+          "card_quote": "問題提到 Atlas，agent 從 Project Atlas 的頁面進到 Status Report 才讀到負責人是 J. Chen，再跳到 J. Chen 連到的 Nov 6 Standup 找到答案",
+          "note": "卡寫進到 Status Report 才讀到負責人"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "還沒打開文件，就知道要找什麼",
+          "verdict": "完全支持",
+          "card_quote": "判斷法則是問自己「讀第一份之前，我能不能就知道第二份該找什麼？」不能，就是鏈式，必須逐步找；可以，就是並列蒐集，重點在一次撈齊",
+          "note": "對應判斷法則的「可以」分支"
+        },
+        {
+          "text": "例如「列出所有關於 RRB-17 的討論串」",
+          "verdict": "完全支持",
+          "card_quote": "並列的例子：「列出所有關於 RRB-17 的討論串」，要的是把一組文件撈齊",
+          "note": "例句逐字相同，已標「例如」"
+        },
+        {
+          "text": "這種題目難在有沒有漏，少撈一串答案就少一塊",
+          "verdict": "完全支持",
+          "card_quote": "並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "瓶頸是召回的白話說法；討論串 A～F 與漏掉原因已標明假設"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 4 張",
+      "atoms": [
+        {
+          "text": "要翻好幾份文件，不等於 Multi-Hop",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）有依賴，先讀 A 才知道要找 B；multi-document 不一定有依賴，只要求合併至少兩份",
+          "note": "同義"
+        },
+        {
+          "text": "Multi-Hop 只是 Multi-Document 的其中一種",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）屬於 multi-document 的一種，multi-document 範圍較大，包含鏈式與並列兩種",
+          "note": "限定條件 c1#1 已帶出"
+        },
+        {
+          "text": "Multi-Document 問答案要合併幾份文件，至少兩份就算",
+          "verdict": "完全支持",
+          "card_quote": "論文鎖定的任務是 multi-document 問答：答案要合併至少兩份文件的證據",
+          "note": "「至少兩份」有卡支持"
+        },
+        {
+          "text": "鏈式即 Multi-Hop：要先讀完上一份，才知道下一份找什麼",
+          "verdict": "完全支持",
+          "card_quote": "multi-document 問的是「答案要合併幾份文件」，multi-hop 問的是「是否必須先讀完上一份，才知道下一份要找什麼」",
+          "note": "同義"
+        },
+        {
+          "text": "並列：文件之間沒有先後，湊齊一組就好",
+          "verdict": "完全支持",
+          "card_quote": "可以，就是並列蒐集，重點在一次撈齊",
+          "note": "同義"
+        },
+        {
+          "text": "左例 Atlas、右例 RRB-17",
+          "verdict": "完全支持",
+          "card_quote": "並列的例子：「列出所有關於 RRB-17 的討論串」，要的是把一組文件撈齊",
+          "note": "分類與卡一致（Atlas 為鏈式見同一主張前半）"
+        },
+        {
+          "text": "Multi-Document 裡面可能有一次撈齊就好的題目",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）屬於 multi-document 的一種，multi-document 範圍較大，包含鏈式與並列兩種",
+          "note": "用「可能」，未強於卡"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "讀第一份之前，我能不能就知道第二份該找什麼？",
+          "verdict": "完全支持",
+          "card_quote": "判斷法則是問自己「讀第一份之前，我能不能就知道第二份該找什麼？」不能，就是鏈式，必須逐步找；可以，就是並列蒐集，重點在一次撈齊",
+          "note": "幾乎逐字"
+        },
+        {
+          "text": "不能＝鏈式，讓 Agent 一步步查，跑 Agent 迴圈",
+          "verdict": "完全支持",
+          "card_quote": "鏈式需要 agent 迴圈（讀了才決定下一步），並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "同義"
+        },
+        {
+          "text": "能＝並列，一次撈齊",
+          "verdict": "完全支持",
+          "card_quote": "可以，就是並列蒐集，重點在一次撈齊",
+          "note": "同義"
+        },
+        {
+          "text": "靠夠好的索引，或先把相關文件連起來，一次找回一整批",
+          "verdict": "完全支持",
+          "card_quote": "並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "「實體連結」的白話，未加新事實"
+        },
+        {
+          "text": "兩側例子為 Atlas 與 RRB-17",
+          "verdict": "完全支持",
+          "card_quote": "並列的例子：「列出所有關於 RRB-17 的討論串」，要的是把一組文件撈齊",
+          "note": "分類與卡一致"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "第一步稍微偏掉，後面每一步都在錯的基礎上繼續",
+          "verdict": "完全支持",
+          "card_quote": "第一步只要因為相似度不夠高而稍微偏掉，後面每一步都是在錯的基礎上繼續",
+          "note": "幾乎逐字"
+        },
+        {
+          "text": "負責接線索的那份文件，字面和語意常跟問題差很遠，只靠向量相似度，第一步就可能把它濾掉",
+          "verdict": "完全支持",
+          "card_quote": "推論鏈裡扮演橋樑的中間證據，字面和語意常常跟原始問題八竿子打不著；單靠向量距離，這種關鍵跳板在第一步就被過濾掉了",
+          "note": "保留「常」與「只靠向量」條件，用「可能」不強於卡"
+        },
+        {
+          "text": "並列的瓶頸是該找的文件有沒有找回來",
+          "verdict": "完全支持",
+          "card_quote": "並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "同義"
+        },
+        {
+          "text": "並列查索引找不找得到、有沒有跟相關文件連起來",
+          "verdict": "完全支持",
+          "card_quote": "並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "對應索引與實體連結兩項"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "總分一樣 60%，兩套系統各答對 12 題、弱點相反",
+          "verdict": "完全支持",
+          "card_quote": "評估一個方法時，要先確認基準裡的題目是哪一種，否則會把「撈得齊」與「推得下去」兩種能力混為一談",
+          "note": "數字為已標明的假設例子，重算自洽；用來說明卡上的兩種能力混為一談"
+        },
+        {
+          "text": "只看總分，看不出 A 弱在鏈式、B 弱在並列",
+          "verdict": "完全支持",
+          "card_quote": "評估一個方法時，要先確認基準裡的題目是哪一種，否則會把「撈得齊」與「推得下去」兩種能力混為一談",
+          "note": "與卡的評估主張一致"
+        },
+        {
+          "text": "比分數之前，先確認考題是哪一種",
+          "verdict": "完全支持",
+          "card_quote": "評估一個方法時，要先確認基準裡的題目是哪一種，否則會把「撈得齊」與「推得下去」兩種能力混為一談",
+          "note": "同義"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "CorpusMap 替反覆出現的人、專案、事件各寫一頁，再連到提到它的文件",
+          "verdict": "完全支持",
+          "card_quote": "把反覆出現的人、專案、事件解析成實體，每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "note": "主詞為方法名，同義"
+        },
+        {
+          "text": "兩種題目可以共用同一個結構",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 的實體—文件結構兩種都處理：Atlas 的例子靠實體當橋把鏈式縮短，RRB-17 的例子靠實體一次連到一組文件",
+          "note": "同義"
+        },
+        {
+          "text": "Q3 Status Report → J. Chen 那一頁 → Nov 6 Standup",
+          "verdict": "完全支持",
+          "card_quote": "問題提到 Atlas，agent 從 Project Atlas 的頁面進到 Status Report 才讀到負責人是 J. Chen，再跳到 J. Chen 連到的 Nov 6 Standup 找到答案",
+          "note": "路徑與卡一致"
+        },
+        {
+          "text": "鏈式靠它當橋，少繞一些路；並列靠它一次連到一整批文件",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 的實體—文件結構兩種都處理：Atlas 的例子靠實體當橋把鏈式縮短，RRB-17 的例子靠實體一次連到一組文件",
+          "note": "同義，未強於「縮短」"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 9 張",
+      "atoms": [
+        {
+          "text": "不知道，就一步步查；知道，就一次撈齊",
+          "verdict": "完全支持",
+          "card_quote": "判斷法則是問自己「讀第一份之前，我能不能就知道第二份該找什麼？」不能，就是鏈式，必須逐步找；可以，就是並列蒐集，重點在一次撈齊",
+          "note": "同義"
+        },
+        {
+          "text": "鏈式（Multi-Hop）：讀完一份，才決定下一步",
+          "verdict": "完全支持",
+          "card_quote": "鏈式需要 agent 迴圈（讀了才決定下一步），並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "同義"
+        },
+        {
+          "text": "並列：重點是別漏，靠索引或文件之間的連結",
+          "verdict": "完全支持",
+          "card_quote": "並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "同義"
+        },
+        {
+          "text": "比分數之前先看考題是哪一種，不然分不出是找不齊還是接不下去",
+          "verdict": "完全支持",
+          "card_quote": "評估一個方法時，要先確認基準裡的題目是哪一種，否則會把「撈得齊」與「推得下去」兩種能力混為一談",
+          "note": "同義"
+        },
+        {
+          "text": "例子來自 CorpusMap 論文的解析",
+          "verdict": "完全支持",
+          "card_quote": "用論文概觀圖的例子走一遍：Q3 Status Report 同時連到 Project Atlas 與 J. Chen",
+          "note": "來源相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 正文",
+      "atoms": [
+        {
+          "text": "答案散在好幾份文件，不一定要一步步查",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）有依賴，先讀 A 才知道要找 B；multi-document 不一定有依賴，只要求合併至少兩份",
+          "note": "同義"
+        },
+        {
+          "text": "先讀進度報告知道負責人是 J. Chen，再找提到這個人的會議記錄",
+          "verdict": "完全支持",
+          "card_quote": "問題提到 Atlas，agent 從 Project Atlas 的頁面進到 Status Report 才讀到負責人是 J. Chen，再跳到 J. Chen 連到的 Nov 6 Standup 找到答案",
+          "note": "同義"
+        },
+        {
+          "text": "那份記錄裡沒寫 Atlas，直接搜專案名找不到",
+          "verdict": "完全支持",
+          "card_quote": "所以 grep Atlas 永遠找不到它，靠這座橋才接得上",
+          "note": "與卡的 grep 說法一致"
+        },
+        {
+          "text": "這種要跑 Agent 迴圈，讀完一份再決定下一步",
+          "verdict": "完全支持",
+          "card_quote": "鏈式需要 agent 迴圈（讀了才決定下一步），並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "同義"
+        },
+        {
+          "text": "第二題還沒打開文件，就知道要找 RRB-17",
+          "verdict": "完全支持",
+          "card_quote": "判斷法則是問自己「讀第一份之前，我能不能就知道第二份該找什麼？」不能，就是鏈式，必須逐步找；可以，就是並列蒐集，重點在一次撈齊",
+          "note": "對應「可以」分支"
+        },
+        {
+          "text": "難在有沒有漏，索引夠好，一次就能找回一整批",
+          "verdict": "完全支持",
+          "card_quote": "並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "保留「夠好的索引」條件"
+        },
+        {
+          "text": "判斷問句與兩個分支",
+          "verdict": "完全支持",
+          "card_quote": "判斷法則是問自己「讀第一份之前，我能不能就知道第二份該找什麼？」不能，就是鏈式，必須逐步找；可以，就是並列蒐集，重點在一次撈齊",
+          "note": "幾乎逐字"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 最後一則",
+      "atoms": [
+        {
+          "text": "要不要跑 Agent 迴圈，看文件之間有沒有先後，不是有幾份",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）有依賴，先讀 A 才知道要找 B；multi-document 不一定有依賴，只要求合併至少兩份",
+          "note": "同義；鏈式需要迴圈見 c7"
+        },
+        {
+          "text": "Multi-Hop 是 Multi-Document 的一種",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）屬於 multi-document 的一種，multi-document 範圍較大，包含鏈式與並列兩種",
+          "note": "同義"
+        },
+        {
+          "text": "合併至少兩份，不代表一定要一份接一份推下去",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）有依賴，先讀 A 才知道要找 B；multi-document 不一定有依賴，只要求合併至少兩份",
+          "note": "同義"
+        },
+        {
+          "text": "比分數之前先確認考題是哪一種，不然分不出兩種能力",
+          "verdict": "完全支持",
+          "card_quote": "評估一個方法時，要先確認基準裡的題目是哪一種，否則會把「撈得齊」與「推得下去」兩種能力混為一談",
+          "note": "同義"
+        },
+        {
+          "text": "CorpusMap 用同一個結構處理這兩種題目",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 的實體—文件結構兩種都處理：Atlas 的例子靠實體當橋把鏈式縮短，RRB-17 的例子靠實體一次連到一組文件",
+          "note": "同義"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "跨文件的問題，用 Multi-Hop 一步步查，還是一次撈齊",
+          "verdict": "完全支持",
+          "card_quote": "判斷法則是問自己「讀第一份之前，我能不能就知道第二份該找什麼？」不能，就是鏈式，必須逐步找；可以，就是並列蒐集，重點在一次撈齊",
+          "note": "對應判斷法則的兩個分支"
+        },
+        {
+          "text": "還沒打開文件就知道要找什麼，例如 RRB-17",
+          "verdict": "完全支持",
+          "card_quote": "並列的例子：「列出所有關於 RRB-17 的討論串」，要的是把一組文件撈齊",
+          "note": "例子相符"
+        },
+        {
+          "text": "要翻好幾份文件，不等於 Multi-Hop",
+          "verdict": "完全支持",
+          "card_quote": "multi-hop（鏈式）有依賴，先讀 A 才知道要找 B；multi-document 不一定有依賴，只要求合併至少兩份",
+          "note": "同義"
+        },
+        {
+          "text": "答錯時兩種題目該查的地方不一樣",
+          "verdict": "完全支持",
+          "card_quote": "鏈式需要 agent 迴圈（讀了才決定下一步），並列蒐集的瓶頸是召回，用夠好的索引或實體連結就能一次抓到一組",
+          "note": "兩種題目的需求與瓶頸不同"
+        },
+        {
+          "text": "假設總分一樣 60%，弱點可能相反（20 題，各 10 題）",
+          "verdict": "完全支持",
+          "card_quote": "評估一個方法時，要先確認基準裡的題目是哪一種，否則會把「撈得齊」與「推得下去」兩種能力混為一談",
+          "note": "已標「假設」，數字與第 7 張一致"
+        },
+        {
+          "text": "兩種題目可以共用同一個結構",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 的實體—文件結構兩種都處理：Atlas 的例子靠實體當橋把鏈式縮短，RRB-17 的例子靠實體一次連到一組文件",
+          "note": "同義"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 7 張",
+      "expression": "3+9",
+      "result": "12"
+    },
+    {
+      "block": "第 7 張",
+      "expression": "9+3",
+      "result": "12"
+    },
+    {
+      "block": "第 7 張",
+      "expression": "10+10",
+      "result": "20"
+    },
+    {
+      "block": "第 7 張",
+      "expression": "(3+9)/(10+10)*100",
+      "result": "60.0"
+    },
+    {
+      "block": "第 7 張",
+      "expression": "(9+3)/(10+10)*100",
+      "result": "60.0"
+    }
+  ],
+  "gaps": []
+}

@@ -192,4 +192,5 @@
 | `decisionrag-tree-navigation-decision-model` | 待發布 | 待發布 | [README](standalone/decisionrag-tree-navigation-decision-model/README.md) |
 | `discard-history-relevance-at-the-time` | 未做 | 未做 | [README](standalone/discard-history-relevance-at-the-time/README.md) |
 | `graph-vs-vector-clustering-modularity` | 未做 | 未做 | [README](standalone/graph-vs-vector-clustering-modularity/README.md) |
+| `multi-document-vs-multi-hop` | 未做 | 未做 | [README](standalone/multi-document-vs-multi-hop/README.md) |
 

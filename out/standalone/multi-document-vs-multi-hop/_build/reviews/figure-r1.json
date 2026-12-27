@@ -1,0 +1,132 @@
+{
+  "slides": [
+    {
+      "slide": 2,
+      "items": [
+        {
+          "what": "主標",
+          "reproduced": "讀完這一份，才知道下一份找誰",
+          "original_position": "(b) 中央 Q3 Status Report 往右箭頭到 J. Chen，再往下到 Nov 6 Standup",
+          "original": "Q3 Status Report（…Atlas owner: J. Chen…）→ J. Chen（owner's page）→ Nov 6 Standup",
+          "in_claim": "問題提到 Atlas，agent 從 Project Atlas 的頁面進到 Status Report 才讀到負責人是 J. Chen，再跳到 J. Chen 連到的 Nov 6 Standup 找到答案",
+          "verdict": "一致"
+        },
+        {
+          "what": "補充：CorpusMap 的定位",
+          "reproduced": "CorpusMap 是幫 Agent 在大型文件庫裡找答案的導航層",
+          "original_position": "",
+          "original": "沒有這句文字，圖上只標 CorpusMap 名稱",
+          "in_claim": "CorpusMap 是幫 agent 在大型文件庫裡找答案的導航層，論文鎖定的任務是 multi-document 問答：答案要合併至少兩份文件的證據",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "補充：答案要靠兩份文件接起來",
+          "reproduced": "拿它論文裡的例子來看，答案要靠兩份文件接起來",
+          "original_position": "(b) 左側路徑上的兩個文件框",
+          "original": "Q3 Status Report 與 Nov 6 Standup 兩份文件在同一條路徑上，最後連到 Answer",
+          "in_claim": "問題提到 Atlas，agent 從 Project Atlas 的頁面進到 Status Report 才讀到負責人是 J. Chen，再跳到 J. Chen 連到的 Nov 6 Standup 找到答案",
+          "verdict": "一致"
+        },
+        {
+          "what": "問句（假設例子：圖註已標「問句是假設的問法」，不改變路徑關係）",
+          "reproduced": "Atlas 專案卡在哪？",
+          "original_position": "(b) 最上方 Query 框",
+          "original": "Why did the Atlas migration slip?（問法不同）",
+          "in_claim": "問題提到 Atlas",
+          "verdict": "僅來自主張"
+        },
+        {
+          "what": "第一個箭頭與線索標籤：問題 → Q3 Status Report",
+          "reproduced": "線索：Atlas，箭頭指向 Q3 Status Report",
+          "original_position": "(b) Query 左側箭頭（named in the query）→ Project Atlas 框 → Q3 Status Report",
+          "original": "Query → Project Atlas → Q3 Status Report；重製圖把 Project Atlas 實體頁簡化成線索標籤，方向相同",
+          "in_claim": "Q3 Status Report 同時連到 Project Atlas 與 J. Chen，它就是橋，路徑是 Atlas → Status Report → J. Chen → Nov 6 Standup",
+          "verdict": "一致"
+        },
+        {
+          "what": "文件一名稱",
+          "reproduced": "Q3 Status Report",
+          "original_position": "(b) 中央文件框標題；(a) Corpus 欄 engineering/ 第三個文件",
+          "original": "Q3 Status Report",
+          "in_claim": "Q3 Status Report 同時連到 Project Atlas 與 J. Chen，它就是橋，路徑是 Atlas → Status Report → J. Chen → Nov 6 Standup",
+          "verdict": "一致"
+        },
+        {
+          "what": "文件一內文",
+          "reproduced": "Atlas owner: J. Chen",
+          "original_position": "(b) 中央 Q3 Status Report 框第二行；(a) Corpus 欄同名文件第二行",
+          "original": "…Atlas owner: J. Chen…",
+          "in_claim": "進到 Status Report 才讀到負責人是 J. Chen",
+          "verdict": "一致"
+        },
+        {
+          "what": "文件一說明",
+          "reproduced": "讀到負責人是 J. Chen",
+          "original_position": "(b) 中央 Q3 Status Report 框第二行與箭頭標籤 names the owner",
+          "original": "Atlas owner: J. Chen",
+          "in_claim": "進到 Status Report 才讀到負責人是 J. Chen",
+          "verdict": "一致"
+        },
+        {
+          "what": "第二個箭頭與線索標籤：Q3 Status Report → Nov 6 Standup",
+          "reproduced": "線索：J. Chen，箭頭指向 Nov 6 Standup",
+          "original_position": "(b) Q3 Status Report 往右箭頭到 J. Chen 框，再往下（latest update）到 Nov 6 Standup",
+          "original": "Q3 Status Report → J. Chen → Nov 6 Standup；重製圖把 J. Chen 實體頁簡化成線索標籤，方向相同",
+          "in_claim": "Q3 Status Report 同時連到 Project Atlas 與 J. Chen，它就是橋，路徑是 Atlas → Status Report → J. Chen → Nov 6 Standup",
+          "verdict": "一致"
+        },
+        {
+          "what": "文件二名稱",
+          "reproduced": "Nov 6 Standup",
+          "original_position": "(b) 右下文件框標題；(a) Corpus 欄 operations/ 的文件",
+          "original": "Nov 6 Standup",
+          "in_claim": "Q3 Status Report 同時連到 Project Atlas 與 J. Chen，它就是橋，路徑是 Atlas → Status Report → J. Chen → Nov 6 Standup",
+          "verdict": "一致"
+        },
+        {
+          "what": "文件二內文（與原圖文字相符，但三條主張都只說在 Nov 6 Standup 找到答案，沒寫內文是什麼）",
+          "reproduced": "blocked on J. Chen's infra review",
+          "original_position": "(b) 右下 Nov 6 Standup 框第二行；(a) Corpus 欄 operations/ 文件第二行",
+          "original": "…blocked on J. Chen's infra review",
+          "in_claim": "",
+          "verdict": "主張沒寫"
+        },
+        {
+          "what": "答案內容（原圖有對應，但三條主張都沒寫答案是什麼）",
+          "reproduced": "答案到手：卡在 J. Chen 的 infra review",
+          "original_position": "(b) 右下 Nov 6 Standup 框第二行；最下方 Answer 框",
+          "original": "Nov 6 Standup：…blocked on J. Chen's infra review；Answer：Its owner, J. Chen, was blocked on an infra review",
+          "in_claim": "",
+          "verdict": "主張沒寫"
+        },
+        {
+          "what": "結語前半",
+          "reproduced": "會議記錄裡沒寫 Atlas",
+          "original_position": "(b) 右下 Nov 6 Standup 框第二行；(a) Corpus 欄 operations/ 文件第二行",
+          "original": "…blocked on J. Chen's infra review，印出的內文沒有 Atlas",
+          "in_claim": "Nov 6 Standup 的內文沒有出現 \"Atlas\"，所以 grep Atlas 永遠找不到它，靠這座橋才接得上",
+          "verdict": "一致"
+        },
+        {
+          "what": "結語後半",
+          "reproduced": "不先讀進度報告，就不會知道要找 J. Chen",
+          "original_position": "(b) Q3 Status Report 往右箭頭到 J. Chen",
+          "original": "Q3 Status Report（Atlas owner: J. Chen）→ J. Chen",
+          "in_claim": "問題提到 Atlas，agent 從 Project Atlas 的頁面進到 Status Report 才讀到負責人是 J. Chen，再跳到 J. Chen 連到的 Nov 6 Standup 找到答案",
+          "verdict": "一致"
+        },
+        {
+          "what": "圖註：簡化範圍",
+          "reproduced": "簡化重畫：只留論文例子裡的一條路，問句是假設的問法",
+          "original_position": "(b) Query 框下方左右兩條箭頭",
+          "original": "左：named in the query → Project Atlas；右：possible cause → Incident #214。重製圖只留左邊這條，且已標明",
+          "in_claim": "Q3 Status Report 同時連到 Project Atlas 與 J. Chen，它就是橋，路徑是 Atlas → Status Report → J. Chen → Nov 6 Standup",
+          "verdict": "一致"
+        }
+      ],
+      "errors": [
+        "圖上超出主張"
+      ]
+    }
+  ]
+}
