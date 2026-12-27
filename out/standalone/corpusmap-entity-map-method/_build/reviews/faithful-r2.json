@@ -1,0 +1,543 @@
+{
+  "post": "corpusmap-entity-map-method",
+  "blocks": [
+    {
+      "block": "第 1 張",
+      "atoms": [
+        {
+          "text": "會議記錄 Nov 6 Standup 沒寫 Atlas，只搜 Atlas 找不到它",
+          "verdict": "完全支持",
+          "card_quote": "所以 grep Atlas 永遠找不到它，靠 Status Report 這座橋才接得上",
+          "note": "與卡一致；痛點開場屬框景"
+        },
+        {
+          "text": "CorpusMap 先把哪些文件提到同一個人、同一個專案連成地圖，讓 Agent 順著找",
+          "verdict": "完全支持",
+          "card_quote": "把反覆出現的人、專案、事件解析成實體，每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "note": "白話說法，意思等強"
+        },
+        {
+          "text": "路徑 Q3 Status Report → J. Chen → Nov 6 Standup，共用同一個人就接得上",
+          "verdict": "完全支持",
+          "card_quote": "Q3 Status Report 同時屬於兩個鄰域，它就是橋：Atlas → Status Report → J. Chen → Nov 6 Standup。",
+          "note": "站名與順序相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 2 張",
+      "atoms": [
+        {
+          "text": "CorpusMap 是 KAIST 與 Microsoft 的論文",
+          "verdict": "完全支持",
+          "card_quote": "KAIST 與 Microsoft",
+          "note": "歸因正確"
+        },
+        {
+          "text": "替反覆出現的人、專案、事件各寫一個 Entity Page，再連到提到它的文件",
+          "verdict": "完全支持",
+          "card_quote": "把反覆出現的人、專案、事件解析成實體，每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "note": "相符"
+        },
+        {
+          "text": "Q3 Status Report 同時提到 Atlas 和 J. Chen，是橋，經 J. Chen 頁找到 Nov 6 Standup",
+          "verdict": "完全支持",
+          "card_quote": "Q3 Status Report 同時屬於兩個鄰域，它就是橋：Atlas → Status Report → J. Chen → Nov 6 Standup。",
+          "note": "相符"
+        },
+        {
+          "text": "Agent 不用新工具，用 ls、grep、cat 這類指令讀頁面、開文件",
+          "verdict": "完全支持",
+          "card_quote": "查詢時 agent 沒有任何新工具，用與讀原始文件相同的 shell 指令讀 Entity Page。",
+          "note": "相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "每條事實都附出處，Agent 不必信任摘要，可回原文核對",
+          "verdict": "完全支持",
+          "card_quote": "每條事實帶出處，agent 不必信任摘要，可以回原文核對。",
+          "note": "相符"
+        },
+        {
+          "text": "摘要會漏東西，頁面疊在原文件上，不取代它",
+          "verdict": "完全支持",
+          "card_quote": "頁面是疊在語料上的一層，不取代原文件。摘要是有損的，所以原文件永遠還在。",
+          "note": "白話等強"
+        },
+        {
+          "text": "頁面欄位：概述、重點事實、出現過的名稱、連到的文件",
+          "verdict": "完全支持",
+          "card_quote": "同一實體在不同文件的寫法（別名）、連到的所有文件路徑",
+          "note": "欄位與卡相符；填入的內容是圖註標明的假設例子，三份文件前後自洽"
+        },
+        {
+          "text": "文件路徑由程式附上",
+          "verdict": "完全支持",
+          "card_quote": "各文件的連結由程式附加在頁面最後，不是 LLM 寫的。",
+          "note": "相符"
+        },
+        {
+          "text": "只能寫原文件明講的事，不能因某人連到某份文件就推論是那個人負責",
+          "verdict": "完全支持",
+          "card_quote": "只能用原文件明講的資訊。不可以只因為某實體被連到某份文件，就推出別名、關係、負責人或動作。",
+          "note": "相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 4 張",
+      "atoms": [
+        {
+          "text": "認出不同文件裡的同一個東西是最核心的一步",
+          "verdict": "完全支持",
+          "card_quote": "解析是整個方法最核心的一步：把「不同文件裡的同一個東西」認成同一個。",
+          "note": "相符"
+        },
+        {
+          "text": "名稱相似不算證據，要看完整上下文，做法偏保守",
+          "verdict": "完全支持",
+          "card_quote": "名稱相似或檢索排名高，都不算同一個東西的證據，要用完整的文件上下文判斷。",
+          "note": "相符"
+        },
+        {
+          "text": "同一個人被當成兩個，連線切成兩半，橋就斷了",
+          "verdict": "完全支持",
+          "card_quote": "同一個東西變成登記簿裡的兩筆，連線被切成兩半，橋就斷了。",
+          "note": "相符，人名標明假設"
+        },
+        {
+          "text": "兩個人被併成一個，頁面混進不相干的事實",
+          "verdict": "完全支持",
+          "card_quote": "兩個不同的東西被併成一筆，頁面混進不相干的事實。",
+          "note": "相符"
+        },
+        {
+          "text": "分不出來標成 UNRESOLVED，不記任何連線",
+          "verdict": "完全支持",
+          "card_quote": "文件上下文仍然分不出誰是誰，就回 UNRESOLVED。",
+          "note": "相符"
+        },
+        {
+          "text": "兩種錯各有多常發生，論文沒有量化",
+          "verdict": "完全支持",
+          "card_quote": "論文也沒有量化上面兩種錯誤各自有多常發生。",
+          "note": "相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "四個模型分數都變高，比直接搜多 6.44、11.73、6.76、6.99 分",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 四個模型的 Overall Quality 都最高。對 Raw Corpus 的增益是 +6.44、+11.73、+6.76、+6.99（表中數字相減）。",
+          "note": "逐格相符，欄名寫明比較對象"
+        },
+        {
+          "text": "輸入 token 比直接搜少 57%、35%、34%、57%",
+          "verdict": "完全支持",
+          "card_quote": "Rel. Tok. 是 0.43、0.65、0.66、0.43，也就是輸入 token 少 34% 到 57%",
+          "note": "由 Rel. Tok. 換算相符"
+        },
+        {
+          "text": "三組測試共 397 題，每題至少要兩份文件",
+          "verdict": "完全支持",
+          "card_quote": "選題標準是只取「答案標註至少兩份 gold 文件」的題目。",
+          "note": "題數見 results c2「共 397 題。」"
+        },
+        {
+          "text": "綜合品質分是三組品質指標的平均，直接搜時 53.85 到 67.69 分",
+          "verdict": "完全支持",
+          "card_quote": "同一模型下的 Raw Corpus（Overall Quality 66.11、53.85、65.75、67.69）",
+          "note": "最小與最大值相符"
+        },
+        {
+          "text": "替每份文件寫一頁重點，四個模型只有兩個贏過直接搜",
+          "verdict": "完全支持",
+          "card_quote": "Document Page 四個模型中只贏兩個（GPT-5.5、Luna）",
+          "note": "相符"
+        },
+        {
+          "text": "顯著性檢定只重抽題目，沒有獨立重跑整套實驗",
+          "verdict": "部分支持",
+          "card_quote": "重抽樣的單位是題目，不是獨立重跑整套實驗。",
+          "note": "卡只說明重抽樣的單位；「沒有獨立重跑」可被讀成論文的實驗沒有重複執行，而卡的表 3 圖說寫主結果是「三次執行的平均與標準差」。屬輕微歧義，非數字錯誤"
+        }
+      ],
+      "errors": [
+        "措辭與卡不同"
+      ]
+    },
+    {
+      "block": "第 6 張",
+      "atoms": [
+        {
+          "text": "便宜模型畫的地圖，貴的模型能用；地圖離線建、可重用",
+          "verdict": "完全支持",
+          "card_quote": "全部離線建、可增量更新、可用便宜模型建一次再給貴模型用",
+          "note": "相符"
+        },
+        {
+          "text": "最便宜的 Luna 畫，交給 GPT-5.5 答題，比沒有地圖高 7.99 分",
+          "verdict": "完全支持",
+          "card_quote": "用最便宜的 Luna 建的地圖，四個答題模型都贏過 Raw Corpus（+7.99、+5.14、+9.89、+2.88）。",
+          "note": "相符"
+        },
+        {
+          "text": "成本上限 4,732.14 對 74.65 美元",
+          "verdict": "完全支持",
+          "card_quote": "建構成本上限 74.65 美元，約為 GPT-5.5 建圖（上限 4,732.14 美元）的 1.6%。",
+          "note": "相符，單位為美元"
+        },
+        {
+          "text": "「成本上限約 1.6%」",
+          "verdict": "部分支持",
+          "card_quote": "建構成本上限 74.65 美元，約為 GPT-5.5 建圖（上限 4,732.14 美元）的 1.6%。",
+          "note": "數字正確，但該句沒寫是 GPT-5.5 自己畫的 1.6%，要靠讀者從上方兩個金額自行推出。屬輕微"
+        },
+        {
+          "text": "GPT-5.5 分數：無地圖 65.60、Luna 地圖 73.59、自己的地圖 76.60，少 3.01",
+          "verdict": "完全支持",
+          "card_quote": "GPT-5.5 用 Luna 的地圖得 73.59，用自己建的得 76.60，差 3.01。",
+          "note": "65.60 見 results c7；相符"
+        },
+        {
+          "text": "只在 EnterpriseRAG-Bench 試過，沒附標準差",
+          "verdict": "完全支持",
+          "card_quote": "這張表沒有標準差，格子間的差距常在 1 分左右",
+          "note": "單一基準的限定見 build c1、c4 的 qualifiers"
+        }
+      ],
+      "errors": [
+        "圖上缺單位或比較對象"
+      ]
+    },
+    {
+      "block": "第 7 張",
+      "atoms": [
+        {
+          "text": "瓶頸看起來不在找文件時幾乎沒好處",
+          "verdict": "完全支持",
+          "card_quote": "HERB 這類瓶頸不在檢索的基準幾乎沒有好處",
+          "note": "保留「看起來」"
+        },
+        {
+          "text": "HERB 是模擬的軟體公司文件，GPT-5.5 從 62.31 升到 64.37",
+          "verdict": "完全支持",
+          "card_quote": "| HERB | 62.31 | 64.37 | +2.06 | 66.90 | 2.53 |",
+          "note": "相符"
+        },
+        {
+          "text": "Luna 在 HERB 用的 token 比直接搜多",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 在 Luna 的 HERB 用的 token 比 Raw Corpus 多（254.2k 對 219.4k）",
+          "note": "相符"
+        },
+        {
+          "text": "綜合品質分把有沒有找到文件也算進去，分數變高有一部分來自找得到",
+          "verdict": "完全支持",
+          "card_quote": "頭條增益有一部分來自「找得到」，而不是「答得好」。",
+          "note": "相符"
+        },
+        {
+          "text": "重算後只看答案品質，GPT-5.5 的進步從 6.44 縮成 4.82",
+          "verdict": "完全支持",
+          "card_quote": "| 差距 | +6.44 | +4.82 |",
+          "note": "已標明是用論文數字重算，符合部落格考證寫法"
+        },
+        {
+          "text": "主要實驗約 2.8k 到 6.4k 份，最大約 2 萬份，離論文動機的數十萬份很遠",
+          "verdict": "完全支持",
+          "card_quote": "論文動機是數十萬份文件的企業語料，實驗文件庫卻只有 2.8k 到 6.4k 份（語料放大實驗到約 2 萬份）",
+          "note": "相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 8 張",
+      "atoms": [
+        {
+          "text": "CorpusMap 鎖定答案散在兩份以上文件的問題",
+          "verdict": "完全支持",
+          "card_quote": "論文鎖定的任務是 multi-document 問答：答案要合併至少兩份文件的證據。",
+          "note": "相符"
+        },
+        {
+          "text": "文件用內部代號，照問題字面搜不到",
+          "verdict": "完全支持",
+          "card_quote": "例如會議記錄只用專案內部代號，光靠問題的字面搜不到。",
+          "note": "相符"
+        },
+        {
+          "text": "每題又從頭找同樣的關係",
+          "verdict": "完全支持",
+          "card_quote": "每題獨立處理，agent 要重複花 token 重新發現同樣的關係。",
+          "note": "白話等強"
+        },
+        {
+          "text": "瓶頸不在找文件，地圖能幫的空間小",
+          "verdict": "完全支持",
+          "card_quote": "這個基準的瓶頸看起來不在「找得到」，所以導航層能幫的空間小。",
+          "note": "相符"
+        },
+        {
+          "text": "換成 MAI-Thinking-1，token 用量反而增加",
+          "verdict": "完全支持",
+          "card_quote": "MAI-Thinking-1 的 token 反而增加（129.6k 到 158.8k）",
+          "note": "相符"
+        },
+        {
+          "text": "一頁集中資訊，沒權限的人可能看到摘要；論文建議依權限分開建，沒有驗證",
+          "verdict": "完全支持",
+          "card_quote": "一頁把分散的資訊集中，可能讓沒有權限看原文件的人，透過實體頁看到摘要。論文建議依權限等級分開建地圖，沒有做實驗驗證。",
+          "note": "相符，保留「可能」"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 9 張",
+      "atoms": [
+        {
+          "text": "先把誰出現在哪連成地圖，再讓 AI 搜",
+          "verdict": "完全支持",
+          "card_quote": "把反覆出現的人、專案、事件解析成實體，每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "note": "白話等強"
+        },
+        {
+          "text": "瓶頸不在找文件的那組測試，加了地圖幾乎沒有好處",
+          "verdict": "完全支持",
+          "card_quote": "HERB 這類瓶頸不在檢索的基準幾乎沒有好處",
+          "note": "相符"
+        },
+        {
+          "text": "替人、專案、事件各寫一頁，連到提到它的文件",
+          "verdict": "完全支持",
+          "card_quote": "把反覆出現的人、專案、事件解析成實體，每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "note": "相符"
+        },
+        {
+          "text": "便宜模型畫的地圖，在試過的那組測試中，貴的模型用了仍比沒有地圖高",
+          "verdict": "完全支持",
+          "card_quote": "用最便宜的 Luna 建的地圖，四個答題模型都贏過 Raw Corpus（+7.99、+5.14、+9.89、+2.88）。",
+          "note": "單一基準限定已寫"
+        },
+        {
+          "text": "來源：Follow the Entities（KAIST、Microsoft）",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap（論文 Follow the Entities，KAIST 與 Microsoft）",
+          "note": "相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "Threads 正文",
+      "atoms": [
+        {
+          "text": "不給 Agent 新的搜尋工具",
+          "verdict": "完全支持",
+          "card_quote": "查詢時 agent 沒有任何新工具",
+          "note": "相符"
+        },
+        {
+          "text": "「只先幫文件庫畫一張地圖，結果」四個模型分數都變高",
+          "verdict": "部分支持",
+          "card_quote": "在 agent 開始之前，系統先附一份「建議先看這幾份」的清單。…預設設定的 CorpusMap 附有這份清單。",
+          "note": "分數與模型數正確，但「只」把成果全歸給畫地圖；卡寫明預設設定還會在 Agent 開始前附上用 BM25 排出的候選文件清單（method c14）"
+        },
+        {
+          "text": "輸入 token 比直接搜少 34% 到 57%",
+          "verdict": "完全支持",
+          "card_quote": "Rel. Tok. 是 0.43、0.65、0.66、0.43，也就是輸入 token 少 34% 到 57%",
+          "note": "相符，有比較對象"
+        },
+        {
+          "text": "人、專案、事件各有一頁，連到提到它的文件",
+          "verdict": "完全支持",
+          "card_quote": "把反覆出現的人、專案、事件解析成實體，每個實體寫成一頁 Entity Page，再連到所有提到它的文件",
+          "note": "相符"
+        },
+        {
+          "text": "搜 Atlas 找不到 11 月 6 日站會記錄，經 Q3 Status Report 與 J. Chen 頁接到",
+          "verdict": "完全支持",
+          "card_quote": "Q3 Status Report 同時屬於兩個鄰域，它就是橋：Atlas → Status Report → J. Chen → Nov 6 Standup。",
+          "note": "相符"
+        },
+        {
+          "text": "EnterpriseRAG-Bench 上，Luna 畫的成本上限 74.65，GPT-5.5 自己畫 4,732.14 美元",
+          "verdict": "完全支持",
+          "card_quote": "建構成本上限 74.65 美元，約為 GPT-5.5 建圖（上限 4,732.14 美元）的 1.6%。",
+          "note": "相符"
+        },
+        {
+          "text": "GPT-5.5 改用 Luna 的地圖少 3.01，仍比沒有地圖高",
+          "verdict": "完全支持",
+          "card_quote": "GPT-5.5 用 Luna 的地圖得 73.59，用自己建的得 76.60，差 3.01。",
+          "note": "比沒有地圖高見 build c3 的 +7.99"
+        }
+      ],
+      "errors": [
+        "因果說得比卡強"
+      ]
+    },
+    {
+      "block": "Threads 最後一則",
+      "atoms": [
+        {
+          "text": "字面搜不到的文件，可靠共用的人或專案來找",
+          "verdict": "完全支持",
+          "card_quote": "兩份文件若共用一個實體，就透過它相連",
+          "note": "相符"
+        },
+        {
+          "text": "主要實驗文件庫約 2.8k 到 6.4k 份，遠小於真實企業",
+          "verdict": "完全支持",
+          "card_quote": "實驗文件庫遠小於真實的企業語料",
+          "note": "份數見 results c14"
+        },
+        {
+          "text": "HERB 瓶頸看起來不在找文件，加地圖幾乎沒好處",
+          "verdict": "完全支持",
+          "card_quote": "HERB 這類瓶頸不在檢索的基準幾乎沒有好處",
+          "note": "相符"
+        },
+        {
+          "text": "Luna 在 HERB 用的 token 比直接搜多",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 在 Luna 的 HERB 用的 token 比 Raw Corpus 多（254.2k 對 219.4k）",
+          "note": "相符"
+        },
+        {
+          "text": "沒權限的人可能看到摘要；論文建議依權限分開建，沒有驗證",
+          "verdict": "完全支持",
+          "card_quote": "一頁把分散的資訊集中，可能讓沒有權限看原文件的人，透過實體頁看到摘要。論文建議依權限等級分開建地圖，沒有做實驗驗證。",
+          "note": "相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "記錄沒寫專案名就搜不到；CorpusMap 先畫人和專案的地圖",
+          "verdict": "完全支持",
+          "card_quote": "能帶你到「用問題字面搜不到」的文件。",
+          "note": "提問式框景，機制與卡相符"
+        },
+        {
+          "text": "每條事實都附出處，Agent 不必信任摘要",
+          "verdict": "完全支持",
+          "card_quote": "每條事實帶出處，agent 不必信任摘要，可以回原文核對。",
+          "note": "相符"
+        },
+        {
+          "text": "光是名字像，不能當成同一個",
+          "verdict": "完全支持",
+          "card_quote": "名稱相似或檢索排名高，都不算同一個東西的證據，要用完整的文件上下文判斷。",
+          "note": "相符"
+        },
+        {
+          "text": "四個模型分數都變高",
+          "verdict": "完全支持",
+          "card_quote": "CorpusMap 四個模型的 Overall Quality 都最高。對 Raw Corpus 的增益是 +6.44、+11.73、+6.76、+6.99（表中數字相減）。",
+          "note": "相符"
+        },
+        {
+          "text": "輸入 token 少 34% 到 57%",
+          "verdict": "部分支持",
+          "card_quote": "Rel. Tok. 是 0.43、0.65、0.66、0.43，也就是輸入 token 少 34% 到 57%",
+          "note": "數字相符，但 caption 內沒有寫比較對象（直接搜原始文件），只有圖上有。屬輕微"
+        },
+        {
+          "text": "三組測試共 397 題，每題至少兩份文件",
+          "verdict": "完全支持",
+          "card_quote": "選題標準是只取「答案標註至少兩份 gold 文件」的題目。",
+          "note": "相符"
+        },
+        {
+          "text": "地圖離線畫好可重用，便宜模型畫、貴的模型能用",
+          "verdict": "完全支持",
+          "card_quote": "全部離線建、可增量更新、可用便宜模型建一次再給貴模型用",
+          "note": "相符"
+        }
+      ],
+      "errors": [
+        "圖上缺單位或比較對象"
+      ]
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 5 張",
+      "expression": "66.11+6.44",
+      "result": "72.55"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "(1-0.43)*100",
+      "result": "57.0"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "(1-0.65)*100",
+      "result": "35.0"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "(1-0.66)*100",
+      "result": "34.0"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "80+79+238",
+      "result": "397"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "74.65/4732.14*100",
+      "result": "1.5775"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "76.60-73.59",
+      "result": "3.01"
+    },
+    {
+      "block": "第 6 張",
+      "expression": "73.59-65.60",
+      "result": "7.99"
+    },
+    {
+      "block": "第 7 張",
+      "expression": "64.37-62.31",
+      "result": "2.06"
+    },
+    {
+      "block": "第 7 張",
+      "expression": "(6.44-4.82)/6.44*100",
+      "result": "25.1553"
+    }
+  ],
+  "gaps": [
+    {
+      "description": "全則沒有交代預設設定會在 Agent 開始前先附一份候選文件清單；Threads 正文又寫「只」先畫地圖",
+      "card_quote": "在 agent 開始之前，系統先附一份「建議先看這幾份」的清單。…預設設定的 CorpusMap 附有這份清單。"
+    },
+    {
+      "description": "token 少 34% 到 57% 指的是答題時 Agent 的輸入 token；全則沒有明說這個數字不含建地圖的花費（第 6 張另列建構成本）",
+      "card_quote": "一題中，agent 所有 LLM 呼叫的輸入 token 加總"
+    }
+  ]
+}

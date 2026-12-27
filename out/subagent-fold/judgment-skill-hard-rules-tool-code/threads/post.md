@@ -43,3 +43,24 @@ https://www.threads.com/@datasciocean/post/DhX6GDHj5Q4
 同系列：多切一個 agent 之前，先問它是不是組織圖
 https://www.threads.com/@datasciocean/post/DhYQDznDxVo
 ```
+
+## 第二波：原生文字＋連結卡（輪播發布 24～48 小時後另發）
+
+- 連結卡：https://datasciocean.com/ai-concept/subagent-fold/（發布時自動加 UTM）
+
+```text
+把公司的 API 一支一支包成 tool 交給 agent，看起來很省事，
+其實是把「要串哪幾支、照什麼順序」整包丟給模型判斷。
+
+舉個假設的例子，使用者想知道包裹到哪了：
+・get_order、get_shipment、get_carrier_status 各做一個 tool：模型得自己排出呼叫順序。
+・改成一個 track_order，內部依序呼叫那三支 API：模型只要看懂對方想追包裹。
+
+Anthropic 建議的是後面這種：依使用者的意圖分組，不要一支 API 對一個 tool。
+
+他們也提到，system prompt 裡的 tool 定義超過 30 到 50 個，挑對工具的準確度通常會下降。不過沒說是哪個模型、哪類任務觀察到的。
+不常用的 tool，就用 tool search 延後載入。
+
+這只是 Anthropic 談「把多個 agent 折回單一 loop」的一小段。
+另外兩題也很實際：哪三種情況仍該留著 subagent？團隊要貢獻的東西，該做成 MCP tool、skill，還是知識庫？
+```

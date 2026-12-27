@@ -1,0 +1,85 @@
+{
+  "post": "judgment-skill-hard-rules-tool-code",
+  "blocks": [
+    {
+      "block": "threads.link_post",
+      "atoms": [
+        {
+          "text": "把公司的 API 一支一支包成 tool 交給 agent，看起來很省事",
+          "verdict": "完全支持",
+          "card_quote": "一支 API 一個 tool 時（get_order、get_shipment、get_carrier_status），模型要自己判斷串哪幾個、按什麼順序",
+          "note": "「公司的 API」「看起來很省事」是放行的痛點情境；一支 API 一個 tool 的做法對得上卡"
+        },
+        {
+          "text": "這樣做是把「要串哪幾支、照什麼順序」丟給模型判斷",
+          "verdict": "完全支持",
+          "card_quote": "自己判斷要串哪幾個、按什麼順序",
+          "note": "與卡同義；「整包」是口語語氣"
+        },
+        {
+          "text": "（假設的例子）get_order、get_shipment、get_carrier_status 各做一個 tool，模型得自己排出呼叫順序",
+          "verdict": "完全支持",
+          "card_quote": "一支 API 一個 tool 時（get_order、get_shipment、get_carrier_status），模型要自己判斷串哪幾個、按什麼順序",
+          "note": "三個 tool 名稱一致；「判斷串哪幾個」已在首段交代"
+        },
+        {
+          "text": "（假設的例子）改成一個 track_order，內部依序呼叫那三支 API，模型只要看懂對方想追包裹",
+          "verdict": "完全支持",
+          "card_quote": "依意圖分組成 track_order、內部依序呼叫三支 API，模型只要判斷使用者想追包裹",
+          "note": "名稱、數量、關係一致"
+        },
+        {
+          "text": "這是假設的例子",
+          "verdict": "完全支持",
+          "card_quote": "tool 的寫法是 blog 自編的例子",
+          "note": "c13 限定條件在本則以「舉個假設的例子」帶到，符合部落格舉例寫法"
+        },
+        {
+          "text": "Anthropic 建議依使用者的意圖分組，不要一支 API 對一個 tool",
+          "verdict": "完全支持",
+          "card_quote": "**依使用者意圖分組，不要一支 API 一個 tool。**",
+          "note": "冒號後寫明建議的是分組原則；前文已標示 track_order 是假設例子，沒有把例子寫成 Anthropic 的"
+        },
+        {
+          "text": "Anthropic 提到 system prompt 裡的 tool 定義超過 30 到 50 個，挑對工具的準確度通常會下降",
+          "verdict": "完全支持",
+          "card_quote": "System prompt 裡的 tool 定義超過 30 到 50 個，工具選擇的準確度通常會下降",
+          "note": "數字一致，保留「通常」，主詞是宣稱方"
+        },
+        {
+          "text": "沒說是哪個模型、哪類任務觀察到的",
+          "verdict": "完全支持",
+          "card_quote": "文章沒說這是哪個模型、哪類任務的觀察",
+          "note": "c12 限定條件在本則帶到"
+        },
+        {
+          "text": "不常用的 tool，用 tool search 延後載入",
+          "verdict": "完全支持",
+          "card_quote": "不常用的 tool，再用 tool search 延遲載入。",
+          "note": "同義，沒有加效果或範圍"
+        },
+        {
+          "text": "Anthropic 談「把多個 agent 折回單一 loop」",
+          "verdict": "完全支持",
+          "card_quote": "Anthropic 最近一篇文章主張，這種架構很多時候可以折回單一 agent loop",
+          "note": "只點出文章主題，沒有宣稱全部都該折；後一句即帶出例外"
+        },
+        {
+          "text": "有三種情況仍該留著 subagent",
+          "verdict": "完全支持",
+          "card_quote": "不是全部都要折：文章列了三種仍該保留 subagent 的情況",
+          "note": "c3 限定條件在本則以提問帶到，數量一致"
+        },
+        {
+          "text": "團隊要貢獻的東西分 MCP tool、skill、知識庫三種載體",
+          "verdict": "完全支持",
+          "card_quote": "團隊貢獻的東西有三種載體",
+          "note": "三個選項與卡一致；「也很實際」是語氣"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [],
+  "gaps": []
+}

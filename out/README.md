@@ -187,6 +187,7 @@
 | 觀念 | IG | Threads | 打開 |
 |---|---|---|---|
 | `bradley-terry-pairwise-preference` | 已發布 | 已發布 | [README](standalone/bradley-terry-pairwise-preference/README.md) |
+| `corpusmap-entity-map-method` | 未做 | 未做 | [README](standalone/corpusmap-entity-map-method/README.md) |
 | `decision-transformer-reward-conditioning` | 已發布 | 已發布 | [README](standalone/decision-transformer-reward-conditioning/README.md) |
 | `decisionrag-tree-navigation-decision-model` | 待發布 | 待發布 | [README](standalone/decisionrag-tree-navigation-decision-model/README.md) |
 | `discard-history-relevance-at-the-time` | 未做 | 未做 | [README](standalone/discard-history-relevance-at-the-time/README.md) |
