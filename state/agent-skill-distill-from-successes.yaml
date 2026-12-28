@@ -1,0 +1,9 @@
+concept: agent-skill-distill-from-successes
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/agent-skill/agent-skill-distill-from-successes
+  threads_thread:
+    status: ready
+    pack: out/agent-skill/agent-skill-distill-from-successes
+posts: []

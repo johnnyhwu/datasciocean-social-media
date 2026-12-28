@@ -18,7 +18,7 @@
 | `graph-vs-vector-clustering-modularity`（獨立貼文，E2 的 RAG 第 3 則） | 1 | 人已接受（2026-12-28）、`ready`、已排程 2027-01-06 | 照排程發 |
 | `multi-document-vs-multi-hop`（獨立貼文，E2 的 RAG 第 4 則） | 1 | 人已接受（2026-12-28）、`ready`、已排程 2027-01-09 | 照排程發 |
 | `discard-history-relevance-at-the-time`（獨立貼文，跨卡綜述） | 1 | 審查全過；**待人 review**，未標 `ready`、未排程 | 人接受後 `state.py ready`、排程 |
-| `agent-skill` | 3 | 審查全過；**待人 review**，未標 `ready`、未排程 | 人接受後 `state.py ready`、鎖定、排程 |
+| `agent-skill` | 3 | 人已接受並鎖定、`ready`、已排程 | 照排程發 |
 
 ## 已發完
 
