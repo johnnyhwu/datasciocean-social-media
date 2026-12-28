@@ -1,0 +1,204 @@
+{
+  "post": "agent-skill-distill-from-successes",
+  "blocks": [
+    {
+      "block": "第 3 張",
+      "atoms": [
+        {
+          "text": "成敗沒註明，成功率 74.6% 掉到 40.0%",
+          "verdict": "完全支持",
+          "card_quote": "最極端的例子是 Gemini CLI 在 Terminal-Bench 2.0 的 3s2f：蒸餾時有成敗標籤，成功率 74.6%；沒標籤只剩 40.0%",
+          "note": "數字與方向相符；補充行已限定為單一極端例子"
+        },
+        {
+          "text": "這是 Gemini CLI 在 Terminal-Bench 2.0 上很極端的一個例子",
+          "verdict": "完全支持",
+          "card_quote": "最極端的例子是 Gemini CLI 在 Terminal-Bench 2.0 的 3s2f：蒸餾時有成敗標籤，成功率 74.6%；沒標籤只剩 40.0%",
+          "note": "Agent、測試與「極端」的定位都寫明，沒有比卡強"
+        },
+        {
+          "text": "同樣是 3 筆成功加 2 筆失敗的紀錄，差在整理時有沒有說哪筆成功、哪筆失敗",
+          "verdict": "完全支持",
+          "card_quote": "同一批紀錄，但蒸餾 skill 時**不說**哪些成功、哪些失敗",
+          "note": "3s2f 即 3 成功加 2 失敗，對照條件相符"
+        },
+        {
+          "text": "有註明時分得出示範與教訓；沒註明時錯的做法也可能被寫成步驟",
+          "verdict": "完全支持",
+          "card_quote": "分不清哪一段是示範、哪一段是教訓，就可能把錯的做法也寫成步驟",
+          "note": "保留「可能」，未寫成已驗證；前半是同一機制的反面白話"
+        },
+        {
+          "text": "混了失敗紀錄的五種比例合起來 30 格，有 24 格是註明的比較好",
+          "verdict": "完全支持",
+          "card_quote": "只要來源混了失敗案例，30 格裡有 24 格是有標籤的比較好",
+          "note": "24／30 相符；五種比例是六種來源扣掉全成功，已重算"
+        },
+        {
+          "text": "整理前先註明每筆成敗",
+          "verdict": "完全支持",
+          "card_quote": "清楚標明每一筆是成功還是失敗",
+          "note": "與卡上的實務建議相符"
+        },
+        {
+          "text": "單格別太當真：Gemini CLI 在 Terminal-Bench-Pro 上有三格是沒註明的反而高",
+          "verdict": "完全支持",
+          "card_quote": "規律並不完美，例如 Gemini CLI 在 Terminal-Bench-Pro 上有三格是沒標籤的反而高；方向可以信，單格數字別太當真",
+          "note": "c7 的限定條件在本張交代，範圍相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "第 5 張",
+      "atoms": [
+        {
+          "text": "Skill 比空手上場，平均還不能排除運氣",
+          "verdict": "完全支持",
+          "card_quote": "同一個檢定裡，Skill 只比 Raw 高 2.84 個百分點，95% 信賴區間 −2.27 到 +7.95，跨過 0，不顯著",
+          "note": "不顯著的白話說法，沒有說成無效"
+        },
+        {
+          "text": "三種做法兩兩比成功率，共 528 組",
+          "verdict": "完全支持",
+          "card_quote": "把同一個任務的 Raw、Workflow、Skill 三次執行湊成一組，共 528 組",
+          "note": "組數與三種條件相符"
+        },
+        {
+          "text": "圓點是平均差距、色帶是 95% 信賴區間；色帶碰到 0 就還不能排除運氣",
+          "verdict": "完全支持",
+          "card_quote": "估計成功率差距有多少可能只是運氣。信賴區間不含 0，才算顯著",
+          "note": "判讀方式相符，單位（成功率差距）與方向有標"
+        },
+        {
+          "text": "Skill 比空手上場 +2.84%，−2.27% 到 +7.95%，不顯著",
+          "verdict": "完全支持",
+          "card_quote": "| Skill 對 Raw | +2.84 pp | [−2.27, +7.95] | 否 |",
+          "note": "數字相符；pp 寫成 % 是人定規則"
+        },
+        {
+          "text": "Skill 比直接附紀錄 +6.06%，+0.76% 到 +11.36%，顯著",
+          "verdict": "完全支持",
+          "card_quote": "| Skill 對 Workflow memory | +6.06 pp | [+0.76, +11.36] | 是 |",
+          "note": "數字與顯著性相符"
+        },
+        {
+          "text": "直接附紀錄比空手上場 −3.22%，−8.14% 到 +2.08%，不顯著",
+          "verdict": "完全支持",
+          "card_quote": "| Workflow memory 對 Raw | −3.22 pp | [−8.14, +2.08] | 否 |",
+          "note": "數字、正負號與顯著性相符"
+        },
+        {
+          "text": "別只看平均，要看你拿什麼寫",
+          "verdict": "完全支持",
+          "card_quote": "大小也高度取決於你拿什麼案例去做它",
+          "note": "與部落格判斷相符，沒有更強"
+        },
+        {
+          "text": "這個平均也算進了全用失敗紀錄做的 Skill，每組又只取一次執行",
+          "verdict": "完全支持",
+          "card_quote": "這個檢定每組只取一次執行，且把六種來源比例（成功與失敗案例的配比）混在一起平均，包括全部用失敗案例做的 skill",
+          "note": "c5 的限定條件在本張交代；單一設定與重做同一批任務在第 7 張交代"
+        },
+        {
+          "text": "直接附紀錄＝不整理成 Skill，把紀錄附進指令",
+          "verdict": "完全支持",
+          "card_quote": "Workflow memory 把清理過的執行紀錄直接附進指令",
+          "note": "定義相符"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "block": "IG caption",
+      "atoms": [
+        {
+          "text": "只拿失敗紀錄寫 Agent Skill，成功率反而比不寫還低",
+          "verdict": "完全支持",
+          "card_quote": "只用失敗案例（0s5f）時 6 格全部輸給 Raw，平均低約 7 個百分點，不如不寫",
+          "note": "hook 有卡支持；跨框架例外在第 6、7 張交代"
+        },
+        {
+          "text": "先看你挑了哪些紀錄",
+          "verdict": "完全支持",
+          "card_quote": "來源案例的組成對 skill 的成敗很關鍵",
+          "note": "與卡的主旨相符"
+        },
+        {
+          "text": "成敗沒註明，成功率 74.6% 掉到 40.0%（Gemini CLI 上很極端的一個例子）",
+          "verdict": "完全支持",
+          "card_quote": "最極端的例子是 Gemini CLI 在 Terminal-Bench 2.0 的 3s2f：蒸餾時有成敗標籤，成功率 74.6%；沒標籤只剩 40.0%",
+          "note": "數字相符，極端單例的限定就在同一行"
+        },
+        {
+          "text": "沒跑過就先寫步驟，沒贏過什麼都不給",
+          "verdict": "完全支持",
+          "card_quote": "只從任務說明寫一份 3 到 5 步的短計畫，成功率 47.7%，沒贏過什麼都不給的 50.0%",
+          "note": "措辭同卡；測試範圍在第 4 張寫明"
+        },
+        {
+          "text": "Skill 比空手上場，平均還不能排除運氣（三種做法兩兩比成功率，共 528 組）",
+          "verdict": "完全支持",
+          "card_quote": "| Skill 對 Raw | +2.84 pp | [−2.27, +7.95] | 否 |",
+          "note": "不顯著的白話說法；組數相符"
+        },
+        {
+          "text": "換一個 Agent 來跑，Skill 還是高過空手",
+          "verdict": "完全支持",
+          "card_quote": "把 Codex 產生的經驗原封不動搬到 Gemini CLI，Skill 在六種來源比例下的成功率是 62% 到 84%，全都高過 56% 的 Raw 基準線",
+          "note": "方向相符；具體是哪個 Agent 與數字在第 6 張寫明"
+        },
+        {
+          "text": "換成全新任務，效果還不知道",
+          "verdict": "完全支持",
+          "card_quote": "Skill 是從同一批任務的過往執行蒸餾出來、再回去跑這批任務，測的是「重做」，不是遷移到全新任務",
+          "note": "卡明說沒有測遷移到全新任務"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "recalculations": [
+    {
+      "block": "第 3 張",
+      "expression": "round(74.6-40.0,1)",
+      "result": "34.6"
+    },
+    {
+      "block": "第 3 張",
+      "expression": "(6-1)*2*3",
+      "result": "30"
+    },
+    {
+      "block": "第 3 張",
+      "expression": "24/30",
+      "result": "0.8"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "-2.27 <= 0 <= 7.95",
+      "result": "True"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "0.76 <= 0 <= 11.36",
+      "result": "False"
+    },
+    {
+      "block": "第 5 張",
+      "expression": "-8.14 <= 0 <= 2.08",
+      "result": "True"
+    },
+    {
+      "block": "IG caption",
+      "expression": "47.7 < 50.0",
+      "result": "True"
+    },
+    {
+      "block": "IG caption",
+      "expression": "62 > 56",
+      "result": "True"
+    }
+  ],
+  "gaps": []
+}
