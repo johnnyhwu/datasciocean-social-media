@@ -5,8 +5,8 @@
 | 系列 | （獨立貼文） |
 | 觀念 | `multi-document-vs-multi-hop`（卡：`concept-wiki/wiki/concepts/multi-document-vs-multi-hop.md`）；引用 `corpusmap-entity-map-method`；引用 `multihop-vector-vs-graphrag-pain-points` |
 | hook 樣態 | 解除必要條件 |
-| IG 輪播 | 未做（9 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 待發布（9 張） |
+| Threads 串文 | 待發布（2 則） |
 
 ## 要看／要發的檔案
 

@@ -1,0 +1,9 @@
+concept: corpusmap-entity-map-method
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/standalone/corpusmap-entity-map-method
+  threads_thread:
+    status: ready
+    pack: out/standalone/corpusmap-entity-map-method
+posts: []

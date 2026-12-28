@@ -1,0 +1,9 @@
+concept: graph-vs-vector-clustering-modularity
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/standalone/graph-vs-vector-clustering-modularity
+  threads_thread:
+    status: ready
+    pack: out/standalone/graph-vs-vector-clustering-modularity
+posts: []

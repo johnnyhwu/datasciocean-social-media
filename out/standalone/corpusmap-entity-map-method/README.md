@@ -5,8 +5,8 @@
 | 系列 | （獨立貼文） |
 | 觀念 | `corpusmap-entity-map-method`（卡：`concept-wiki/wiki/concepts/corpusmap-entity-map-method.md`）；引用 `corpusmap-results-gain-source`；引用 `corpusmap-build-reuse-incremental`；引用 `bipartite-shared-neighbor-over-edges` |
 | hook 樣態 | 情境痛點 |
-| IG 輪播 | 未做（9 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 待發布（9 張） |
+| Threads 串文 | 待發布（2 則） |
 
 ## 要看／要發的檔案
 

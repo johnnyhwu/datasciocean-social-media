@@ -43,9 +43,9 @@
 | `activesaddler-llm-arm-scoring` | （未發布，排程 2027-01-13） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 2 則（併入 failure-pattern-arms 卡）：反直覺斷言「Agent 重跑過關，不代表弱點修好了」；無前情提要，第 2 張追蹤弱點前的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問怎麼判斷 bug 真的修好 |
 | `activesaddler-explore-pull-draw` | （未發布，排程 2027-01-14） | A3, A4, A5, A6, A9 | 系列 active-saddler 第 3 則：讀者疑問「該回頭修舊 bug，還是去找新 bug？」；無前情提要，第 2 張維護評測集的五點；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問評測集多久全量重跑 |
 | `decisionrag-tree-navigation-decision-model` | （未發布，排程 2026-12-31） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 1 則（借用 `tree-routing-bounded-by-node-descriptions`、`decisionrag-results-gain-source`）：讀者疑問「RAG 一直答錯，換個強一點的 LLM 就好？」；檢索系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問答錯時先查檢索還是先換模型；不加標籤、不發連結卡 |
-| `corpusmap-entity-map-method` | （未發布，排程 2027-01-03，待人 review） | A1, A2, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 2 則（借用 `corpusmap-results-gain-source`、`corpusmap-build-reuse-incremental`、`bipartite-shared-neighbor-over-edges`）：情境痛點「答案在會議記錄裡，AI 搜專案名卻搜不到」；文件搜尋系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問哪種文件 AI 老是搜不到；不加標籤、不發連結卡 |
-| `graph-vs-vector-clustering-modularity` | （未發布，排程 2027-01-06，待人 review） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 3 則（借用 `ragu-results-peeling-confounds`、`ragu-pipeline-two-stage-extraction-consolidation`）：讀者疑問「問 AI『他是誰』，該給同類，還是相關的事？」；向量分群和圖分群怎麼選；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 只看語意還是也看關係；不加標籤、不發連結卡 |
-| `multi-document-vs-multi-hop` | （未發布，排程 2027-01-09，待人 review） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 4 則（借用 `corpusmap-entity-map-method`、`multihop-vector-vs-graphrag-pain-points`）：解除必要條件「答案散在好幾份文件，Agent 不一定要一步步查」；什麼時候跑 Agent 迴圈、什麼時候一次撈齊；9 張；第 5 張是可收藏的判斷圖；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 比較常線索斷掉還是文件漏掉；不加標籤、不發連結卡 |
+| `corpusmap-entity-map-method` | （未發布，排程 2027-01-03） | A1, A2, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 2 則（借用 `corpusmap-results-gain-source`、`corpusmap-build-reuse-incremental`、`bipartite-shared-neighbor-over-edges`）：情境痛點「答案在會議記錄裡，AI 搜專案名卻搜不到」；文件搜尋系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問哪種文件 AI 老是搜不到；不加標籤、不發連結卡 |
+| `graph-vs-vector-clustering-modularity` | （未發布，排程 2027-01-06） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 3 則（借用 `ragu-results-peeling-confounds`、`ragu-pipeline-two-stage-extraction-consolidation`）：讀者疑問「問 AI『他是誰』，該給同類，還是相關的事？」；向量分群和圖分群怎麼選；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 只看語意還是也看關係；不加標籤、不發連結卡 |
+| `multi-document-vs-multi-hop` | （未發布，排程 2027-01-09） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 4 則（借用 `corpusmap-entity-map-method`、`multihop-vector-vs-graphrag-pain-points`）：解除必要條件「答案散在好幾份文件，Agent 不一定要一步步查」；什麼時候跑 Agent 迴圈、什麼時候一次撈齊；9 張；第 5 張是可收藏的判斷圖；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 比較常線索斷掉還是文件漏掉；不加標籤、不發連結卡 |
 
 ## 策略改動總表（改了什麼、改前多少、何時判讀）
 
@@ -134,7 +134,7 @@
 | 12 | `harness-design-conditional-system` | 2027-01-11 | Agent | 原 01-07 |
 
 - 後面的 Agent 跟著順延：`activesaddler-curriculum-overview-results` 01-12、`activesaddler-llm-arm-scoring` 01-13、`activesaddler-explore-pull-draw` 01-14。
-- **上表是 4 則都插進去之後的日期；實際日期看 `state.py schedule list`**。2026-12-27 做好第 1 則（同日人 review 接受、已標 `ready`），已用 `state.py schedule insert --pending-review` 插到 12-31，後面 11 則 Agent 各順延一天；同日做好第 2 則（待人 review），插到 2027-01-03，後面 9 則 Agent 再順延一天。2026-12-28 做好第 3 則（待人 review），插到 2027-01-06，後面 7 則 Agent 再順延一天；同日做好第 4 則（待人 review），插到 2027-01-09，後面 5 則 Agent 再順延一天。4 則都已插入，實際日期和上表一致。
+- **上表是 4 則都插進去之後的日期；實際日期看 `state.py schedule list`**。2026-12-27 做好第 1 則（同日人 review 接受、已標 `ready`），已用 `state.py schedule insert --pending-review` 插到 12-31，後面 11 則 Agent 各順延一天；同日做好第 2 則，插到 2027-01-03，後面 9 則 Agent 再順延一天。2026-12-28 做好第 3 則，插到 2027-01-06，後面 7 則 Agent 再順延一天；同日做好第 4 則，插到 2027-01-09，後面 5 則 Agent 再順延一天。4 則都已插入，實際日期和上表一致；第 2～4 則 2026-12-28 人 review 接受、已標 `ready`。
 - **RAG 來不及就不等**：Agent 照原順序發，RAG 往後移到下 2 則 Agent 之後。整批只晚一格時，8 則 Agent 名單不變；晚超過一格，要在看到數據之前重新登記。
 
 **判讀**（最後一則 Agent 滿 7 天，預定 2027-01-18；看 `insights.py align` 的第 7 天欄位）：
