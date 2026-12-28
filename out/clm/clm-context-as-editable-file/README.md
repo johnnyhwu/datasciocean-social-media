@@ -5,8 +5,8 @@
 | 系列 | 讓模型自己改 Context |
 | 觀念 | `clm-context-as-editable-file`（卡：`concept-wiki/wiki/concepts/clm-context-as-editable-file.md`）；併入 `context-chunk-keep-offload-compress-delete` |
 | hook 樣態 | 代價與取捨 |
-| IG 輪播 | 待發布（8 張） |
-| Threads 串文 | 待發布（2 則） |
+| IG 輪播 | 已發布（8 張） |
+| Threads 串文 | 已發布（2 則） |
 
 ## 要看／要發的檔案
 
@@ -23,11 +23,10 @@
 - 程式 B：8/8 張通過（模板版本 `3a9a64e7c73613e5`）
 - 程式 A、批次檢查、忠實者與讀者審查的結果不存在發布包裡（審查產出放暫存，不進 repo）；最後確認時由 Claude 在報告中說明
 
-## 發布前
+## 已發布
 
-- [ ] 人最後確認圖、文字、caption
-- [ ] IG（API）：`ig_publish.py prepare` → push `ig/jpg/` → `preflight` → `publish`（dry-run）→ 人說「發」後 `--confirm`（見 references/publish-flow.md）
-- [ ] Threads（API）：`threads_publish.py publish`（dry-run）→ 人說「發」後 `--confirm`（見 references/publish-flow.md）
+- IG：https://www.instagram.com/p/DheYtq-GSWG/
+- Threads：https://www.threads.com/@datasciocean/post/DheY-HYGe4_
 
 ## 發布後
 
