@@ -5,8 +5,8 @@
 | 系列 | Agent Skill 實測 |
 | 觀念 | `agent-skill-library-precision-vs-success`（卡：`concept-wiki/wiki/concepts/agent-skill-library-precision-vs-success.md`） |
 | hook 樣態 | 數字落差 |
-| IG 輪播 | 未做（8 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 待發布（8 張） |
+| Threads 串文 | 待發布（2 則） |
 
 ## 要看／要發的檔案
 

@@ -19,7 +19,8 @@ members:
     summary: 任務成功率卻幾乎沒動；先分清楚你量的是選得準，還是做得成
 hashtag: AgentSkills
 recap: false   # 沿用 A9（人 2026-12-13 always-on 定的原則）：每則零前情提要
-status: planning   # 人 review 接受後才加 members_locked、標 ready、排程
+members_locked: true   # 2026-12-28 人 review 3 則成品後接受並鎖定
+status: ready   # 2026-12-28 審查全過、已排程（日期看 `state.py schedule list`）
 ---
 
 # Agent Skill 實測

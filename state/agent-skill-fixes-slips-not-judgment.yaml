@@ -1,0 +1,9 @@
+concept: agent-skill-fixes-slips-not-judgment
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/agent-skill/agent-skill-fixes-slips-not-judgment
+  threads_thread:
+    status: ready
+    pack: out/agent-skill/agent-skill-fixes-slips-not-judgment
+posts: []

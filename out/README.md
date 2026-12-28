@@ -7,6 +7,9 @@
 - Agent 外殼優化：先修哪一題 第 1 則：[同樣練到 58.5%，題目隨機排要花 4.6 倍的錢](active-saddler/activesaddler-curriculum-overview-results/README.md)
 - Agent 外殼優化：先修哪一題 第 2 則：[Agent 重跑過關，不代表弱點修好了](active-saddler/activesaddler-llm-arm-scoring/README.md)
 - Agent 外殼優化：先修哪一題 第 3 則：[該回頭修舊 bug，還是去找新 bug？](active-saddler/activesaddler-explore-pull-draw/README.md)
+- Agent Skill 實測 第 1 則：[SKILL.md 治得好粗心，治不好判斷力](agent-skill/agent-skill-fixes-slips-not-judgment/README.md)
+- Agent Skill 實測 第 2 則：[只拿失敗案例寫 Skill，還不如不寫](agent-skill/agent-skill-distill-from-successes/README.md)
+- Agent Skill 實測 第 3 則：[Skill 裝到 100 個，選準率掉到約九分之一](agent-skill/agent-skill-library-precision-vs-success/README.md)
 - 讓模型自己改 Context 第 2 則：[改 context 越前面越貴；只獎勵便宜，模型會直接放棄](clm/context-edit-cost-by-position/README.md)
 - 讓模型自己改 Context 第 3 則：[論文說高 11.4%，換成絕對值約 6 點](clm/clm-results-tight-budget-not-across-the-board/README.md)
 - Coding Agent 外殼怎麼設計 第 1 則：[強模型只給一個 Bash，成本砍 53%、成功率不降反升](harness-design/toolset-vs-bash-capability-crossover/README.md)
@@ -41,9 +44,9 @@
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
 |---|---|---|---|---|---|
-| 1 | `agent-skill-fixes-slips-not-judgment`＋`agent-skill-procedural-anchor` | SKILL.md 治得好粗心，治不好判斷力 | 未做 | 未做 | [README](agent-skill-fixes-slips-not-judgment/README.md) |
-| 2 | `agent-skill-distill-from-successes`＋`agent-skill-gain-vs-raw-uncertain` | 只拿失敗案例寫 Skill，還不如不寫 | 未做 | 未做 | [README](agent-skill-distill-from-successes/README.md) |
-| 3 | `agent-skill-library-precision-vs-success` | Skill 裝到 100 個，選準率掉到約九分之一 | 未做 | 未做 | [README](agent-skill-library-precision-vs-success/README.md) |
+| 1 | `agent-skill-fixes-slips-not-judgment`＋`agent-skill-procedural-anchor` | SKILL.md 治得好粗心，治不好判斷力 | 待發布 | 待發布 | [README](agent-skill-fixes-slips-not-judgment/README.md) |
+| 2 | `agent-skill-distill-from-successes`＋`agent-skill-gain-vs-raw-uncertain` | 只拿失敗案例寫 Skill，還不如不寫 | 待發布 | 待發布 | [README](agent-skill-distill-from-successes/README.md) |
+| 3 | `agent-skill-library-precision-vs-success` | Skill 裝到 100 個，選準率掉到約九分之一 | 待發布 | 待發布 | [README](agent-skill-library-precision-vs-success/README.md) |
 
 ## 24 小時 AI 助理怎麼做（`always-on`）
 

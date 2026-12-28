@@ -1,0 +1,9 @@
+concept: agent-skill-library-precision-vs-success
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/agent-skill/agent-skill-library-precision-vs-success
+  threads_thread:
+    status: ready
+    pack: out/agent-skill/agent-skill-library-precision-vs-success
+posts: []

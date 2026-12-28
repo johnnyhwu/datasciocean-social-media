@@ -46,9 +46,9 @@
 | `corpusmap-entity-map-method` | （未發布，排程 2027-01-03） | A1, A2, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 2 則（借用 `corpusmap-results-gain-source`、`corpusmap-build-reuse-incremental`、`bipartite-shared-neighbor-over-edges`）：情境痛點「答案在會議記錄裡，AI 搜專案名卻搜不到」；文件搜尋系統怎麼搭；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問哪種文件 AI 老是搜不到；不加標籤、不發連結卡 |
 | `graph-vs-vector-clustering-modularity` | （未發布，排程 2027-01-06） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 3 則（借用 `ragu-results-peeling-confounds`、`ragu-pipeline-two-stage-extraction-consolidation`）：讀者疑問「問 AI『他是誰』，該給同類，還是相關的事？」；向量分群和圖分群怎麼選；9 張；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 只看語意還是也看關係；不加標籤、不發連結卡 |
 | `multi-document-vs-multi-hop` | （未發布，排程 2027-01-09） | A1, A3, A4, A6, A11 | 獨立貼文、E2 的 RAG 第 4 則（借用 `corpusmap-entity-map-method`、`multihop-vector-vs-graphrag-pain-points`）：解除必要條件「答案散在好幾份文件，Agent 不一定要一步步查」；什麼時候跑 Agent 迴圈、什麼時候一次撈齊；9 張；第 5 張是可收藏的判斷圖；帶走張收藏＋追蹤 CTA；Threads 結尾問 RAG 比較常線索斷掉還是文件漏掉；不加標籤、不發連結卡 |
-| `agent-skill-fixes-slips-not-judgment` | （未發布） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 1 則（併入 procedural-anchor）：正面對決「SKILL.md 治得好粗心，治不好判斷力」；無前情提要；第 2 張直接給實測對照，清單改放第 8 張（不套用 A5）；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問驗證寫的是提醒還是指令；不加標籤、不發連結卡 |
-| `agent-skill-distill-from-successes` | （未發布） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 2 則（併入 gain-vs-raw-uncertain，借用 procedural-anchor）：反直覺斷言「只拿失敗案例寫 Skill，還不如不寫」；無前情提要；第 2 張勝負格，清單放第 8 張（不套用 A5）；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問 Skill 是從紀錄整理還是憑印象寫；不加標籤、不發連結卡 |
-| `agent-skill-library-precision-vs-success` | （未發布） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 3 則：數字落差「Skill 裝到 100 個，選準率掉到約九分之一」；無前情提要；第 2 張選準率與成功率對照，清單放第 7 張（不套用 A5）；8 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問裝了幾個 Skill；不加標籤、不發連結卡 |
+| `agent-skill-fixes-slips-not-judgment` | （未發布，排程 2027-01-15） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 1 則（併入 procedural-anchor）：正面對決「SKILL.md 治得好粗心，治不好判斷力」；無前情提要；第 2 張直接給實測對照，清單改放第 8 張（不套用 A5）；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問驗證寫的是提醒還是指令；不加標籤、不發連結卡 |
+| `agent-skill-distill-from-successes` | （未發布，排程 2027-01-16） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 2 則（併入 gain-vs-raw-uncertain，借用 procedural-anchor）：反直覺斷言「只拿失敗案例寫 Skill，還不如不寫」；無前情提要；第 2 張勝負格，清單放第 8 張（不套用 A5）；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問 Skill 是從紀錄整理還是憑印象寫；不加標籤、不發連結卡 |
+| `agent-skill-library-precision-vs-success` | （未發布，排程 2027-01-17） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 3 則：數字落差「Skill 裝到 100 個，選準率掉到約九分之一」；無前情提要；第 2 張選準率與成功率對照，清單放第 7 張（不套用 A5）；8 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問裝了幾個 Skill；不加標籤、不發連結卡 |
 
 ## 策略改動總表（改了什麼、改前多少、何時判讀）
 
