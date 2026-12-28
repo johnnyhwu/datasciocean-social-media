@@ -1,11 +1,9 @@
 concept: context-chunk-keep-offload-compress-delete
 formats:
   ig_carousel:
-    status: ready
-    pack: out/clm/clm-context-as-editable-file
+    status: published
     merged_into: clm-context-as-editable-file
   threads_thread:
-    status: ready
-    pack: out/clm/clm-context-as-editable-file
+    status: published
     merged_into: clm-context-as-editable-file
 posts: []

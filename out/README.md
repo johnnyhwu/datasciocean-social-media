@@ -7,7 +7,6 @@
 - Agent 外殼優化：先修哪一題 第 1 則：[同樣練到 58.5%，題目隨機排要花 4.6 倍的錢](active-saddler/activesaddler-curriculum-overview-results/README.md)
 - Agent 外殼優化：先修哪一題 第 2 則：[Agent 重跑過關，不代表弱點修好了](active-saddler/activesaddler-llm-arm-scoring/README.md)
 - Agent 外殼優化：先修哪一題 第 3 則：[該回頭修舊 bug，還是去找新 bug？](active-saddler/activesaddler-explore-pull-draw/README.md)
-- 讓模型自己改 Context 第 1 則：[把 context 變成一個檔案，讓模型自己改](clm/clm-context-as-editable-file/README.md)
 - 讓模型自己改 Context 第 2 則：[改 context 越前面越貴；只獎勵便宜，模型會直接放棄](clm/context-edit-cost-by-position/README.md)
 - 讓模型自己改 Context 第 3 則：[論文說高 11.4%，換成絕對值約 6 點](clm/clm-results-tight-budget-not-across-the-board/README.md)
 - Coding Agent 外殼怎麼設計 第 1 則：[強模型只給一個 Bash，成本砍 53%、成功率不降反升](harness-design/toolset-vs-bash-capability-crossover/README.md)
@@ -79,7 +78,7 @@
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
 |---|---|---|---|---|---|
-| 1 | `clm-context-as-editable-file`＋`context-chunk-keep-offload-compress-delete` | 把 context 變成一個檔案，讓模型自己改 | 待發布 | 待發布 | [README](clm-context-as-editable-file/README.md) |
+| 1 | `clm-context-as-editable-file`＋`context-chunk-keep-offload-compress-delete` | 把 context 變成一個檔案，讓模型自己改 | 已發布 | 已發布 | [README](clm-context-as-editable-file/README.md) |
 | 2 | `context-edit-cost-by-position`＋`success-gated-efficiency-advantage` | 改 context 越前面越貴；只獎勵便宜，模型會直接放棄 | 待發布 | 待發布 | [README](context-edit-cost-by-position/README.md) |
 | 3 | `clm-results-tight-budget-not-across-the-board`＋`clm-text-steering-and-skill-evolution` | 論文說高 11.4%，換成絕對值約 6 點 | 待發布 | 待發布 | [README](clm-results-tight-budget-not-across-the-board/README.md) |
 
