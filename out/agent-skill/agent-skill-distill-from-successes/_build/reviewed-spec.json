@@ -1,0 +1,448 @@
+{
+  "series": "agent-skill",
+  "concept": "agent-skill-distill-from-successes",
+  "also_concepts": [
+    "agent-skill-gain-vs-raw-uncertain"
+  ],
+  "lang": "zh-TW",
+  "status": "draft",
+  "style": "dark-playbook-bento",
+  "latin_allow": [
+    "datasciocean",
+    "com",
+    "paper",
+    "intro",
+    "demystifying",
+    "agent",
+    "skills",
+    "arXiv",
+    "AI"
+  ],
+  "hook": {
+    "style": "反直覺斷言",
+    "title": "只拿失敗案例寫 Skill，\n還[[不如不寫]]",
+    "subtitle": "把 AI Agent 的執行紀錄整理成 SKILL.md，讓它下次照著做。只放失敗紀錄，成功率反而比什麼經驗都不給還低。",
+    "refs": [
+      "c1",
+      "c2",
+      "c5"
+    ],
+    "candidate": "H1"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "只拿失敗案例寫 Skill，\n還[[不如不寫]]",
+      "body": "把 AI Agent 的執行紀錄整理成 SKILL.md，讓它下次照著做。只放失敗紀錄，成功率反而比什麼經驗都不給還低。",
+      "rows": [
+        [
+          "左標題",
+          "只用失敗紀錄"
+        ],
+        [
+          "左大字",
+          "0 / 6 格"
+        ],
+        [
+          "左單位",
+          "贏過「空手上場」"
+        ],
+        [
+          "左說明一",
+          "成功率平均還低約 7%"
+        ],
+        [
+          "右標題",
+          "以成功紀錄為主"
+        ],
+        [
+          "右大字",
+          "12 / 12 格"
+        ],
+        [
+          "右單位",
+          "贏過「空手上場」"
+        ],
+        [
+          "右說明一",
+          "5 筆紀錄裡，有 4 或 5 筆成功"
+        ],
+        [
+          "底註",
+          "空手上場＝什麼經驗都不給。一格＝一種 Agent 在一套測試上的比較。"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
+    },
+    {
+      "layout": "context",
+      "title": "混進 1 筆失敗照樣贏，\n5 筆全失敗[[就全輸]]",
+      "body": "論文把 Agent 過去的 5 筆執行紀錄，整理成一份 SKILL.md，再和空手上場比成功率。每一列有兩種 Agent、三套測試，共 6 格。",
+      "rows": [
+        [
+          "格好一",
+          "5 筆全成功｜來源全是成功紀錄｜6 格全贏"
+        ],
+        [
+          "格好二",
+          "4 成功、1 失敗｜來源以成功為主｜6 格全贏"
+        ],
+        [
+          "格壞一",
+          "5 筆全失敗｜來源沒有成功紀錄｜6 格全輸，平均低約 7%"
+        ],
+        [
+          "所以呢",
+          "只知道哪些路不通，拼不出一條走得通的路。"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "label": "實測對照",
+      "note": "空手上場＝什麼經驗都不給。7% 是從論文表格算的簡單平均。"
+    },
+    {
+      "layout": "table",
+      "title": "成敗沒註明，\n成功率 74.6% [[掉到 40.0%]]",
+      "body": "Gemini CLI 上很極端的一個例子。同樣是 3 筆成功加 2 筆失敗的紀錄，差在整理時有沒有說哪筆成功、哪筆失敗。測試用 Terminal-Bench 2.0。",
+      "rows": [
+        [
+          "條好一",
+          "有註明｜分得出示範與教訓｜74.6%"
+        ],
+        [
+          "條壞一",
+          "沒註明｜錯的做法也可能被寫成步驟｜40.0%"
+        ],
+        [
+          "滿格",
+          "滿格 100%：任務成功率"
+        ],
+        [
+          "點陣",
+          "24 / 30｜混了失敗紀錄的五種比例，合起來 30 格，有 24 格是註明的比較好"
+        ],
+        [
+          "所以呢",
+          "整理前先註明每筆成敗。單格別太當真：Gemini CLI 在 Terminal-Bench-Pro 上，有三格是沒註明的反而高。"
+        ]
+      ],
+      "refs": [
+        "c3",
+        "c7",
+        "c8",
+        "c9"
+      ],
+      "quals": [
+        "c7#1"
+      ],
+      "label": "註明成敗"
+    },
+    {
+      "layout": "table",
+      "title": "沒跑過就先寫步驟，\n[[沒贏過什麼都不給]]",
+      "body": "另一個實驗：26 個 Terminal-Bench 2.0 任務，用 Gemini CLI 跑，比較三種做法的成功率。",
+      "rows": [
+        [
+          "條好一",
+          "Skill｜從執行紀錄整理出來｜79.2%"
+        ],
+        [
+          "條二",
+          "空手上場｜什麼經驗都不給｜50.0%"
+        ],
+        [
+          "條壞一",
+          "短計畫｜只看任務說明，先寫 3 到 5 步｜47.7%"
+        ],
+        [
+          "滿格",
+          "滿格 100%：任務成功率"
+        ],
+        [
+          "所以呢",
+          "先讓 Agent 真的跑過，再整理步驟。沒有真實執行經驗的步驟，看起來像 Skill，作用卻差很多。"
+        ]
+      ],
+      "refs": [
+        "agent-skill-procedural-anchor:c3",
+        "agent-skill-procedural-anchor:c8",
+        "agent-skill-procedural-anchor:c9"
+      ],
+      "label": "原料從哪來"
+    },
+    {
+      "layout": "table",
+      "title": "Skill 比空手上場，\n平均還[[不能排除運氣]]",
+      "body": "三種做法兩兩比成功率，共 528 組。圓點是平均差距，色帶是可能的範圍；色帶碰到 0，就還不能排除運氣。",
+      "rows": [
+        [
+          "軸",
+          "成功率較低｜差距 0｜成功率較高"
+        ],
+        [
+          "距註一",
+          "Skill 比空手上場｜+2.84%｜可能落在 −2.27% 到 +7.95%｜不顯著"
+        ],
+        [
+          "距好一",
+          "Skill 比直接附紀錄｜+6.06%｜可能落在 +0.76% 到 +11.36%｜顯著"
+        ],
+        [
+          "距註二",
+          "直接附紀錄比空手上場｜−3.22%｜可能落在 −8.14% 到 +2.08%｜不顯著"
+        ],
+        [
+          "所以呢",
+          "別只看平均，要看你拿什麼寫。這個平均也算進了全用失敗紀錄做的 Skill，每組又只取一次執行。"
+        ]
+      ],
+      "refs": [
+        "agent-skill-gain-vs-raw-uncertain:c1",
+        "agent-skill-gain-vs-raw-uncertain:c2",
+        "agent-skill-gain-vs-raw-uncertain:c4",
+        "agent-skill-gain-vs-raw-uncertain:c5",
+        "agent-skill-gain-vs-raw-uncertain:c6"
+      ],
+      "quals": [
+        "agent-skill-gain-vs-raw-uncertain:c1#1",
+        "agent-skill-gain-vs-raw-uncertain:c1#2",
+        "agent-skill-gain-vs-raw-uncertain:c4#1",
+        "agent-skill-gain-vs-raw-uncertain:c5#1",
+        "agent-skill-gain-vs-raw-uncertain:c5#2"
+      ],
+      "label": "平均成績",
+      "note": "色帶是 95% 信賴區間。直接附紀錄＝不整理成 Skill，把紀錄附進指令。"
+    },
+    {
+      "layout": "table",
+      "title": "換一個 Agent 來跑，\nSkill [[還是高過空手]]",
+      "body": "把 Codex 產生的 Skill 原封不動搬到 Gemini CLI，從全成功到全失敗，六種來源都試。",
+      "rows": [
+        [
+          "條好一",
+          "Skill，表現好的來源｜六種來源裡的高點｜84%"
+        ],
+        [
+          "條好二",
+          "Skill，只用失敗紀錄｜六種來源裡的低點｜62%"
+        ],
+        [
+          "條二",
+          "空手上場｜Gemini CLI 的基準線｜56%"
+        ],
+        [
+          "滿格",
+          "滿格 100%：任務成功率"
+        ],
+        [
+          "所以呢",
+          "這裡連只用失敗紀錄的都高過空手，是個例外。Codex 自己跑也看得到優勢：每題跑 5 次，Skill 約 66%，空手約 55%。"
+        ]
+      ],
+      "refs": [
+        "agent-skill-gain-vs-raw-uncertain:c1",
+        "agent-skill-gain-vs-raw-uncertain:c2",
+        "agent-skill-gain-vs-raw-uncertain:c7",
+        "agent-skill-gain-vs-raw-uncertain:c8",
+        "agent-skill-gain-vs-raw-uncertain:c9"
+      ],
+      "quals": [
+        "agent-skill-gain-vs-raw-uncertain:c1#1",
+        "agent-skill-gain-vs-raw-uncertain:c1#2",
+        "agent-skill-gain-vs-raw-uncertain:c7#1",
+        "agent-skill-gain-vs-raw-uncertain:c8#1"
+      ],
+      "label": "值不值得寫",
+      "note": "66% 與 55% 是依論文表格加權算的，論文沒有附信賴區間。"
+    },
+    {
+      "layout": "table",
+      "title": "換成全新任務，\n[[效果還不知道]]",
+      "body": "照抄之前，先看這些前提。",
+      "rows": [
+        [
+          "濾鏡一",
+          "測的是重做同一批任務｜從這批任務的紀錄寫出 Skill，再回去跑這批任務，不是換到全新任務"
+        ],
+        [
+          "濾鏡二",
+          "只用失敗紀錄，也有例外｜把 Codex 的經驗搬到 Gemini CLI 時，成功率有 62%，仍高於空手的 56%"
+        ],
+        [
+          "濾鏡三",
+          "平均成績只測了一組設定｜第 5 張的 528 組比較應該全部來自 Codex 加 GPT-5.3-Codex，不是跨 Agent 的結論"
+        ],
+        [
+          "濾鏡四",
+          "太簡單和太難的任務沒放進來｜只留下空手上場時有成有敗的任務"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c5",
+        "agent-skill-gain-vs-raw-uncertain:c1",
+        "agent-skill-gain-vs-raw-uncertain:c4",
+        "agent-skill-gain-vs-raw-uncertain:c12"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2",
+        "c5#1",
+        "agent-skill-gain-vs-raw-uncertain:c1#1",
+        "agent-skill-gain-vs-raw-uncertain:c1#2",
+        "agent-skill-gain-vs-raw-uncertain:c4#1"
+      ],
+      "label": "冷靜看"
+    },
+    {
+      "layout": "table",
+      "title": "從紀錄寫 Skill，\n照[[這五點]]做",
+      "body": "",
+      "rows": [
+        [
+          "清單一",
+          "從跑成功的紀錄開始寫｜失敗紀錄當配角，不要只有失敗的"
+        ],
+        [
+          "清單二",
+          "每一筆註明成功還是失敗｜分不清示範與教訓，錯的做法也可能被寫成步驟"
+        ],
+        [
+          "清單三",
+          "成敗交給測試或自動驗證程式｜不要採信 Agent 自己說的「我做完了」"
+        ],
+        [
+          "清單四",
+          "同一個任務，有無 Skill 放在一起比｜除了成敗，也看 Agent 的行為改變在哪裡"
+        ],
+        [
+          "清單五",
+          "同時用好幾種 Coding Agent，共用 Skill｜把經驗整理成 Skill，不要互相轉貼對話紀錄"
+        ]
+      ],
+      "refs": [
+        "c9",
+        "c11",
+        "agent-skill-gain-vs-raw-uncertain:c3",
+        "agent-skill-gain-vs-raw-uncertain:c10",
+        "agent-skill-gain-vs-raw-uncertain:c13"
+      ],
+      "label": "寫法清單"
+    },
+    {
+      "layout": "takeaway",
+      "question": "手上一堆 Agent 執行紀錄，該拿哪些寫 Skill？",
+      "title": "先挑[[跑成功的]]",
+      "rows": [
+        [
+          "帶走一",
+          "以成功紀錄為主，註明成敗｜這樣寫的 Skill，12 格比較全贏過什麼經驗都不給"
+        ],
+        [
+          "帶走二",
+          "只有失敗紀錄，先別寫｜6 格比較全輸，成功率平均低約 7%"
+        ],
+        [
+          "帶走三",
+          "步驟要從真的跑過的紀錄來｜只看任務說明寫的短計畫 47.7%，沒贏過什麼都不給的 50.0%"
+        ],
+        [
+          "來源",
+          "來源：Jiang 等人，Demystifying Agent Skills，arXiv 2608.14036"
+        ],
+        [
+          "連結",
+          "完整拆解：datasciocean.com/paper-intro/demystifying-agent-skills"
+        ],
+        [
+          "收藏標題",
+          "先收藏，寫 Skill 前對一下第 8 張五點"
+        ],
+        [
+          "收藏內文",
+          "追蹤 @datasciocean，每天拆一篇 AI 技術文章"
+        ]
+      ],
+      "refs": [
+        "c1",
+        "c2",
+        "c4",
+        "c5",
+        "c11",
+        "agent-skill-procedural-anchor:c8",
+        "agent-skill-procedural-anchor:c9"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2",
+        "c5#1"
+      ]
+    }
+  ],
+  "threads": {
+    "mode": "carousel",
+    "body": {
+      "text": "只拿失敗紀錄寫 Agent Skill，還不如不寫。\n\n有篇論文把 AI Agent 的 5 筆執行紀錄整理成 SKILL.md，再和什麼經驗都不給比成功率。兩種 Agent、三套測試：\n\n以成功紀錄為主：12 組比較全贏\n只用失敗紀錄：6 組比較全輸\n\n失敗紀錄只說得出哪些路不通，說不出哪條走得通。\n\n混著用可以，但要註明哪筆成功、哪筆失敗。一個很極端的例子：同一批紀錄，有註明的成功率 74.6%，沒註明只剩 40.0%。\n\n也別跳過實際執行。只看任務說明就先寫 3 到 5 步計畫，成功率 47.7%，沒贏過什麼都不給的 50.0%。\n\n你們的 Skill 是從跑成功的紀錄整理出來的，還是憑印象寫的？",
+      "refs": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "agent-skill-procedural-anchor:c8"
+      ]
+    },
+    "last": {
+      "text": "帶走一句：寫 Skill 先挑跑成功的紀錄，每一筆註明成敗，由測試判定，不要採信 Agent 自己的回報。\n\n冷靜看三件事：\n測的是重做同一批任務，不是全新任務。\n只用失敗紀錄也有例外：搬到 Gemini CLI 時 62%，仍高於什麼都不給的 56%。\n成功、失敗紀錄做的都算進來平均，Skill 的成功率比什麼都不給只多 2.84%，還不能排除是運氣。\n\n完整拆解：datasciocean.com/paper-intro/demystifying-agent-skills\n同系列：SKILL.md 治得好粗心，治不好判斷力（尚未發布）\n同系列：Skill 裝到 100 個，選準率掉到約九分之一（尚未發布）",
+      "link": "https://datasciocean.com/paper-intro/demystifying-agent-skills/",
+      "refs": [
+        "c1",
+        "c2",
+        "c5",
+        "c11",
+        "agent-skill-gain-vs-raw-uncertain:c5"
+      ],
+      "quals": [
+        "c1#1",
+        "c1#2",
+        "c5#1",
+        "agent-skill-gain-vs-raw-uncertain:c5#1"
+      ]
+    }
+  },
+  "caption": {
+    "first": "只拿失敗紀錄寫 Agent Skill，成功率反而比不寫還低？先看你挑了哪些紀錄 👇",
+    "first_refs": [
+      "c1",
+      "c5"
+    ],
+    "nav": "先收藏，寫 Skill 前對一下第 8 張 📌\n你們的 Skill 是從紀錄整理的，還是憑印象寫的？留言聊聊 👇\n完整拆解：Agent Skill 真的有用嗎？8,135 筆執行紀錄拆解 SKILL.md 為什麼有效、何時失效",
+    "hashtags": [
+      "AgentSkills",
+      "AIAgent",
+      "ClaudeCode",
+      "CodingAgent",
+      "AI工程師"
+    ]
+  },
+  "cite_concepts": [
+    "agent-skill-procedural-anchor"
+  ]
+}

@@ -37,6 +37,14 @@
 | 1 | `agent-cost-cache-read-dominates` | AI 寫 code 的帳單，大頭不是寫 code | 已發布 | 已發布 | [README](agent-cost-cache-read-dominates/README.md) |
 | 2 | `agent-cost-high-spend-failure-signal`＋`agent-cost-upfront-quote-unreliable` | 同一題重跑，AI 帳單可以差 30 倍 | 已發布 | 已發布 | [README](agent-cost-high-spend-failure-signal/README.md) |
 
+## Agent Skill 實測（`agent-skill`）
+
+| 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
+|---|---|---|---|---|---|
+| 1 | `agent-skill-fixes-slips-not-judgment`＋`agent-skill-procedural-anchor` | SKILL.md 治得好粗心，治不好判斷力 | 未做 | 未做 | [README](agent-skill-fixes-slips-not-judgment/README.md) |
+| 2 | `agent-skill-distill-from-successes`＋`agent-skill-gain-vs-raw-uncertain` | 只拿失敗案例寫 Skill，還不如不寫 | 未做 | 未做 | [README](agent-skill-distill-from-successes/README.md) |
+| 3 | `agent-skill-library-precision-vs-success` | Skill 裝到 100 個，選準率掉到約九分之一 | 未做 | 未做 | [README](agent-skill-library-precision-vs-success/README.md) |
+
 ## 24 小時 AI 助理怎麼做（`always-on`）
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
