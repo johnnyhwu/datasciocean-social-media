@@ -17,7 +17,10 @@
 - Coding Agent 外殼實測 第 2 則：[叫 AI 開 Subagent 分工，成本直接飆 3～24 倍](harness-tax/harness-component-ablations/README.md)
 - Coding Agent 外殼實測 第 3 則：[提早壓縮上下文想省錢，反而更貴更慢？](harness-tax/compaction-threshold-escape-valve/README.md)
 - Coding Agent 外殼實測 第 4 則：[AI 寫程式卡死 7.5 小時，問題不在模型](harness-tax/harness-system-failure-modes/README.md)
+- 獨立貼文：[corpusmap-entity-map-method](standalone/corpusmap-entity-map-method/README.md)
 - 獨立貼文：[decisionrag-tree-navigation-decision-model](standalone/decisionrag-tree-navigation-decision-model/README.md)
+- 獨立貼文：[graph-vs-vector-clustering-modularity](standalone/graph-vs-vector-clustering-modularity/README.md)
+- 獨立貼文：[multi-document-vs-multi-hop](standalone/multi-document-vs-multi-hop/README.md)
 
 ## Agent 外殼優化：先修哪一題（`active-saddler`）
 
@@ -186,10 +189,10 @@
 | 觀念 | IG | Threads | 打開 |
 |---|---|---|---|
 | `bradley-terry-pairwise-preference` | 已發布 | 已發布 | [README](standalone/bradley-terry-pairwise-preference/README.md) |
-| `corpusmap-entity-map-method` | 未做 | 未做 | [README](standalone/corpusmap-entity-map-method/README.md) |
+| `corpusmap-entity-map-method` | 待發布 | 待發布 | [README](standalone/corpusmap-entity-map-method/README.md) |
 | `decision-transformer-reward-conditioning` | 已發布 | 已發布 | [README](standalone/decision-transformer-reward-conditioning/README.md) |
 | `decisionrag-tree-navigation-decision-model` | 待發布 | 待發布 | [README](standalone/decisionrag-tree-navigation-decision-model/README.md) |
 | `discard-history-relevance-at-the-time` | 未做 | 未做 | [README](standalone/discard-history-relevance-at-the-time/README.md) |
-| `graph-vs-vector-clustering-modularity` | 未做 | 未做 | [README](standalone/graph-vs-vector-clustering-modularity/README.md) |
-| `multi-document-vs-multi-hop` | 未做 | 未做 | [README](standalone/multi-document-vs-multi-hop/README.md) |
+| `graph-vs-vector-clustering-modularity` | 待發布 | 待發布 | [README](standalone/graph-vs-vector-clustering-modularity/README.md) |
+| `multi-document-vs-multi-hop` | 待發布 | 待發布 | [README](standalone/multi-document-vs-multi-hop/README.md) |
 

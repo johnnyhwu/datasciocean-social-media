@@ -5,8 +5,8 @@
 | 系列 | （獨立貼文） |
 | 觀念 | `graph-vs-vector-clustering-modularity`（卡：`concept-wiki/wiki/concepts/graph-vs-vector-clustering-modularity.md`）；引用 `ragu-results-peeling-confounds`；引用 `ragu-pipeline-two-stage-extraction-consolidation` |
 | hook 樣態 | 讀者心中的疑問 |
-| IG 輪播 | 未做（9 張） |
-| Threads 串文 | 未做（2 則） |
+| IG 輪播 | 待發布（9 張） |
+| Threads 串文 | 待發布（2 則） |
 
 ## 要看／要發的檔案
 

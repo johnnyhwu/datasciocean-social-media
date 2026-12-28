@@ -1,0 +1,9 @@
+concept: multi-document-vs-multi-hop
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/standalone/multi-document-vs-multi-hop
+  threads_thread:
+    status: ready
+    pack: out/standalone/multi-document-vs-multi-hop
+posts: []

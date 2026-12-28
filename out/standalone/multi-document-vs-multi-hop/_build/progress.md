@@ -1,8 +1,8 @@
 # 進度：multi-document-vs-multi-hop
 
-**現況（2026-12-28）**：成品完成，程式 A／B、忠實者、讀者、重製圖審查全過（blocker 0），待人 review，未標 `ready`。
+**現況（2026-12-28）**：成品完成，程式 A／B、忠實者、讀者、重製圖審查全過（blocker 0），2026-12-28 人 review 接受，已 `state.py ready --hook-accepted`（兩格式）。
 排程 2027-01-09（E2 的 RAG 第 4 則，`--pending-review`）。
-**下一步**：人接受後 `state.py ready`；2027-01-09 前沒接受就不發。不加 topic_tag、不發連結卡（E2 規則）。
+**下一步**：01-09 照 `publish-flow.md` 準備 JPEG、dry-run、等人說「發」。不加 topic_tag、不發連結卡（E2 規則）。
 
 ## 審查紀錄
 - r1（全篇）：忠實者 blocker 1（第 7 張把部落格對考題的解讀寫得像論文說法）；重製圖 blocker 1（第 2 張引文只在卡的 `source_quotes`，審查材料只印主張文字）；讀者通過；編輯 33 條。

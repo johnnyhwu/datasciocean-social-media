@@ -1,8 +1,8 @@
 # 進度：graph-vs-vector-clustering-modularity
 
-**現況（2026-12-28）**：成品完成，程式 A／B、忠實者、讀者、重製圖審查全過（blocker 0），待人 review，未標 `ready`。
+**現況（2026-12-28）**：成品完成，程式 A／B、忠實者、讀者、重製圖審查全過（blocker 0），2026-12-28 人 review 接受，已 `state.py ready --hook-accepted`（兩格式）。
 排程 2027-01-06（E2 的 RAG 第 3 則，`--pending-review`）。
-**下一步**：人接受後 `state.py ready`；2027-01-06 前沒接受就不發。不加 topic_tag、不發連結卡（E2 規則）。
+**下一步**：01-06 照 `publish-flow.md` 準備 JPEG、dry-run、等人說「發」。不加 topic_tag、不發連結卡（E2 規則）。
 
 ## 審查紀錄
 - r1（全篇）：忠實者 blocker 2（第 9 張、Threads 回覆把 RAGU 的去重做法寫成通用建議）；讀者、重製圖通過；編輯 45 條。
