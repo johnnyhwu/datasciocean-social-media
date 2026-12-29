@@ -77,6 +77,8 @@ publish --confirm → 預檢在 23 小時內、內容指紋沒變、container �
 | 已發布過（state 是 `published`） | 拒絕再發 |
 | 圖片網址抓不到（常見：還沒 push） | 不發，列出哪張的網址不能用 |
 
-## 限時動態（Stories）：不做
+## 限時動態（Stories）：不直接發
+
+**唯一例外**：Threads 貼文用官方 `crossreshare_to_ig` 跨發（預設關閉，實驗 E6，`threads-publish.md`）。下面說的是用 IG API 直接發：
 
 官方 API 可以發 `media_type=STORIES`，但**不支援連結貼紙**（「Publishing stickers (i.e., link, poll, location) is not supported」），也沒有 `caption`、`alt_text`，圖要另做 9:16。我們要的正是連結貼紙，所以不做（2026-10-07 查證，2026-10-10 人決定）。

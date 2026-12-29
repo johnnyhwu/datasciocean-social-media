@@ -25,6 +25,8 @@ POLL_MAX_ATTEMPTS = 5
 # 可重試的錯誤：網路錯誤、HTTP 5xx、API 錯誤碼 1、2（未知／服務暫時錯誤）。其餘（含 9004、9、190）不重試
 TRANSIENT_CODES = {1, 2}
 MAX_RETRIES = 3
+# 試用 Reels（trial reels）的轉正方式（官方 trial_params.graduation_strategy，沒有其他值）
+TRIAL_STRATEGIES = ("SS_PERFORMANCE", "MANUAL")
 
 HINTS = {
     9004: "Meta 抓不到圖片：檢查網址是否公開、不需登入、不帶 query 參數、確實是 JPEG",
@@ -141,13 +143,22 @@ class IGClient:
         return self._call("POST", f"{self._uid()}/media", p)["id"]
 
     def create_reel_container(self, video_url: str, caption: str | None = None,
-                              share_to_feed: bool = True, is_ai_generated: bool = False) -> str:
-        """建立 IG Reels 影片容器（media_type=REELS）。video_url 必須為公開 HTTPS MP4 直連。"""
+                              share_to_feed: bool = True, is_ai_generated: bool = False,
+                              trial_strategy: str | None = None) -> str:
+        """建立 IG Reels 影片容器（media_type=REELS）。video_url 必須為公開 HTTPS MP4 直連。
+
+        trial_strategy（預設 None＝一般 Reel）：發成試用 Reel，先只給非追蹤者看。
+        SS_PERFORMANCE＝表現好時平台自動轉成一般 Reel（追蹤者也看得到）；MANUAL＝人在 IG app 手動轉。"""
+        if trial_strategy is not None and trial_strategy not in TRIAL_STRATEGIES:      # 送出前就擋，免得發成一般 Reel
+            raise IGError(f"trial_strategy 要是 {'／'.join(TRIAL_STRATEGIES)}，目前是 {trial_strategy!r}")
         p: dict = {
             "media_type": "REELS",
             "video_url": video_url,
-            "share_to_feed": "true" if share_to_feed else "false",
         }
+        if trial_strategy:      # 照官方範例不帶 share_to_feed；表單編碼的物件參數要送 JSON 字串
+            p["trial_params"] = json.dumps({"graduation_strategy": trial_strategy})
+        else:
+            p["share_to_feed"] = "true" if share_to_feed else "false"
         if caption:
             p["caption"] = caption
         if is_ai_generated:

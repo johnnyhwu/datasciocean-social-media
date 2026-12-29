@@ -40,6 +40,7 @@ P=out/<系列>/<觀念>                              # 要發的發布包資料�
 | 5 | 人說「發」→ **IG 發佈**（沿用預檢，只送一個 `media_publish`）；成功後自動寫回 state 與 `state/ig-publish-log.jsonl` | `ig_publish.py publish $P --confirm` | 人確認，Claude 執行 |
 | 6 | **Threads dry-run**：列出每一則的完整文字、字數、附圖、連結預覽、標籤（`topic_tag`，`null` 是沒有）、額度（輪播模式只有 2 則：輪播貼文＋連結回覆）。把完整文字給人（同樣加 `--summary`） | `threads_publish.py publish $P --summary` | Claude → 人看 |
 | 7 | 人說「發」→ **Threads 發佈**：依序發，每一則回覆前一則，每一則發完立刻記錄 id（輪播：先建每張圖的子項 container，再建輪播本體；整串約 1 到 2 分鐘）；有標籤時會回讀確認（輸出的 `topic_tag_check`）；成功後自動寫回 state 與 `state/threads-publish-log.jsonl` | `threads_publish.py publish $P --confirm` | 人確認，Claude 執行 |
+| 7a | **跨發 IG 限時動態**（選用、預設不做；只有登記在 `growth/experiments.md` E6「跨發」組的貼文）：步驟 6、7 的指令都加 `--crossreshare-to-ig`。限時動態是另一個公開發布，**人的整串授權不包含它**，要明確說可以。結果看 `crossreshare_to_ig_status` | `threads_publish.py publish $P --crossreshare-to-ig --summary` → `--confirm` | 人確認，Claude 執行 |
 | 8 | 驗證：`state.py status` 該觀念兩格式都是 `published`；`state/<觀念>.yaml` 有兩個網址；把網址給人。**貼文 `README.md` 與 `out/` 索引會在 `--confirm` 成功後自動更新**（`build_package.py --refresh`，兩個格式都發完才會顯示「已發布」與網址）；不用再手動 `build_package.py --force` | | Claude |
 | 9 | **Threads 回補**（**不用問人**，人 2026-11-22）：`state/backfill.md` 有項目時，跑 dry-run 自己看；沒有 problems、warnings，內容只是同系列標題＋網址，就直接 `--confirm`，回報時列出回補了哪幾則。dry-run 有問題才停下來問。成功後自動標記已回補。IG 與其他事項不做（見下） | `threads_publish.py backfill`（dry-run）→ `threads_publish.py backfill --confirm` | Claude（不用問人） |
 | 9.5 | **流量追蹤與改進**：兩個平台都發完後跑 `insights.py pull`，和上一份快照比、判讀 `trying` 的 action、更新 `growth/plan.md` 與 `growth/experiments.md`；回報發布結果時附 2～4 行流量追蹤。抓不到數據就說一聲、跳過，不擋發布 | `insights.py pull`，流程見 `growth-loop.md` | Claude（不用問人） |
@@ -53,7 +54,7 @@ IG 與 Threads **可以各自獨立發**，順序由人決定（目前慣例是�
 | 事項 | 做法 |
 |---|---|
 | Threads 回補 | Claude 做，不用問人：上表第 9 步 |
-| IG 回補、限時動態、精選集、置頂、帳號設定 | **不做**，也不提醒（`AGENTS.md`「範圍外」）。已發布貼文的 IG 系列地圖維持原樣 |
+| IG 回補、限時動態（E6 的 Threads 跨發除外）、精選集、置頂、帳號設定 | **不做**，也不提醒（`AGENTS.md`「範圍外」）。已發布貼文的 IG 系列地圖維持原樣 |
 | 刪除貼文（IG 沒有 API；Threads 需 `threads_delete` 權限，目前 token 沒有） | 發現錯誤時**只報告給人**，由人決定要不要處理；不列為待辦 |
 
 ## 3. 出錯怎麼辦
@@ -66,6 +67,8 @@ IG 與 Threads **可以各自獨立發**，順序由人決定（目前慣例是�
 | IG 已發出後發現有錯 | 只能人到 app 手動刪或編輯 caption（API 沒有）；**絕不要為了重發而再 `--confirm`**，程式本來就會因 state 已是 published 而拒絕 |
 | Threads 發到一半失敗 | 輸出會寫「已發佈 k/N 則」。修好問題後**再執行同一個指令**，會從第 k+1 則繼續，不會重複發。內容在發到一半後被改過會被擋下 |
 | Threads 發布成功，但 `topic_tag_check` 不是 `kept` | 貼文已經發出去，**不要重發、不要刪**。`dropped`（平台丟掉）、`changed`（變成別的）、`unknown`（讀不到）都已寫進發佈紀錄；`insights.py pull` 會再讀一次，E1 判讀會自動排除不符的。回報給人即可 |
+| Threads 發布成功，但 `crossreshare_to_ig_status` 不是 `SUCCESS` | Threads 貼文已經發出去，**不要重發**。`FAILED`（限時動態沒分享成功）、`unknown`（回應沒寫）都已寫進發佈紀錄；API 沒有補發，回報給人即可 |
+| 跨發的 dry-run 說沒有 `threads_share_to_instagram` | 請人照 `threads-publish.md`「跨發 IG 限時動態」加權限並重新產生 token；或拿掉參數，只發 Threads |
 | 連結卡發布成功，但 `link_check` 不是 `kept` | 貼文已經發出去，**不要重發**。`dropped`（連結卡不見）、`changed`（連結不同）、`unknown`（讀不到）都已寫進發佈紀錄；回報給人，這一對不計入 E3 |
 | 連結卡在發布時中斷（輸出說「還沒有寫發佈紀錄」） | 先到帳號看有沒有出現，**確認沒有才重跑**；已經出現就回報給人補紀錄 |
 | Threads 要撤掉已發的 | `threads_publish.py rollback $P --confirm`（整串，由後往前刪）。**需要 `threads_delete` 權限**；沒有時 API 回 403（`token-info` 的 `can_delete: false`），這時請人在 Threads app 手動刪（或典藏）。要開權限：在 App 的 Threads 設定頁加入 `threads_delete` 後**重新產生 token** |

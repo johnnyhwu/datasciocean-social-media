@@ -18,6 +18,7 @@ pull 與 table 都會固定接著印第 3／7 天對齊表（從所有快照挑�
   th_replies_source     api（讀整串對話數的）或 log（對話讀不到，用發佈紀錄推估）
   ig_share_rate／ig_save_rate   分享數、收藏數 ÷ 觸及（0.0123 = 1.23%；沒有觸及就沒有這兩欄）
   th_topic_tag、th_topic_tag_group   貼文實際的標籤與對照實驗 E1 的組別（只有登記在 E1 或發布時帶標籤的貼文才有）
+  ig_trial              試用 Reel 的轉正方式（SS_PERFORMANCE／MANUAL；只有 publish_reel.py --trial 發的才有）：只給非追蹤者看，不和一般 Reel 混著比
   link_posts                第二波連結卡（E3，threads_publish.py link-post 發的）：每則的 th 指標、link（含 UTM）、link_clicks_28d
   account.th_views_daily   近 28 天每日 views（日期是美國太平洋時間；complete: false 是還沒過完的那天）
   account.th_clicks        連結點擊 {"7d"／"28d": {total, links}}；API 只有帳號層級，沒有單則
@@ -260,6 +261,8 @@ def load_videos() -> list[dict]:
             r[f"{k}_published_at"] = x.get("timestamp") or None
             if k == "ig" and x.get("comment_id"):
                 r["ig_comment_id"] = x["comment_id"]
+            if k == "ig" and x.get("trial"):
+                r["ig_trial"] = x["trial"]
     return [v for v in vids.values() if v.get("ig_media_id") or v.get("th_media_id")]
 
 

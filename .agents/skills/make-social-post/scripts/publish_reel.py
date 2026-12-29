@@ -9,6 +9,7 @@
 - IG Reels 發布後自動留第一則留言（Short 片尾口播說「連結放在留言區」）：文字優先用 handoff 的
   ig_comment_text，沒有就由 long_video_url 或 threads_reply_text 組出。留言失敗（例如缺
   instagram_business_manage_comments 權限）只記 warning，不影響已成功的 Reel。
+- 試用 Reel（--trial，預設關閉）：只給非追蹤者看，用來測影片開頭。一次只發 IG（要加 --platform ig）。
 - 已發出的 Reel 補留言：--backfill-ig-comment（同樣預設 dry-run）。
 
 流程與規則：references/reel-publish.md。
@@ -18,6 +19,8 @@
         --handoff /abs/path/to/videos/<id>/short/handoff.json [--platform all|ig|threads] [--no-ig-comment] [--confirm]
     uv run python .agents/skills/make-social-post/scripts/publish_reel.py \\
         --handoff /abs/path/to/videos/<id>/short/handoff.json --backfill-ig-comment [--confirm]
+    uv run python .agents/skills/make-social-post/scripts/publish_reel.py \\
+        --handoff /abs/path/to/videos/<id>/short/handoff.json --platform ig --trial [SS_PERFORMANCE|MANUAL] [--confirm]
 """
 from __future__ import annotations
 
@@ -68,7 +71,7 @@ def append_jsonl(path: Path, record: dict) -> None:
 
 def already_published(log_path: Path, video_id: str) -> dict | None:
     for rec in load_jsonl(log_path):
-        if rec.get("kind") in ("reel", "short_video") and rec.get("video_id") == video_id and rec.get("permalink"):
+        if rec.get("kind") in ("reel", "short_video") and rec.get("video_id") == video_id and (rec.get("permalink") or rec.get("media_id")):
             return rec
     return None
 
@@ -243,6 +246,21 @@ def post_ig_comment(ig, media_id: str, message: str) -> tuple[str | None, str | 
         return None, f"IG 第一則留言失敗：{type(e).__name__}: {e}"
 
 
+TRIAL_NOTES = {
+    "SS_PERFORMANCE": "試用 Reel：先只給非追蹤者看；表現好時平台會自動轉成一般 Reel 給追蹤者看，不會再問一次",
+    "MANUAL": "試用 Reel：只給非追蹤者看；要給追蹤者看，由人在 IG app 手動轉",
+}
+
+
+def trial_error(e: ig_api.IGError, publishing: bool, token: str) -> str:
+    """試用 Reel 失敗時的說明。絕不自動改發一般 Reel：那會直接推給追蹤者。"""
+    if publishing:
+        what = "送出發佈時失敗，不能確定有沒有發出去：先到 IG 帳號看，確認沒有才重跑"
+    else:
+        what = "沒有發出。常見方向：帳號可能不能用試用 Reels（官方 API 頁沒寫資格），或 IG_API_VERSION 太舊不認得 trial_params；程式不會改發成一般 Reel"
+    return ig_api.scrub(f"試用 Reel 失敗，{what}｜{e}｜{e.hint()}".rstrip("｜"), token)
+
+
 def now_iso() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
@@ -315,7 +333,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-ig-comment", action="store_true", help="IG Reels 發布後不留第一則留言")
     ap.add_argument("--backfill-ig-comment", action="store_true", help="對已發出的 IG Reel 補第一則留言（不重發影片）")
     ap.add_argument("--confirm", action="store_true", help="真的上傳暫存並發布（預設為 dry-run）")
+    ap.add_argument("--trial", nargs="?", const="SS_PERFORMANCE", default=None, choices=ig_api.TRIAL_STRATEGIES,
+                    help="發成 IG 試用 Reel，先只給非追蹤者看（預設關閉；要搭配 --platform ig）。只寫 --trial 等於 SS_PERFORMANCE："
+                         "表現好時平台自動轉成一般 Reel；MANUAL：由人在 IG app 手動轉")
     a = ap.parse_args(argv)
+    if a.trial and a.backfill_ig_comment:
+        ap.error("--trial 不能和 --backfill-ig-comment 一起用（補留言不會重發影片）")
+    if a.trial and a.platform != "ig":
+        ap.error("--trial 只適用 IG Reels，要加 --platform ig（否則測試影片會同時公開發到 Threads）")
 
     handoff_path = Path(a.handoff).expanduser().resolve()
     env = pc.load_env()
@@ -336,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
         "mp4_mb": round(mp4.stat().st_size / 1048576, 2) if mp4.is_file() else None,
         "platforms": sorted(platforms),
         "staging_repo": a.staging_repo,
+        **({"ig_trial": a.trial, "ig_trial_note": TRIAL_NOTES[a.trial]} if a.trial else {}),
         "ig_caption": data.get("ig_caption") if "ig" in platforms else None,
         "ig_comment_text": data.get("ig_comment_text") or None,
         "threads_text": data.get("threads_text") if "threads" in platforms else None,
@@ -356,14 +382,19 @@ def main(argv: list[str] | None = None) -> int:
 
     video_url = stage_mp4(mp4, a.staging_repo, tag)
     results["staging_url"] = video_url
+    publishing = False
     try:
         if "ig" in platforms:
             ig = make_ig_client(env)
             results["warnings"].extend(pc.ensure_token_fresh(ig, env))
-            cid = ig.create_reel_container(video_url=video_url, caption=data["ig_caption"], share_to_feed=True)
+            cid = ig.create_reel_container(video_url=video_url, caption=data["ig_caption"], share_to_feed=True,
+                                         trial_strategy=a.trial)
             ig.wait_finished(cid, interval=20, max_attempts=18)
+            publishing = True
             mid = ig.publish(cid)
             rec = {"at": at, "kind": "reel", "video_id": vid, "media_id": mid, "permalink": "", "timestamp": ""}
+            if a.trial:
+                rec["trial"] = a.trial
             try:
                 info = ig.media_info(mid)
                 rec.update(permalink=info.get("permalink", ""), timestamp=info.get("timestamp", ""))
@@ -404,6 +435,10 @@ def main(argv: list[str] | None = None) -> int:
             }
             append_jsonl(THREADS_LOG, rec)
             results["published"]["threads"] = rec
+    except ig_api.IGError as e:
+        if not a.trial:
+            raise
+        results["error"] = trial_error(e, publishing, env["IG_ACCESS_TOKEN"])
     finally:
         cleanup_err = cleanup_stage(a.staging_repo, tag)
         results["staging_cleaned"] = cleanup_err is None
@@ -411,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
             results["warnings"].append(f"暫存 Release 清理失敗（請手動刪除 {a.staging_repo} tag {tag}）：{cleanup_err}")
 
     print(json.dumps(results, ensure_ascii=False, indent=2))
-    return 0
+    return 1 if results.get("error") else 0
 
 
 if __name__ == "__main__":

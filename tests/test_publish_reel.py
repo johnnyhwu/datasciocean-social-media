@@ -33,8 +33,9 @@ def check(name, ok, detail=""):
 
 class FakeIG:
     """假的 graph.instagram.com：Reel 容器、發佈、permalink、留言（可設定留言失敗）、列留言。"""
-    def __init__(self, comment_error=None, existing_comments=None):
+    def __init__(self, comment_error=None, existing_comments=None, media_error=None, publish_error=None, info_ok=True):
         self.calls = []
+        self.media_error, self.publish_error, self.info_ok = media_error, publish_error, info_ok
         self.comment_error = comment_error
         self.existing = list(existing_comments or [])
 
@@ -42,8 +43,12 @@ class FakeIG:
         self.calls.append((method, url, dict(params)))
         path = url.split("/v25.0/", 1)[-1]
         if method == "POST" and path.endswith("/media"):
+            if self.media_error:
+                return self.media_error
             return 200, {"id": "RC1"}
         if method == "POST" and path.endswith("/media_publish"):
+            if self.publish_error:
+                return self.publish_error
             return 200, {"id": "REEL1"}
         if method == "POST" and path.endswith("/comments"):
             if self.comment_error:
@@ -53,7 +58,7 @@ class FakeIG:
             return 200, {"data": self.existing}
         if path == "RC1":
             return 200, {"status_code": "FINISHED"}
-        if path == "REEL1":
+        if path == "REEL1" and self.info_ok:
             return 200, {"permalink": "https://www.instagram.com/reel/FAKE/", "timestamp": "2026-12-12T01:00:00+0000"}
         return 404, {"error": {"message": f"unexpected {method} {path}", "code": 100}}
 
@@ -215,6 +220,54 @@ def main():
         e = Env(tmp)
         code, out, _ = e.run("--handoff", str(handoff(tmp)), "--platform", "ig", "--no-ig-comment", "--confirm")
         check("--no-ig-comment 不送留言", code == 0 and not any(c[1].endswith("/comments") for c in e.ig.calls))
+
+        # ---- --trial：試用 Reel（2026-12-29） ----
+        last = lambda: json.loads(P.IG_LOG.read_text(encoding="utf-8").splitlines()[-1])
+        e = Env(tmp)
+        code, out, raw = e.run("--handoff", str(handoff(tmp)), "--platform", "ig", "--confirm")
+        p = e.ig.posts()[0][2]
+        check("沒加 --trial：請求和以前一樣（share_to_feed、沒有 trial_params），紀錄與輸出沒有 trial",
+              code == 0 and p.get("share_to_feed") == "true" and "trial_params" not in p and "trial" not in last() and "ig_trial" not in raw, p)
+        e = Env(tmp)
+        code, out, raw = e.run("--handoff", str(handoff(tmp)), "--platform", "ig", "--trial")
+        check("--trial dry-run：預設 SS_PERFORMANCE、說明會自動轉正、不送請求",
+              code == 0 and out.get("ig_trial") == "SS_PERFORMANCE" and "自動轉成一般 Reel" in out.get("ig_trial_note", "") and e.ig.calls == [] and e.staged == [], raw)
+        for args, want in ((["--trial"], "SS_PERFORMANCE"), (["--trial", "MANUAL"], "MANUAL")):
+            e = Env(tmp)
+            code, out, raw = e.run("--handoff", str(handoff(tmp)), "--platform", "ig", *args, "--confirm")
+            p = e.ig.posts()[0][2]
+            check(f"--trial {want} --confirm：trial_params 是 JSON 字串、media_type 是 REELS、不送 share_to_feed、紀錄寫 trial",
+                  code == 0 and json.loads(p["trial_params"]) == {"graduation_strategy": want} and p["media_type"] == "REELS" and "share_to_feed" not in p
+                  and last().get("trial") == want and last().get("kind") == "reel" and e.th.calls == [], (p, raw))
+        for args, why in ((["--trial"], "沒寫 --platform ig（會同時公開發到 Threads）"), (["--platform", "threads", "--trial"], "--platform threads"),
+                          (["--platform", "ig", "--trial", "AUTO"], "不存在的轉正方式"), (["--platform", "ig", "--trial", "--backfill-ig-comment"], "和補留言一起用")):
+            e = Env(tmp)
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    e.run("--handoff", str(handoff(tmp)), *args, "--confirm")
+                blocked = False
+            except SystemExit as x:
+                blocked = x.code == 2
+            check(f"抓得到：--trial {why} → 擋下、沒有任何請求", blocked and e.ig.calls == [] and e.th.calls == [] and e.staged == [])
+        e = Env(tmp, ig=FakeIG(media_error=(400, {"error": {"message": f"Invalid parameter {IG_TOKEN}", "code": 100}})))
+        code, out, raw = e.run("--handoff", str(handoff(tmp)), "--platform", "ig", "--trial", "--confirm")
+        check("抓得到：平台拒絕試用 Reel → 結束碼 1、說明沒有發出、不改發一般 Reel、清掉暫存、不寫紀錄、不含 token",
+              code == 1 and "沒有發出" in out.get("error", "") and len(e.ig.posts()) == 1 and e.cleaned == e.staged and len(e.staged) == 1 and not P.IG_LOG.exists() and IG_TOKEN not in raw, raw)
+        e = Env(tmp, ig=FakeIG(publish_error=(500, {"error": {"message": "x", "code": 2}})))
+        code, out, raw = e.run("--handoff", str(handoff(tmp)), "--platform", "ig", "--trial", "--confirm")
+        check("抓得到：發佈那一步失敗 → 說明不確定有沒有發出、不重試", code == 1 and "不能確定" in out.get("error", "")
+              and len([c for c in e.ig.posts() if c[1].endswith("/media_publish")]) == 1, raw)
+        try:
+            ig_api.IGClient(IG_TOKEN, "1", transport=e.ig).create_reel_container("https://x/y.mp4", trial_strategy="AUTO"); caught = False
+        except ig_api.IGError:
+            caught = True
+        check("抓得到：create_reel_container 的 trial_strategy 打錯 → 送出前就擋", caught)
+        e = Env(tmp, ig=FakeIG(info_ok=False))
+        h = handoff(tmp)
+        e.run("--handoff", str(h), "--platform", "ig", "--trial", "--confirm")
+        n = len(e.ig.posts())
+        code, out, _ = e.run("--handoff", str(h), "--platform", "ig", "--confirm")
+        check("抓得到：發出後讀不到網址的 Reel，再跑一次也不重發", last().get("permalink") == "" and code == 1 and len(e.ig.posts()) == n and any("已發布過" in p for p in out.get("problems", [])), out)
 
         # ---- --backfill-ig-comment ----
         e = Env(tmp)

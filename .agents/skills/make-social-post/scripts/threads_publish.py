@@ -16,7 +16,9 @@
   uv run python .agents/skills/make-social-post/scripts/threads_publish.py whoami [--no-write]
   uv run python .agents/skills/make-social-post/scripts/threads_publish.py limit
   uv run python .agents/skills/make-social-post/scripts/threads_publish.py token-status | token-info [--write] | refresh-token | exchange-token
-  uv run python .agents/skills/make-social-post/scripts/threads_publish.py publish out/<series>/<concept> [--confirm] [--no-record]
+  uv run python .agents/skills/make-social-post/scripts/threads_publish.py publish out/<series>/<concept> [--confirm] [--no-record] [--crossreshare-to-ig]
+      --crossreshare-to-ig（選填，預設關閉；對照實驗 E6）：根貼文發佈時同時分享成 IG 限時動態（官方 crossreshare_to_ig）。
+      需要 threads_share_to_instagram 權限與已連結的 IG 帳號；dry-run 會查權限。限時動態是另一個公開發布，要人另外同意
   uv run python .agents/skills/make-social-post/scripts/threads_publish.py rollback out/<series>/<concept> [--confirm]
   uv run python .agents/skills/make-social-post/scripts/threads_publish.py backfill [--confirm]
       回補（2026-10-10）：state/backfill.md 列的每則已發布串文，在它**最後一則**下面接一則回覆，列出之後才發布的同系列貼文（標題＋Threads 連結）；
@@ -126,6 +128,25 @@ TAG_NOTES = {"changed": "平台把標籤改成別的", "dropped": "平台沒有�
              "unknown": "回讀失敗，不知道標籤有沒有生效；insights.py pull 會再讀一次"}
 
 
+def crossreshare_checks(concept: str, client: TA.ThreadsClient | None) -> tuple[list[str], list[str]]:
+    """--crossreshare-to-ig 的發布前檢查（唯讀）→ (problems, warnings)。"""
+    problems, warnings = [], []
+    if concept not in PC.crossreshare_experiment():
+        warnings.append("這則沒有登記在 growth/experiments.md 的 E6「跨發」組：先登記或確認真的要發限時動態")
+    if client is None:
+        return problems, warnings + ["沒有 token，無法檢查 threads_share_to_instagram 權限"]
+    try:
+        scopes = client.debug_token().get("scopes") or []
+    except ig_api.IGError as e:
+        return problems, warnings + [f"查不到 token 權限，無法確認有沒有 {TA.CROSSRESHARE_SCOPE}：{e}"]
+    if TA.CROSSRESHARE_SCOPE not in scopes:
+        problems.append(f"token 沒有 {TA.CROSSRESHARE_SCOPE} 權限，不能跨發 IG 限時動態：在 App 的 Threads 設定頁加入後重新產生 token，或拿掉 --crossreshare-to-ig")
+    return problems, warnings
+
+
+CROSS_NOTES = {"FAILED": "IG 限時動態沒有分享成功", "unknown": "回應裡沒有跨發結果，不能確認限時動態有沒有出現，請到 IG 看"}
+
+
 def campaign_of(d: dict) -> str:
     return f"{d.get('series') or 'standalone'}-{d['concept']}"
 
@@ -172,6 +193,8 @@ def fingerprint(plan: dict, version: str, user_id: str | None) -> str:
                         ensure_ascii=False).encode())
     if plan.get("topic_tag") is not None:      # 沒有標籤時指紋和以前相同，發到一半的舊進度檔照樣能續發
         h.update(json.dumps(["topic_tag", plan["topic_tag"]], ensure_ascii=False).encode())
+    if plan.get("crossreshare_to_ig"):         # 同上：沒開跨發時指紋不變
+        h.update(b"crossreshare_to_ig")
     h.update(json.dumps([version, user_id]).encode())
     return h.hexdigest()[:16]
 
@@ -197,6 +220,8 @@ def describe(plan: dict, version: str) -> list[dict]:
             params["link_attachment"] = p["link_attachment"]
         if p.get("topic_tag") is not None:
             params["topic_tag"] = p["topic_tag"]
+        if p.get("crossreshare_to_ig"):
+            params["crossreshare_to_ig"] = True
         if i > 1:
             params["reply_to_id"] = "<前一則的 id>"
         out.append({"step": f"第 {i} 則（{p['kind']}）", "chars": threads_len(p["text"]),
@@ -212,11 +237,17 @@ def log_publish(entry: dict, path: Path = PUBLISH_LOG) -> None:
 
 
 def publish_thread(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClient | None, host: hosting.Host,
-                   fetch=hosting.urllib.request.urlopen, now=None, record: bool = True) -> dict:
+                   fetch=hosting.urllib.request.urlopen, now=None, record: bool = True,
+                   crossreshare_to_ig: bool = False) -> dict:
     now = now or dt.datetime.now(dt.timezone.utc)
     plan = plan_thread(pack, host)
     version = env.get("THREADS_API_VERSION") or TA.API_VERSION
     problems = list(plan["problems"])
+    if crossreshare_to_ig:
+        plan["crossreshare_to_ig"] = plan["posts"][0]["crossreshare_to_ig"] = True      # 只有根貼文
+        bad, warn = crossreshare_checks(plan["concept"], client)
+        problems += bad
+        plan["warnings"] = plan["warnings"] + warn
     url_checks = []
     for p in plan["posts"]:
         for j in [p] + p.get("children", []):
@@ -233,11 +264,12 @@ def publish_thread(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClien
     if prog:
         if prog.get("fingerprint") != fp:
             problems.append("_build/threads-progress.json 的內容與目前的發布包不一致（上次發到一半、之後內容又改了）："
-                            "先 rollback 刪掉已發的幾則，或確認後手動處理")
+                            "先 rollback 刪掉已發的幾則，或確認後手動處理（續發時 --crossreshare-to-ig 要和上次一樣有或沒有）")
         else:
             resume_from = len(prog["published"])
     result = {"ok": False, "mode": "publish" if confirm else "dry-run", "concept": plan["concept"], "post_count": len(plan["posts"]),
-              "problems": problems, "warnings": list(plan["warnings"]), "topic_tag": plan["topic_tag"], "requests": describe(plan, version), "url_checks": url_checks,
+              "problems": problems, "warnings": list(plan["warnings"]), "topic_tag": plan["topic_tag"], "crossreshare_to_ig": crossreshare_to_ig,
+              "requests": describe(plan, version), "url_checks": url_checks,
               "resume_from": resume_from, "already_published_ids": (prog or {}).get("published", [])}
     if client:
         try:
@@ -267,14 +299,22 @@ def publish_thread(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClien
                     client.wait_ready(k, initial_wait=0, interval=3)
                     kids.append(k)
             cid = client.create_post(p["media_type"], text=p["text"], image_url=p.get("image_url"),
-                                     link_attachment=p.get("link_attachment"), reply_to_id=prev, children=kids, topic_tag=p.get("topic_tag"))
+                                     link_attachment=p.get("link_attachment"), reply_to_id=prev, children=kids, topic_tag=p.get("topic_tag"),
+                                     crossreshare_to_ig=bool(p.get("crossreshare_to_ig")))
             client.wait_ready(cid)
-            prog["published"].append(client.publish(cid))
+            body = client.publish_full(cid)
+            prog["published"].append(body["id"])
+            if p.get("crossreshare_to_ig"):                # 結果只在這個回應裡，先存進進度檔，後面幾則失敗也不會弄丟
+                prog["crossreshare_to_ig_status"] = body.get("crossreshare_to_ig_status") or "unknown"
             save_progress(pack, prog)
     except ig_api.IGError as e:
         result.update(error=str(e), published_so_far=len(prog["published"]), published_ids=prog["published"],
                       hint=f"已發佈 {len(prog['published'])}/{len(plan['posts'])} 則。修好問題後再執行同一個指令會從下一則繼續；"
                            "或用 rollback --confirm 把已發的刪掉。")
+        if crossreshare_to_ig and not prog["published"]:
+            result["hint"] += "這次有開跨發：官方在帳號沒有連結 IG 時會拒絕建立 container，可檢查連結與權限，或拿掉 --crossreshare-to-ig 只發 Threads。"
+        if prog.get("crossreshare_to_ig_status"):
+            result["crossreshare_to_ig_status"] = prog["crossreshare_to_ig_status"]
         return result
     root_id = prog["published"][0]
     info = client.media_info(root_id)
@@ -290,6 +330,11 @@ def publish_thread(pack: Path, confirm: bool, env: dict, client: TA.ThreadsClien
         entry.update(topic_tag_requested=chk["requested"], topic_tag=chk["actual"], topic_tag_status=chk["status"])
         if chk["status"] != "kept":
             result["warnings"].append(f"topic_tag {chk['requested']!r}：{TAG_NOTES[chk['status']]}（實際：{chk['actual']!r}）。貼文已發布，不要重發")
+    if crossreshare_to_ig:
+        st = prog.get("crossreshare_to_ig_status") or "unknown"
+        result["crossreshare_to_ig_status"] = entry["crossreshare_to_ig_status"] = st
+        if st != "SUCCESS":
+            result["warnings"].append(f"跨發 IG：{CROSS_NOTES.get(st, f'平台回報 {st}')}。Threads 貼文已發布，不要重發")
     log_publish(entry)
     (pack / "_build" / PROGRESS_NAME).unlink(missing_ok=True)
     result.update(ok=True, root_id=root_id, permalink=info.get("permalink"), published_at=when, post_ids=prog["published"])
@@ -560,6 +605,7 @@ def main(argv: list[str]) -> int:
     pp = sub.add_parser("publish")
     pp.add_argument("pack"); pp.add_argument("--confirm", action="store_true"); pp.add_argument("--no-record", action="store_true")
     pp.add_argument("--summary", action="store_true", help="輸出縮短版：problems、warnings、則數、每則的完整文字、額度與結果")
+    pp.add_argument("--crossreshare-to-ig", action="store_true", help="根貼文同時分享成 IG 限時動態（預設關閉；需要 threads_share_to_instagram 權限，並經人另外同意）")
     lk = sub.add_parser("link-post")
     lk.add_argument("pack"); lk.add_argument("--confirm", action="store_true")
     lk.add_argument("--summary", action="store_true", help="輸出縮短版：problems、warnings、完整文字、連結與結果")
@@ -654,7 +700,7 @@ def main(argv: list[str]) -> int:
         PC.set_env("THREADS_TOKEN_REFRESHED_AT", dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
         return emit({"ok": True, "expires_in_s": body.get("expires_in"), "note": "長效 token 已寫入 .env（不會顯示）"})
     if a.cmd == "publish":
-        res = publish_thread(Path(a.pack).resolve(), a.confirm, env, client, host, record=not a.no_record)
+        res = publish_thread(Path(a.pack).resolve(), a.confirm, env, client, host, record=not a.no_record, crossreshare_to_ig=a.crossreshare_to_ig)
         res["warnings"] = res["warnings"] + warns
         if a.confirm and res.get("ok") and not a.no_record:
             note = PC.refresh_index(Path(a.pack).resolve())

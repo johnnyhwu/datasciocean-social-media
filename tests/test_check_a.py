@@ -140,6 +140,21 @@ def main():
             caught = False
         fails += not caught
         print(("PASS " if caught else "FAIL ") + f"抓得到：{name}" + ("" if caught else f"  [預期含 {expect!r}]\n{out}"))
+    # 可轉傳頁與停用的追蹤 CTA（實驗 E5，2026-12-29）：只提 HINT，不擋（規則之前做好的貼文還會重跑）
+    SHARE = "傳給正在調 Agent 的同事：選型前先對這張"
+    put = lambda *idx: (lambda s: [s["slides"][i].update(note=SHARE) for i in idx])
+    for name, fn, want, no in (
+            ("沒有可轉傳頁 → HINT", lambda s: None, "沒有可轉傳頁", None),
+            ("剛好一張可轉傳頁 → 沒有提示（測誤殺）", put(6), None, "可轉傳頁"),
+            ("兩張可轉傳頁 → HINT", put(5, 6), "可轉傳頁有 2 張", None),
+            ("句中的「傳給」不算可轉傳頁", lambda s: s["slides"][6].update(note="把規則傳給子代理"), "沒有可轉傳頁", None),
+            ("圖上有追蹤 CTA → HINT", lambda s: s["slides"][6].update(note="收藏＋追蹤 @datasciocean"), "追蹤 CTA", None),
+            ("caption 有追蹤 CTA → HINT", lambda s: s["caption"].update(nav=s["caption"]["nav"] + "，追蹤 @datasciocean"), "caption: 有追蹤 CTA", None),
+            ("一般的「追蹤」不算 CTA（測誤殺）", lambda s: s["slides"][6].update(note="用紀錄追蹤弱點"), None, "追蹤 CTA")):
+        code, out = run(mut(GOOD_A, fn))
+        ok = (want is None or want in out) and (no is None or no not in out) and not any("ERROR" in l and ("轉傳" in l or "追蹤 CTA" in l) for l in out.splitlines())
+        fails += not ok
+        print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"\n{out}"))
     # 回顧頁（系列第 2 則以後的第 2 頁，2026-10-25）
     SS, SS_DROP, SS_LONG = series_with_summary(), series_with_summary(drop_one=True), series_with_summary(long_one=True)
     SS_NORECAP = series_with_summary(no_recap=True)
