@@ -174,6 +174,27 @@ https://www.threads.com/@datasciocean/post/DheY-HYGe4_
 同系列：論文說高 11.4%，換成絕對值約 6 點（尚未發布）
 引用：c13, c7, success-gated-efficiency-advantage:c10, success-gated-efficiency-advantage:c11, success-gated-efficiency-advantage:c13
 
+### 第二波連結卡（輪播發布 24～48 小時後另發的獨立貼文，讀者不一定看過輪播）
+想讓 agent 又準又省，最直覺的做法是把成本加進評分：越便宜，分數越高。
+但這樣算，答錯的那次可能反而拿到最多加分。
+
+假設同一題讓 agent 跑 4 次：
+・答對 3 次，成本 1.0、2.0、3.0
+・答錯 1 次，成本 0.5
+
+4 次一起比，平均成本是 1.625。答錯那次比平均便宜最多，效率分數最高。
+只在答對的 3 次之間比，平均是 2.0。1.0 那次加分，3.0 那次扣分，答錯那次不參與。
+
+Context Language Models 論文用 RL 訓練模型整理自己的 context，就是先分對錯，再只在答對的之間比成本（理論計算量，不是帳單）。
+
+調自己的 agent 也一樣：準確率加延遲、品質加成本，次要目標要設門檻或排序，別直接加總。
+
+副作用是，答對不到 2 次時，效率分數整個歸零。題目很難、成功率低時，幾乎沒有「省一點」的訊號。
+
+論文有一點沒講清楚：效率分數是分給全程所有 token，還是只給整理 context 的 token？
+若是前者，模型可能靠「少做事、早收工」變便宜，而不是更會整理。原文判斷不了，文章把兩種讀法並排比較。
+引用：success-gated-efficiency-advantage:c1, success-gated-efficiency-advantage:c2, success-gated-efficiency-advantage:c3, success-gated-efficiency-advantage:c7, success-gated-efficiency-advantage:c8, success-gated-efficiency-advantage:c9, success-gated-efficiency-advantage:c10, success-gated-efficiency-advantage:c11, success-gated-efficiency-advantage:c12｜帶出限定條件：success-gated-efficiency-advantage:c12#1
+
 ## IG caption
 
 改 agent 的 context 為什麼越前面越貴：KV cache 與 RL 省成本 👇

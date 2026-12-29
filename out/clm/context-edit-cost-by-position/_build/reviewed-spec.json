@@ -460,7 +460,7 @@
       ]
     },
     "last": {
-      "text": "帶走一句：改 context 盡量改在後面；獎勵裡有兩個目標，次要的那個要設門檻，不能直接加總。\n\nIG 上沒放的細節：\n\nRL 實驗在 BrowseComp-Plus 上，效率項權重 0.25；\n答對的軌跡少於 2 條時，效率項整個歸零，難題上效率訊號幾乎不存在。\n\n7.7 倍來自論文為說明而選的長度，不是實測。\n\n完整拆解：datasciocean.com/paper-intro/context-language-models\n同系列：把 context 變成一個檔案，讓模型自己改（尚未發布）\n同系列：論文說高 11.4%，換成絕對值約 6 點（尚未發布）",
+      "text": "帶走一句：改 context 盡量改在後面；獎勵裡有兩個目標，次要的那個要設門檻，不能直接加總。\n\nIG 上沒放的細節：\n\nRL 實驗在 BrowseComp-Plus 上，效率項權重 0.25；\n答對的軌跡少於 2 條時，效率項整個歸零，難題上效率訊號幾乎不存在。\n\n7.7 倍來自論文為說明而選的長度，不是實測。\n\n完整拆解：datasciocean.com/paper-intro/context-language-models\n同系列：把 context 變成一個檔案，讓模型自己改\nhttps://www.threads.com/@datasciocean/post/DheY-HYGe4_\n同系列：論文說高 11.4%，換成絕對值約 6 點（尚未發布）",
       "link": "https://datasciocean.com/paper-intro/context-language-models/",
       "refs": [
         "c13",
@@ -472,6 +472,23 @@
       "quals": [
         "c7#1",
         "c13#2"
+      ]
+    },
+    "link_post": {
+      "text": "想讓 agent 又準又省，最直覺的做法是把成本加進評分：越便宜，分數越高。\n但這樣算，答錯的那次可能反而拿到最多加分。\n\n假設同一題讓 agent 跑 4 次：\n・答對 3 次，成本 1.0、2.0、3.0\n・答錯 1 次，成本 0.5\n\n4 次一起比，平均成本是 1.625。答錯那次比平均便宜最多，效率分數最高。\n只在答對的 3 次之間比，平均是 2.0。1.0 那次加分，3.0 那次扣分，答錯那次不參與。\n\nContext Language Models 論文用 RL 訓練模型整理自己的 context，就是先分對錯，再只在答對的之間比成本（理論計算量，不是帳單）。\n\n調自己的 agent 也一樣：準確率加延遲、品質加成本，次要目標要設門檻或排序，別直接加總。\n\n副作用是，答對不到 2 次時，效率分數整個歸零。題目很難、成功率低時，幾乎沒有「省一點」的訊號。\n\n論文有一點沒講清楚：效率分數是分給全程所有 token，還是只給整理 context 的 token？\n若是前者，模型可能靠「少做事、早收工」變便宜，而不是更會整理。原文判斷不了，文章把兩種讀法並排比較。",
+      "refs": [
+        "success-gated-efficiency-advantage:c1",
+        "success-gated-efficiency-advantage:c2",
+        "success-gated-efficiency-advantage:c3",
+        "success-gated-efficiency-advantage:c7",
+        "success-gated-efficiency-advantage:c8",
+        "success-gated-efficiency-advantage:c9",
+        "success-gated-efficiency-advantage:c10",
+        "success-gated-efficiency-advantage:c11",
+        "success-gated-efficiency-advantage:c12"
+      ],
+      "quals": [
+        "success-gated-efficiency-advantage:c12#1"
       ]
     }
   }
