@@ -1,9 +1,10 @@
 # 進度：clm 第 2 則（context-edit-cost-by-position ＋ success-gated-efficiency-advantage）
 
 ## 現況（每次覆寫）
+- 2026-12-29：已發布到 IG（09:13）與 Threads（09:15，台北時間）；E1 無標籤組，回讀 null。clm 第 1 則已回補這則的連結。
 - 做到：全部審查通過（忠實者 r4、讀者 r2、編輯 r1 已處理），spec_diff --mark；人 2026-12-04 review 接受，state ready，系列 members_locked。
 - 等人決定：無。
-- 下一步：發布（照 publish-flow.md）。
+- 下一步：E3 第 3 組連結卡，12-30 09:15 之後、12-31 09:15 之前發；spec 還沒有 `threads.link_post`，要先寫、先審，人說「發」才 `--confirm`。
 
 ## 歷史
 - 2026-12-04：人同意加審一輪；第 6 張主標改「對全部軌跡獎勵便宜，直接放棄最便宜」，忠實者 r4 通過。

@@ -51,6 +51,7 @@ RL 實驗在 BrowseComp-Plus 上，效率項權重 0.25；
 7.7 倍來自論文為說明而選的長度，不是實測。
 
 完整拆解：datasciocean.com/paper-intro/context-language-models
-同系列：把 context 變成一個檔案，讓模型自己改（尚未發布）
+同系列：把 context 變成一個檔案，讓模型自己改
+https://www.threads.com/@datasciocean/post/DheY-HYGe4_
 同系列：論文說高 11.4%，換成絕對值約 6 點（尚未發布）
 ```
