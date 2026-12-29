@@ -24,6 +24,7 @@ CAROUSEL_MIN, CAROUSEL_MAX = 2, 20     # 官方：Threads 輪播 2～20 個子�
 TOPIC_TAG_MAX = 50                     # 官方：topic_tag 1～50 字元，不可含「.」「&」；每則貼文只有 1 個
 _URL = re.compile(r"https?://\S+")
 LINK_HOSTS = ("datasciocean.com", "www.datasciocean.com")      # 連結卡只導回自己的 blog（契約 6 的 UTM 只加在這個網域）
+CROSSRESHARE_SCOPE = "threads_share_to_instagram"          # 官方：把 Threads 貼文跨發成 IG 限時動態要另外授予的權限
 _BARE_SITE = re.compile(r"datasciocean\.com", re.IGNORECASE)
 _INLINE_TAG = re.compile(r"(?<![\w#])#([^\s.&@!?,;:#]+)")
 
@@ -138,8 +139,11 @@ class ThreadsClient(ig_api.IGClient):
                     video_url: str | None = None,
                     link_attachment: str | None = None, reply_to_id: str | None = None,
                     children: list[str] | None = None, carousel_item: bool = False,
-                    topic_tag: str | None = None) -> str:
+                    topic_tag: str | None = None, crossreshare_to_ig: bool = False) -> str:
+        """crossreshare_to_ig（預設 False）：發佈時同時把這則分享成已連結 IG 帳號的限時動態；成敗在 publish_full() 的回應裡。"""
         bad = topic_tag_problems(topic_tag)
+        if crossreshare_to_ig and (carousel_item or reply_to_id):      # 官方沒寫回覆能不能跨發；我們只跨發貼文本體
+            bad.append("crossreshare_to_ig 只能放在貼文本體，不能放在輪播子項或回覆")
         if topic_tag is not None and carousel_item:
             bad.append("topic_tag 只能放在貼文本體，不能放在輪播子項")
         if link_attachment is not None:
@@ -165,6 +169,8 @@ class ThreadsClient(ig_api.IGClient):
             p["reply_to_id"] = reply_to_id
         if topic_tag:
             p["topic_tag"] = topic_tag
+        if crossreshare_to_ig:                             # 沒開就完全不送這個欄位，請求和以前相同
+            p["crossreshare_to_ig"] = "true"
         return self._call("POST", f"{self._uid()}/threads", p)["id"]
 
     def container_status(self, container_id: str) -> str:
@@ -184,8 +190,12 @@ class ThreadsClient(ig_api.IGClient):
                 self.sleep(interval)
         raise IGError(f"container {container_id} 在 {max_attempts} 次查詢內沒有完成（最後狀態 {st!r}）")
 
+    def publish_full(self, container_id: str) -> dict:
+        """發佈並回傳整個回應：id，跨發時另有 crossreshare_to_ig_status（SUCCESS／FAILED；官方：FAILED 時 Threads 貼文仍在）。"""
+        return self._call("POST", f"{self._uid()}/threads_publish", {"creation_id": container_id}, retry=False)
+
     def publish(self, container_id: str) -> str:
-        return self._call("POST", f"{self._uid()}/threads_publish", {"creation_id": container_id}, retry=False)["id"]
+        return self.publish_full(container_id)["id"]
 
     def media_info(self, media_id: str) -> dict:
         return self._call("GET", media_id, {"fields": "permalink,timestamp"})

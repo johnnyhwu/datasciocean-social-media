@@ -42,6 +42,9 @@
 ### D2. 每頁的結論（必答）
 對每一張呈現數字、實驗結果或比較的頁：只讀這一頁，你能用一句話講出「所以呢，從這些數據可以得到什麼結論」嗎？寫出你的那句話並引用該頁原句；只有數字、讀完不知道意義的頁，標為 `no_takeaway`（輸出 `takeaways`）。
 
+### D3. 可轉傳頁（只給建議，不擋）
+哪一張你最可能單獨傳給別人？寫出第幾張、會傳給誰、為什麼。貼文裡若有「傳給…」那一行，只看那一張，那個對象看得懂、用得上嗎？都不想傳就寫「沒有」與原因。（輸出 `share`。）
+
 ### E. 看圖（要真的看圖片）
 對每一張帶數字的圖或表：只看圖與主標，不看補充，你能講出它要說什麼嗎？主標說的事，圖上看得到嗎？標籤、單位、比較對象看得懂嗎？有沒有數字太小、標籤擠在一起、差距畫得看不出來？（輸出 `charts`：每張一筆，`slide`、`can_state_claim`、`issue`。）
 
@@ -61,6 +64,7 @@
   "post_only_questions": [{"q": "…", "answer": "…或『貼文沒寫』", "citations": [{"quote": "…"}]}],
   "feel": {"felt_misled": "…", "unclear_slides": ["…"]},
   "takeaways": [{"slide": 5, "takeaway": "讀者自己講出的結論，或『講不出來』", "quote": "貼文原句", "no_takeaway": false}],
+  "share": {"slide": 6, "to_whom": "會傳給誰，或『沒有』", "why": "…", "works_alone": true},
   "hard_to_understand": [{"slide": 5, "quote": "原句", "why": "一般讀者哪裡看不懂或會誤解"}],
   "charts": [{"slide": 7, "can_state_claim": true, "issue": "…"}]
 }

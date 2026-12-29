@@ -246,6 +246,7 @@ def main():
             "- format: threads_thread\n  series_id: demo\n  url: https://th/p/1\n  published_at: 2026-11-01T00:05:00+0000\n  hook_type: 讀者疑問\n", encoding="utf-8")
         (d / "state" / "ig-publish-log.jsonl").write_text(json.dumps({"concept": "demo-concept", "media_id": "m1"}) + "\n{bad json\n"
             + json.dumps({"kind": "reel", "video_id": "v001-demo", "media_id": "rm1", "permalink": "https://ig/reel/1", "timestamp": "2026-11-05T00:00:00+0000"}) + "\n"
+            + json.dumps({"kind": "reel", "video_id": "v002-trial", "media_id": "rm2", "permalink": "https://ig/reel/2", "timestamp": "2026-11-05T00:00:00+0000", "trial": "MANUAL"}) + "\n"
             + json.dumps({"kind": "reel_comment", "video_id": "v001-demo", "media_id": "rm1", "comment_id": "c9"}) + "\n", encoding="utf-8")
         (d / "state" / "threads-publish-log.jsonl").write_text(json.dumps({"concept": "demo-concept", "root_id": "r1"}) + "\n" + json.dumps({"root_id": "test-no-concept"}) + "\n"
             + json.dumps({"kind": "short_video", "video_id": "v001-demo", "media_id": "tv1", "reply_id": "r2", "permalink": "https://th/v/1", "timestamp": "2026-11-05T00:01:00+0000"}) + "\n", encoding="utf-8")
@@ -267,7 +268,9 @@ def main():
         check("沒有觀念的測試發文不列入", I.media_ids()[1] == {"demo-concept": "r1"})
         # 契約 5：publish_reel.py 發的 Reels＋Threads Video 以 video_id 為 key 進快照
         vids = snap.get("videos") or []
-        check("Reels＋Threads Video 進快照（以 video_id 為 key、一支一筆）", [v["video_id"] for v in vids] == ["v001-demo"])
+        check("Reels＋Threads Video 進快照（以 video_id 為 key、一支一筆）", sorted(v["video_id"] for v in vids) == ["v001-demo", "v002-trial"])
+        by = {v["video_id"]: v for v in vids}
+        check("試用 Reel 進快照時標出 ig_trial；一般 Reel 沒有這個欄位", by["v002-trial"].get("ig_trial") == "MANUAL" and "ig_trial" not in by["v001-demo"])
         v = vids[0] if vids else {}
         check("影片的 IG／Threads 指標與網址", v.get("ig") == {"views": 99, "follows": 1} and v.get("th") == {"views": 1234, "shares": 7}
               and v.get("ig_url") == "https://ig/reel/1" and v.get("th_url") == "https://th/v/1")

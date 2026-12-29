@@ -4,6 +4,7 @@
 內容在發到一半後被改、錯誤訊息夾帶 token 或 app secret，都必須被擋下或正確處理。
 用法（repo 根目錄）：uv run python tests/test_threads_publish.py
 """
+import contextlib
 import datetime as dt
 import io
 import json
@@ -32,7 +33,8 @@ def check(name, ok, detail=""):
 
 
 class Fake:
-    def __init__(self, fail_on_create=None, statuses=None, tags=None, link="ECHO", info_ok=True):
+    def __init__(self, fail_on_create=None, statuses=None, tags=None, link="ECHO", info_ok=True, scopes=(), cross=None):
+        self.scopes, self.cross = scopes, cross      # scopes：token 權限（"ERR"＝查不到）；cross：發佈回應的 crossreshare_to_ig_status（None＝沒有這個欄位）
         self.link, self.info_ok, self.sent_link = link, info_ok, None      # link：回讀到的連結卡（"ECHO"＝和送出的一樣、None＝平台丟掉、"ERR"＝讀取失敗）
         self.tags = list(tags or [])      # 依序回讀到的標籤：字串、None（平台丟掉）、"ERR"（讀取失敗）；用完沿用最後一個
         self.calls, self.c, self.p = [], 0, 0
@@ -46,7 +48,11 @@ class Fake:
             return 200, {"success": True, "deleted_id": path}
         if path.endswith("/threads_publish"):
             self.p += 1
-            return 200, {"id": f"P{self.p}"}
+            return 200, {"id": f"P{self.p}", **({"crossreshare_to_ig_status": self.cross} if self.cross and self.p == 1 else {})}
+        if path.endswith("debug_token"):
+            if self.scopes == "ERR":
+                return 400, {"error": {"code": 100, "message": f"nope access_token={TOKEN}"}}
+            return 200, {"data": {"is_valid": True, "scopes": list(self.scopes)}}
         if path.endswith("/threads"):
             self.creates += 1
             if self.fail_on_create == self.creates:
@@ -228,6 +234,98 @@ def topic_tag_cases(tmp: Path, env: dict, logs: list):
         except ig_api.IGError:
             caught = True
         check(f"抓得到：create_post {name} → 送出前就擋", caught and not fk.calls)
+
+
+def crossreshare_cases(tmp: Path, env: dict, logs: list):
+    """跨發 IG 限時動態（2026-12-29，對照實驗 E6）：預設關閉、只放根貼文、dry-run 查權限、記錄平台回報的結果。"""
+    OK = ("threads_basic", "threads_content_publish", "threads_share_to_instagram")
+    n = iter(range(100))
+    pack = lambda **kw: set_threads(fake_carousel_pack(tmp / f"x{next(n)}", 2), **kw)
+    posts_of = lambda fk: [x for x in fk.calls if x[0] == "POST"]
+    creates_of = lambda fk: [x[2] for x in posts_of(fk) if x[1].endswith("/threads")]
+    asked = lambda fk: [x for x in fk.calls if x[1].endswith("debug_token")]
+    go = lambda pk, confirm, fk, on=True: TP.publish_thread(pk, confirm, env, client(fk), H(), fetch=opener_ok, crossreshare_to_ig=on)
+    orig = TP.PC.crossreshare_experiment
+    TP.PC.crossreshare_experiment = lambda path=None: ["fake-carousel"]
+
+    fk = Fake()
+    r = go(pack(), True, fk, on=False)
+    check("跨發預設關閉：請求沒有這個參數、不查權限、紀錄沒有這個欄位（向後相容）",
+          r["ok"] and r["crossreshare_to_ig"] is False and all("crossreshare_to_ig" not in c for c in creates_of(fk)) and not asked(fk)
+          and "crossreshare_to_ig_status" not in logs[-1] and "crossreshare_to_ig_status" not in r and r["warnings"] == [], r)
+    plan = TP.plan_thread(pack(), H())
+    check("沒開跨發時指紋不變；開了就不同",
+          TP.fingerprint(plan, "v1.0", "U1") == TP.fingerprint(plan | {"crossreshare_to_ig": False}, "v1.0", "U1") != TP.fingerprint(plan | {"crossreshare_to_ig": True}, "v1.0", "U1"))
+
+    fk = Fake(scopes=OK)
+    r = go(pack(), False, fk)
+    s = TP.PC.compact(r)
+    check("跨發 dry-run：預覽只在根貼文（完整版與 --summary）、有查權限、沒有任何 POST",
+          r["ok"] and r["warnings"] == [] and [q["params"].get("crossreshare_to_ig") for q in r["requests"]] == [True, None]
+          and s["crossreshare_to_ig"] is True and s["requests"][0]["crossreshare_to_ig"] is True and len(asked(fk)) == 1 and not posts_of(fk), r)
+    for confirm in (False, True):
+        fk = Fake(scopes=OK[:2])
+        r = go(pack(), confirm, fk)
+        check(f"抓得到：token 沒有跨發權限 → 擋下（confirm={confirm}）", not r["ok"] and not posts_of(fk) and any("threads_share_to_instagram" in p for p in r["problems"]), r["problems"])
+    r = go(pack(), False, Fake(scopes="ERR"))
+    check("查不到權限 → 警告（停下來問人）、不含 token", r["ok"] and any("查不到 token 權限" in w for w in r["warnings"]) and TOKEN not in json.dumps(r, ensure_ascii=False), r["warnings"])
+    r = TP.publish_thread(pack(), False, env, None, H(), fetch=opener_ok, crossreshare_to_ig=True)
+    check("沒有 token 的 dry-run → 警告無法檢查權限、不當機", r["ok"] and any("無法檢查" in w for w in r["warnings"]), r["warnings"])
+
+    fk = Fake(scopes=OK, cross="SUCCESS")
+    r = go(pack(), True, fk)
+    check("跨發 --confirm：參數只在輪播本體（子項與回覆都沒有），送的是字串 true",
+          r["ok"] and [c.get("crossreshare_to_ig") for c in creates_of(fk)] == [None, None, "true", None], creates_of(fk))
+    check("跨發 SUCCESS → 沒有警告、寫進紀錄", r["crossreshare_to_ig_status"] == logs[-1]["crossreshare_to_ig_status"] == "SUCCESS" and r["warnings"] == [], r)
+    for cross, status in (("FAILED", "FAILED"), (None, "unknown")):
+        fk = Fake(scopes=OK, cross=cross)
+        r = go(pack(), True, fk)
+        check(f"抓得到：跨發結果 {status} → 警告＋寫進紀錄；Threads 算發布成功、不重發、不刪除",
+              r["ok"] and logs[-1]["crossreshare_to_ig_status"] == status and any("不要重發" in w for w in r["warnings"]) and len(r["post_ids"]) == 2
+              and not [x for x in fk.calls if x[0] == "DELETE"], r)
+
+    fk = Fake(scopes=OK, fail_on_create=3)      # 2 張子項之後，輪播本體被拒（例如沒有連結 IG）
+    r = go(pack(), True, fk)
+    check("抓得到：平台拒絕建立跨發的貼文 → 什麼都沒發、提示檢查連結的 IG、不含 token",
+          not r["ok"] and r["published_ids"] == [] and "連結 IG" in r["hint"] and TOKEN not in json.dumps(r, ensure_ascii=False), r)
+
+    pk = pack()
+    r = go(pk, True, Fake(scopes=OK, cross="FAILED", fail_on_create=4))      # 根貼文已發，回覆失敗
+    check("根貼文發出、回覆失敗 → 跨發結果先存進進度檔", not r["ok"] and r["crossreshare_to_ig_status"] == "FAILED" and TP.load_progress(pk)["crossreshare_to_ig_status"] == "FAILED", r)
+    fk = Fake(scopes=OK)
+    r = go(pk, True, fk, on=False)
+    check("抓得到：續發時漏了 --crossreshare-to-ig → 擋下並說明", not r["ok"] and not posts_of(fk) and any("--crossreshare-to-ig" in p for p in r["problems"]), r["problems"])
+    fk = Fake(scopes=OK)
+    r = go(pk, True, fk)
+    check("續發：只補回覆、不重複跨發，紀錄保留第一次的結果", r["ok"] and kinds(fk) == ["create", "publish"] and "crossreshare_to_ig" not in creates_of(fk)[0]
+          and logs[-1]["crossreshare_to_ig_status"] == "FAILED", r)
+
+    TP.PC.crossreshare_experiment = lambda path=None: []
+    r = go(pack(), False, Fake(scopes=OK))
+    check("抓得到：沒登記在 E6 → 警告", r["ok"] and any("E6" in w for w in r["warnings"]), r["warnings"])
+    TP.PC.crossreshare_experiment = orig
+    f = tmp / "exp.md"
+    f.write_text("## 對照實驗 E6：x\n\n| # | 觀念 | 日 | 組別 |\n|---|---|---|---|\n| 1 | `aa-bb` | — | 有 |\n| 2 | `cc-dd` | — | 無 |\n\n## 對照實驗 E7\n| 1 | `ee-ff` | — | 有 |\n", encoding="utf-8")
+    check("E6 登記表解析：只回傳跨發組", orig(f) == ["aa-bb"], orig(f))
+    others = set(TP.PC.topic_tag_experiment()) | {c[1] for c in TP.PC.experiment_rows("E2")} | set(TP.PC.link_post_experiment())
+    check("E6 的貼文不能和 E1～E3 重疊（跨發會改變 Threads 看數）", not {c[1] for c in TP.PC.experiment_rows("E6")} & others)
+
+    fk = Fake()
+    for name, kw in (("回覆", {"reply_to_id": "P1"}), ("輪播子項", {"carousel_item": True})):
+        try:
+            client(fk).create_post("IMAGE", image_url="u", crossreshare_to_ig=True, **kw); caught = False
+        except ig_api.IGError:
+            caught = True
+        check(f"抓得到：create_post {name}帶跨發 → 送出前就擋", caught and not fk.calls)
+
+    # CLI：參數要真的傳到 publish_thread，而且預設是 False
+    seen, saved = [], (TP.publish_thread, TP.PC.load_env)
+    TP.publish_thread = lambda *a, **k: (seen.append(k["crossreshare_to_ig"]), {"ok": True, "warnings": []})[1]
+    TP.PC.load_env = lambda *a, **k: {}
+    with contextlib.redirect_stdout(io.StringIO()):
+        TP.main(["publish", "out/x/y"]); TP.main(["publish", "out/x/y", "--crossreshare-to-ig"])
+    TP.publish_thread, TP.PC.load_env = saved
+    check("CLI：預設 False，加 --crossreshare-to-ig 才是 True", seen == [False, True], seen)
 
 
 def link_post_cases(tmp: Path, env: dict, logs: list):
@@ -481,6 +579,7 @@ def main():
         check("沒有 last：--confirm 只發一則（3 個子項 → 輪播本體 → 發佈），沒有回覆", r["ok"] and kinds(fk) == ["create"] * 4 + ["publish"] and r["post_ids"] == ["P1"], (kinds(fk), r.get("error")))
 
         topic_tag_cases(tmp, env, logs)
+        crossreshare_cases(tmp, env, logs)
         link_post_cases(tmp, env, logs)
 
         # 客戶端

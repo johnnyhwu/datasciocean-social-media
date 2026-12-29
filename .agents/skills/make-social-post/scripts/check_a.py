@@ -286,6 +286,16 @@ def main(spec_path: str) -> int:
         err.append(f"系列貼文必須含系列標籤 #{series['hashtag']}")
     if "podcast" in json.dumps(doc, ensure_ascii=False).lower():
         err.append("貼文內容出現 podcast")
+    # 可轉傳頁（實驗 E5，2026-12-29）：每則剛好一張有「傳給正在…的同事」這一行；追蹤 CTA（A3）停用。
+    # 只提 HINT：規則之前做好、已審過的貼文重跑程式 A 時不該被擋。
+    share = [i for i, sl in enumerate(doc["slides"], 1) if any(re.match(r"\s*傳給.{2,}", line) for t in slide_texts(sl) for line in str(t).split("\n"))]
+    if len(share) != 1:
+        hint.append("沒有可轉傳頁：要有一張寫明轉給誰，用「傳給」開頭（例：傳給正在調 Agent 的同事）" if not share
+                    else f"可轉傳頁有 {len(share)} 張（第 {'、'.join(map(str, share))} 張）：每則只留一張")
+    follow = re.compile(r"追蹤\s*@|@datasciocean[^\n]*追蹤|追蹤[^\n]{0,12}@datasciocean")
+    for where, txts in [(f"slide{i:02d}({sl['layout']})", slide_texts(sl)) for i, sl in enumerate(doc["slides"], 1)] + [("caption", [cap["first"], cap.get("nav") or ""])]:
+        if any(follow.search(str(t)) for t in txts):
+            hint.append(f"{where}: 有追蹤 CTA（A3 已停用），新貼文改放可轉傳頁")
     # 回顧頁（recap，第 2 頁）：只用在系列第 2 則以後；標題與細節（summary）由系列檔填入，鎖定後不改
     for i, sl in enumerate(doc["slides"], 1):
         if sl["layout"] != "recap" and not (sl["layout"] == "series_map" and sl.get("current") and series.get("members") and any(m.get("summary") for m in series["members"])):

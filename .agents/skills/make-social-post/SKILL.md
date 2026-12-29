@@ -31,13 +31,13 @@ description: 把 concept-wiki 的觀念卡做成 IG 輪播與 Threads 串文的�
 |---|---|---|
 | 1 | 選觀念、決定獨立或系列、系列檔 | `references/batch-and-publish.md` §1–3 |
 | 2 | 5～6 個大膽的 hook 候選（至少 3 種樣態），最多一次小模型讀者參考，**Claude 選一個放封面，候選存 `_build/hook-candidates.md`，交成品時列出** | `references/hooks.md` |
-| 3 | **先做版型規劃再寫字**：每張選好版型與「畫面」、術語在哪張定義、連續兩張不同圖型（`references/ig-carousel.md` §0）；機制類的圖看 `design-series-visuals/references/brand-and-layouts.md` §4.2「機制 → 圖型」，沒有合適的就發明；帶數字的圖先過 `chart-thinking`；卡上附圖的主張先看圖再決定要不要重製（`fig_refs`，`references/anchor-writing-rules.md`「參考圖」）；獨立貼文的轉折張、延伸閱讀、導流連結、Threads 回覆自己決定，交成品時列出（`references/spec-json.md`「獨立貼文」）。Threads 預設輪播。再寫 `_build/spec.json`：投影片、Threads、caption，每個區塊標引用的 claim id | `references/spec-json.md`、`references/ig-carousel.md`、`references/threads-and-caption.md`、`references/anchor-writing-rules.md` |
+| 3 | **先做版型規劃再寫字**：每張選好版型與「畫面」、術語在哪張定義、連續兩張不同圖型（`references/ig-carousel.md` §0）；選好哪一張是**可轉傳頁**、傳給誰（每則剛好一張，不放追蹤 CTA，同檔 §3b）；機制類的圖看 `design-series-visuals/references/brand-and-layouts.md` §4.2「機制 → 圖型」，沒有合適的就發明；帶數字的圖先過 `chart-thinking`；卡上附圖的主張先看圖再決定要不要重製（`fig_refs`，`references/anchor-writing-rules.md`「參考圖」）；獨立貼文的轉折張、延伸閱讀、導流連結、Threads 回覆自己決定，交成品時列出（`references/spec-json.md`「獨立貼文」）。Threads 預設輪播。再寫 `_build/spec.json`：投影片、Threads、caption，每個區塊標引用的 claim id | `references/spec-json.md`、`references/ig-carousel.md`、`references/threads-and-caption.md`、`references/anchor-writing-rules.md` |
 | 4 | `check_a.py <spec.json>`，ERROR 清零 | `references/program-a.md` |
 | 5 | 渲染：米色模板系列用 `render.py <spec.json>`；Dark Editorial × Bento 系列用 `uv run python series/<系列 id>/render_slides.py <spec.json>`（獨立貼文在 `standalone/<觀念 id>/`）。程式 B 全過；`contact_sheet.py <發布包資料夾>` 拼縮圖；**自己逐張用 Read 看渲染後的 PNG** | `references/program-b.md`、`design-series-visuals/references/dark-editorial-bento.md` |
 | 6 | （在 `contact_sheet.py` 之後）`build_package.py <spec.json>`：產生人看的 `README.md`、`ig/post.md`、`threads/post.md`、審查用的 `_build/post-with-refs.md`／`post-reader.md`，並更新 `out/README.md` 索引 | `references/threads-and-caption.md` |
 | 7 | **先照 `references/self-check.md` 自檢**，再派忠實者、讀者（附圖）、編輯（附圖）；**有 `fig_refs` 再派重製圖審查者**（`references/figure-prompt.md`，看原圖＋主張＋重製圖）；`verify_faithful.py`、`verify_reader.py`、`verify_figure.py`。**審查全過就 `spec_diff.py --mark`**；之後再新增文字或改數字，用 `spec_diff.py` 列出範圍重審 | `references/review-loop.md`、`references/self-check.md` |
 | 8 | `batch_check.py <spec>...`（參數順序 = 預計發文順序） | `references/batch-and-publish.md` §4 |
-| 9–10 | 給人看貼文 `README.md`（含縮圖）、`ig/post.md`、`threads/post.md`；交成品時列出 hook 候選與選擇理由、新增的圖型、沒採用的審查建議與理由；人 review 說沒問題後 `state.py ready <觀念> <格式> <發布包> --hook-accepted`（兩個格式各一次） | `references/batch-and-publish.md` §5–6 |
+| 9–10 | 給人看貼文 `README.md`（含縮圖）、`ig/post.md`、`threads/post.md`；交成品時列出 hook 候選與選擇理由、可轉傳頁是第幾張與傳給誰、新增的圖型、沒採用的審查建議與理由；人 review 說沒問題後 `state.py ready <觀念> <格式> <發布包> --hook-accepted`（兩個格式各一次） | `references/batch-and-publish.md` §5–6 |
 | 11 | **發布**：`series_links.py --write`（系列已有發布的前幾則時；要在 IG `--confirm` 之前）＋ `prepare` → push `ig/jpg/` → IG `preflight` → IG dry-run → 人說「發」→ `--confirm` → Threads dry-run → `--confirm`；成功後自動寫回 state；**發完跑 `insights.py pull` 做流量追蹤與判讀**（`growth-loop.md` §1–2） | **`references/publish-flow.md`**（照做）、`references/instagram-publish.md`、`references/threads-publish.md` |
 
 **Reels／Threads Video**（Short 影片，不走上面的流程）：由根目錄 `distribute` 呼叫 `publish_reel.py --handoff <handoff.json>`，照 `references/reel-publish.md`。
@@ -60,14 +60,14 @@ description: 把 concept-wiki 的觀念卡做成 IG 輪播與 Threads 串文的�
 | `verify_faithful.py`、`verify_reader.py`、`verify_figure.py` | 驗證忠實者／讀者／重製圖審查者的 JSON：引用逐字出自卡或貼文、分級、陷阱題；重製圖要有原圖位置與讀到的內容 |
 | `batch_check.py` | 批次層檢查：相鄰 hook 樣態、相鄰系列色、模板 hash、標題一致、存量 |
 | `ig_publish.py`、`ig_api.py` | IG 官方 API 發佈：prepare／preflight／publish（dry-run 預設，`--confirm` 才發）、token 管理 |
-| `threads_publish.py`、`threads_api.py` | Threads 官方 API 發佈整串：publish／link-post／rollback／delete／token-info（dry-run 預設；中途失敗可續發；選填 `topic_tag`，發布後回讀）。`link-post` 發第二波「原生文字＋連結卡」（E3，`publish-flow.md` 步驟 11） |
+| `threads_publish.py`、`threads_api.py` | Threads 官方 API 發佈整串：publish／link-post／rollback／delete／token-info（dry-run 預設；中途失敗可續發；選填 `topic_tag`，發布後回讀）。`link-post` 發第二波「原生文字＋連結卡」（E3，`publish-flow.md` 步驟 11）。`publish --crossreshare-to-ig` 同時分享成 IG 限時動態（預設關閉，E6，步驟 7a） |
 | `publish_common.py`、`hosting.py` | 兩個平台共用：`.env` 讀寫、token 效期與自動 refresh、JPEG 驗證；圖片託管介面（GitHub raw 網址） |
 | `spec_diff.py` | 審查後的改動範圍：目前 spec 與上次審查通過的版本差在哪些區塊（給忠實者的 `{ONLY_BLOCKS}`）；`--mark` 記下通過版本；也記每張 PNG 的雜湊，審查後圖變了會列「圖變了」 |
 | `series_links.py` | Threads 最後一則的「同系列」：把已發布的貼文從「（尚未發布）」補成標題＋網址（dry-run／`--write`）；發布 dry-run 會擋沒補的 |
 | `series_deps.py` | 系列規劃：列出該合併成一則的候選（輔助，不是偵測器；最後由 Claude 判斷） |
 | `state.py` | 各觀念各格式的狀態（`not_tried`／`ready`／`published`／`unsuitable`）、發布紀錄、回補清單（`state/`）；`schedule list／due／add／insert` 維護發文排程（`batch-and-publish.md` §3） |
 | `insights.py` | 流量追蹤（唯讀）：抓每則已發布貼文（`posts`，觀念 id）、第二波連結卡（`link_posts`，觀念 id）與 Reels／Threads Video（`videos`，`video_id`）的指標、帳號追蹤數與 Threads 帳號層級數據，寫 `growth/snapshots/`；固定印第 3／7 天對齊表與對照實驗（`align` 只印這兩段）；輸出前拿掉 token |
-| `publish_reel.py` | 外掛介面：吃 `datasciocean-video` 的 `handoff.json`，發 IG Reels（含第一則留言、`--backfill-ig-comment` 補留言）與 Threads Video（dry-run 預設，`--confirm` 才發）；給根目錄 `distribute` 用，流程見 `references/reel-publish.md` |
+| `publish_reel.py` | 外掛介面：吃 `datasciocean-video` 的 `handoff.json`，發 IG Reels（含第一則留言、`--backfill-ig-comment` 補留言）與 Threads Video（dry-run 預設，`--confirm` 才發）；`--trial` 發成只給非追蹤者看的試用 Reel（預設關閉）；給根目錄 `distribute` 用，流程見 `references/reel-publish.md` |
 | `utm.py` | 根目錄契約 6：對 `datasciocean.com` 連結冪等附加 UTM（`threads_publish.py`、`publish_reel.py` 自動呼叫） |
 | `cardlib.py` | 共用：唯讀解析觀念卡（含主張附的 `figures`：圖路徑、缺檔報錯、sha256 核對）、系列與發布包路徑、文字正規化與逐字比對 |
 

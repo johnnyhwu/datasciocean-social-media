@@ -36,10 +36,12 @@ datasciocean-video 的 handoff.json ──[根目錄 distribute 呼叫 publish_r
 | 發布到 IG 與 Threads | `references/publish-flow.md`（照做） |
 | 開新系列、設計模板、新增版型或圖型、調整品牌常數 | `.agents/skills/design-series-visuals/SKILL.md` |
 | 帶數字的圖：該用什麼圖、有沒有支撐主標、怎麼評圖 | `.agents/skills/chart-thinking/SKILL.md` |
-| Reels／Threads Video 外掛發布、IG 第一則留言與補留言 | `references/reel-publish.md` |
+| Reels／Threads Video 外掛發布、IG 第一則留言與補留言、試用 Reel（`--trial`，預設關閉） | `references/reel-publish.md` |
 | 哪天發哪一則（`state/schedule.yaml`） | `references/batch-and-publish.md` §3；`state.py schedule list`／`due`／`add`／`insert`（插入並順延）。排程只提醒、不發文 |
-| 流量追蹤與改進、進行中的實驗與改前基準 | `references/growth-loop.md`；狀態在 `growth/`（先讀 `growth/README.md`；實驗 E1～E4 在 `growth/experiments.md`） |
+| 流量追蹤與改進、進行中的實驗與改前基準 | `references/growth-loop.md`；狀態在 `growth/`（先讀 `growth/README.md`；實驗 E1～E6 在 `growth/experiments.md`） |
 | 第二波「原生文字＋連結卡」（Threads，E3） | 寫法 `references/threads-and-caption.md` §1；發布 `references/publish-flow.md` 步驟 11 |
+| 可轉傳頁（每則輪播剛好一張，寫明傳給誰；取代已停用的追蹤 CTA，E5） | `references/ig-carousel.md` §3b |
+| Threads 跨發 IG 限時動態（`--crossreshare-to-ig`，預設關閉，E6） | `references/threads-publish.md`；發布 `references/publish-flow.md` 步驟 7a |
 | 卡的格式、`status` 語意 | `concept-wiki/docs/card-format.md` |
 | 參數（張數、字數、詞表、輪數、存量）與用語對照 | `config/params.yaml`、`config/terms.yaml` |
 | 每則的狀態與發布網址 | `state.py status`、`state/<觀念 id>.yaml`、`out/README.md`（程式產生） |
@@ -67,7 +69,7 @@ datasciocean-video 的 handoff.json ──[根目錄 distribute 呼叫 publish_r
 16. **憑證只放 `.env`**：token 與 App Secret 不得出現在聊天、log、錯誤訊息、commit；不 `cat .env`、不請人貼 token，用 `whoami`、`token-status`、`token-info` 檢查；失效時由人重新產生並自己貼進 `.env`（`references/publish-flow.md` §3）。
 17. **卡上主張附的圖（`figures`）只是參考，不是證據**：要用就由程式重製、範圍不放大、要派重製圖審查者（`references/anchor-writing-rules.md`「參考圖」、`references/figure-prompt.md`）。
 
-**範圍外（不要做）**：帳號設定、頭像、簡介、發文時段；英文版（語言是參數 `lang: zh-TW`）；限時動態、精選集、置頂、IG 回補（API 不支援，人也不手動做）。
+**範圍外（不要做）**：帳號設定、頭像、簡介、發文時段；英文版（語言是參數 `lang: zh-TW`）；限時動態（唯一例外：Threads 官方跨發，E6）、精選集、置頂、IG 回補（API 不支援，人也不手動做）。
 
 ## 跨 repo 介面
 
@@ -75,7 +77,7 @@ datasciocean-video 的 handoff.json ──[根目錄 distribute 呼叫 publish_r
 
 - **觀念卡**：和 `concept-wiki` 只透過卡的格式交接，契約是 `concept-wiki/docs/card-format.md`；卡上不放發布格式欄位。
 - **契約 2**：`handoff.json` → `publish_reel.py`。
-- **契約 5**：`insights.py` 寫 `growth/snapshots/`，`posts` 與 `link_posts`（第二波連結卡）以觀念 id、`videos` 以 `video_id` 為 key；欄位只增不改（說明在 `insights.py` 開頭）。
+- **契約 5**：`insights.py` 寫 `growth/snapshots/`，`posts` 與 `link_posts`（第二波連結卡）以觀念 id、`videos` 以 `video_id` 為 key（試用 Reel 多一個 `ig_trial`）；欄位只增不改（說明在 `insights.py` 開頭）。
 - **契約 6**：`utm.py` 對 `datasciocean.com` 連結自動、冪等附 UTM（Threads 回覆是 `reply`、第二波連結卡是 `post`）。
 - `state/schedule.yaml` 由根目錄的 SessionStart hook 讀取；只用 `state.py schedule add`／`insert` 改，不手改格式。
 
