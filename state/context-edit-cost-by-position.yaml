@@ -1,9 +1,23 @@
 concept: context-edit-cost-by-position
 formats:
   ig_carousel:
-    status: ready
-    pack: out/clm/context-edit-cost-by-position
+    status: published
   threads_thread:
-    status: ready
-    pack: out/clm/context-edit-cost-by-position
-posts: []
+    status: published
+posts:
+- post_id: context-edit-cost-by-position:ig_carousel
+  format: ig_carousel
+  series_id: clm
+  url: https://www.instagram.com/p/Dhg3jh4HeWT/
+  published_at: 2026-12-29T01:13:25+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []
+- post_id: context-edit-cost-by-position:threads_thread
+  format: threads_thread
+  series_id: clm
+  url: https://www.threads.com/@datasciocean/post/Dhg34BonUZS
+  published_at: 2026-12-29T01:15:12+0000
+  hook_type: 反直覺斷言
+  mentions: []
+  backfilled: []

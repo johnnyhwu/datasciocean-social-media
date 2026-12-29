@@ -460,7 +460,7 @@
       ]
     },
     "last": {
-      "text": "帶走一句：改 context 盡量改在後面；獎勵裡有兩個目標，次要的那個要設門檻，不能直接加總。\n\nIG 上沒放的細節：\n\nRL 實驗在 BrowseComp-Plus 上，效率項權重 0.25；\n答對的軌跡少於 2 條時，效率項整個歸零，難題上效率訊號幾乎不存在。\n\n7.7 倍來自論文為說明而選的長度，不是實測。\n\n完整拆解：datasciocean.com/paper-intro/context-language-models\n同系列：把 context 變成一個檔案，讓模型自己改（尚未發布）\n同系列：論文說高 11.4%，換成絕對值約 6 點（尚未發布）",
+      "text": "帶走一句：改 context 盡量改在後面；獎勵裡有兩個目標，次要的那個要設門檻，不能直接加總。\n\nIG 上沒放的細節：\n\nRL 實驗在 BrowseComp-Plus 上，效率項權重 0.25；\n答對的軌跡少於 2 條時，效率項整個歸零，難題上效率訊號幾乎不存在。\n\n7.7 倍來自論文為說明而選的長度，不是實測。\n\n完整拆解：datasciocean.com/paper-intro/context-language-models\n同系列：把 context 變成一個檔案，讓模型自己改\nhttps://www.threads.com/@datasciocean/post/DheY-HYGe4_\n同系列：論文說高 11.4%，換成絕對值約 6 點（尚未發布）",
       "link": "https://datasciocean.com/paper-intro/context-language-models/",
       "refs": [
         "c13",
