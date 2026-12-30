@@ -161,8 +161,10 @@ EdgeBench 是三次取最好，沒有變異數，2 點以內的差距分不出�
 FLOPs 是公式算的理論值，不是延遲或帳單。
 
 完整拆解：datasciocean.com/paper-intro/context-language-models
-同系列：把 context 變成一個檔案，讓模型自己改（尚未發布）
-同系列：改 context 越前面越貴；只獎勵便宜，模型會直接放棄（尚未發布）
+同系列：把 context 變成一個檔案，讓模型自己改
+https://www.threads.com/@datasciocean/post/DheY-HYGe4_
+同系列：改 context 越前面越貴；只獎勵便宜，模型會直接放棄
+https://www.threads.com/@datasciocean/post/Dhg34BonUZS
 引用：c1, c7, c9, clm-text-steering-and-skill-evolution:c15
 
 ## IG caption

@@ -22,8 +22,8 @@
 | `judgment-skill-hard-rules-tool-code` | 2026-12-27 | A1, A3, A4, A6, A12 | 系列 subagent-fold 第 3 則：規則寫 prompt 還是 tool、元件放哪（系統分工）；可收藏「三個家」分類；8 張；Threads 結尾問哪條規則還只寫在 prompt；2026-12-28 23:40 補發 E3 連結卡（`Dhf2GtAHbwc`，UTM `kept`） |
 | `conway-law-agent-org-chart` | 2026-12-26 | A1, A3, A4, A6 | 系列 subagent-fold 第 2 則：邊界是技術需要還是組織圖、eval 決定要不要折；8 張；Threads 結尾問哪條邊界其實是組織圖 |
 | `clm-context-as-editable-file` | 2026-12-28 | A1, A2, A3, A4, A6, A10, A12 | 系列 clm 第 1 則：context 變成檔案、模型用 Bash 改（系統怎麼搭）；可收藏「留／存檔／壓／刪／原地改」決策表；8 張；Threads 開場系統取捨句（A2 首次）、結尾問 context 爆掉怎麼處理；2026-12-29 10:09 補發 E3 連結卡（`Dhg-D5uiTaJ`，UTM `kept`） |
-| `context-edit-cost-by-position` | 2026-12-29 | A1, A2, A3, A4, A6 | 系列 clm 第 2 則：改 context 的成本看位置（KV 快取）、success-gated 效率獎勵（系統怎麼搭）；可收藏「改 context 前先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會改開頭 |
-| `clm-results-tight-budget-not-across-the-board` | （未發布） | A1, A2, A3, A4, A6 | 系列 clm 第 3 則：論文數字怎麼讀（相對值、best-of-three、dev 對 test）、什麼時候該放手給模型；可收藏「讀論文數字先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會換成絕對值 |
+| `context-edit-cost-by-position` | 2026-12-29 | A1, A2, A3, A4, A6, A12 | 系列 clm 第 2 則：改 context 的成本看位置（KV 快取）、success-gated 效率獎勵（系統怎麼搭）；可收藏「改 context 前先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會改開頭；2026-12-30 10:38 補發 E3 連結卡（`DhjmNcAgWsn`，UTM `kept`） |
+| `clm-results-tight-budget-not-across-the-board` | 2026-12-30 | A1, A2, A3, A4, A6, A10 | 系列 clm 第 3 則：論文數字怎麼讀（相對值、best-of-three、dev 對 test）、什麼時候該放手給模型；可收藏「讀論文數字先問 3 題」；9 張；Threads 開場系統取捨句、結尾問會不會換成絕對值 |
 | `discard-history-relevance-at-the-time` | （未發布） | A2, A3, A4, A5, A6 | 跨卡綜述獨立貼文（5 個來源、7 張卡）：Context 爆了怎麼辦；第 2 張放可收藏的五格決策表（A5 首次試）；9 張；Threads 開場「不是全部壓成摘要，而是每一塊各自決定」、結尾問踩過丟錯資料的坑嗎 |
 | `agent-cost-cache-read-dominates` | 2026-12-11 | A2, A3, A4, A6 | 系列 agent-cost 第 1 則：帳單主角是 cache read；7 張；Threads 開場「大頭不是它寫的 code，而是每一輪重讀的歷史」、結尾問會不會清 context |
 | `agent-cost-high-spend-failure-signal` | 2026-12-12 | A2, A3, A6 | 系列 agent-cost 第 2 則（併入 upfront-quote）：同題重跑差 30 倍、估價不準；10 張（超出 A4 目標 1 張）；Threads 開場 30 倍、結尾問預算上限怎麼定 |
@@ -74,7 +74,7 @@
 - **判讀**：每則滿 7 天後，比兩組**第 7 天（±1 天）Threads views 的中位數**。有標籤組 ≥ 1.5 倍 → **保留**（A10 改 `kept`，寫進 `threads-and-caption.md`）；不到 1.5 倍 → **不保留**（A10 改 `dropped`）。這個門檻只用在 E1，取代 `README.md` 規則 4 的一般門檻。
 - **不計入**：標籤被平台丟掉、對照組卻有標籤、讀不到標籤、沒有第 7 天快照。任一組剩不到 4 則就寫「樣本不足」，不硬判。
 - **時間**：最後一則預定 2027-01-12（E2 的 4 則 RAG 都插入後順延四天），2027-01-19 判讀（組別不變，RAG 不在 E1 裡）。之後沒有新貼文時，仍要在每則滿 7 天那天跑 `insights.py pull`，不然沒有第 7 天的數字。
-- **發布後回讀**（逐則記）：第 1 則 `clm-context-as-editable-file` 2026-12-28 10:06 發布，要求與回讀都是「Context Engineering」，`kept`，可計入。第 2 則 `context-edit-cost-by-position`（無標籤組）2026-12-29 09:15 發布，沒有要求標籤，快照回讀 `topic_tag` 是 null（平台沒有自動加），可計入。
+- **發布後回讀**（逐則記）：第 1 則 `clm-context-as-editable-file` 2026-12-28 10:06 發布，要求與回讀都是「Context Engineering」，`kept`，可計入。第 2 則 `context-edit-cost-by-position`（無標籤組）2026-12-29 09:15 發布，沒有要求標籤，快照回讀 `topic_tag` 是 null（平台沒有自動加），可計入。第 3 則 `clm-results-tight-budget-not-across-the-board` 2026-12-30 10:37 發布，要求與回讀都是「Context Engineering」，`kept`，可計入。
 - **看結果**：`insights.py align` 最後一段自動算兩組中位數、倍數與結論。
 - **限制**：每組只有 6 則，一則爆紅就會影響結果。系列第 1 則在「有」組 1 則、「無」組 3 則，另外主題與發文日期也沒有控制。
 
@@ -281,6 +281,7 @@
 
 | 日期 | 快照 | action | 則數 | 結果 | 狀態變化 |
 |---|---|---|---|---|---|
+| 2026-12-30 | 2026-12-30（台北時間 10:40） | A1, A2, A3, A4, A6, A10；A12 | clm 第 3 則與 E3 第 3 組連結卡剛發（不計） | 發布日快照，只記錄不判讀。追蹤數和 12-29 比：IG 1,678→1,679、Threads 584→586。**E1**：第 3 則（有標籤組）回讀「Context Engineering」、第 2 則（無標籤組）回讀 null，都符合組別；1.1 天 224 看。第 1 則 2.0 天 583 看、14 分享。**E3**：第 1 組（judgment-skill）1.5 天 1,156 看、15 分享，連結點擊 `post` 37、`reply` 0；第 2 組（clm 第 1 則）1.0 天 146 看，`post` 0、`reply` 2，兩組差很多，先不下結論；第 3 組 10:38 發布（輪播後 25.4 小時），連結回讀 `kept`。Threads 近 28 天連結點擊 55（12-29 是 30）。clm 第 1、2 則已回補第 3 則的 Threads 連結 | 無；A5、A9 等 always-on 第 4 則滿 7 天（12-31）再看一次 |
 | 2026-12-29 | 2026-12-29（台北時間 09:16） | A3 | 14（滿 7 天） | **A3 停用**。14 則的 IG 追蹤全是 0、分享全是 0，點進個人檔案 > 0 的有 5 則。基準時沒有 A3 的貼文追蹤也是 0，所以是看不到效果，不是變差 | A3 改 `dropped`；新增 A14（trying，E5）、A15（todo，E6） |
 | 2026-12-29 | 2026-12-29（台北時間 09:16） | A1, A2, A3, A4, A6；A10, A12 | clm 第 2 則剛發（不計） | 發布日快照，只記錄不判讀。追蹤數和 12-28 比：IG 1,680→1,678、Threads 584 持平。clm 第 1 則 1.0 天：Threads 537 看、13 分享，IG 看 41、觸及 20。**E1 第 2 則**（無標籤組）：回讀 null，符合組別；第 1 則再讀一次仍是「Context Engineering」。**E3 第 1 組連結卡**（judgment-skill）0.4 天：621 看、8 分享，連結點擊 `post` 12、`reply` 0。Threads 近 28 天連結點擊 30（12-28 是 16）。clm 第 1 則已回補第 2 則的 Threads 連結 | 無；A5、A9 照舊等 always-on 第 4 則滿 7 天（12-31）再看一次 |
 | 2026-12-28 | 2026-12-28（台北時間 10:07） | A5, A9；A10 | always-on 3 則：第 1 則取 8.5 天、第 2 則 7.0 天（都用 12-21 快照），第 3 則 6.5 天（12-28 快照；到今晚 21:00 才滿 7 天，在第 7 天 ±1 天的對齊範圍內）。clm 第 1 則剛發（不計） | **A5、A9：3 則到齊，沒達到「≥ 2 倍」的門檻**。第 3 則：IG 看 139、觸及 51、收藏 1；Threads 113 看、0 分享。3 則中位數對前 11 則有套用 action 的貼文（6.5～10.5 天）：IG 看 139 對 159、觸及 51 對 51、收藏 1 對 0，Threads 153 對 159 看、分享 0 對 0，大致相同。只有第 1 則明顯高（觸及 109、收藏 3、Threads 348 看／4 分享），第 2、3 則都沒有重現，所以那次的差別比較可能來自主題，不是寫法（推論）。A5 全部 5 則滿 7 天的收藏中位數是 0，和沒套用的一樣。照 `README.md` 規則 4，差距不明顯就不判無效，寫「方向：看不到效果」。**追蹤數**和 12-27 比持平：IG 1,680、Threads 584；Threads 近 28 天連結點擊 16，也持平。always-on 第 4 則 3.7 天：IG 觸及 51、收藏 2，Threads 294 看、3 分享。subagent-fold 第 1 則 2.5 天 Threads 391 看、5 分享。**E1 第 1 則**：`topic_tag` 發布後回讀是 `kept`（Context Engineering），這份快照再讀一次也相同 | A5、A9 維持 trying，只記方向；always-on 第 4 則 12-31 滿 7 天，那天的快照補進來再看一次。後面 harness-tax 起的貼文已照 A5、A9 做好，照排程發 |

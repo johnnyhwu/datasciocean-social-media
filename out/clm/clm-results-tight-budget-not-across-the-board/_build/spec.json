@@ -416,6 +416,7 @@
   },
   "threads": {
     "mode": "carousel",
+    "topic_tag": "Context Engineering",
     "body": {
       "text": "讓模型用 Bash 自己改 context 的 CLM，不是全面領先：\n是在預算緊的時候較省、不輸。\n\n論文摘要寫「高 11.4%」，那是相對值；\n換成絕對值，對最強對手 Summary 約多 6 點。\n\nEdgeBench 預算 32K 時，CLM 分數較高、算力只要約 4 成；\n放寬到 128K，準確率優勢就消失，只剩省成本。\n\n還有一個坑：讓模型自動改寫 skill，\n挑選用的 dev 上漲 61.5 點，\n定案後在沒參與挑選的 test 上只漲 35.9 點。\n用來挑的資料，不能拿來報成績。\n\n你看論文時，會先把「高 X%」換成絕對值嗎？",
       "refs": [
@@ -429,7 +430,7 @@
       ]
     },
     "last": {
-      "text": "如果你要自己做，要注意的是這些輔助：\n\nCLM 在剩 2,048 tokens 時會收到編輯提醒，\n編輯回合不計輪數，超預算還能退回重試。\n對手有沒有，論文沒說明。\n\nEdgeBench 是三次取最好，沒有變異數，2 點以內的差距分不出真假。\n\nFLOPs 是公式算的理論值，不是延遲或帳單。\n\n完整拆解：datasciocean.com/paper-intro/context-language-models\n同系列：把 context 變成一個檔案，讓模型自己改（尚未發布）\n同系列：改 context 越前面越貴；只獎勵便宜，模型會直接放棄（尚未發布）",
+      "text": "如果你要自己做，要注意的是這些輔助：\n\nCLM 在剩 2,048 tokens 時會收到編輯提醒，\n編輯回合不計輪數，超預算還能退回重試。\n對手有沒有，論文沒說明。\n\nEdgeBench 是三次取最好，沒有變異數，2 點以內的差距分不出真假。\n\nFLOPs 是公式算的理論值，不是延遲或帳單。\n\n完整拆解：datasciocean.com/paper-intro/context-language-models\n同系列：把 context 變成一個檔案，讓模型自己改\nhttps://www.threads.com/@datasciocean/post/DheY-HYGe4_\n同系列：改 context 越前面越貴；只獎勵便宜，模型會直接放棄\nhttps://www.threads.com/@datasciocean/post/Dhg34BonUZS",
       "link": "https://datasciocean.com/paper-intro/context-language-models/",
       "refs": [
         "c1",
