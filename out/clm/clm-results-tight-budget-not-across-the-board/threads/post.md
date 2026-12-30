@@ -2,6 +2,7 @@
 
 - 發文方式：**一則輪播貼文**（正文＋全部 9 張圖，順序與 IG 相同），再用一則回覆放連結與系列（連結只放那則回覆）
 - 圖檔在 `../ig/`（與 IG 輪播共用同一套）
+- 標籤（topic_tag）：**Context Engineering**
 
 ## 貼文正文（附下方全部圖片）
 
@@ -49,6 +50,8 @@ EdgeBench 是三次取最好，沒有變異數，2 點以內的差距分不出�
 FLOPs 是公式算的理論值，不是延遲或帳單。
 
 完整拆解：datasciocean.com/paper-intro/context-language-models
-同系列：把 context 變成一個檔案，讓模型自己改（尚未發布）
-同系列：改 context 越前面越貴；只獎勵便宜，模型會直接放棄（尚未發布）
+同系列：把 context 變成一個檔案，讓模型自己改
+https://www.threads.com/@datasciocean/post/DheY-HYGe4_
+同系列：改 context 越前面越貴；只獎勵便宜，模型會直接放棄
+https://www.threads.com/@datasciocean/post/Dhg34BonUZS
 ```

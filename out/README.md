@@ -10,7 +10,6 @@
 - Agent Skill 實測 第 1 則：[SKILL.md 治得好粗心，治不好判斷力](agent-skill/agent-skill-fixes-slips-not-judgment/README.md)
 - Agent Skill 實測 第 2 則：[只拿失敗案例寫 Skill，還不如不寫](agent-skill/agent-skill-distill-from-successes/README.md)
 - Agent Skill 實測 第 3 則：[Skill 裝到 100 個，選準率掉到約九分之一](agent-skill/agent-skill-library-precision-vs-success/README.md)
-- 讓模型自己改 Context 第 3 則：[論文說高 11.4%，換成絕對值約 6 點](clm/clm-results-tight-budget-not-across-the-board/README.md)
 - Coding Agent 外殼怎麼設計 第 1 則：[強模型只給一個 Bash，成本砍 53%、成功率不降反升](harness-design/toolset-vs-bash-capability-crossover/README.md)
 - Coding Agent 外殼怎麼設計 第 2 則：[32k 視窗不做上下文管理，550B 強模型只剩 6.4%](harness-design/context-mgmt-survival-staged-elision/README.md)
 - Coding Agent 外殼怎麼設計 第 3 則：[要不要叫 AI 先列計畫？弱模型救命、強模型省 30%](harness-design/planning-scaffold-vs-brake/README.md)
@@ -93,7 +92,7 @@
 |---|---|---|---|---|---|
 | 1 | `clm-context-as-editable-file`＋`context-chunk-keep-offload-compress-delete` | 把 context 變成一個檔案，讓模型自己改 | 已發布 | 已發布 | [README](clm-context-as-editable-file/README.md) |
 | 2 | `context-edit-cost-by-position`＋`success-gated-efficiency-advantage` | 改 context 越前面越貴；只獎勵便宜，模型會直接放棄 | 已發布 | 已發布 | [README](context-edit-cost-by-position/README.md) |
-| 3 | `clm-results-tight-budget-not-across-the-board`＋`clm-text-steering-and-skill-evolution` | 論文說高 11.4%，換成絕對值約 6 點 | 待發布 | 待發布 | [README](clm-results-tight-budget-not-across-the-board/README.md) |
+| 3 | `clm-results-tight-budget-not-across-the-board`＋`clm-text-steering-and-skill-evolution` | 論文說高 11.4%，換成絕對值約 6 點 | 已發布 | 已發布 | [README](clm-results-tight-budget-not-across-the-board/README.md) |
 
 ## Coding Agent 外殼怎麼設計（`harness-design`）
 
