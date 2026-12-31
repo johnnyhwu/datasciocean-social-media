@@ -1,0 +1,9 @@
+concept: ptc-vs-json-tool-calling-audit
+formats:
+  ig_carousel:
+    status: ready
+    pack: out/standalone/ptc-vs-json-tool-calling-audit
+  threads_thread:
+    status: ready
+    pack: out/standalone/ptc-vs-json-tool-calling-audit
+posts: []
