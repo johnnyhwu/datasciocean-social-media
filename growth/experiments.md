@@ -49,6 +49,7 @@
 | `agent-skill-fixes-slips-not-judgment` | （未發布，排程 2027-01-15） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 1 則（併入 procedural-anchor）：正面對決「SKILL.md 治得好粗心，治不好判斷力」；無前情提要；第 2 張直接給實測對照，清單改放第 8 張（不套用 A5）；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問驗證寫的是提醒還是指令；不加標籤、不發連結卡 |
 | `agent-skill-distill-from-successes` | （未發布，排程 2027-01-16） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 2 則（併入 gain-vs-raw-uncertain，借用 procedural-anchor）：反直覺斷言「只拿失敗案例寫 Skill，還不如不寫」；無前情提要；第 2 張勝負格，清單放第 8 張（不套用 A5）；9 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問 Skill 是從紀錄整理還是憑印象寫；不加標籤、不發連結卡 |
 | `agent-skill-library-precision-vs-success` | （未發布，排程 2027-01-17） | A2, A3, A4, A6, A9 | 系列 agent-skill 第 3 則：數字落差「Skill 裝到 100 個，選準率掉到約九分之一」；無前情提要；第 2 張選準率與成功率對照，清單放第 7 張（不套用 A5）；8 張；帶走張收藏＋追蹤 CTA；Threads 開場系統取捨句、結尾問裝了幾個 Skill；不加標籤、不發連結卡 |
+| `ptc-vs-json-tool-calling-audit` | （未發布，排程 2027-01-18） | A1, A2, A4, A6, A14 | 獨立貼文、**E5（A14）可轉傳頁第 1 則**（借用 `tool-calling-eval-design-traps`）：反直覺爭議「Agent 呼叫工具，該用 JSON 還是寫程式？」；7 張 Dark Editorial × Bento；第 6 張「實戰選型表」為可轉傳頁（傳給正在設計 Agent 工具介面的工程師），全篇與 caption 皆停用 A3 追蹤 CTA；Threads 開場系統取捨句、結尾問目前用純 JSON 還是寫腳本批次跑；不加標籤、不發連結卡 |
 
 ## 策略改動總表（改了什麼、改前多少、何時判讀）
 
