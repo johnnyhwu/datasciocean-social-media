@@ -14,13 +14,13 @@
 - Coding Agent 外殼怎麼設計 第 2 則：[32k 視窗不做上下文管理，550B 強模型只剩 6.4%](harness-design/context-mgmt-survival-staged-elision/README.md)
 - Coding Agent 外殼怎麼設計 第 3 則：[要不要叫 AI 先列計畫？弱模型救命、強模型省 30%](harness-design/planning-scaffold-vs-brake/README.md)
 - Coding Agent 外殼怎麼設計 第 4 則：[跑了 176 組實驗，Agent 外殼沒有標準答案](harness-design/harness-design-conditional-system/README.md)
-- Coding Agent 外殼實測 第 1 則：[同一個 AI 模型換個外殼，帳單差 5.1 倍](harness-tax/harness-tax-success-model-cost-harness/README.md)
 - Coding Agent 外殼實測 第 2 則：[叫 AI 開 Subagent 分工，成本直接飆 3～24 倍](harness-tax/harness-component-ablations/README.md)
 - Coding Agent 外殼實測 第 3 則：[提早壓縮上下文想省錢，反而更貴更慢？](harness-tax/compaction-threshold-escape-valve/README.md)
 - Coding Agent 外殼實測 第 4 則：[AI 寫程式卡死 7.5 小時，問題不在模型](harness-tax/harness-system-failure-modes/README.md)
 - 獨立貼文：[corpusmap-entity-map-method](standalone/corpusmap-entity-map-method/README.md)
 - 獨立貼文：[graph-vs-vector-clustering-modularity](standalone/graph-vs-vector-clustering-modularity/README.md)
 - 獨立貼文：[multi-document-vs-multi-hop](standalone/multi-document-vs-multi-hop/README.md)
+- 獨立貼文：[ptc-vs-json-tool-calling-audit](standalone/ptc-vs-json-tool-calling-audit/README.md)
 
 ## Agent 外殼優化：先修哪一題（`active-saddler`）
 
@@ -106,7 +106,7 @@
 
 | 發文順序 | 觀念 | 標題（planned_title） | IG | Threads | 打開 |
 |---|---|---|---|---|---|
-| 1 | `harness-tax-success-model-cost-harness`＋`harness-tax-three-cost-sinks` | 同一個 AI 模型換個外殼，帳單差 5.1 倍 | 待發布 | 待發布 | [README](harness-tax-success-model-cost-harness/README.md) |
+| 1 | `harness-tax-success-model-cost-harness`＋`harness-tax-three-cost-sinks` | 同一個 AI 模型換個外殼，帳單差 5.1 倍 | 已發布 | 已發布 | [README](harness-tax-success-model-cost-harness/README.md) |
 | 2 | `harness-component-ablations` | 叫 AI 開 Subagent 分工，成本直接飆 3～24 倍 | 待發布 | 待發布 | [README](harness-component-ablations/README.md) |
 | 3 | `compaction-threshold-escape-valve` | 提早壓縮上下文想省錢，反而更貴更慢？ | 待發布 | 待發布 | [README](compaction-threshold-escape-valve/README.md) |
 | 4 | `harness-system-failure-modes` | AI 寫程式卡死 7.5 小時，問題不在模型 | 待發布 | 待發布 | [README](harness-system-failure-modes/README.md) |
@@ -203,5 +203,5 @@
 | `discard-history-relevance-at-the-time` | 未做 | 未做 | [README](standalone/discard-history-relevance-at-the-time/README.md) |
 | `graph-vs-vector-clustering-modularity` | 待發布 | 待發布 | [README](standalone/graph-vs-vector-clustering-modularity/README.md) |
 | `multi-document-vs-multi-hop` | 待發布 | 待發布 | [README](standalone/multi-document-vs-multi-hop/README.md) |
-| `ptc-vs-json-tool-calling-audit` | 未做 | 未做 | [README](standalone/ptc-vs-json-tool-calling-audit/README.md) |
+| `ptc-vs-json-tool-calling-audit` | 待發布 | 待發布 | [README](standalone/ptc-vs-json-tool-calling-audit/README.md) |
 
